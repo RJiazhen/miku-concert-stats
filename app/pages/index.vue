@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, watch } from 'vue'
 import { useCatalog } from '~/composables/useCatalog.ts'
 import { useSeriesTitles } from '~/composables/useSeriesTitles.ts'
 import { usePlaceNames } from '~/composables/usePlaceNames.ts'
 import { useLocale } from '~/composables/useLocale.ts'
+import { useHomepageEntrance } from '~/composables/useHomepageEntrance.ts'
 import {
   HOMEPAGE_FEATURE_MODULES,
   HOMEPAGE_STAT_TILE_HREFS,
@@ -14,6 +15,7 @@ import {
 import { buildRecentSetlistBannerSlides } from '~~/shared/homepage-carousel.ts'
 import type { PerformanceStatusValue } from '~~/shared/types.ts'
 import type { MessageKey } from '~~/shared/i18n/index.ts'
+import type { HomepageEntranceRegion } from '~~/shared/entrance.ts'
 
 definePageMeta({ layout: 'home' })
 
@@ -21,6 +23,7 @@ const { catalog, error, pending, load } = useCatalog()
 const { localizePerformanceSeries } = useSeriesTitles()
 const { localizePlace } = usePlaceNames()
 const { locale, t } = useLocale()
+const entrance = useHomepageEntrance()
 
 /** English and Korean site titles need a space on the desktop single-line heading; Chinese and Japanese do not. */
 const headingJoinSpace = computed(() => locale.value === 'en' || locale.value === 'ko')
@@ -40,6 +43,37 @@ const upcomingConcerts = computed(() => (catalog.value ? buildUpcomingConcerts(c
 const carouselSlides = computed(() =>
   catalog.value ? buildRecentSetlistBannerSlides(catalog.value) : [],
 )
+
+/**
+ * Once the catalog yields banner slides, start the session entrance (or skip
+ * when reduced motion / already played).
+ */
+const startEntranceWhenReady = (): void => {
+  if (!entrance || !catalog.value) return
+  entrance.beginWithSlides(carouselSlides.value)
+}
+watch([catalog, carouselSlides], startEntranceWhenReady, { immediate: true })
+
+/** Builds class bindings for one sequential homepage region. */
+const regionClass = (region: HomepageEntranceRegion) =>
+  computed(() => ({
+    'homepage-entrance-region': true,
+    'is-pending': entrance?.contentHidden.value === true,
+    'is-revealing': entrance?.regionActive(region) === true,
+  }))
+
+/** Builds the CSS stagger delay for one region. */
+const regionDelay = (region: HomepageEntranceRegion) =>
+  computed(() => entrance?.revealDelay(region) ?? '0ms')
+
+const bannerClass = regionClass('banner')
+const bannerDelay = regionDelay('banner')
+const statsClass = regionClass('stats')
+const statsDelay = regionDelay('stats')
+const upcomingClass = regionClass('upcoming')
+const upcomingDelay = regionDelay('upcoming')
+const featuresClass = regionClass('features')
+const featuresDelay = regionDelay('features')
 
 type ConcertSection = {
   id: 'upcoming'
@@ -80,6 +114,7 @@ const statTiles = computed((): StatTile[] => {
   ]
 })
 
+/** Looks up the series display name for a concert row. */
 const seriesNameOf = (seriesId: number): string =>
   catalog.value?.series.find((row) => row.id === seriesId)?.name ?? ''
 
@@ -87,8 +122,10 @@ const seriesNameOf = (seriesId: number): string =>
 const concertLabel = (row: RecentConcert): string =>
   localizePlace(localizePerformanceSeries(row.name, seriesNameOf(row.seriesId), row.seriesNumber))
 
+/** Localized venue line when the concert has a venue string. */
 const venueLabel = (row: RecentConcert): string | null => (row.venue ? localizePlace(row.venue) : null)
 
+/** Localized badge for a sourced performance status on Upcoming cards. */
 const statusLabel = (status: PerformanceStatusValue): string => {
   if (status === 'cancelled') return t('home.statusCancelled')
   if (status === 'postponed') return t('home.statusPostponed')
@@ -117,10 +154,21 @@ useHead({ title: computed(() => t('home.title')) })
     </div>
 
     <template v-else-if="catalog">
-      <HomeSetlistCarousel :slides="carouselSlides" />
+      <div
+        class="homepage-entrance-region"
+        :class="bannerClass"
+        :style="{ '--homepage-entrance-delay': bannerDelay }"
+      >
+        <HomeSetlistCarousel :slides="carouselSlides" />
+      </div>
 
       <div class="mx-auto max-w-body space-y-10 px-4 pt-8 pb-10 sm:px-6">
-      <section :aria-label="t('home.statsTitle')">
+      <section
+        class="homepage-entrance-region"
+        :class="statsClass"
+        :style="{ '--homepage-entrance-delay': statsDelay }"
+        :aria-label="t('home.statsTitle')"
+      >
         <ul v-if="statTiles.length > 0" class="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <li v-for="tile in statTiles" :key="tile.id">
             <NuxtLink
@@ -145,6 +193,9 @@ useHead({ title: computed(() => t('home.title')) })
       <section
         v-for="block in concertSections"
         :key="block.id"
+        class="homepage-entrance-region"
+        :class="upcomingClass"
+        :style="{ '--homepage-entrance-delay': upcomingDelay }"
         :aria-labelledby="block.headingId"
       >
         <h2 :id="block.headingId" class="text-xl font-semibold tracking-tight text-highlighted sm:text-2xl">
@@ -189,7 +240,12 @@ useHead({ title: computed(() => t('home.title')) })
         </ul>
       </section>
 
-      <section aria-labelledby="home-features-heading">
+      <section
+        class="homepage-entrance-region"
+        :class="featuresClass"
+        :style="{ '--homepage-entrance-delay': featuresDelay }"
+        aria-labelledby="home-features-heading"
+      >
         <h2 id="home-features-heading" class="text-xl font-semibold tracking-tight text-highlighted sm:text-2xl">
           {{ t('home.featuresTitle') }}
         </h2>

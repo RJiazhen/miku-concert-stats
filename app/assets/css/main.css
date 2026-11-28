@@ -46,6 +46,36 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Homepage session entrance: regions stay invisible until reveal, then fade in. */
+.homepage-entrance-region {
+  opacity: 1;
+  transform: none;
+}
+
+.homepage-entrance-region.is-pending {
+  opacity: 0;
+  transform: translateY(0.6rem);
+}
+
+.homepage-entrance-region.is-revealing {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 420ms cubic-bezier(0.33, 0, 0.2, 1),
+    transform 420ms cubic-bezier(0.33, 0, 0.2, 1);
+  transition-delay: var(--homepage-entrance-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage-entrance-region,
+  .homepage-entrance-region.is-pending,
+  .homepage-entrance-region.is-revealing {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 body {
   min-height: 100vh;
   font-family: var(--font-sans);

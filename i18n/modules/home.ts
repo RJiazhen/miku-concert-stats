@@ -104,6 +104,13 @@ export default {
     ko: '캐러셀',
     en: 'carousel',
   },
+  'home.entranceLoading': {
+    zh: '正在进入站点',
+    'zh-Hant': '正在進入網站',
+    ja: 'サイトを読み込み中',
+    ko: '사이트 불러오는 중',
+    en: 'Entering the site',
+  },
   'home.carouselSetlistAdded': {
     zh: '歌单于 {date} 写入本目录',
     'zh-Hant': '歌單於 {date} 寫入本目錄',
