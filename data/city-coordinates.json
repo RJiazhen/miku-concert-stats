@@ -1,0 +1,627 @@
+{
+  "version": 1,
+  "note": "City-level coordinates for concert map pins. Matched from data/show-locations.json aliases + ISO country to the GeoNames cities5000 gazetteer dump (https://download.geonames.org/export/dump/). Coordinates are city centroids, not venue-precise. License: GeoNames CC BY 4.0.",
+  "source": {
+    "name": "GeoNames",
+    "dump": "cities5000",
+    "dumpUrl": "https://download.geonames.org/export/dump/cities5000.zip",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "City coordinates © GeoNames (https://www.geonames.org/), CC BY 4.0.",
+    "accessedAt": "2026-11-28"
+  },
+  "cities": {
+    "阿姆斯特丹": {
+      "country": "NL",
+      "matchedAlias": "Amsterdam",
+      "geonameId": 2759794,
+      "geonameName": "Amsterdam",
+      "lat": 52.37403,
+      "lng": 4.88969,
+      "sourceUrl": "https://www.geonames.org/2759794"
+    },
+    "阿斯伯里帕克（新泽西）": {
+      "country": "US",
+      "matchedAlias": "Asbury Park",
+      "geonameId": 5095281,
+      "geonameName": "Asbury Park",
+      "lat": 40.22039,
+      "lng": -74.01208,
+      "sourceUrl": "https://www.geonames.org/5095281"
+    },
+    "奥克兰": {
+      "country": "NZ",
+      "matchedAlias": "Auckland",
+      "geonameId": 2193733,
+      "geonameName": "Auckland",
+      "lat": -36.84853,
+      "lng": 174.76349,
+      "sourceUrl": "https://www.geonames.org/2193733"
+    },
+    "奥兰多": {
+      "country": "US",
+      "matchedAlias": "Orlando",
+      "geonameId": 4167147,
+      "geonameName": "Orlando",
+      "lat": 28.53834,
+      "lng": -81.37924,
+      "sourceUrl": "https://www.geonames.org/4167147"
+    },
+    "奥斯汀": {
+      "country": "US",
+      "matchedAlias": "Austin",
+      "geonameId": 4671654,
+      "geonameName": "Austin",
+      "lat": 30.26715,
+      "lng": -97.74306,
+      "sourceUrl": "https://www.geonames.org/4671654"
+    },
+    "巴黎": {
+      "country": "FR",
+      "matchedAlias": "Paris",
+      "geonameId": 2988507,
+      "geonameName": "Paris",
+      "lat": 48.85341,
+      "lng": 2.3488,
+      "sourceUrl": "https://www.geonames.org/2988507"
+    },
+    "巴塞罗那": {
+      "country": "ES",
+      "matchedAlias": "Barcelona",
+      "geonameId": 3128760,
+      "geonameName": "Barcelona",
+      "lat": 41.38879,
+      "lng": 2.15899,
+      "sourceUrl": "https://www.geonames.org/3128760"
+    },
+    "柏林": {
+      "country": "DE",
+      "matchedAlias": "Berlin",
+      "geonameId": 2950159,
+      "geonameName": "Berlin",
+      "lat": 52.52437,
+      "lng": 13.41053,
+      "sourceUrl": "https://www.geonames.org/2950159"
+    },
+    "北京": {
+      "country": "CN",
+      "matchedAlias": "Beijing",
+      "geonameId": 1816670,
+      "geonameName": "Beijing",
+      "lat": 39.9075,
+      "lng": 116.39723,
+      "sourceUrl": "https://www.geonames.org/1816670"
+    },
+    "滨松": {
+      "country": "JP",
+      "matchedAlias": "HAMAMATSU",
+      "geonameId": 1863289,
+      "geonameName": "Hamamatsu",
+      "lat": 34.7,
+      "lng": 137.73333,
+      "sourceUrl": "https://www.geonames.org/1863289"
+    },
+    "波士顿": {
+      "country": "US",
+      "matchedAlias": "Boston",
+      "geonameId": 4930956,
+      "geonameName": "Boston",
+      "lat": 42.35843,
+      "lng": -71.05977,
+      "sourceUrl": "https://www.geonames.org/4930956"
+    },
+    "波特兰": {
+      "country": "US",
+      "matchedAlias": "Portland",
+      "geonameId": 5746545,
+      "geonameName": "Portland",
+      "lat": 45.52345,
+      "lng": -122.67621,
+      "sourceUrl": "https://www.geonames.org/5746545"
+    },
+    "布里斯班": {
+      "country": "AU",
+      "matchedAlias": "Brisbane",
+      "geonameId": 2174003,
+      "geonameName": "Brisbane",
+      "lat": -27.46794,
+      "lng": 153.02809,
+      "sourceUrl": "https://www.geonames.org/2174003"
+    },
+    "布鲁塞尔": {
+      "country": "BE",
+      "matchedAlias": "Brussels",
+      "geonameId": 2800866,
+      "geonameName": "Brussels",
+      "lat": 50.85045,
+      "lng": 4.34878,
+      "sourceUrl": "https://www.geonames.org/2800866"
+    },
+    "成都": {
+      "country": "CN",
+      "matchedAlias": "Chengdu",
+      "geonameId": 1815286,
+      "geonameName": "Chengdu",
+      "lat": 30.66667,
+      "lng": 104.06667,
+      "sourceUrl": "https://www.geonames.org/1815286"
+    },
+    "达拉斯": {
+      "country": "US",
+      "matchedAlias": "Dallas",
+      "geonameId": 4684888,
+      "geonameName": "Dallas",
+      "lat": 32.78306,
+      "lng": -96.80667,
+      "sourceUrl": "https://www.geonames.org/4684888"
+    },
+    "大阪": {
+      "country": "JP",
+      "matchedAlias": "OSAKA",
+      "geonameId": 1853909,
+      "geonameName": "Osaka",
+      "lat": 34.69379,
+      "lng": 135.50107,
+      "sourceUrl": "https://www.geonames.org/1853909"
+    },
+    "大草原城": {
+      "country": "US",
+      "matchedAlias": "Grand Prairie",
+      "geonameId": 4694482,
+      "geonameName": "Grand Prairie",
+      "lat": 32.74596,
+      "lng": -96.99778,
+      "sourceUrl": "https://www.geonames.org/4694482"
+    },
+    "丹佛": {
+      "country": "US",
+      "matchedAlias": "Denver",
+      "geonameId": 5419384,
+      "geonameName": "Denver",
+      "lat": 39.73915,
+      "lng": -104.9847,
+      "sourceUrl": "https://www.geonames.org/5419384"
+    },
+    "底特律": {
+      "country": "US",
+      "matchedAlias": "Detroit",
+      "geonameId": 4990729,
+      "geonameName": "Detroit",
+      "lat": 42.33143,
+      "lng": -83.04575,
+      "sourceUrl": "https://www.geonames.org/4990729"
+    },
+    "东京": {
+      "country": "JP",
+      "matchedAlias": "TOKYO",
+      "geonameId": 1850147,
+      "geonameName": "Tokyo",
+      "lat": 35.6895,
+      "lng": 139.69171,
+      "sourceUrl": "https://www.geonames.org/1850147"
+    },
+    "杜卢斯": {
+      "country": "US",
+      "matchedAlias": "Duluth",
+      "geonameId": 5024719,
+      "geonameName": "Duluth",
+      "lat": 46.78327,
+      "lng": -92.10658,
+      "sourceUrl": "https://www.geonames.org/5024719"
+    },
+    "杜塞尔多夫": {
+      "country": "DE",
+      "matchedAlias": "Düsseldorf",
+      "geonameId": 2934246,
+      "geonameName": "Düsseldorf",
+      "lat": 51.22319,
+      "lng": 6.77927,
+      "sourceUrl": "https://www.geonames.org/2934246"
+    },
+    "多伦多": {
+      "country": "CA",
+      "matchedAlias": "Toronto",
+      "geonameId": 6167865,
+      "geonameName": "Toronto",
+      "lat": 43.65333,
+      "lng": -79.38389,
+      "sourceUrl": "https://www.geonames.org/6167865"
+    },
+    "凤凰城": {
+      "country": "US",
+      "matchedAlias": "Phoenix",
+      "geonameId": 5308655,
+      "geonameName": "Phoenix",
+      "lat": 33.44838,
+      "lng": -112.07404,
+      "sourceUrl": "https://www.geonames.org/5308655"
+    },
+    "福冈": {
+      "country": "JP",
+      "matchedAlias": "FUKUOKA",
+      "geonameId": 1863967,
+      "geonameName": "Fukuoka",
+      "lat": 33.6,
+      "lng": 130.41667,
+      "sourceUrl": "https://www.geonames.org/1863967"
+    },
+    "格伦代尔": {
+      "country": "US",
+      "matchedAlias": "Glendale",
+      "geonameId": 5295985,
+      "geonameName": "Glendale",
+      "lat": 33.53865,
+      "lng": -112.18599,
+      "sourceUrl": "https://www.geonames.org/5295985"
+    },
+    "广州": {
+      "country": "CN",
+      "matchedAlias": "Guangzhou",
+      "geonameId": 1809858,
+      "geonameName": "Guangzhou",
+      "lat": 23.11667,
+      "lng": 113.25,
+      "sourceUrl": "https://www.geonames.org/1809858"
+    },
+    "哈密尔顿": {
+      "country": "CA",
+      "matchedAlias": "Hamilton",
+      "geonameId": 5969782,
+      "geonameName": "Hamilton",
+      "lat": 43.25011,
+      "lng": -79.84963,
+      "sourceUrl": "https://www.geonames.org/5969782"
+    },
+    "横滨": {
+      "country": "JP",
+      "matchedAlias": "YOKOHAMA",
+      "geonameId": 1848354,
+      "geonameName": "Yokohama",
+      "lat": 35.43333,
+      "lng": 139.65,
+      "sourceUrl": "https://www.geonames.org/1848354"
+    },
+    "华盛顿": {
+      "country": "US",
+      "matchedAlias": "Washington",
+      "geonameId": 4140963,
+      "geonameName": "Washington",
+      "lat": 38.89511,
+      "lng": -77.03637,
+      "sourceUrl": "https://www.geonames.org/4140963"
+    },
+    "华盛顿特区": {
+      "country": "US",
+      "matchedAlias": "Washington D.C.",
+      "geonameId": 4140963,
+      "geonameName": "Washington",
+      "lat": 38.89511,
+      "lng": -77.03637,
+      "sourceUrl": "https://www.geonames.org/4140963"
+    },
+    "吉隆坡": {
+      "country": "MY",
+      "matchedAlias": "Kuala Lumpur",
+      "geonameId": 1735161,
+      "geonameName": "Kuala Lumpur",
+      "lat": 3.1412,
+      "lng": 101.68653,
+      "sourceUrl": "https://www.geonames.org/1735161"
+    },
+    "旧金山": {
+      "country": "US",
+      "matchedAlias": "San Francisco",
+      "geonameId": 5391959,
+      "geonameName": "San Francisco",
+      "lat": 37.77493,
+      "lng": -122.41942,
+      "sourceUrl": "https://www.geonames.org/5391959"
+    },
+    "科隆": {
+      "country": "DE",
+      "matchedAlias": "Cologne",
+      "geonameId": 2886242,
+      "geonameName": "Köln",
+      "lat": 50.93333,
+      "lng": 6.95,
+      "sourceUrl": "https://www.geonames.org/2886242"
+    },
+    "里斯本": {
+      "country": "PT",
+      "matchedAlias": "Lisbon",
+      "geonameId": 2267057,
+      "geonameName": "Lisbon",
+      "lat": 38.72509,
+      "lng": -9.1498,
+      "sourceUrl": "https://www.geonames.org/2267057"
+    },
+    "伦敦": {
+      "country": "GB",
+      "matchedAlias": "London",
+      "geonameId": 2643743,
+      "geonameName": "London",
+      "lat": 51.50853,
+      "lng": -0.12574,
+      "sourceUrl": "https://www.geonames.org/2643743"
+    },
+    "洛杉矶": {
+      "country": "US",
+      "matchedAlias": "LOS ANGELES",
+      "geonameId": 5368361,
+      "geonameName": "Los Angeles",
+      "lat": 34.05223,
+      "lng": -118.24368,
+      "sourceUrl": "https://www.geonames.org/5368361"
+    },
+    "马德里": {
+      "country": "ES",
+      "matchedAlias": "Madrid",
+      "geonameId": 3117735,
+      "geonameName": "Madrid",
+      "lat": 40.4165,
+      "lng": -3.70256,
+      "sourceUrl": "https://www.geonames.org/3117735"
+    },
+    "马尼拉": {
+      "country": "PH",
+      "matchedAlias": "Manila",
+      "geonameId": 1701668,
+      "geonameName": "Manila",
+      "lat": 14.6042,
+      "lng": 120.9822,
+      "sourceUrl": "https://www.geonames.org/1701668"
+    },
+    "曼谷": {
+      "country": "TH",
+      "matchedAlias": "Bangkok",
+      "geonameId": 1609350,
+      "geonameName": "Bangkok",
+      "lat": 13.75398,
+      "lng": 100.50144,
+      "sourceUrl": "https://www.geonames.org/1609350"
+    },
+    "蒙特雷": {
+      "country": "MX",
+      "matchedAlias": "Monterrey",
+      "geonameId": 3995465,
+      "geonameName": "Monterrey",
+      "lat": 25.68435,
+      "lng": -100.31721,
+      "sourceUrl": "https://www.geonames.org/3995465"
+    },
+    "蒙特利尔": {
+      "country": "CA",
+      "matchedAlias": "Montreal",
+      "geonameId": 6077243,
+      "geonameName": "Montréal",
+      "lat": 45.50884,
+      "lng": -73.58781,
+      "sourceUrl": "https://www.geonames.org/6077243"
+    },
+    "名古屋": {
+      "country": "JP",
+      "matchedAlias": "Nagoya",
+      "geonameId": 1856057,
+      "geonameName": "Nagoya",
+      "lat": 35.18147,
+      "lng": 136.90641,
+      "sourceUrl": "https://www.geonames.org/1856057"
+    },
+    "墨尔本": {
+      "country": "AU",
+      "matchedAlias": "Melbourne",
+      "geonameId": 2158177,
+      "geonameName": "Melbourne",
+      "lat": -37.814,
+      "lng": 144.96332,
+      "sourceUrl": "https://www.geonames.org/2158177"
+    },
+    "墨西哥城": {
+      "country": "MX",
+      "matchedAlias": "Mexico City",
+      "geonameId": 3530597,
+      "geonameName": "Mexico City",
+      "lat": 19.42847,
+      "lng": -99.12766,
+      "sourceUrl": "https://www.geonames.org/3530597"
+    },
+    "纽瓦克": {
+      "country": "US",
+      "matchedAlias": "Newark",
+      "geonameId": 5101798,
+      "geonameName": "Newark",
+      "lat": 40.73566,
+      "lng": -74.17237,
+      "sourceUrl": "https://www.geonames.org/5101798"
+    },
+    "纽约": {
+      "country": "US",
+      "matchedAlias": "New York",
+      "geonameId": 5128581,
+      "geonameName": "New York City",
+      "lat": 40.71427,
+      "lng": -74.00597,
+      "sourceUrl": "https://www.geonames.org/5128581"
+    },
+    "珀斯": {
+      "country": "AU",
+      "matchedAlias": "Perth",
+      "geonameId": 2063523,
+      "geonameName": "Perth",
+      "lat": -31.95224,
+      "lng": 115.8614,
+      "sourceUrl": "https://www.geonames.org/2063523"
+    },
+    "千叶": {
+      "country": "JP",
+      "matchedAlias": "千葉",
+      "geonameId": 2113015,
+      "geonameName": "Chiba",
+      "lat": 35.6,
+      "lng": 140.11667,
+      "sourceUrl": "https://www.geonames.org/2113015"
+    },
+    "上海": {
+      "country": "CN",
+      "matchedAlias": "Shanghai",
+      "geonameId": 1796236,
+      "geonameName": "Shanghai",
+      "lat": 31.22222,
+      "lng": 121.45806,
+      "sourceUrl": "https://www.geonames.org/1796236"
+    },
+    "神户": {
+      "country": "JP",
+      "matchedAlias": "神戸",
+      "geonameId": 1859171,
+      "geonameName": "Kobe",
+      "lat": 34.6913,
+      "lng": 135.183,
+      "sourceUrl": "https://www.geonames.org/1859171"
+    },
+    "圣何塞": {
+      "country": "US",
+      "matchedAlias": "San Jose",
+      "geonameId": 5392171,
+      "geonameName": "San Jose",
+      "lat": 37.33939,
+      "lng": -121.89496,
+      "sourceUrl": "https://www.geonames.org/5392171"
+    },
+    "首尔": {
+      "country": "KR",
+      "matchedAlias": "Seoul",
+      "geonameId": 1835848,
+      "geonameName": "Seoul",
+      "lat": 37.566,
+      "lng": 126.9784,
+      "sourceUrl": "https://www.geonames.org/1835848"
+    },
+    "台北": {
+      "country": "TW",
+      "matchedAlias": "Taipei",
+      "geonameId": 1668341,
+      "geonameName": "Taipei",
+      "lat": 25.05306,
+      "lng": 121.52639,
+      "sourceUrl": "https://www.geonames.org/1668341"
+    },
+    "温哥华": {
+      "country": "CA",
+      "matchedAlias": "Vancouver",
+      "geonameId": 6173331,
+      "geonameName": "Vancouver",
+      "lat": 49.24966,
+      "lng": -123.11934,
+      "sourceUrl": "https://www.geonames.org/6173331"
+    },
+    "西雅图": {
+      "country": "US",
+      "matchedAlias": "Seattle",
+      "geonameId": 5809844,
+      "geonameName": "Seattle",
+      "lat": 47.60621,
+      "lng": -122.33207,
+      "sourceUrl": "https://www.geonames.org/5809844"
+    },
+    "悉尼": {
+      "country": "AU",
+      "matchedAlias": "Sydney",
+      "geonameId": 2147714,
+      "geonameName": "Sydney",
+      "lat": -33.86785,
+      "lng": 151.20732,
+      "sourceUrl": "https://www.geonames.org/2147714"
+    },
+    "锡达帕克": {
+      "country": "US",
+      "matchedAlias": "Cedar Park",
+      "geonameId": 4679867,
+      "geonameName": "Cedar Park",
+      "lat": 30.5052,
+      "lng": -97.82029,
+      "sourceUrl": "https://www.geonames.org/4679867"
+    },
+    "仙台": {
+      "country": "JP",
+      "matchedAlias": "SENDAI",
+      "geonameId": 2111149,
+      "geonameName": "Sendai",
+      "lat": 38.26667,
+      "lng": 140.86667,
+      "sourceUrl": "https://www.geonames.org/2111149"
+    },
+    "香港": {
+      "country": "HK",
+      "matchedAlias": "Hong Kong",
+      "geonameId": 1819729,
+      "geonameName": "Hong Kong",
+      "lat": 22.27832,
+      "lng": 114.17469,
+      "sourceUrl": "https://www.geonames.org/1819729"
+    },
+    "新北": {
+      "country": "TW",
+      "matchedAlias": "New Taipei City",
+      "geonameId": 12908892,
+      "geonameName": "New Taipei City",
+      "lat": 25.06199,
+      "lng": 121.45703,
+      "sourceUrl": "https://www.geonames.org/12908892"
+    },
+    "新加坡": {
+      "country": "SG",
+      "matchedAlias": "Singapore",
+      "geonameId": 1880252,
+      "geonameName": "Singapore",
+      "lat": 1.28967,
+      "lng": 103.85007,
+      "sourceUrl": "https://www.geonames.org/1880252"
+    },
+    "休斯敦": {
+      "country": "US",
+      "matchedAlias": "Houston",
+      "geonameId": 4699066,
+      "geonameName": "Houston",
+      "lat": 29.76328,
+      "lng": -95.36327,
+      "sourceUrl": "https://www.geonames.org/4699066"
+    },
+    "雅加达": {
+      "country": "ID",
+      "matchedAlias": "Jakarta",
+      "geonameId": 1642911,
+      "geonameName": "Jakarta",
+      "lat": -6.21462,
+      "lng": 106.84513,
+      "sourceUrl": "https://www.geonames.org/1642911"
+    },
+    "亚特兰大": {
+      "country": "US",
+      "matchedAlias": "Atlanta",
+      "geonameId": 4180439,
+      "geonameName": "Atlanta",
+      "lat": 33.749,
+      "lng": -84.38798,
+      "sourceUrl": "https://www.geonames.org/4180439"
+    },
+    "札幌": {
+      "country": "JP",
+      "matchedAlias": "SAPPORO",
+      "geonameId": 2128295,
+      "geonameName": "Sapporo",
+      "lat": 43.06667,
+      "lng": 141.35,
+      "sourceUrl": "https://www.geonames.org/2128295"
+    },
+    "芝加哥": {
+      "country": "US",
+      "matchedAlias": "Chicago",
+      "geonameId": 4887398,
+      "geonameName": "Chicago",
+      "lat": 41.85003,
+      "lng": -87.65005,
+      "sourceUrl": "https://www.geonames.org/4887398"
+    }
+  }
+}

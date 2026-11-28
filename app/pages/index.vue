@@ -249,7 +249,7 @@ useHead({ title: computed(() => t('home.title')) })
         <h2 id="home-features-heading" class="text-xl font-semibold tracking-tight text-highlighted sm:text-2xl">
           {{ t('home.featuresTitle') }}
         </h2>
-        <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+        <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
           <li v-for="module in HOMEPAGE_FEATURE_MODULES" :key="module.id">
             <NuxtLink :to="module.to" class="block h-full text-inherit no-underline">
               <UCard class="h-full transition-colors hover:ring-primary/40">

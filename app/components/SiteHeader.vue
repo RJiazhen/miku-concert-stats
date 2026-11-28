@@ -252,6 +252,7 @@ const links = [
   { key: 'nav.timeline', to: '/timeline', icon: 'i-lucide-chart-line' },
   { key: 'nav.series', to: '/series', icon: 'i-lucide-layers' },
   { key: 'nav.cities', to: '/cities', icon: 'i-lucide-map-pin' },
+  { key: 'nav.map', to: '/map', icon: 'i-lucide-globe-2' },
 ] as const
 
 /** How many leading links stay on the desktop row before the rest move into the "more" menu. */

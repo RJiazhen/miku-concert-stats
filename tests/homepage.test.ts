@@ -105,6 +105,7 @@ describe('homepage routes and feature navigation', () => {
       '/timeline',
       '/series',
       '/cities',
+      '/map',
     ])
   })
 })

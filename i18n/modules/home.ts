@@ -230,6 +230,20 @@ export default {
     ko: '도시',
     en: 'Cities',
   },
+  'home.featureMapDesc': {
+    zh: '在地图上查看演出城市，并沿时间线浏览场次。',
+    'zh-Hant': '在地圖上查看演出城市，並沿時間線瀏覽場次。',
+    ja: '地図で公演都市を見ながら、タイムラインで公演をたどります。',
+    ko: '지도에서 공연 도시를 보고 타임라인으로 회차를 살펴봅니다.',
+    en: 'Browse concert cities on a map with a chronological stop list.',
+  },
+  'home.featureMapTitle': {
+    zh: '地图',
+    'zh-Hant': '地圖',
+    ja: 'マップ',
+    ko: '지도',
+    en: 'Map',
+  },
   'home.featureProducersDesc': {
     zh: '查看制作人的曲目出现次数和代表作品。',
     'zh-Hant': '查看製作人的曲目出現次數和代表作品。',

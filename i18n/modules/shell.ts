@@ -370,6 +370,13 @@ export default {
     ko: '도시',
     en: 'Cities',
   },
+  'nav.map': {
+    zh: '地图',
+    'zh-Hant': '地圖',
+    ja: 'マップ',
+    ko: '지도',
+    en: 'Map',
+  },
   'nav.github': {
     zh: 'GitHub 仓库',
     'zh-Hant': 'GitHub 倉庫',

@@ -4,6 +4,7 @@ import cities from '../../i18n/modules/cities.ts'
 import col from '../../i18n/modules/col.ts'
 import feedback from '../../i18n/modules/feedback.ts'
 import home from '../../i18n/modules/home.ts'
+import map from '../../i18n/modules/map.ts'
 import producers from '../../i18n/modules/producers.ts'
 import rank from '../../i18n/modules/rank.ts'
 import raw from '../../i18n/modules/raw.ts'
@@ -32,6 +33,7 @@ const MODULES: Record<I18nModuleName, MessageModule> = {
   song,
   series,
   cities,
+  map,
   producers,
   show,
   timeline,

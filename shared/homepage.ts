@@ -102,6 +102,13 @@ export const HOMEPAGE_FEATURE_MODULES = [
     titleKey: 'home.featureCitiesTitle',
     descKey: 'home.featureCitiesDesc',
   },
+  {
+    id: 'map',
+    to: '/map',
+    icon: 'i-lucide-globe-2',
+    titleKey: 'home.featureMapTitle',
+    descKey: 'home.featureMapDesc',
+  },
 ] as const
 
 /** Catalog-wide totals. Concert date fields are calendar dates, never retrieval times. */

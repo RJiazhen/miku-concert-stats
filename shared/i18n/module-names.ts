@@ -10,6 +10,7 @@ export const I18N_MODULE_NAMES = [
   'song',
   'series',
   'cities',
+  'map',
   'producers',
   'show',
   'timeline',
