@@ -31,16 +31,22 @@ Living visible design plan for this project’s web GUI. Agents update this file
 
 ## Motion
 
-- Intentional motions: home banner carousel transitions; timeline/chart hover and filter panel open on narrow viewports; color-mode transition via Nuxt UI where present.
-- What not to animate: decorative glow pulsing that hurts contrast; gratuitous card entrance spam on data tables.
+- Intentional motions: **session-first homepage entrance** (full-page loading overlay → sequential reveal of header, banner, stats, upcoming, features); home banner carousel transitions; timeline/chart hover and filter panel open on narrow viewports; color-mode transition via Nuxt UI where present; map/timeline marker highlight sync on `/map`.
+- Homepage entrance: one official tour poster as the loading focal cover (from the first `buildRecentSetlistBannerSlides` slide that has a mapped poster — same mapping as the banner). Few surrounding elements only (site mark / title, one teal progress accent). Dark stage canvas; teal `#39C5BB` and magenta `#E12885`; no floating promo chips on the artwork; no decorative glow pulsing.
+- Sequence gate: loading motion must finish before any staggered page-element fades begin. Do not reveal many unrelated homepage regions at once.
+- Session scope: play once per browser session on the first full load of `/`; do not replay on in-app client navigations back to home.
+- `prefers-reduced-motion: reduce`: skip loading motion and staggered fades (instant page); banner autoplay/slide motion stays gated the same way as today.
+- What not to animate: decorative glow pulsing that hurts contrast; gratuitous card entrance spam on data tables (rank, cities, series tables stay unanimated).
 
 ## Key screens
 
 | Screen / route | Platform | Purpose | Notes |
 | --- | --- | --- | --- |
-| `/` | web | Home: banner, stats tiles, upcoming | Poster max width / stage bg CSS vars on `HomeSetlistCarousel.vue` |
-| `/rank` | web | Song appearance ranking | Filters + sortable table |
-| `/timeline` | web | Series/year charts | Sticky rail at `rail` (91rem)+; floating filters when narrow |
+| `/` | web | Home: banner, stats tiles, upcoming | Poster max width / stage bg CSS vars on `HomeSetlistCarousel.vue`; session entrance overlay before sequential reveal |
+| `/rank` | web | Song appearance ranking | Filters + sortable table; no entrance spam |
+| `/timeline` | web | Series/year charts | Sticky rail at `rail` (91rem)+; floating filters when narrow; unchanged by `/map` |
+| `/map` | web | Geographic map + chronological session rail | City-level markers (GeoNames); timeline list highlights markers; no difficulty chips |
+| `/cities` | web | City ranking list | Ranking table only; not a geographic map |
 | `/shows/:id` | web | 演出 detail + setlist | 场次 notes / parse |
 | `/series/:id` | web | Series index of 演出 | Links from ranking |
 
@@ -48,4 +54,5 @@ Living visible design plan for this project’s web GUI. Agents update this file
 
 | Date | Change |
 | --- | --- |
+| 2026-11-28 | Homepage session entrance (loading → sequential); `/map` city-level map + date timeline; motion + key-screen notes |
 | 2026-11-27 | Initial scaffold from new-repo-setup; seeded from existing `docs/design.md` / architecture notes |

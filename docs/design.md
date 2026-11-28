@@ -421,7 +421,31 @@ The Related concert links section is temporarily hidden on the homepage in every
 
 Bilibili concert recordings stay classified in catalog helpers (`collectBilibiliRecordingLinks`, `isBilibiliConcertRecordingUrl`) with the existing rules: only 演出-level links (`performance_links` or `performance_setlist_sources`) whose URL is a Bilibili `/video/` page count; song PVs in `videos`, profile or space pages, and opaque `b23.tv` short links (including the header Bilibili profile) do not. The homepage does not list those recordings or show an empty recordings state. The header Bilibili profile icon is unchanged.
 
-The homepage also lists feature-module navigation to `/rank`, `/producers`, `/timeline`, `/series`, and `/cities`. Copy exists for every current UI locale (`zh`, `zh-Hant`, `ja`, `ko`, `en`).
+The homepage also lists feature-module navigation to `/rank`, `/producers`, `/timeline`, `/series`, `/cities`, and `/map`. Copy exists for every current UI locale (`zh`, `zh-Hant`, `ja`, `ko`, `en`).
+
+## Homepage session entrance (loading then sequential)
+
+On the first full load of `/` in a browser session, the homepage plays one overall loading animation across the viewport before any staggered page-element entrance. In-app client navigations back to `/` do not replay this sequence. Data-table pages (rank, cities, series tables) do not get card entrance spam.
+
+**Cover selection.** The loading scene’s focal image is the official tour poster of the first slide returned by `buildRecentSetlistBannerSlides` that has a mapped poster (`posterForPerformance` via 演出 → `data/tours.json` → `data/tour-posters.json` → `public/posters/{tourId}.*`). Do not hardcode a single tour id; do not use `public/logo.png` as the concert cover (that file is the site favicon / header mark). Surrounding elements stay few: the existing site mark or localized site title, and a single teal progress / accent line. No floating promo chips on the artwork. Visual language matches the site’s dark stage canvas with teal `#39C5BB` and magenta `#E12885`, close to official MIKU EXPO / Magical Mirai concert sites, using the existing Nuxt UI / Tailwind typography (do not introduce Inter / Roboto / Arial as a new default).
+
+As of 2026-11-28, the newest eligible banner concert is typically MIKU EXPO 2026 Lisbon (id 12449, 2026-11-27) when it is the first slide with a poster; its tour visual is tour id `miku-expo-2026-europe` → `public/posters/miku-expo-2026-europe.webp`, official `sourceUrl` `https://mikuexpo.com/europe2026/images/hero_chara.webp`, `sourcePage` `https://mikuexpo.com/europe2026/`. If banner eligibility later changes, the loading cover follows the helper, not this example.
+
+**Sequence.** (1) Full-page loading overlay with the cover as the key visual until the loading motion completes. (2) Only then fade in homepage regions one after another: site header, then the setlist banner, then statistic tiles, then Upcoming, then feature-module navigation. Stagger so only a small number of elements appear at once — never a simultaneous pile of unrelated reveals.
+
+**Reduced motion.** Gated the same way as `HomeSetlistCarousel`: when `prefers-reduced-motion` is `reduce`, skip the loading motion and the staggered fades (disable or instant-swap) and show the page immediately. Banner autoplay and slide motion remain gated as already documented above.
+
+## Concert map and date timeline (`/map`)
+
+`/timeline` remains the series/year chart UI and is unchanged. `/cities` remains the city ranking list. A separate route `/map` shows a lightweight geographic map of concert stops with an adjacent chronological session/date rail (时间线) that highlights the corresponding map markers. It is linked from homepage feature navigation (and may appear in header nav when that matches the project pattern).
+
+**Markers.** Each marker is a catalog 演出 with a known city / country, labeled with the localized concert name (or city + date). Show at least ten labeled stops. Pins are **city-level**, not venue-precise: the catalog and `data/show-locations.json` have venue name strings and country codes but no latitude/longitude.
+
+**Coordinates.** City-level lat/lng are resolved from the [GeoNames](https://www.geonames.org/) gazetteer (CC BY 4.0; dump / API documented at geonames.org), matched by English city alias + ISO country code from `data/show-locations.json`. Matched rows are stored in `data/city-coordinates.json` with `source`, `geonameId`, `lat`, `lng`, and the matched alias. Do not invent coordinates by hand. Do not claim venue-building precision. Cities that cannot be matched are omitted from the map rather than guessed. Country-level fallback is allowed only when documented as such; the preferred path is city-level GeoNames matches.
+
+**Difficulty.** There is no difficulty / 难度 field in `data/`, `shared/`, or `app/` for concerts or sessions. The map must not invent difficulty indicators.
+
+**Style.** Dark stage canvas, teal/magenta accents, restrained typography consistent with the rest of the site. One official cover may be used as a quiet visual reference where appropriate; do not collage many posters.
 
 ## Official schedule corrections and WOWOW 2014 metadata (issue #66)
 
