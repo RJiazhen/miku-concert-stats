@@ -54,5 +54,5 @@ Living visible design plan for this project’s web GUI. Agents update this file
 
 | Date | Change |
 | --- | --- |
-| 2026-11-28 | Homepage session entrance (loading → sequential); `/map` city-level map + date timeline; motion + key-screen notes |
+| 2026-11-28 | Homepage session entrance (loading → sequential); `/map` city-level GeoNames map + date timeline (68/70 cities matched); motion + key-screen notes |
 | 2026-11-27 | Initial scaffold from new-repo-setup; seeded from existing `docs/design.md` / architecture notes |
