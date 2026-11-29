@@ -31,6 +31,8 @@ import { parseSeriesTitles } from '../shared/series-titles.ts'
 import { parseVenueNames } from '../shared/venue-names.ts'
 import { performanceYear, rankSongAppearances } from '../shared/stats.ts'
 import { buildTimelineAsset } from '../shared/timeline-api.ts'
+import { compareTourStops } from '../shared/tour-setlists.ts'
+import { parseTours, tourPath } from '../shared/tours.ts'
 import type { ApiRankFile, ApiSongRow } from '../shared/api-types.ts'
 import {
   altCountsOf,
@@ -133,6 +135,7 @@ export const buildApiFiles = (root = repoRoot()): void => {
     en: readJsonFile(root, path.join('data', 'characters.en.json')),
   })
   const merges = parseSetlistMerges(readJsonFile(root, path.join('data', 'setlist-merges.json')))
+  const tourIndex = parseTours(readJsonFile(root, path.join('data', 'tours.json')))
   const review = reviewRotations(catalog)
   const showCounts = showCountsByPerformance(catalog, review)
   const setlistIds = setlistPerformanceIds(catalog)
@@ -269,6 +272,51 @@ export const buildApiFiles = (root = repoRoot()): void => {
     })
   })
   performanceRows.sort((left, right) => (right.startDate ?? '').localeCompare(left.startDate ?? '') || right.id - left.id)
+  const performanceRowById = new Map(performanceRows.map((row) => [row.id, row]))
+
+  /** Chronological catalog stops for one tour id (skips ids missing from the catalog). */
+  const tourStopPerformances = (tourId: string): PerformanceRow[] => {
+    const tour = tourIndex.byId.get(tourId)
+    if (tour === undefined) return []
+    return tour.performanceIds
+      .map((id) => performances.get(id))
+      .filter((row): row is PerformanceRow => row !== undefined)
+      .sort(compareTourStops)
+  }
+
+  /** Public tour index rows (detail files add the stop list separately). */
+  const tourRows = tourIndex.tours.map((tour) => {
+    const series = seriesById.get(tour.seriesId)
+    const seriesName = series?.name ?? String(tour.seriesId)
+    const seriesNames = seriesNamesOf(seriesName)
+    const stops = tourStopPerformances(tour.id)
+    const stopRows = stops.flatMap((performance) => {
+      const row = performanceRowById.get(performance.id)
+      return row === undefined ? [] : [row]
+    })
+    const dates = stops
+      .map((row) => row.start_date)
+      .filter((date): date is string => date !== null)
+      .sort((left, right) => left.localeCompare(right))
+    return {
+      id: tour.id,
+      name: tour.name,
+      series: {
+        id: tour.seriesId,
+        name: seriesName,
+        nameEn: seriesNames.en,
+        nameZh: seriesNames.zh,
+      },
+      sourceUrl: tour.sourceUrl,
+      note: tour.note ?? null,
+      performanceCount: stopRows.length,
+      showCount: stopRows.reduce((total, row) => total + row.showCount, 0),
+      firstDate: dates[0] ?? null,
+      lastDate: dates.at(-1) ?? null,
+      url: `${BASE_URL}${tourPath(tour.id)}`,
+    }
+  })
+  tourRows.sort((left, right) => (right.firstDate ?? '').localeCompare(left.firstDate ?? '') || left.id.localeCompare(right.id))
 
   const producerIndex = buildProducerIndex(catalog, { flags })
   const producerRows = producerIndex.countedRows
@@ -374,6 +422,7 @@ export const buildApiFiles = (root = repoRoot()): void => {
     apiVersion: 1,
     counts: {
       series: catalog.series.length,
+      tours: tourRows.length,
       performances: catalog.performances.length,
       songs: canonicalSongs.length,
       setlistShows: catalog.performanceShowSetlists.length,
@@ -413,6 +462,8 @@ export const buildApiFiles = (root = repoRoot()): void => {
       song: '/api/v1/songs/{id}.json',
       series: '/api/v1/series.json',
       seriesDetail: '/api/v1/series/{id}.json',
+      tours: '/api/v1/tours.json',
+      tour: '/api/v1/tours/{id}.json',
       performances: '/api/v1/performances.json',
       performance: '/api/v1/performances/{id}.json',
       producers: '/api/v1/producers.json',
@@ -447,6 +498,7 @@ export const buildApiFiles = (root = repoRoot()): void => {
 
   writeJson(root, path.join(API_DIRECTORY, 'songs.json'), { songs: songRows })
   writeJson(root, path.join(API_DIRECTORY, 'series.json'), { series: seriesRows })
+  writeJson(root, path.join(API_DIRECTORY, 'tours.json'), { tours: tourRows })
   writeJson(root, path.join(API_DIRECTORY, 'performances.json'), { performances: performanceRows })
   writeJson(root, path.join(API_DIRECTORY, 'producers.json'), { producers: producerRows })
   writeJson(root, path.join(API_DIRECTORY, 'cities.json'), {
@@ -461,6 +513,16 @@ export const buildApiFiles = (root = repoRoot()): void => {
   for (const series of seriesRows) {
     const rows = performanceRows.filter((row) => row.series.id === series.id)
     writeJson(root, path.join(API_DIRECTORY, 'series', `${series.id}.json`), { series: { ...series, performances: rows } })
+  }
+
+  for (const tour of tourRows) {
+    const rows = tourStopPerformances(tour.id).flatMap((performance) => {
+      const row = performanceRowById.get(performance.id)
+      return row === undefined ? [] : [row]
+    })
+    writeJson(root, path.join(API_DIRECTORY, 'tours', `${tour.id}.json`), {
+      tour: { ...tour, performances: rows },
+    })
   }
 
   const schedules = catalogSchedules(catalog)
@@ -823,8 +885,8 @@ export const buildApiFiles = (root = repoRoot()): void => {
   }))
 
   console.log(
-    `Wrote ${apiDirectory}: ${canonicalSongs.length} songs, ${catalog.performances.length} performances, ` +
-      `${producerRows.length} producers, ${cityRows.length} cities`,
+    `Wrote ${apiDirectory}: ${canonicalSongs.length} songs, ${tourRows.length} tours, ` +
+      `${catalog.performances.length} performances, ${producerRows.length} producers, ${cityRows.length} cities`,
   )
 }
 

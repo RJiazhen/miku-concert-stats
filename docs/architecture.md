@@ -20,12 +20,24 @@ There is **no D1 and no R2**. The catalog is a built SQLite file (`public/data/c
 | `data/tour-posters.json` | Tour poster provenance (`posters[]` per tour). Originals in `public/posters/originals/`; packaged WebP previews via `vp run posters:package` (max width 1800). UI shows the first poster; fullscreen uses `originalSrc`. Source rank: official vertical → horizontal → site OG → cleaned screenshot → homemade (`poster-intake/README.md`). Homepage banner and `/tours/{id}` resolve 演出 → tour → poster |
 | `scripts/vocadb/*`, derive/report scripts | Offline data pipeline |
 | `scripts/report-tour-posters.ts` | Writes gitignored `temp/tour-poster-audit.md` for poster review |
-| `scripts/build-catalog.ts` / `build-api.ts` | Emit sqlite + `/api/v1` assets |
+| `scripts/build-catalog.ts` / `build-api.ts` | Emit sqlite + static `/api/v1` JSON (songs, series, **tours**, performances, producers, cities, reports) plus Worker rank/timeline assets |
 | `shared/*` | Counting rules used by UI, API build, and tests |
 | `app/*` | Pages and UI; loads catalog client-side. `/` is the landing page; song rankings live at `/rank`; concert detail is `/tours/{id}` (legacy `/shows/{id}` redirects). |
-| `server/api/v1/*` | Dynamic filters over build-time JSON assets |
+| `server/api/v1/*` | Dynamic filters (search, rank, debuts, timeline) over build-time JSON assets |
+| `skills/query-concert-stats/` | Public API skill: facade `SKILL.md` + per-endpoint docs under `endpoints/` (served as `/skill.md` and `/skill/endpoints/<name>.md`) |
 | `server/api/feedback*`, `/admin*`, analytics | Maintainer ops (Cloudflare bindings) |
 | `/raw` + `server/api/dev/raw/*` | Dev-only source browser (ignored in production builds) |
+
+## Public read-only JSON API
+
+Static files under `public/api/v1` (copied into the Worker). Built by `scripts/build-api.ts` from the catalog sqlite plus hand JSON such as `data/tours.json`. Contract docs live in `skills/query-concert-stats/` — keep `index.json` endpoint paths, skill table, endpoint sub-docs, and this section aligned when routes change.
+
+| Artifact | Role |
+| --- | --- |
+| `index.json` / `filters.json` | Machine TOC and filter ids |
+| `songs*.json`, `series*.json`, `tours*.json`, `performances*.json`, `producers*.json`, `cities.json` | Static catalogue projections |
+| `reports/*.json` | Quality / setlist-difference reports |
+| `server/assets/api/rank.json`, `timeline.json` | Inputs for dynamic `/api/v1/rank`, `/debuts`, `/timeline` |
 
 UI languages: `zh` / `zh-Hant` / `ja` / `en` (`i18n/modules/` → split JSON for `@nuxtjs/i18n`).
 

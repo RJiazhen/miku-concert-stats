@@ -39,7 +39,7 @@ GET https://miku-concert-stats.rjiazhen.top/api/v1/search?q=Melt
 
 - `curl -G --data-urlencode 'q=メルト' https://miku-concert-stats.rjiazhen.top/api/v1/search` encodes it for you, and most HTTP clients and fetch tools do the same when handed a structured query. Do not assemble a URL with raw Japanese or Chinese in it.
 - Songs carry `nameEn` and usually `nameZh`, so `?q=Melt` finds メルト and `?q=%E8%9E%8D%E5%8C%96` finds the same song by its Chinese title. When the encoder is out of reach, search the English title instead of the Japanese one.
-- Paths and ids are ASCII: `/songs/1322.json`, `/performances/7215.json`, `/series/81.json` never need encoding.
+- Paths and ids are ASCII: `/songs/1322.json`, `/performances/7215.json`, `/series/81.json`, `/tours/magical-mirai-2024.json` never need encoding.
 - If no query can be encoded at all, use `/api/v1/performances.json` (about 100 KB) and filter locally: every name carries the ASCII year and city (`2024`, `TOKYO`), which is enough to find a setlist question's 演出.
 
 ## When a request fails
@@ -173,6 +173,8 @@ Each endpoint has its own reference file. Read only the ones a question needs: w
 | `GET /api/v1/producers/{id}.json` | `endpoints/producers.md` | One producer: credited songs and every 演出 |
 | `GET /api/v1/series.json` | `endpoints/series.md` | Series index |
 | `GET /api/v1/series/{id}.json` | `endpoints/series.md` | One series and its 演出 |
+| `GET /api/v1/tours.json` | `endpoints/tours.md` | Tour index (one run / grouping of 演出) |
+| `GET /api/v1/tours/{id}.json` | `endpoints/tours.md` | One tour and its 演出 stops |
 | `GET /api/v1/cities.json` | `endpoints/cities.md` | City ranking |
 | `GET /api/v1/timeline?...` | `endpoints/timeline.md` | Year-by-year 场次 / 演出, series stacking, character appearances, new vs returning songs, series spans, city coverage |
 | `GET /api/v1/reports/quality.json` | `endpoints/reports.md` | Data-quality report (missing PVs, album fallbacks, doubts) |
@@ -224,6 +226,7 @@ Open the reference for the endpoint a workflow uses; the reference carries the f
 - **"Give me the setlist for show / performance X."** → `endpoints/performances.md`. Clarify 演出 vs 場次 when the user says "show". Compare `position` across `shows[]` and mark every 场替 slot with a parenthesis alternate (e.g. `爱之诗（场替：只做喜欢的事就好）`); never present one night's song as the whole run when another song shares that slot.
 - **"Setlist for a named concert (series + year + city)."** → `endpoints/search.md`, then `endpoints/series.md`, then `endpoints/performances.md`: resolve the series, read its `performances[]`, pick the stop by `seriesNumber` plus `seriesSuffix` / venue, then open that 演出. Use this whenever the demo request does not match the series year or city the user named. Same 场替 rule as above.
 - **"List a series' performances."** → `endpoints/series.md`. One 演出 per city stop.
+- **"List a tour's stops / which cities did this run visit?"** → `endpoints/tours.md`. A tour is one named run; a series spans many years.
 - **"What were the top songs in series / year / for a character or producer?"** → `endpoints/rank.md`. Never mix `series` with year bounds.
 - **"How did producer X do in concerts?"** → `endpoints/producers.md`. Call it the catalogue's record, not a discography.
 - **"Which cities hosted the most shows?"** → `endpoints/cities.md`. Mention the unknown-city bucket.
@@ -239,6 +242,7 @@ Every song, 演出, 系列, and producer payload carries a site `url`. When an a
 | --- | --- |
 | a song | `https://miku-concert-stats.rjiazhen.top/songs/{id}` |
 | a 演出 / tour stop | payload `url` → `https://miku-concert-stats.rjiazhen.top/tours/{tourId}#p-{id}` |
+| a tour / run | `https://miku-concert-stats.rjiazhen.top/tours/{id}` |
 | a 系列 | `https://miku-concert-stats.rjiazhen.top/series/{id}` |
 | a producer | the producer's `url` (`/producers/{name}`) |
 | the ranking, cities, timeline | `/`, `/cities`, `/timeline` |
