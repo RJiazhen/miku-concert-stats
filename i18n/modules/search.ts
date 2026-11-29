@@ -49,11 +49,11 @@ export default {
     en: 'Try a shorter name, or a Japanese, Chinese, or English spelling.',
   },
   'search.placeholder': {
-    zh: '搜索歌曲、系列、演出、地点或制作人',
-    'zh-Hant': '搜尋歌曲、系列、演出、地點或製作人',
-    ja: '楽曲・シリーズ・公演・会場・プロデューサーを検索',
-    ko: '곡, 시리즈, 공연, 장소 또는 프로듀서 검색',
-    en: 'Search songs, series, performances, places, or producers',
+    zh: '搜索歌曲、系列、巡演、地点或制作人',
+    'zh-Hant': '搜尋歌曲、系列、巡演、地點或製作人',
+    ja: '楽曲・シリーズ・ツアー・会場・プロデューサーを検索',
+    ko: '곡, 시리즈, 투어, 장소 또는 프로듀서 검색',
+    en: 'Search songs, series, tours, places, or producers',
   },
   'search.resultCount': {
     zh: '「{query}」共 {total} 条结果',
@@ -62,12 +62,12 @@ export default {
     ko: '“{query}” 결과 {total}건',
     en: '{total} results for “{query}”',
   },
-  'search.sectionPerformances': {
-    zh: '演出',
-    'zh-Hant': '演出',
-    ja: '公演',
-    ko: '공연',
-    en: 'Performances',
+  'search.sectionTours': {
+    zh: '巡演',
+    'zh-Hant': '巡演',
+    ja: 'ツアー',
+    ko: '투어',
+    en: 'Tours',
   },
   'search.sectionPlaces': {
     zh: '地点',
@@ -105,11 +105,11 @@ export default {
     en: '· showing the first {n}',
   },
   'search.startDesc': {
-    zh: '可以搜歌曲、系列、演出、地点或制作人；日文、中文和英文写法都能命中。',
-    'zh-Hant': '可以搜歌曲、系列、演出、地點或製作人；日文、中文和英文寫法都能命中。',
-    ja: '楽曲・シリーズ・公演・会場・プロデューサーを検索できます。日本語・中国語・英語の表記に対応します。',
-    ko: '곡, 시리즈, 공연, 장소 또는 프로듀서를 일본어, 중국어, 영어로 검색할 수 있습니다.',
-    en: 'Search songs, series, performances, places, or producers in Japanese, Chinese, or English.',
+    zh: '可以搜歌曲、系列、巡演、地点或制作人；日文、中文和英文写法都能命中。',
+    'zh-Hant': '可以搜歌曲、系列、巡演、地點或製作人；日文、中文和英文寫法都能命中。',
+    ja: '楽曲・シリーズ・ツアー・会場・プロデューサーを検索できます。日本語・中国語・英語の表記に対応します。',
+    ko: '곡, 시리즈, 투어, 장소 또는 프로듀서를 일본어, 중국어, 영어로 검색할 수 있습니다.',
+    en: 'Search songs, series, tours, places, or producers in Japanese, Chinese, or English.',
   },
   'search.startTitle': {
     zh: '输入关键词开始搜索',
@@ -132,13 +132,6 @@ export default {
     ko: '{query} · 검색',
     en: '{query} · Search',
   },
-  'search.trailingPerformances': {
-    zh: '{n} 个演出',
-    'zh-Hant': '{n} 個演出',
-    ja: '公演 {n} 件',
-    ko: '{n}개 공연',
-    en: '{n} performances',
-  },
   'search.trailingSongs': {
     zh: '{n} 首',
     'zh-Hant': '{n} 首',
@@ -146,12 +139,12 @@ export default {
     ko: '{n}곡',
     en: '{n} songs',
   },
-  'search.unitPerformances': {
+  'search.unitTours': {
     zh: '个',
     'zh-Hant': '個',
     ja: '件',
-    ko: '공연',
-    en: 'performances',
+    ko: '투어',
+    en: 'tours',
   },
   'search.unitPlaces': {
     zh: '个',

@@ -1,4 +1,5 @@
 import { computed, type Ref } from 'vue'
+import toursFile from '~~/data/tours.json'
 import { useCatalog } from './useCatalog.ts'
 import { usePlaceNames } from './usePlaceNames.ts'
 import { useProducerFlags } from './useProducerFlags.ts'
@@ -7,33 +8,37 @@ import { useVenueNames } from './useVenueNames.ts'
 import { useSongTitle } from './useSongTitle.ts'
 import { useLocale } from './useLocale.ts'
 import { displayArtistString } from '~~/shared/credit.ts'
-import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance-date-label.ts'
+import { posterForTour } from '~~/shared/homepage-carousel.ts'
 import {
   LOOKUP_LIMITS,
-  localPerformanceMatches,
   localPlaceMatches,
   localProducerMatches,
   localSeriesMatches,
   localSongMatches,
+  localTourMatches,
   type LookupResult,
-  type PerformanceLookupHit,
   type PlaceLookupHit,
   type SeriesLookupHit,
+  type TourLookupHit,
 } from '~~/shared/lookup.ts'
-import { showPath } from '~~/shared/homepage.ts'
+import { buildTourOverview, type TourOverviewRow } from '~~/shared/overview.ts'
 import { producerPath, producerRoleLabel, type ProducerLookupHit, type ProducerRole } from '~~/shared/producers.ts'
-import type { PerformanceRow, SeriesRow, SongRow } from '~~/shared/types.ts'
+import { parseTours, tourPath } from '~~/shared/tours.ts'
+import type { SeriesRow, SongRow } from '~~/shared/types.ts'
 
 /** Types listed by the header panel and the results page, in display order. */
-export const SEARCH_SECTIONS = ['series', 'performances', 'places', 'producers', 'songs'] as const
+export const SEARCH_SECTIONS = ['series', 'tours', 'places', 'producers', 'songs'] as const
 
 /** One result type of the shared search. */
 export type SearchSectionKey = (typeof SEARCH_SECTIONS)[number]
 
+/** Hand tour registry, parsed once: search lists tours instead of individual 演出. */
+const tours = parseTours(toursFile)
+
 /** Localized heading and counting unit of each result type. */
 const sectionText = (key: SearchSectionKey, t: ReturnType<typeof useLocale>['t']): { label: string; unit: string } => {
   if (key === 'series') return { label: t('search.sectionSeries'), unit: t('search.unitSeries') }
-  if (key === 'performances') return { label: t('search.sectionPerformances'), unit: t('search.unitPerformances') }
+  if (key === 'tours') return { label: t('search.sectionTours'), unit: t('search.unitTours') }
   if (key === 'places') return { label: t('search.sectionPlaces'), unit: t('search.unitPlaces') }
   if (key === 'producers') return { label: t('search.sectionProducers'), unit: t('search.unitProducers') }
   return { label: t('search.sectionSongs'), unit: t('search.unitSongs') }
@@ -46,6 +51,8 @@ export type SearchRow = {
   /** Detail page or index link the row opens. */
   to: string
   icon: string
+  /** Packaged poster preview for a tour row; printed instead of the type icon. */
+  poster?: string
   /** Plain title; songs leave this as a fallback and render through `SongTitle`. */
   title: string
   /** Optional second line, e.g. 演出 date · venue or the song's producer credit. */
@@ -103,29 +110,35 @@ export const useSearchHits = (query: Ref<string>, limits: SearchLimits = {}) => 
   const { catalog } = useCatalog()
   const { localizePlace } = usePlaceNames()
   const { localizeVenue } = useVenueNames()
-  const { localizeSeries, localizePerformanceSeries } = useSeriesTitles()
+  const { localizeSeries } = useSeriesTitles()
   const { spellings } = useSongTitle()
   const { t } = useLocale()
   const flags = useProducerFlags()
 
   const caps: Record<SearchSectionKey, number> = {
     series: limits.series ?? LOOKUP_LIMITS.series,
-    performances: limits.performances ?? LOOKUP_LIMITS.performances,
+    tours: limits.tours ?? LOOKUP_LIMITS.tours,
     places: limits.places ?? LOOKUP_LIMITS.places,
     producers: limits.producers ?? LOOKUP_LIMITS.producers,
     songs: limits.songs ?? LOOKUP_LIMITS.songs,
   }
 
+  /** Registry tours with the facts a hit row prints, newest first. */
+  const tourOverview = computed<TourOverviewRow[]>(() => {
+    const data = catalog.value
+    return data === null ? [] : buildTourOverview(tours.tours, data.performances)
+  })
+
   /** Series names also match their Chinese title when one is recorded. */
   const seriesSpellings = (row: SeriesRow): string[] => [localizeSeries(row.name)]
 
-  /** Series names by id, so a 演出 hit can translate the series label inside its name. */
+  /** Series names by id, so a tour hit can match the localized series label. */
   const seriesNames = computed(() => new Map((catalog.value?.series ?? []).map((row) => [row.id, row.name])))
 
-  /** 演出 names also match their localized series label and place spelling. */
-  const performanceSpellings = (row: PerformanceRow): string[] => {
-    const seriesName = seriesNames.value.get(row.series_id) ?? ''
-    return [localizePlace(localizePerformanceSeries(row.name, seriesName, row.series_number))]
+  /** Tour names also match their localized series label, so 魔法未来 finds its tours. */
+  const tourSpellings = (row: TourOverviewRow): string[] => {
+    const seriesName = seriesNames.value.get(row.seriesId)
+    return seriesName === undefined ? [] : [localizeSeries(seriesName)]
   }
 
   /** Venue names also match the localized venue and place spelling. */
@@ -139,7 +152,7 @@ export const useSearchHits = (query: Ref<string>, limits: SearchLimits = {}) => 
     if (data === null) {
       return {
         series: emptyLookup<SeriesLookupHit>(caps.series),
-        performances: emptyLookup<PerformanceLookupHit>(caps.performances),
+        tours: emptyLookup<TourLookupHit>(caps.tours),
         places: emptyLookup<PlaceLookupHit>(caps.places),
         producers: emptyLookup<ProducerLookupHit>(caps.producers),
         songs: emptyLookup<SongRow>(caps.songs),
@@ -147,7 +160,7 @@ export const useSearchHits = (query: Ref<string>, limits: SearchLimits = {}) => 
     }
     return {
       series: localSeriesMatches(data, query.value, seriesSpellings, caps.series),
-      performances: localPerformanceMatches(data, query.value, performanceSpellings, caps.performances),
+      tours: localTourMatches(tourOverview.value, query.value, tourSpellings, caps.tours),
       places: localPlaceMatches(data, query.value, placeSpellings, caps.places),
       producers: localProducerMatches(data, query.value, caps.producers, flags),
       songs: localSongMatches(data, query.value, songSpellings, caps.songs),
@@ -164,22 +177,17 @@ export const useSearchHits = (query: Ref<string>, limits: SearchLimits = {}) => 
       trailing: t('common.performances', { n: hit.performanceCount }),
     }))
 
-  /** 演出 hits as rows: localized name plus date · venue. */
-  const performanceRows = (result: LookupResult<PerformanceLookupHit>): SearchRow[] =>
-    result.items.map((hit) => {
-      const venue = hit.venue === null ? '' : localizePlace(localizeVenue(hit.venue) ?? hit.venue)
-      const dateText = performanceDateLabel(hit.startDate, t, {
-        status: performanceStatusOf(catalog.value?.performanceStatus ?? [], hit.performanceId),
-      })
-      const meta = [dateText, venue].filter((part) => part !== null && part !== '').join(' · ')
-      return {
-        key: `performance:${hit.performanceId}`,
-        to: showPath(hit.performanceId),
-        icon: 'i-lucide-calendar',
-        title: localizePlace(localizePerformanceSeries(hit.name, hit.seriesName, hit.seriesNumber)),
-        meta: meta === '' ? undefined : meta,
-      }
-    })
+  /** Tour hits as rows: the registry name, its date span, the stop count, and its poster. */
+  const tourRows = (result: LookupResult<TourLookupHit>): SearchRow[] =>
+    result.items.map((hit) => ({
+      key: `tour:${hit.tourId}`,
+      to: tourPath(hit.tourId),
+      icon: 'i-lucide-route',
+      poster: posterForTour(hit.tourId)?.src,
+      title: hit.name,
+      meta: hit.dates ?? undefined,
+      trailing: t('common.performances', { n: hit.stopCount }),
+    }))
 
   /** Place hits as rows: localized venue plus its 演出 count. */
   const placeRows = (result: LookupResult<PlaceLookupHit>): SearchRow[] =>
@@ -218,14 +226,14 @@ export const useSearchHits = (query: Ref<string>, limits: SearchLimits = {}) => 
     const all = hits.value
     const rows: Record<SearchSectionKey, SearchRow[]> = {
       series: seriesRows(all.series),
-      performances: performanceRows(all.performances),
+      tours: tourRows(all.tours),
       places: placeRows(all.places),
       producers: producerRows(all.producers),
       songs: songRows(all.songs),
     }
     const totals: Record<SearchSectionKey, number> = {
       series: all.series.total,
-      performances: all.performances.total,
+      tours: all.tours.total,
       places: all.places.total,
       producers: all.producers.total,
       songs: all.songs.total,

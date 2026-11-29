@@ -65,3 +65,5 @@ Living visible design plan for this project’s web GUI. Agents update this file
 | 2026-11-29 | Tour programme model: EXPO 2026 Europe single table; alt notes list concrete cities/dates (not A/B日程) |
 | 2026-11-29 | Magical Mirai 2026 programme from Moegirl: 場替 日场/夜场 + 地替 浜松/大阪/东京 on one table |
 | 2026-11-29 | Tour stop snake: city/date text centered under each node (rails through cell centers) |
+| 2026-11-29 | Header search lists tours (not individual 演出); a tour row opens `/tours/{id}` |
+| 2026-11-29 | Tour search rows show the tour poster thumbnail (uncropped, contained in a 56×40 slot) instead of the type icon |

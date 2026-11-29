@@ -1,5 +1,6 @@
+import type { TourOverviewRow } from './overview.ts'
 import { rankSongAppearances } from './stats.ts'
-import type { Catalog, PerformanceRow, SeriesRow, SongRow } from './types.ts'
+import type { Catalog, SeriesRow, SongRow } from './types.ts'
 
 /**
  * Folds one query or name for case-insensitive Latin matching.
@@ -39,7 +40,7 @@ export type LookupResult<T> = {
 /** Default caps of the header search panel, one per result type. */
 export const LOOKUP_LIMITS = {
   series: 5,
-  performances: 5,
+  tours: 5,
   places: 5,
   producers: 5,
   songs: 50,
@@ -63,16 +64,16 @@ export type SeriesLookupHit = {
   performanceCount: number
 }
 
-/** One 演出 hit of the header search. */
-export type PerformanceLookupHit = {
-  performanceId: number
+/** One tour hit of the header search. */
+export type TourLookupHit = {
+  tourId: string
   name: string
-  /** Series the 演出 belongs to, so the panel can translate the series label in its name. */
+  /** Series the tour belongs to, so the panel can translate its label. */
   seriesId: number
-  seriesName: string
-  seriesNumber: number | null
-  venue: string | null
-  startDate: string | null
+  /** Single date or `first – last` across catalog stops; null when undated. */
+  dates: string | null
+  /** Catalog stops in the tour. */
+  stopCount: number
 }
 
 /** One place (venue) hit of the header search. */
@@ -126,41 +127,34 @@ export const localSeriesMatches = (
 }
 
 /**
- * Finds 演出 already in the catalog by its own name.
- * Venue spellings match through `localPlaceMatches`, so each result set stays about one kind of
- * thing. Exact names come first, then prefixes, then the newest date; the default cap is five hits.
+ * Finds tours already in the registry by name.
+ * Rows arrive newest-first from `buildTourOverview`, and that order survives inside each
+ * relevance band (exact > prefix > substring). The caller passes the site's localized series
+ * name as an extra spelling, so a Chinese or English series query also finds its tours.
+ * The default cap is five hits.
  */
-export const localPerformanceMatches = (
-  catalog: Catalog,
+export const localTourMatches = (
+  tours: readonly TourOverviewRow[],
   query: string,
-  spellings: LookupSpellings<PerformanceRow> = () => [],
-  limit: number = LOOKUP_LIMITS.performances,
-): LookupResult<PerformanceLookupHit> => {
+  spellings: LookupSpellings<TourOverviewRow> = () => [],
+  limit: number = LOOKUP_LIMITS.tours,
+): LookupResult<TourLookupHit> => {
   const needle = fold(query)
   if (needle === '') return rankedResult([], limit)
-  const seriesById = new Map(catalog.series.map((row) => [row.id, row]))
-  const ranked = catalog.performances
+  const ranked = tours
     .flatMap((row) => {
-      const score = nameScore([row.name, row.name_ja, ...spellings(row)], needle)
+      const score = nameScore([row.name, ...spellings(row)], needle)
       if (score === null) return []
       return [{ row, score }]
     })
-    .sort((left, right) => {
-      const dateOrder = (right.row.start_date ?? '').localeCompare(left.row.start_date ?? '')
-      return left.score - right.score || dateOrder || right.row.id - left.row.id
-    })
-    .map(({ row }) => {
-      const series = seriesById.get(row.series_id)
-      return {
-        performanceId: row.id,
-        name: row.name,
-        seriesId: row.series_id,
-        seriesName: series?.name ?? '',
-        seriesNumber: row.series_number,
-        venue: row.venue_name,
-        startDate: row.start_date,
-      }
-    })
+    .sort((left, right) => left.score - right.score)
+    .map(({ row }) => ({
+      tourId: row.id,
+      name: row.name,
+      seriesId: row.seriesId,
+      dates: row.dates,
+      stopCount: row.performanceIds.length,
+    }))
   return rankedResult(ranked, limit)
 }
 

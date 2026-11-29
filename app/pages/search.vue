@@ -26,7 +26,7 @@ const searchInput = ref<{ inputRef?: HTMLInputElement } | null>(null)
 /** Full result sets; the page asks for every hit and reveals them a slice at a time. */
 const unlimited: Record<SearchSectionKey, number> = {
   series: LOOKUP_ALL,
-  performances: LOOKUP_ALL,
+  tours: LOOKUP_ALL,
   places: LOOKUP_ALL,
   producers: LOOKUP_ALL,
   songs: LOOKUP_ALL,
@@ -36,7 +36,7 @@ const { sections, total } = useSearchHits(query, unlimited)
 /** Rows currently printed per section. */
 const visible = reactive<Record<SearchSectionKey, number>>({
   series: PAGE_STEP,
-  performances: PAGE_STEP,
+  tours: PAGE_STEP,
   places: PAGE_STEP,
   producers: PAGE_STEP,
   songs: PAGE_STEP,
