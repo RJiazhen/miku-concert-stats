@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useElementWidth } from '~/composables/useElementWidth.ts'
+import { useLocale } from '~/composables/useLocale.ts'
 
 export type TourTimelineStop = {
   performanceId: number
@@ -8,7 +9,9 @@ export type TourTimelineStop = {
   cityLabel: string
   /** Compact date label (prefer short `M/D`). */
   dates: string
-  /** Optional venue line (unused in the snake; kept for callers). */
+  /** Full date label shown in hover details. */
+  detailDates: string
+  /** Venue name shown in the hover detail panel. */
   venue: string | null
   showCount: number
   hasSetlist: boolean
@@ -29,6 +32,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   'update:modelValue': [value: string]
 }>()
+
+const { t } = useLocale()
 
 /** Ids in the active programme, for O(1) highlight checks. */
 const activeIdSet = computed(() => {
@@ -164,9 +169,19 @@ const selectStop = (performanceId: number): void => {
   emit('update:modelValue', String(performanceId))
 }
 
-/** Accessible label including stop order. */
+/** Accessible label including stop order, dates, and venue. */
 const stopAriaLabel = (stop: OrderedStop): string =>
-  `${stop.order}. ${stop.cityLabel}, ${stop.dates}`
+  [`${stop.order}. ${stop.cityLabel}`, stop.detailDates, stop.venue?.trim() || null]
+    .filter((part): part is string => part !== null && part !== '')
+    .join(', ')
+
+/** Localized status label for the hover panel, when the stop has one. */
+const statusLabelOf = (status: TourTimelineStop['status']): string | null => {
+  if (status === 'cancelled') return t('show.cancelled')
+  if (status === 'postponed') return t('show.postponed')
+  if (status === 'upcoming') return t('show.upcoming')
+  return null
+}
 </script>
 
 <template>
@@ -217,12 +232,10 @@ const stopAriaLabel = (stop: OrderedStop): string =>
         :key="stop.performanceId"
         type="button"
         role="listitem"
-        class="tour-snake-node group relative z-[1] flex min-w-0 flex-col gap-1 rounded-md py-1 transition-colors"
+        class="tour-snake-node relative z-[1] flex min-w-0 rounded-md py-1 transition-colors"
         :class="[
-          alignStart ? 'items-start pe-2 text-start' : 'items-center px-1 text-center',
-          isProgrammeStop(stop.performanceId)
-            ? 'text-primary'
-            : 'text-muted hover:text-highlighted',
+          alignStart ? 'items-start justify-start pe-2 text-start' : 'items-center justify-center px-1 text-center',
+          isProgrammeStop(stop.performanceId) ? 'text-primary' : 'text-muted',
         ]"
         :style="{
           gridColumn: row.reversed ? columns - slot : slot + 1,
@@ -232,23 +245,48 @@ const stopAriaLabel = (stop: OrderedStop): string =>
         :aria-current="String(stop.performanceId) === modelValue ? 'true' : undefined"
         @click="selectStop(stop.performanceId)"
       >
+        <!--
+          Hover target is only the compact node content, not the full grid cell
+          (so the rail between stops does not open the detail panel).
+        -->
         <span
-          class="tour-snake-dot flex size-5 shrink-0 items-center justify-center rounded-full border-2 text-[0.625rem] font-semibold leading-none tabular-nums transition-colors"
-          :class="
-            isProgrammeStop(stop.performanceId)
-              ? 'border-primary bg-primary text-inverted'
-              : stop.status === 'cancelled'
-                ? 'border-error text-error'
-                : 'border-muted bg-default text-muted group-hover:border-primary group-hover:text-primary'
-          "
+          class="tour-snake-node-hit group relative inline-flex max-w-full flex-col gap-1"
+          :class="[
+            alignStart ? 'items-start' : 'items-center',
+            isProgrammeStop(stop.performanceId) ? '' : 'hover:text-highlighted',
+          ]"
         >
-          {{ stop.order }}
-        </span>
-        <span class="max-w-full truncate text-xs font-medium leading-tight text-highlighted">
-          {{ stop.cityLabel }}
-        </span>
-        <span class="truncate text-[0.65rem] leading-tight text-muted tabular-nums">
-          {{ stop.dates }}
+          <span
+            class="tour-snake-dot flex size-5 shrink-0 items-center justify-center rounded-full border-2 text-[0.625rem] font-semibold leading-none tabular-nums transition-colors"
+            :class="
+              isProgrammeStop(stop.performanceId)
+                ? 'border-primary bg-primary text-inverted'
+                : stop.status === 'cancelled'
+                  ? 'border-error text-error'
+                  : 'border-muted bg-default text-muted group-hover:border-primary group-hover:text-primary'
+            "
+          >
+            {{ stop.order }}
+          </span>
+          <span class="max-w-full truncate text-xs font-medium leading-tight text-highlighted">
+            {{ stop.cityLabel }}
+          </span>
+          <span class="truncate text-[0.65rem] leading-tight text-muted tabular-nums">
+            {{ stop.dates }}
+          </span>
+
+          <span
+            class="tour-snake-detail pointer-events-none absolute bottom-[calc(100%+0.35rem)] z-20 w-max max-w-52 rounded-md border border-default bg-elevated px-2.5 py-1.5 text-start text-xs leading-snug shadow-sm opacity-0 transition-opacity duration-100 group-hover:opacity-100"
+            :class="alignStart ? 'start-0' : 'left-1/2 -translate-x-1/2'"
+            aria-hidden="true"
+          >
+            <span class="block font-medium text-highlighted">{{ stop.cityLabel }}</span>
+            <span class="mt-0.5 block tabular-nums text-muted">{{ stop.detailDates }}</span>
+            <span v-if="stop.venue?.trim()" class="mt-0.5 block text-highlighted">{{ stop.venue }}</span>
+            <span class="mt-0.5 block text-muted">{{ t('tour.timelineShowCount', { n: stop.showCount }) }}</span>
+            <span v-if="!stop.hasSetlist" class="mt-0.5 block text-muted">{{ t('tour.timelineNoSetlist') }}</span>
+            <span v-if="statusLabelOf(stop.status)" class="mt-0.5 block text-muted">{{ statusLabelOf(stop.status) }}</span>
+          </span>
         </span>
       </button>
     </div>
@@ -296,5 +334,16 @@ const stopAriaLabel = (stop: OrderedStop): string =>
 
 .tour-snake--start .tour-snake-turn::before {
   left: var(--tour-snake-dot-x);
+}
+
+/* Keep the hover panel above neighboring nodes / rails. */
+.tour-snake-node-hit:hover,
+.tour-snake-node:focus-visible .tour-snake-node-hit {
+  z-index: 5;
+}
+
+/* Keyboard focus still reveals details even though hover is hit-target only. */
+.tour-snake-node:focus-visible .tour-snake-detail {
+  opacity: 1;
 }
 </style>

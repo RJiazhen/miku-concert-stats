@@ -167,6 +167,7 @@ const timelineStops = computed<TourTimelineStop[]>(() =>
     performanceId: entry.performance.id,
     cityLabel: entry.cityTabLabel,
     dates: shortStopDate(entry.performance.start_date, entry.performance.end_date),
+    detailDates: entry.dates,
     venue: entry.venue,
     showCount: entry.showCount,
     hasSetlist: entry.hasSetlist,
