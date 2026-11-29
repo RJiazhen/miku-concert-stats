@@ -96,7 +96,7 @@ describe('homepage routes and feature navigation', () => {
   it('keeps the landing page at / and the ranking at /rank', () => {
     expect(HOME_PATH).toBe('/')
     expect(RANKING_PATH).toBe('/rank')
-    expect(showPath(2518)).toBe('/shows/2518')
+    expect(showPath(2518)).toBe('/tours/magical-mirai-2014#p-2518')
     const songs = HOMEPAGE_FEATURE_MODULES.find((module) => module.id === 'songs')
     expect(songs?.to).toBe('/rank')
     expect(HOMEPAGE_FEATURE_MODULES.map((module) => module.to)).toEqual([
@@ -744,12 +744,12 @@ describe('homepage page markup', () => {
     expect(SERIES_INDEX_PATH).toBe('/series')
     expect(SERIES_PAGE_HEADING_IDS).toEqual({
       series: 'series',
-      performances: 'performances',
+      tours: 'tours',
     })
     expect(HOMEPAGE_STAT_TILE_HREFS).toEqual({
       songs: '/rank',
       shows: '/series',
-      performances: '/series#performances',
+      performances: '/series#tours',
       series: '/series#series',
     })
     expect(HOMEPAGE_STAT_TILE_HREFS.songs).toBe(RANKING_PATH)
@@ -757,7 +757,7 @@ describe('homepage page markup', () => {
     expect(HOMEPAGE_STAT_TILE_HREFS.shows).not.toMatch(/^\/shows(?:\/|$)/)
     expect(HOMEPAGE_STAT_TILE_HREFS.shows).not.toBe('/timeline')
     expect(HOMEPAGE_STAT_TILE_HREFS.performances).toBe(
-      `${SERIES_INDEX_PATH}#${SERIES_PAGE_HEADING_IDS.performances}`,
+      `${SERIES_INDEX_PATH}#${SERIES_PAGE_HEADING_IDS.tours}`,
     )
     expect(HOMEPAGE_STAT_TILE_HREFS.series).toBe(
       `${SERIES_INDEX_PATH}#${SERIES_PAGE_HEADING_IDS.series}`,

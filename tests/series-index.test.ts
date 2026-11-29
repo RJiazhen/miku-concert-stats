@@ -9,18 +9,18 @@ import {
 } from '../shared/homepage.ts'
 
 describe('series index headings', () => {
-  it('gives the Series and Performances tables visible localized h2 headings with stable fragment ids', () => {
+  it('gives the Series and Tours tables visible localized h2 headings with stable fragment ids', () => {
     const page = readFileSync(new URL('../app/pages/series/index.vue', import.meta.url), 'utf8')
     const table = readFileSync(new URL('../app/components/TableSection.vue', import.meta.url), 'utf8')
     expect(page).toContain('SERIES_PAGE_HEADING_IDS')
     expect(page).toContain(':heading-id="SERIES_PAGE_HEADING_IDS.series"')
     expect(page).toContain(":title=\"t('series.tableTitle')\"")
-    expect(page).toContain(':heading-id="SERIES_PAGE_HEADING_IDS.performances"')
-    expect(page).toContain(":title=\"t('series.performancesTitle')\"")
+    expect(page).toContain(':heading-id="SERIES_PAGE_HEADING_IDS.tours"')
+    expect(page).toContain(":title=\"t('series.toursTitle')\"")
     const seriesHeading = page.indexOf(':heading-id="SERIES_PAGE_HEADING_IDS.series"')
-    const performancesHeading = page.indexOf(':heading-id="SERIES_PAGE_HEADING_IDS.performances"')
+    const toursHeading = page.indexOf(':heading-id="SERIES_PAGE_HEADING_IDS.tours"')
     expect(seriesHeading).toBeGreaterThan(-1)
-    expect(performancesHeading).toBeGreaterThan(seriesHeading)
+    expect(toursHeading).toBeGreaterThan(seriesHeading)
     expect(table).toContain('headingId?: string')
     expect(table).toContain(':id="headingId || undefined"')
     expect(table).toContain("headingId ? 'scroll-mt-24' : undefined")
@@ -30,19 +30,19 @@ describe('series index headings', () => {
     expect(table).toContain("addEventListener('hashchange'")
     expect(table).toContain("root.style.scrollBehavior = 'auto'")
     expect(SERIES_PAGE_HEADING_IDS.series).toBe('series')
-    expect(SERIES_PAGE_HEADING_IDS.performances).toBe('performances')
+    expect(SERIES_PAGE_HEADING_IDS.tours).toBe('tours')
     expect(HOMEPAGE_STAT_TILE_HREFS.series).toBe(`${SERIES_INDEX_PATH}#${SERIES_PAGE_HEADING_IDS.series}`)
     expect(HOMEPAGE_STAT_TILE_HREFS.performances).toBe(
-      `${SERIES_INDEX_PATH}#${SERIES_PAGE_HEADING_IDS.performances}`,
+      `${SERIES_INDEX_PATH}#${SERIES_PAGE_HEADING_IDS.tours}`,
     )
     for (const locale of LOCALES) {
       const messages = catalogForLocale(locale)
       expect(messages['series.tableTitle'].length).toBeGreaterThan(0)
-      expect(messages['series.performancesTitle'].length).toBeGreaterThan(0)
+      expect(messages['series.toursTitle'].length).toBeGreaterThan(0)
     }
     expect(catalogForLocale('en')['series.tableTitle']).toBe('Series')
-    expect(catalogForLocale('en')['series.performancesTitle']).toBe('Performances')
+    expect(catalogForLocale('en')['series.toursTitle']).toBe('Tours')
     expect(catalogForLocale('zh')['series.tableTitle']).toBe('系列')
-    expect(catalogForLocale('zh')['series.performancesTitle']).toBe('演出')
+    expect(catalogForLocale('zh')['series.toursTitle']).toBe('巡演')
   })
 })

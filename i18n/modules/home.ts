@@ -238,11 +238,11 @@ export default {
     en: 'Producers',
   },
   'home.featureSeriesDesc': {
-    zh: '按系列浏览演出、场次和歌单覆盖情况。',
-    'zh-Hant': '按系列瀏覽演出、場次和歌單覆蓋情況。',
-    ja: 'シリーズごとに公演、回数、セットリストの有無を見ます。',
-    ko: '시리즈별로 공연, 회차, 세트리스트 수록 현황을 봅니다.',
-    en: 'Browse performances, shows, and setlist coverage by series.',
+    zh: '按系列浏览巡演、场次和歌单覆盖情况。',
+    'zh-Hant': '按系列瀏覽巡演、場次和歌單覆蓋情況。',
+    ja: 'シリーズごとにツアー、回数、セットリストの有無を見ます。',
+    ko: '시리즈별로 투어, 회차, 세트리스트 수록 현황을 봅니다.',
+    en: 'Browse tours, shows, and setlist coverage by series.',
   },
   'home.featureSeriesTitle': {
     zh: '系列',

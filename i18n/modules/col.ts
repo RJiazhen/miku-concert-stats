@@ -69,6 +69,13 @@ export default {
     ko: '링크',
     en: 'Link',
   },
+  'col.locations': {
+    zh: '地点',
+    'zh-Hant': '地點',
+    ja: '場所',
+    ko: '장소',
+    en: 'Locations',
+  },
   'col.note': {
     zh: '备注',
     'zh-Hant': '備註',
@@ -236,6 +243,27 @@ export default {
     ja: 'タイトル',
     ko: '제목',
     en: 'Title',
+  },
+  'col.tour': {
+    zh: '巡演',
+    'zh-Hant': '巡演',
+    ja: 'ツアー',
+    ko: '투어',
+    en: 'Tour',
+  },
+  'col.tourCount': {
+    zh: '巡演数',
+    'zh-Hant': '巡演數',
+    ja: 'ツアー数',
+    ko: '투어 수',
+    en: 'Tours',
+  },
+  'col.tourCountShort': {
+    zh: '巡演数',
+    'zh-Hant': '巡演數',
+    ja: 'ツアー数',
+    ko: '투어',
+    en: 'Tours',
   },
   'col.topSongs': {
     zh: '代表作',

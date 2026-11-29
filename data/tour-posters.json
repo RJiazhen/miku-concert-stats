@@ -1,393 +1,1316 @@
 {
-  "version": 1,
-  "note": "Official tour posters for the homepage banner. Look up by tour id via data/tours.json (演出 → tour → poster). Local files live in public/posters/{tourId}.*",
+  "version": 2,
+  "note": "Tour posters: originals under public/posters/originals/; packaged WebP previews under public/posters/ via `vp run posters:package`. Each tour may list multiple posters; the UI shows the first until a multi-poster view exists. Lookup: 演出 → data/tours.json → tour id.",
   "tours": {
+    "magical-mirai-2013": {
+      "posters": [
+        {
+          "src": "/posters/magical-mirai-2013.webp",
+          "originalSrc": "/posters/originals/magical-mirai-2013-01.jpg",
+          "sourceUrl": "https://img.youtube.com/vi/C5rDC-FwUwQ/maxresdefault.jpg",
+          "sourcePage": "https://www.youtube.com/watch?v=C5rDC-FwUwQ",
+          "sourceLabel": "初音ミク「マジカルミライ 2013」",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "CHRIS",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "magical-mirai-2014": {
+      "posters": [
+        {
+          "src": "/posters/magical-mirai-2014.webp",
+          "originalSrc": "/posters/originals/magical-mirai-2014-01.png",
+          "sourceUrl": "",
+          "sourcePage": "https://magicalmirai.com/2014/",
+          "sourceLabel": "初音ミク「マジカルミライ 2014」",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "MONQ",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
     "magical-mirai-2015": {
-      "src": "/posters/magical-mirai-2015.jpg",
-      "sourceUrl": "https://magicalmirai.com/2015/images/og.jpg",
-      "sourcePage": "https://magicalmirai.com/2015/",
-      "sourceLabel": "初音ミク「マジカルミライ 2015」",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/magical-mirai-2015.webp",
+          "originalSrc": "/posters/originals/magical-mirai-2015-01.png",
+          "sourceUrl": "",
+          "sourcePage": "https://magicalmirai.com/2015/",
+          "sourceLabel": "初音ミク「マジカルミライ 2015」",
+          "accessedAt": "2026-11-28",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "magical-mirai-2016": {
-      "src": "/posters/magical-mirai-2016.jpg",
-      "sourceUrl": "https://magicalmirai.com/2016/images/og.jpg",
-      "sourcePage": "https://magicalmirai.com/2016/",
-      "sourceLabel": "初音ミク「マジカルミライ 2016」",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/magical-mirai-2016.webp",
+          "originalSrc": "/posters/originals/magical-mirai-2016-01.webp",
+          "sourceUrl": "",
+          "sourcePage": "https://magicalmirai.com/2016/",
+          "sourceLabel": "初音ミク「マジカルミライ 2016」",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "LENA[A-7]",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "magical-mirai-2017": {
-      "src": "/posters/magical-mirai-2017.jpg",
-      "sourceUrl": "https://magicalmirai.com/2017/images/og.jpg",
-      "sourcePage": "https://magicalmirai.com/2017/",
-      "sourceLabel": "初音ミク「マジカルミライ 2017」",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/magical-mirai-2017.webp",
+          "originalSrc": "/posters/originals/magical-mirai-2017-01.jpg",
+          "sourceUrl": "https://magicalmirai.com/2017/images/og.jpg",
+          "sourcePage": "https://magicalmirai.com/2017/",
+          "sourceLabel": "初音ミク「マジカルミライ 2017」",
+          "accessedAt": "2026-11-28",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "magical-mirai-2018": {
-      "src": "/posters/magical-mirai-2018.jpg",
-      "sourceUrl": "https://magicalmirai.com/2018/images/og.jpg",
-      "sourcePage": "https://magicalmirai.com/2018/",
-      "sourceLabel": "初音ミク「マジカルミライ 2018」",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/magical-mirai-2018.webp",
+          "originalSrc": "/posters/originals/magical-mirai-2018-01.jpg",
+          "sourceUrl": "https://magicalmirai.com/2018/images/og.jpg",
+          "sourcePage": "https://magicalmirai.com/2018/",
+          "sourceLabel": "初音ミク「マジカルミライ 2018」",
+          "accessedAt": "2026-11-28",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "magical-mirai-2019": {
-      "src": "/posters/magical-mirai-2019.png",
-      "sourceUrl": "https://magicalmirai.com/2019/images/index/neon_title_mainvisual.png",
-      "sourcePage": "https://magicalmirai.com/2019/",
-      "sourceLabel": "初音ミク「マジカルミライ 2019」",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/magical-mirai-2019.webp",
+          "originalSrc": "/posters/originals/magical-mirai-2019-01.jpg",
+          "sourceUrl": "https://magicalmirai.com/2019/images/og.jpg",
+          "sourcePage": "https://magicalmirai.com/2019/",
+          "sourceLabel": "初音ミク「マジカルミライ 2019」",
+          "accessedAt": "2026-11-28",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "magical-mirai-2020": {
-      "src": "/posters/magical-mirai-2020.jpg",
-      "sourceUrl": "https://magicalmirai.com/2020/images/og.jpg",
-      "sourcePage": "https://magicalmirai.com/2020/",
-      "sourceLabel": "初音ミク「マジカルミライ 2020」",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/magical-mirai-2020.webp",
+          "originalSrc": "/posters/originals/magical-mirai-2020-01.jpg",
+          "sourceUrl": "https://magicalmirai.com/2020/images/og.jpg",
+          "sourcePage": "https://magicalmirai.com/2020/",
+          "sourceLabel": "初音ミク「マジカルミライ 2020」",
+          "accessedAt": "2026-11-28",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "magical-mirai-2021": {
-      "src": "/posters/magical-mirai-2021.jpg",
-      "sourceUrl": "https://magicalmirai.com/2021/images/og.jpg",
-      "sourcePage": "https://magicalmirai.com/2021/",
-      "sourceLabel": "初音ミク「マジカルミライ 2021」",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/magical-mirai-2021.webp",
+          "originalSrc": "/posters/originals/magical-mirai-2021-01.jpg",
+          "sourceUrl": "https://magicalmirai.com/2021/images/og.jpg",
+          "sourcePage": "https://magicalmirai.com/2021/",
+          "sourceLabel": "初音ミク「マジカルミライ 2021」",
+          "accessedAt": "2026-11-28",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "magical-mirai-10th-anniversary": {
-      "src": "/posters/magical-mirai-10th-anniversary.png",
-      "sourceUrl": "https://magicalmirai.com/10th/images/index/hero_img_miku.png",
-      "sourcePage": "https://magicalmirai.com/10th/",
-      "sourceLabel": "初音ミク「マジカルミライ」10th Anniversary",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/magical-mirai-10th-anniversary.webp",
+          "originalSrc": "/posters/originals/magical-mirai-10th-anniversary-01.jpg",
+          "sourceUrl": "https://magicalmirai.com/10th/images/og.jpg",
+          "sourcePage": "https://magicalmirai.com/10th/",
+          "sourceLabel": "初音ミク「マジカルミライ」10th Anniversary",
+          "accessedAt": "2026-11-28",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "magical-mirai-2023": {
-      "src": "/posters/magical-mirai-2023.jpg",
-      "sourceUrl": "https://magicalmirai.com/2023/images/index/visual_miku.jpg",
-      "sourcePage": "https://magicalmirai.com/2023/",
-      "sourceLabel": "初音ミク「マジカルミライ 2023」",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/magical-mirai-2023.webp",
+          "originalSrc": "/posters/originals/magical-mirai-2023-01.jpg",
+          "sourceUrl": "https://magicalmirai.com/2023/images/og.jpg",
+          "sourcePage": "https://magicalmirai.com/2023/",
+          "sourceLabel": "初音ミク「マジカルミライ 2023」",
+          "accessedAt": "2026-11-28",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "magical-mirai-2024": {
-      "src": "/posters/magical-mirai-2024.png",
-      "sourceUrl": "https://magicalmirai.com/2024/images/index/visual_miku.png",
-      "sourcePage": "https://magicalmirai.com/2024/",
-      "sourceLabel": "初音ミク「マジカルミライ 2024」",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/magical-mirai-2024.webp",
+          "originalSrc": "/posters/originals/magical-mirai-2024-01.jpg",
+          "sourceUrl": "https://magicalmirai.com/2024/images/og.jpg",
+          "sourcePage": "https://magicalmirai.com/2024/",
+          "sourceLabel": "初音ミク「マジカルミライ 2024」",
+          "accessedAt": "2026-11-28",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "magical-mirai-2025": {
-      "src": "/posters/magical-mirai-2025.png",
-      "sourceUrl": "https://magicalmirai.com/2025/images/index/hero_img_miku.png",
-      "sourcePage": "https://magicalmirai.com/2025/",
-      "sourceLabel": "初音ミク「マジカルミライ 2025」",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/magical-mirai-2025.webp",
+          "originalSrc": "/posters/originals/magical-mirai-2025-01.jpg",
+          "sourceUrl": "https://magicalmirai.com/2025/images/og.jpg",
+          "sourcePage": "https://magicalmirai.com/2025/",
+          "sourceLabel": "初音ミク「マジカルミライ 2025」",
+          "accessedAt": "2026-11-28",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "magical-mirai-2026": {
-      "src": "/posters/magical-mirai-2026.webp",
-      "sourceUrl": "https://magicalmirai.com/2026/images/index/img_visual_miku.webp",
-      "sourcePage": "https://magicalmirai.com/2026/",
-      "sourceLabel": "初音ミク「マジカルミライ 2026」",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/magical-mirai-2026.webp",
+          "originalSrc": "/posters/originals/magical-mirai-2026-01.jpg",
+          "sourceUrl": "https://magicalmirai.com/2026/images/og.jpg",
+          "sourcePage": "https://magicalmirai.com/2026/",
+          "sourceLabel": "初音ミク「マジカルミライ 2026」",
+          "accessedAt": "2026-11-28",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "miku-expo-2014-indonesia": {
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2014-indonesia.webp",
+          "originalSrc": "/posters/originals/miku-expo-2014-indonesia-01.jpg",
+          "sourceUrl": "https://d3ieicw58ybon5.cloudfront.net/full/u/14e3339b6c5f48758700cfb3d498c603.jpg",
+          "sourcePage": "https://mikuexpo.com/",
+          "sourceLabel": "HATSUNE MIKU EXPO 2014 in Indonesia",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "KEI",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "miku-expo-2014-los-angeles": {
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2014-los-angeles.webp",
+          "originalSrc": "/posters/originals/miku-expo-2014-los-angeles-01.jpg",
+          "sourceUrl": "https://i.ytimg.com/vi/GRc_Vz6kEjc/maxresdefault.jpg",
+          "sourcePage": "https://blog.piapro.net/2014/07/o1407021-1.html",
+          "sourceLabel": "HATSUNE MIKU EXPO 2014 in Los Angeles",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "apapico",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "miku-expo-2014-new-york": {
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2014-new-york.webp",
+          "originalSrc": "/posters/originals/miku-expo-2014-new-york-01.jpg",
+          "sourceUrl": "https://i.ytimg.com/vi/GRc_Vz6kEjc/maxresdefault.jpg",
+          "sourcePage": "https://blog.piapro.net/2014/07/o1407021-1.html",
+          "sourceLabel": "HATSUNE MIKU EXPO 2014 in New York",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "apapico",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "miku-expo-2015-shanghai": {
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2015-shanghai.webp",
+          "originalSrc": "/posters/originals/miku-expo-2015-shanghai-01.png",
+          "sourceUrl": "https://static.wikia.nocookie.net/vocaloid/images/7/7d/HATSUNE_MIKU_EXPO_2015_in_SHANGHAI.jpg/revision/latest?cb=20150519043119",
+          "sourcePage": "https://mikuexpo.com/",
+          "sourceLabel": "HATSUNE MIKU EXPO 2015 in Shanghai",
+          "accessedAt": "2026-11-28",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2016-japan": {
-      "src": "/posters/miku-expo-2016-japan.jpg",
-      "sourceUrl": "https://mikuexpo.com/jp2016/images/og.jpg",
-      "sourcePage": "https://mikuexpo.com/jp2016/",
-      "sourceLabel": "HATSUNE MIKU EXPO 2016 Japan Tour",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2016-japan.webp",
+          "originalSrc": "/posters/originals/miku-expo-2016-japan-01.jpg",
+          "sourceUrl": "https://mikuexpo.com/jp2016/images/og.jpg",
+          "sourcePage": "https://mikuexpo.com/jp2016/",
+          "sourceLabel": "HATSUNE MIKU EXPO 2016 Japan Tour",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2016-north-america": {
-      "src": "/posters/miku-expo-2016-north-america.jpg",
-      "sourceUrl": "https://mikuexpo.com/na2016/images/og.jpg",
-      "sourcePage": "https://mikuexpo.com/na2016/",
-      "sourceLabel": "HATSUNE MIKU EXPO 2016 North America",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2016-north-america.webp",
+          "originalSrc": "/posters/originals/miku-expo-2016-north-america-01.png",
+          "sourceUrl": "",
+          "sourcePage": "https://mikuexpo.com/na2016/",
+          "sourceLabel": "HATSUNE MIKU EXPO 2016 North America",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "neco",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2016-taiwan": {
-      "src": "/posters/miku-expo-2016-taiwan.jpg",
-      "sourceUrl": "https://mikuexpo.com/tw2016/images/og.jpg",
-      "sourcePage": "https://mikuexpo.com/tw2016/",
-      "sourceLabel": "HATSUNE MIKU EXPO 2016 in Taiwan",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2016-taiwan.webp",
+          "originalSrc": "/posters/originals/miku-expo-2016-taiwan-01.webp",
+          "sourceUrl": "",
+          "sourcePage": "https://mikuexpo.com/tw2016/",
+          "sourceLabel": "HATSUNE MIKU EXPO 2016 in Taiwan",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "KEI",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2016-china": {
-      "src": "/posters/miku-expo-2016-china.jpg",
-      "sourceUrl": "https://mikuexpo.com/cn2016/images/og.jpg",
-      "sourcePage": "https://mikuexpo.com/cn2016/",
-      "sourceLabel": "HATSUNE MIKU EXPO 2016 China Tour",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2016-china.webp",
+          "originalSrc": "/posters/originals/miku-expo-2016-china-01.jpg",
+          "sourceUrl": "https://mikuexpo.com/cn2016/images/og.jpg",
+          "sourcePage": "https://mikuexpo.com/cn2016/",
+          "sourceLabel": "HATSUNE MIKU EXPO 2016 China Tour",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2017-malaysia": {
-      "src": "/posters/miku-expo-2017-malaysia.jpg",
-      "sourceUrl": "https://mikuexpo.com/may2017/images/og.jpg",
-      "sourcePage": "http://mikuexpo.com/may2017/",
-      "sourceLabel": "HATSUNE MIKU EXPO 2017 in Malaysia",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2017-malaysia.webp",
+          "originalSrc": "/posters/originals/miku-expo-2017-malaysia-01.jpg",
+          "sourceUrl": "https://mikuexpo.com/may2017/images/og.jpg",
+          "sourcePage": "http://mikuexpo.com/may2017/",
+          "sourceLabel": "HATSUNE MIKU EXPO 2017 in Malaysia",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2018-usa-mexico": {
-      "src": "/posters/miku-expo-2018-usa-mexico.jpg",
-      "sourceUrl": "https://mikuexpo.com/usamx2018/images/og.jpg",
-      "sourcePage": "https://mikuexpo.com/usamx2018/",
-      "sourceLabel": "HATSUNE MIKU EXPO 2018 USA & Mexico",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2018-usa-mexico.webp",
+          "originalSrc": "/posters/originals/miku-expo-2018-usa-mexico-01.png",
+          "sourceUrl": "https://static.wikia.nocookie.net/vocaloid/images/0/01/Miku_Expo_2018.png/revision/latest/scale-to-width-down/1000?cb=20180620012415",
+          "sourcePage": "https://vocaloid.fandom.com/wiki/HATSUNE_MIKU_EXPO_2018_USA_%26_MEXICO",
+          "sourceLabel": "HATSUNE MIKU EXPO 2018 USA & Mexico",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2018-europe": {
-      "src": "/posters/miku-expo-2018-europe.jpg",
-      "sourceUrl": "https://mikuexpo.com/europe2018/images/og.jpg",
-      "sourcePage": "http://mikuexpo.com/europe2018/",
-      "sourceLabel": "HATSUNE MIKU EXPO 2018 EUROPE",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2018-europe.webp",
+          "originalSrc": "/posters/originals/miku-expo-2018-europe-01.webp",
+          "sourceUrl": "https://static.wikia.nocookie.net/vocaloid/images/b/b9/Miku_Expo_Europe_Main_Visual.png/revision/latest?cb=20180621203951",
+          "sourcePage": "http://mikuexpo.com/europe2018/",
+          "sourceLabel": "HATSUNE MIKU EXPO 2018 EUROPE",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2019-taiwan-hong-kong": {
-      "src": "/posters/miku-expo-2019-taiwan-hong-kong.jpg",
-      "sourceUrl": "https://mikuexpo.com/twhk2019/images/og.jpg",
-      "sourcePage": "https://mikuexpo.com/twhk2019/",
-      "sourceLabel": "HATSUNE MIKU EXPO 2019 Taiwan & Hong Kong",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2019-taiwan-hong-kong.webp",
+          "originalSrc": "/posters/originals/miku-expo-2019-taiwan-hong-kong-01.jpg",
+          "sourceUrl": "https://www.ask-corp.jp/news/images/event/190508_thermaltake-hatsune-miku-expo-2019-taiwan-hongkong.jpg",
+          "sourcePage": "https://mikuexpo.com/twhk2019/",
+          "sourceLabel": "HATSUNE MIKU EXPO 2019 Taiwan & Hong Kong",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2020-europe": {
-      "src": "/posters/miku-expo-2020-europe.jpg",
-      "sourceUrl": "https://mikuexpo.com/europe2020/images/og.jpg",
-      "sourcePage": "https://mikuexpo.com/europe2020/",
-      "sourceLabel": "HATSUNE MIKU EXPO 2020 EUROPE",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2020-europe.webp",
+          "originalSrc": "/posters/originals/miku-expo-2020-europe-01.jpg",
+          "sourceUrl": "https://i.redd.it/ugckm8uokpo31.jpg",
+          "sourcePage": "https://mikuexpo.com/europe2020/",
+          "sourceLabel": "HATSUNE MIKU EXPO 2020 EUROPE",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2020-usa-canada": {
-      "src": "/posters/miku-expo-2020-usa-canada.jpg",
-      "sourceUrl": "https://mikuexpo.com/usaca2020/images/og.jpg",
-      "sourcePage": "https://mikuexpo.com/usaca2020/",
-      "sourceLabel": "HATSUNE MIKU EXPO 2020 USA & Canada",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2020-usa-canada.webp",
+          "originalSrc": "/posters/originals/miku-expo-2020-usa-canada-01.jpg",
+          "sourceUrl": "https://www.crypton.co.jp/cfm/?media_dl=3119",
+          "sourcePage": "https://mikuexpo.com/usaca2020/",
+          "sourceLabel": "HATSUNE MIKU EXPO 2020 USA & Canada",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2021-online": {
-      "src": "/posters/miku-expo-2021-online.jpg",
-      "sourceUrl": "https://mikuexpo.com/online2021/images/og.jpg",
-      "sourcePage": "https://mikuexpo.com/online2021/index.html",
-      "sourceLabel": "HATSUNE MIKU EXPO 2021 Online",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2021-online.webp",
+          "originalSrc": "/posters/originals/miku-expo-2021-online-01.jpg",
+          "sourceUrl": "https://www.crypton.co.jp/cfm/?media_dl=4467",
+          "sourcePage": "https://mikuexpo.com/online2021/index.html",
+          "sourceLabel": "HATSUNE MIKU EXPO 2021 Online",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2022-rewind": {
-      "src": "/posters/miku-expo-2022-rewind.jpg",
-      "sourceUrl": "https://mikuexpo.com/rewind2022/images/hero_bnr2.jpg",
-      "sourcePage": "https://mikuexpo.com/rewind2022/index.html",
-      "sourceLabel": "HATSUNE MIKU EXPO Rewind",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2022-rewind.webp",
+          "originalSrc": "/posters/originals/miku-expo-2022-rewind-01.png",
+          "sourceUrl": "https://static.wikia.nocookie.net/vocaloid/images/f/fa/MIKU_EXPO_Rewind_Key_Visual.jpg/revision/latest?cb=20220507195940",
+          "sourcePage": "https://mikuexpo.com/rewind2022/index.html",
+          "sourceLabel": "HATSUNE MIKU EXPO Rewind",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2022-rewind-plus": {
-      "src": "/posters/miku-expo-2022-rewind-plus.jpg",
-      "sourceUrl": "https://mikuexpo.com/rewind2022/images/og.jpg",
-      "sourcePage": "https://www.crypton.co.jp/cfm/news/2022/08/19rewindplus",
-      "sourceLabel": "HATSUNE MIKU EXPO Rewind+",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2022-rewind-plus.webp",
+          "originalSrc": "/posters/originals/miku-expo-2022-rewind-plus-01.jpg",
+          "sourceUrl": "https://www.crypton.co.jp/cfm/wp-content/uploads/2022/09/cfm_MikuExpoRewindPlus.jpg",
+          "sourcePage": "https://www.crypton.co.jp/cfm/news/2022/08/19rewindplus",
+          "sourceLabel": "HATSUNE MIKU EXPO Rewind+",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2023-vr": {
-      "src": "/posters/miku-expo-2023-vr.jpg",
-      "sourceUrl": "https://mikuexpo.com/vr2023/images/og.jpg",
-      "sourcePage": "https://mikuexpo.com/vr2023/index.html",
-      "sourceLabel": "HATSUNE MIKU EXPO 2023 VR",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2023-vr.webp",
+          "originalSrc": "/posters/originals/miku-expo-2023-vr-01.jpg",
+          "sourceUrl": "https://mikuexpo.com/vr2023/images/crowdfunding/ME23_visual.jpg",
+          "sourcePage": "https://mikuexpo.com/vr2023/index.html",
+          "sourceLabel": "HATSUNE MIKU EXPO 2023 VR",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2024-north-america": {
-      "src": "/posters/miku-expo-2024-north-america.jpg",
-      "sourceUrl": "https://mikuexpo.com/na2024/images/og.jpg",
-      "sourcePage": "https://mikuexpo.com/na2024/",
-      "sourceLabel": "HATSUNE MIKU EXPO 2024 North America",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2024-north-america.webp",
+          "originalSrc": "/posters/originals/miku-expo-2024-north-america-01.jpg",
+          "sourceUrl": "https://www.crypton.co.jp/cfm/?media_dl=7902",
+          "sourcePage": "https://mikuexpo.com/na2024/",
+          "sourceLabel": "HATSUNE MIKU EXPO 2024 North America",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2024-europe": {
-      "src": "/posters/miku-expo-2024-europe.jpg",
-      "sourceUrl": "https://mikuexpo.com/europe2024/images/og.jpg",
-      "sourcePage": "https://mikuexpo.com/europe2024/",
-      "sourceLabel": "HATSUNE MIKU EXPO 2024 EUROPE",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2024-europe.webp",
+          "originalSrc": "/posters/originals/miku-expo-2024-europe-01.jpg",
+          "sourceUrl": "https://www.crypton.co.jp/cfm/?media_dl=8605",
+          "sourcePage": "https://mikuexpo.com/europe2024/",
+          "sourceLabel": "HATSUNE MIKU EXPO 2024 EUROPE",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2024-new-zealand-australia": {
-      "src": "/posters/miku-expo-2024-new-zealand-australia.webp",
-      "sourceUrl": "https://mikuexpo.com/nzaus2024/images/hero_chara.webp",
-      "sourcePage": "https://mikuexpo.com/nzaus2024/",
-      "sourceLabel": "HATSUNE MIKU EXPO 2024 New Zealand & Australia",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2024-new-zealand-australia.webp",
+          "originalSrc": "/posters/originals/miku-expo-2024-new-zealand-australia-01.jpg",
+          "sourceUrl": "https://www.crypton.co.jp/cfm/?media_dl=9051",
+          "sourcePage": "https://mikuexpo.com/nzaus2024/",
+          "sourceLabel": "HATSUNE MIKU EXPO 2024 New Zealand & Australia",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2025-asia": {
-      "src": "/posters/miku-expo-2025-asia.png",
-      "sourceUrl": "https://mikuexpo.com/asia2025/images/hero_chara.png",
-      "sourcePage": "https://mikuexpo.com/asia2025/",
-      "sourceLabel": "HATSUNE MIKU EXPO 2025 ASIA",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2025-asia.webp",
+          "originalSrc": "/posters/originals/miku-expo-2025-asia-01.png",
+          "sourceUrl": "https://mikuexpo.com/asia2025/images/og.jpg",
+          "sourcePage": "https://mikuexpo.com/asia2025/",
+          "sourceLabel": "HATSUNE MIKU EXPO 2025 ASIA",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2026-north-america": {
-      "src": "/posters/miku-expo-2026-north-america.webp",
-      "sourceUrl": "https://mikuexpo.com/na2026/images/hero_chara.webp",
-      "sourcePage": "https://mikuexpo.com/na2026/",
-      "sourceLabel": "HATSUNE MIKU EXPO 2026 North America",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2026-north-america.webp",
+          "originalSrc": "/posters/originals/miku-expo-2026-north-america-01.jpg",
+          "sourceUrl": "https://jrocknews.com/wp-content/uploads/2025/10/miku-expo-north-america-2026-main-visual.jpg",
+          "sourcePage": "https://mikuexpo.com/na2026/",
+          "sourceLabel": "HATSUNE MIKU EXPO 2026 North America",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-expo-2026-europe": {
-      "src": "/posters/miku-expo-2026-europe.webp",
-      "sourceUrl": "https://mikuexpo.com/europe2026/images/hero_chara.webp",
-      "sourcePage": "https://mikuexpo.com/europe2026/",
-      "sourceLabel": "MIKU EXPO 2026 EUROPE",
-      "accessedAt": "2026-11-24",
-      "artistCredit": "suzunosuke",
-      "rightsNote": "Official event hero visual from mikuexpo.com, art by suzunosuke © CFM, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-expo-2026-europe.webp",
+          "originalSrc": "/posters/originals/miku-expo-2026-europe-01.jpg",
+          "sourceUrl": "https://pbs.twimg.com/media/HJThLNJaUAAos-G?format=jpg&name=large",
+          "sourcePage": "https://mikuexpo.com/europe2026/",
+          "sourceLabel": "MIKU EXPO 2026 EUROPE",
+          "accessedAt": "2026-11-24",
+          "artistCredit": "suzunosuke",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "miku-with-you-2017": {
+      "posters": [
+        {
+          "src": "/posters/miku-with-you-2017.webp",
+          "originalSrc": "/posters/originals/miku-with-you-2017-01.webp",
+          "sourceUrl": "https://static.wikia.nocookie.net/vocaloid/images/0/04/MIKU_WITH_YOU_2017_SHANGHAI_main_visual.jpg/revision/latest?cb=20171101051243",
+          "sourcePage": "https://blog.piapro.net/2017/11/%e3%80%90%e3%81%9d%e3%81%ae%e4%bb%96%ef%bc%88%e3%82%a4%e3%83%99%e3%83%b3%e3%83%88%ef%bc%89%e3%80%91%e5%88%9d%e9%9f%b3%e3%83%9f%e3%82%af%e3%81%ae%e3%83%a9%e3%82%a4%e3%83%96%e3%82%a4%e3%83%99%e3%83%b3.html",
+          "sourceLabel": "MIKU WITH YOU 2017",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "TID",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "miku-with-you-2018": {
+      "posters": [
+        {
+          "src": "/posters/miku-with-you-2018.webp",
+          "originalSrc": "/posters/originals/miku-with-you-2018-01.jpg",
+          "sourceUrl": "https://storage.moegirl.org.cn/moegirl/commons/4/47/%E6%9C%AA%E6%9D%A5%E6%9C%89%E4%BD%A02018%E4%B8%BB%E8%A7%86%E8%A7%89with%E7%AE%B1%E5%AD%90.jpg",
+          "sourcePage": "https://blog.piapro.net/2018/09/z180920-1.html",
+          "sourceLabel": "MIKU WITH YOU 2018",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "SANMUYYB",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "miku-with-you-2019": {
+      "posters": [
+        {
+          "src": "/posters/miku-with-you-2019.webp",
+          "originalSrc": "/posters/originals/miku-with-you-2019-01.jpg",
+          "sourceUrl": "https://storage.moegirl.org.cn/moegirl/commons/3/3e/MWY2019_KV_FIRST.jpg",
+          "sourcePage": "https://blog.piapro.net/2019/08/zh1908051-1.html",
+          "sourceLabel": "MIKU WITH YOU 2019",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "织布机loom",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        },
+        {
+          "src": "/posters/miku-with-you-2019-2.webp",
+          "originalSrc": "/posters/originals/miku-with-you-2019-02.jpg",
+          "sourceUrl": "https://www.scla.com.cn/Public/Uploads/ueditor/upload/image/20190820/1566265353800985.jpg",
+          "sourcePage": "https://blog.piapro.net/2019/08/zh1908051-1.html",
+          "sourceLabel": "MIKU WITH YOU 2019",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "织布机loom",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        },
+        {
+          "src": "/posters/miku-with-you-2019-3.webp",
+          "originalSrc": "/posters/originals/miku-with-you-2019-03.jpg",
+          "sourceUrl": "https://www.scla.com.cn/Public/Uploads/ueditor/upload/image/20190820/1566265402261857.jpg",
+          "sourcePage": "https://blog.piapro.net/2019/08/zh1908051-1.html",
+          "sourceLabel": "MIKU WITH YOU 2019",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "织布机loom",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        },
+        {
+          "src": "/posters/miku-with-you-2019-4.webp",
+          "originalSrc": "/posters/originals/miku-with-you-2019-04.jpg",
+          "sourceUrl": "https://www.scla.com.cn/Public/Uploads/ueditor/upload/image/20190820/1566265421188834.jpg",
+          "sourcePage": "https://blog.piapro.net/2019/08/zh1908051-1.html",
+          "sourceLabel": "MIKU WITH YOU 2019",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "织布机loom",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        },
+        {
+          "src": "/posters/miku-with-you-2019-5.webp",
+          "originalSrc": "/posters/originals/miku-with-you-2019-05.jpg",
+          "sourceUrl": "https://www.scla.com.cn/Public/Uploads/ueditor/upload/image/20190820/1566265435476385.jpg",
+          "sourcePage": "https://blog.piapro.net/2019/08/zh1908051-1.html",
+          "sourceLabel": "MIKU WITH YOU 2019",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "织布机loom",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "miku-with-you-2020": {
+      "posters": [
+        {
+          "src": "/posters/miku-with-you-2020.webp",
+          "originalSrc": "/posters/originals/miku-with-you-2020-01.jpg",
+          "sourceUrl": "https://storage.moegirl.org.cn/moegirl/commons/8/85/MWY2020.jpg!/fw/800/watermark/url/L21vZWdpcmwvd2F0ZXJtYXJrLnBuZw==/align/southeast/margin/10x10/opacity/50?v=20201201144521",
+          "sourcePage": "https://blog.piapro.net/2020/10/zh2010211.html",
+          "sourceLabel": "MIKU WITH YOU 2020",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "Bison仓鼠",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "miku-with-you-2021": {
+      "posters": [
+        {
+          "src": "/posters/miku-with-you-2021.webp",
+          "originalSrc": "/posters/originals/miku-with-you-2021-01.jpg",
+          "sourceUrl": "https://pbs.twimg.com/media/FCTFL_8VIAQ7ZFM?format=jpg&name=large",
+          "sourcePage": "https://zh.moegirl.org.cn/zh-hans/%E6%9C%AA%E6%9D%A5%E6%9C%89%E4%BD%A0%C2%B7%E5%88%9D%E9%9F%B3%E6%9C%AA%E6%9D%A52021%E6%BC%94%E5%94%B1%E4%BC%9A",
+          "sourceLabel": "MIKU WITH YOU 2021",
+          "accessedAt": "2026-11-28",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "miku-with-you-2024": {
+      "posters": [
+        {
+          "src": "/posters/miku-with-you-2024.webp",
+          "originalSrc": "/posters/originals/miku-with-you-2024-01.avif",
+          "sourceUrl": "https://i2.hdslb.com/bfs/new_dyn/dd9250ebfbb9eea44e3c2977eea55318399918500.jpg@1052w_!web-dynamic.avif",
+          "sourcePage": "https://www.bilibili.com/opus/940523105397243909",
+          "sourceLabel": "MIKU WITH YOU 2024",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "影欣望远镜",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "miku-with-you-2025": {
+      "posters": [
+        {
+          "src": "/posters/miku-with-you-2025.webp",
+          "originalSrc": "/posters/originals/miku-with-you-2025-01.jpg",
+          "sourceUrl": "https://storage.moegirl.org.cn/moegirl/commons/7/7c/Mwy2025.jpg",
+          "sourcePage": "https://www.scla.com.cn/Cn/Index/pageView/catid/16/id/931/ip/16.html",
+          "sourceLabel": "MIKU WITH YOU 2025",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "Rumoon",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "miku-with-you-2026": {
+      "posters": [
+        {
+          "src": "/posters/miku-with-you-2026.webp",
+          "originalSrc": "/posters/originals/miku-with-you-2026-01.jpg",
+          "sourceUrl": "https://blog.piapro.net/wp-content/uploads/2026/11/ft26111311.jpg",
+          "sourcePage": "https://blog.piapro.net/2026/11/ft2611131.html",
+          "sourceLabel": "MIKU WITH YOU 2026",
+          "accessedAt": "2026-11-28",
+          "artistCredit": "归零不是龟苓膏",
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "snow-miku-live-2015": {
-      "src": "/posters/snow-miku-live-2015.jpg",
-      "sourceUrl": "https://snowmiku.com/2015/images/live_main.jpg",
-      "sourcePage": "https://snowmiku.com/2015/live_ticket.html",
-      "sourceLabel": "SNOW MIKU LIVE! 2015",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/snow-miku-live-2015.webp",
+          "originalSrc": "/posters/originals/snow-miku-live-2015-01.jpg",
+          "sourceUrl": "https://snowmiku.com/2015/images/live_main.jpg",
+          "sourcePage": "https://snowmiku.com/2015/live_ticket.html",
+          "sourceLabel": "SNOW MIKU LIVE! 2015",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "snow-miku-live-2018": {
-      "src": "/posters/snow-miku-live-2018.jpg",
-      "sourceUrl": "https://snowmiku.com/2018/images/og.jpg",
-      "sourcePage": "http://snowmiku.com/2018/live_ticket.html",
-      "sourceLabel": "SNOW MIKU LIVE! 2018",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/snow-miku-live-2018.webp",
+          "originalSrc": "/posters/originals/snow-miku-live-2018-01.jpg",
+          "sourceUrl": "https://snowmiku.com/2018/images/og.jpg",
+          "sourcePage": "http://snowmiku.com/2018/live_ticket.html",
+          "sourceLabel": "SNOW MIKU LIVE! 2018",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        },
+        {
+          "src": "/posters/snow-miku-live-2018-2.webp",
+          "originalSrc": "/posters/originals/snow-miku-live-2018-02.jpg",
+          "sourceUrl": "https://www.crypton.co.jp/cfm/?media_dl=2021",
+          "sourcePage": "http://snowmiku.com/2018/live_ticket.html",
+          "sourceLabel": "SNOW MIKU LIVE! 2018",
+          "accessedAt": "2026-11-24",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "snow-miku-live-2019": {
-      "src": "/posters/snow-miku-live-2019.jpg",
-      "sourceUrl": "https://snowmiku.com/2019/images/og.jpg",
-      "sourcePage": "https://snowmiku.com/2019/live_zepp.html",
-      "sourceLabel": "SNOW MIKU LIVE! 2019",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/snow-miku-live-2019.webp",
+          "originalSrc": "/posters/originals/snow-miku-live-2019-01.jpg",
+          "sourceUrl": "https://snowmiku.com/2019/images/og.jpg",
+          "sourcePage": "https://snowmiku.com/2019/live_zepp.html",
+          "sourceLabel": "SNOW MIKU LIVE! 2019",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "snow-miku-live-2027": {
-      "src": "/posters/snow-miku-live-2027.webp",
-      "sourceUrl": "https://snowmiku.com/2027/images/og.webp",
-      "sourcePage": "https://snowmiku.com/2027/",
-      "sourceLabel": "SNOW MIKU LIVE! 2027",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/snow-miku-live-2027.webp",
+          "originalSrc": "/posters/originals/snow-miku-live-2027-01.jpg",
+          "sourceUrl": "https://www.crypton.co.jp/cfm/?media_dl=13061",
+          "sourcePage": "https://www.crypton.co.jp/cfm/news/2026/10/21_sm27",
+          "sourceLabel": "SNOW MIKU LIVE! 2027",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "hatsune-miku-x-kodo-2026": {
-      "src": "/posters/hatsune-miku-x-kodo-2026.webp",
-      "sourceUrl": "https://kyouen-kodo-miku.com/img/main-visual.jpg",
-      "sourcePage": "https://kyouen-kodo-miku.com/",
-      "sourceLabel": "鼓童×初音ミク 響演 公式サイト",
-      "accessedAt": "2026-11-24",
-      "artistCredit": "ゼンマイブック",
-      "rightsNote": "Official event main visual, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-x-kodo-2026.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-x-kodo-2026-01.jpg",
+          "sourceUrl": "https://kyouen-kodo-miku.com/img/main-visual.jpg",
+          "sourcePage": "https://kyouen-kodo-miku.com/",
+          "sourceLabel": "初音ミク×鼓童 2026",
+          "accessedAt": "2026-11-29",
+          "artistCredit": "ゼンマイブック",
+          "rightsNote": "Official event main visual, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+        }
+      ]
     },
     "hatsune-miku-symphony-2025": {
-      "src": "/posters/hatsune-miku-symphony-2025.jpg",
-      "sourceUrl": "https://sp.wmg.jp/mikusymphony/ogp2025.jpg",
-      "sourcePage": "https://blog.piapro.net/2024/10/fr2410071.html",
-      "sourceLabel": "初音ミクシンフォニー 2025",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-symphony-2025.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-symphony-2025-01.webp",
+          "sourceUrl": "https://pbs.twimg.com/media/GvU9LolXkAAOlHL?format=webp&name=large",
+          "sourcePage": "https://x.com/Rellakinoko/status/1942526178293866696",
+          "sourceLabel": "初音ミクシンフォニー 2025",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "japan-tour-2023-thunderbolt": {
-      "src": "/posters/japan-tour-2023-thunderbolt.jpg",
-      "sourceUrl": "https://piapro.net/japantour2023/images/og.jpg",
-      "sourcePage": "https://piapro.net/japantour2023/",
-      "sourceLabel": "初音ミク JAPAN TOUR 2023 〜THUNDERBOLT〜",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/japan-tour-2023-thunderbolt.webp",
+          "originalSrc": "/posters/originals/japan-tour-2023-thunderbolt-01.webp",
+          "sourceUrl": "https://pbs.twimg.com/media/Fhk3m0NaYAEYtt-?format=webp&name=large",
+          "sourcePage": "https://x.com/cfm_miku/status/1592365231405428736",
+          "sourceLabel": "初音ミク JAPAN TOUR 2023 〜THUNDERBOLT〜",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "japan-live-tour-2025-blooming": {
-      "src": "/posters/japan-live-tour-2025-blooming.webp",
-      "sourceUrl": "https://piapro.net/japantour2025/images/mainvisual_miku_tmb.webp",
-      "sourcePage": "https://piapro.net/japantour2025/",
-      "sourceLabel": "初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/japan-live-tour-2025-blooming.webp",
+          "originalSrc": "/posters/originals/japan-live-tour-2025-blooming-01.webp",
+          "sourceUrl": "https://prcdn.freetls.fastly.net/release_image/52709/423/52709-423-183563c06ce459a152a5dcffeddf6394-1200x1100.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+          "sourcePage": "https://prtimes.jp/main/html/rd/p/000000423.000052709.html",
+          "sourceLabel": "初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "miku-fes-2024": {
-      "src": "/posters/miku-fes-2024.png",
-      "sourceUrl": "https://mikufes24spring.jp/wp-content/themes/mikufes_theme/img/visual.png",
-      "sourcePage": "https://mikufes24spring.jp/",
-      "sourceLabel": "MIKU FES '24（春）",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/miku-fes-2024.webp",
+          "originalSrc": "/posters/originals/miku-fes-2024-01.jpg",
+          "sourceUrl": "https://pbs.twimg.com/media/GFOlfMQbUAEBqhj?format=jpg&name=4096x4096",
+          "sourcePage": "https://x.com/cfm_miku/status/1752995455443652938",
+          "sourceLabel": "MIKU FES '24（春）",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "project-voltage-live-2026": {
-      "src": "/posters/project-voltage-live-2026.png",
-      "sourceUrl": "https://www.project-voltage.jp/assets/img/OGP_1200_630.png",
-      "sourcePage": "https://www.project-voltage.jp/live2026/",
-      "sourceLabel": "ポケモン feat. 初音ミク VOLTAGE Live！",
-      "accessedAt": "2026-11-24",
-      "artistCredit": null,
-      "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/project-voltage-live-2026.webp",
+          "originalSrc": "/posters/originals/project-voltage-live-2026-01.jpg",
+          "sourceUrl": "https://pbs.twimg.com/media/GzpEUVQa4AAGwNh?format=jpg&name=medium",
+          "sourcePage": "https://x.com/PokeMikuVOLTAGE/status/1961965372359553381",
+          "sourceLabel": "ポケモン feat. 初音ミク VOLTAGE Live！",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     },
     "wowow-2014": {
-      "src": "/posters/wowow-2014.png",
-      "sourceUrl": "https://blog.piapro.net/wp-content/uploads/2014/10/Z20141007_01.png",
-      "sourcePage": "https://blog.piapro.net/2014/10/z1410071-1.html",
-      "sourceLabel": "初音ミク公式ブログ",
-      "accessedAt": "2026-11-24",
-      "artistCredit": "てもし",
-      "rightsNote": "Official Piapro blog main visual for the WOWOW 2014 special live, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+      "posters": [
+        {
+          "src": "/posters/wowow-2014.webp",
+          "originalSrc": "/posters/originals/wowow-2014-01.jpg",
+          "sourceUrl": "https://prtimes.jp/i/1355/2339/resize/d1355-2339-682376-0.jpg",
+          "sourcePage": "https://prtimes.jp/main/html/rd/p/000002339.000001355.html",
+          "sourceLabel": "初音ミク×TOUCH！WOWOW2014 スペシャルライブ",
+          "accessedAt": "2026-11-29",
+          "artistCredit": "てもし",
+          "rightsNote": "Official Piapro blog main visual for the WOWOW 2014 special live, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-miku-symphony-2020": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-symphony-2020.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-symphony-2020-01.png",
+          "sourceUrl": "https://i.pximg.net/img-original/img/2020/09/04/05/00/01/84140587_p0.png",
+          "sourcePage": "https://www.pixiv.net/artworks/84140587",
+          "sourceLabel": "初音ミクシンフォニー 2020",
+          "accessedAt": "2026-11-29",
+          "artistCredit": "Rella",
+          "rightsNote": "Official event visual by Rella, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-miku-symphony-2022": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-symphony-2022.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-symphony-2022-01.jpg",
+          "sourceUrl": "https://blog.piapro.net/wp-content/uploads/2022/03/U220316_main.jpg",
+          "sourcePage": "https://blog.piapro.net/2022/03/u2203161_1.html",
+          "sourceLabel": "初音ミクシンフォニー 2022",
+          "accessedAt": "2026-11-29",
+          "artistCredit": "Rella",
+          "rightsNote": "Official event visual by Rella, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-miku-symphony-2026": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-symphony-2026.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-symphony-2026-01.webp",
+          "sourceUrl": "https://pbs.twimg.com/media/HHYn29paoAA1zKY?format=webp&name=large",
+          "sourcePage": "https://x.com/mikusymphony/status/2050870519969546624",
+          "sourceLabel": "初音ミクシンフォニー 2026",
+          "accessedAt": "2026-11-29",
+          "artistCredit": "Rella",
+          "rightsNote": "Official event visual by Rella, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-miku-symphony-2026-2027": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-symphony-2026-2027.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-symphony-2026-2027-01.jpg",
+          "sourceUrl": "https://pbs.twimg.com/media/HTdGZs6awAAj0M7?format=jpg&name=large",
+          "sourcePage": "https://x.com/mikusymphony/status/2105228754847191520",
+          "sourceLabel": "初音ミクシンフォニー 2026-2027 Melodies on the Keys",
+          "accessedAt": "2026-11-29",
+          "artistCredit": "泉彩",
+          "rightsNote": "Official event visual by 泉彩, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+        }
+      ]
+    },
+    "decomiku-live-2026": {
+      "posters": [
+        {
+          "src": "/posters/decomiku-live-2026.webp",
+          "originalSrc": "/posters/originals/decomiku-live-2026-01.png",
+          "sourceUrl": "https://otoiro.co.jp/wp/wp-content/uploads/2025/07/DML26_CO_KV.png",
+          "sourcePage": "https://otoiro.co.jp/live/decomikulive2026",
+          "sourceLabel": "デコミク LIVE starring 初音ミク『Hello』",
+          "accessedAt": "2026-11-29",
+          "artistCredit": "おむたつ",
+          "rightsNote": "Official event visual by おむたつ, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-miku-x-kodo-2017": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-x-kodo-2017.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-x-kodo-2017-01.jpg",
+          "sourceUrl": "https://pbs.twimg.com/media/CyAMXTqUUAE711J?format=jpg&name=900x900",
+          "sourcePage": "https://x.com/kodo_miku/status/801654835665715200/photo/1",
+          "sourceLabel": "初音ミク×鼓童 2017",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-miku-x-kodo-2018": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-x-kodo-2018.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-x-kodo-2018-01.jpg",
+          "sourceUrl": "https://i.ytimg.com/vi/_xL4umDzcYI/maxresdefault.jpg",
+          "sourcePage": "https://www.kodo.or.jp/en/performance_en/performance_kodo_en/9291",
+          "sourceLabel": "初音ミク×鼓童 2018",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-miku-x-kodo-2020": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-x-kodo-2020.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-x-kodo-2020-01.jpg",
+          "sourceUrl": "https://pbs.twimg.com/media/EP--FGjVUAA25w7?format=jpg&name=large",
+          "sourcePage": "https://x.com/kodo_miku/status/1224906625351204864",
+          "sourceLabel": "初音ミク×鼓童 2020",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-miku-x-kodo-2023": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-x-kodo-2023.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-x-kodo-2023-01.jpg",
+          "sourceUrl": "https://pbs.twimg.com/media/Fo-QEMnaEAEZxGN?format=jpg&name=medium",
+          "sourcePage": "https://x.com/kodo_miku/status/1625676398202617858",
+          "sourceLabel": "初音ミク×鼓童 2023",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "galaxy-live-2020": {
+      "posters": [
+        {
+          "src": "/posters/galaxy-live-2020.webp",
+          "originalSrc": "/posters/originals/galaxy-live-2020-01.jpg",
+          "sourceUrl": "https://www.crypton.co.jp/cfm/?media_dl=4209",
+          "sourcePage": "https://www.crypton.co.jp/cfm/news/2020/09/03galaxylive2020",
+          "sourceLabel": "初音ミク GALAXY LIVE 2020",
+          "accessedAt": "2026-11-29",
+          "artistCredit": "のう",
+          "rightsNote": "Official event visual by のう, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+        }
+      ]
+    },
+    "galaxy-live-2021": {
+      "posters": [
+        {
+          "src": "/posters/galaxy-live-2021.webp",
+          "originalSrc": "/posters/originals/galaxy-live-2021-01.webp",
+          "sourceUrl": "https://pbs.twimg.com/media/E_Zsmt3VcAQp2r2?format=webp&name=large",
+          "sourcePage": "https://x.com/mk_galaxy_live/status/1438699227538866183?s=19",
+          "sourceLabel": "初音ミク GALAXY LIVE 2021",
+          "accessedAt": "2026-11-29",
+          "artistCredit": "れおえん",
+          "rightsNote": "Official event visual by れおえん, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+        }
+      ]
+    },
+    "lawson-50th-2026": {
+      "posters": [
+        {
+          "src": "/posters/lawson-50th-2026.webp",
+          "originalSrc": "/posters/originals/lawson-50th-2026-01.jpg",
+          "sourceUrl": "https://cdn.l-tike.com/concert/lawson50th_260117_0118/img/kv.jpg",
+          "sourcePage": "https://l-tike.com/concert/lawson50th_260117_0118/",
+          "sourceLabel": "初音ミク LAWSON 50th Anniversary Special LIVE",
+          "accessedAt": "2026-11-29",
+          "artistCredit": "はねこと",
+          "rightsNote": "Official event visual by はねこと, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-miku-symphony-2017": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-symphony-2017.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-symphony-2017-01.jpg",
+          "sourceUrl": "https://spice.eplus.jp/images/DK3I3hRLvjb2yytBvuvxAgkHHctkbb3FEtDZX7GbNXmqbeIlQv9YYAZ0UZv8uBWN",
+          "sourcePage": "https://spice.eplus.jp/articles/143984",
+          "sourceLabel": "初音ミクシンフォニー 2017",
+          "accessedAt": "2026-11-29",
+          "artistCredit": "KEI",
+          "rightsNote": "Official event visual by KEI, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-miku-symphony-2018": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-symphony-2018.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-symphony-2018-01.png",
+          "sourceUrl": "https://voca.wiki/images/9/95/%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%E3%82%B7%E3%83%B3%E3%83%95%E3%82%A9%E3%83%8B%E3%83%BC2018-2019.png",
+          "sourcePage": "https://voca.wiki/File:%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%E3%82%B7%E3%83%B3%E3%83%95%E3%82%A9%E3%83%8B%E3%83%BC2018-2019.png",
+          "sourceLabel": "初音ミクシンフォニー 2018-2019",
+          "accessedAt": "2026-11-29",
+          "artistCredit": "Rella",
+          "rightsNote": "Official event visual by Rella, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-miku-symphony-2019": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-symphony-2019.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-symphony-2019-01.jpg",
+          "sourceUrl": "https://pbs.twimg.com/media/EEwWIuGUcAEe-V4?format=jpg&name=medium",
+          "sourcePage": "https://x.com/Rellakinoko/status/1174338894705262592",
+          "sourceLabel": "初音ミクシンフォニー 2019",
+          "accessedAt": "2026-11-29",
+          "artistCredit": "Rella",
+          "rightsNote": "Official event visual by Rella, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-miku-symphony-2021": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-symphony-2021.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-symphony-2021-01.webp",
+          "sourceUrl": "https://pbs.twimg.com/media/E3l2XskVgAUmRvf?format=webp&name=large",
+          "sourcePage": "https://x.com/Rellakinoko/status/1403283019348078593",
+          "sourceLabel": "初音ミクシンフォニー 2021",
+          "accessedAt": "2026-11-29",
+          "artistCredit": "Rella",
+          "rightsNote": "Official event visual by Rella, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-miku-symphony-2023": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-symphony-2023.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-symphony-2023-01.webp",
+          "sourceUrl": "https://pbs.twimg.com/media/F6Itu98acAAaAiN?format=webp&name=large",
+          "sourcePage": "https://x.com/Rellakinoko/status/1702973927809859776",
+          "sourceLabel": "初音ミクシンフォニー 2023",
+          "accessedAt": "2026-11-29",
+          "artistCredit": "Rella",
+          "rightsNote": "Official event visual by Rella, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+        }
+      ]
+    },
+    "mikupa-2010-giving-day": {
+      "posters": [
+        {
+          "src": "/posters/mikupa-2010-giving-day.webp",
+          "originalSrc": "/posters/originals/mikupa-2010-giving-day-01.png",
+          "sourceUrl": "https://static.wikia.nocookie.net/vocaloid/images/3/34/Miku-Hatsune-39s-Giving-Day-Concert.jpg/revision/latest?cb=20111128213143",
+          "sourcePage": "https://vocaloid.fandom.com/wiki/Miku_no_Hi_Kanshasai_39%27s_Giving_Day",
+          "sourceLabel": "ミクの日感謝祭39's Giving Day",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "mikupa-2011-tokyo": {
+      "posters": [
+        {
+          "src": "/posters/mikupa-2011-tokyo.webp",
+          "originalSrc": "/posters/originals/mikupa-2011-tokyo-01.jpg",
+          "sourceUrl": "https://m.media-amazon.com/images/I/81v-jSfZvLL._AC_UF894,1000_QL80_.jpg",
+          "sourcePage": "https://www.amazon.co.jp/-/en/%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF-%E3%83%A9%E3%82%A4%E3%83%96%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC2011-%EF%BC%88%E3%83%9F%E3%82%AF%E3%83%91%E2%99%AA%EF%BC%89-DVD-%E9%99%90%E5%AE%9A%E7%9B%A4-%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF/dp/B005GYS8R2",
+          "sourceLabel": "初音ミクライブパーティー 2011 Tokyo",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "mikunopolis-2011-los-angeles": {
+      "posters": [
+        {
+          "src": "/posters/mikunopolis-2011-los-angeles.webp",
+          "originalSrc": "/posters/originals/mikunopolis-2011-los-angeles-01.png",
+          "sourceUrl": "https://static.wikia.nocookie.net/vocaloid/images/0/04/MikuNoPolis.jpg/revision/latest?cb=20111128215557",
+          "sourcePage": "https://vocaloid.fandom.com/wiki/Mikunopolis_in_Los_Angeles",
+          "sourceLabel": "MIKUNOPOLIS in LOS ANGELES",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "mikupa-2011-sapporo": {
+      "posters": [
+        {
+          "src": "/posters/mikupa-2011-sapporo.webp",
+          "originalSrc": "/posters/originals/mikupa-2011-sapporo-01.jpg",
+          "sourceUrl": "https://m.media-amazon.com/images/I/81v-jSfZvLL._AC_UF894,1000_QL80_.jpg",
+          "sourcePage": "https://www.amazon.co.jp/-/en/%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF-%E3%83%A9%E3%82%A4%E3%83%96%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC2011-%EF%BC%88%E3%83%9F%E3%82%AF%E3%83%91%E2%99%AA%EF%BC%89-DVD-%E9%99%90%E5%AE%9A%E7%9B%A4-%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF/dp/B005GYS8R2",
+          "sourceLabel": "初音ミクライブパーティー 2011 Sapporo",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "mikupa-2011-singapore": {
+      "posters": [
+        {
+          "src": "/posters/mikupa-2011-singapore.webp",
+          "originalSrc": "/posters/originals/mikupa-2011-singapore-01.jpg",
+          "sourceUrl": "https://m.media-amazon.com/images/I/81v-jSfZvLL._AC_UF894,1000_QL80_.jpg",
+          "sourcePage": "https://www.amazon.co.jp/-/en/%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF-%E3%83%A9%E3%82%A4%E3%83%96%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC2011-%EF%BC%88%E3%83%9F%E3%82%AF%E3%83%91%E2%99%AA%EF%BC%89-DVD-%E9%99%90%E5%AE%9A%E7%9B%A4-%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF/dp/B005GYS8R2",
+          "sourceLabel": "初音ミクライブパーティー 2011 Singapore",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "mikupa-2012-tokyo": {
+      "posters": [
+        {
+          "src": "/posters/mikupa-2012-tokyo.webp",
+          "originalSrc": "/posters/originals/mikupa-2012-tokyo-01.webp",
+          "sourceUrl": "https://storage.moegirl.org.cn/moegirl/commons/e/e6/Miku2012poster.jpg",
+          "sourcePage": "https://zh.moegirl.org.cn/%E6%9C%AA%E6%9D%A5%E4%B9%8B%E6%97%A5%E5%A4%A7%E6%84%9F%E8%B0%A2%E7%A5%AD",
+          "sourceLabel": "初音ミクライブパーティー 2012 Tokyo",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "miku-no-hi-2012-finale": {
+      "posters": [
+        {
+          "src": "/posters/miku-no-hi-2012-finale.webp",
+          "originalSrc": "/posters/originals/miku-no-hi-2012-finale-01.webp",
+          "sourceUrl": "https://storage.moegirl.org.cn/moegirl/commons/e/e6/Miku2012poster.jpg",
+          "sourcePage": "https://zh.moegirl.org.cn/%E6%9C%AA%E6%9D%A5%E4%B9%8B%E6%97%A5%E5%A4%A7%E6%84%9F%E8%B0%A2%E7%A5%AD",
+          "sourceLabel": "初音ミクコンサート 最後のミクの日感謝祭",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "mikupa-2012-hong-kong-taiwan": {
+      "posters": [
+        {
+          "src": "/posters/mikupa-2012-hong-kong-taiwan.webp",
+          "originalSrc": "/posters/originals/mikupa-2012-hong-kong-taiwan-01.jpg",
+          "sourceUrl": "https://p2.bahamut.com.tw/B/2KU/89/0000673189.JPG",
+          "sourcePage": "https://gnn.gamer.com.tw/detail.php?sn=67599",
+          "sourceLabel": "初音ミクライブパーティー 2012 Hong Kong & Taiwan",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "mikupa-2013-sapporo": {
+      "posters": [
+        {
+          "src": "/posters/mikupa-2013-sapporo.webp",
+          "originalSrc": "/posters/originals/mikupa-2013-sapporo-01.png",
+          "sourceUrl": "https://static.wikia.nocookie.net/vocaloid/images/a/a3/MikuPa_Live_in_Sapporo_2013.jpg/revision/latest?cb=20130211121527",
+          "sourcePage": "https://vocaloid.fandom.com/wiki/Hatsune_Miku_Live_Party_2013_%28MikuPa%29/Sapporo",
+          "sourceLabel": "初音ミクライブパーティー 2013 Sapporo",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "mikupa-2013-kansai": {
+      "posters": [
+        {
+          "src": "/posters/mikupa-2013-kansai.webp",
+          "originalSrc": "/posters/originals/mikupa-2013-kansai-01.png",
+          "sourceUrl": "https://static.wikia.nocookie.net/vocaloid/images/0/0f/Hatsune_Miku_Live_Party_2013_in_Kansai_-39%27s_Spring_the_3rd_Synthesis-.jpg/revision/latest?cb=20130309133709",
+          "sourcePage": "https://vocaloid.fandom.com/wiki/Hatsune_Miku_Live_Party_2013_%28MikuPa%29/Kansai",
+          "sourceLabel": "初音ミクライブパーティー 2013 Kansai",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-miku-symphony-2016": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-symphony-2016.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-symphony-2016-01.webp",
+          "sourceUrl": "https://storage.moegirl.org.cn/moegirl/commons/0/01/Miku-Symphony-Announcement-2.jpg",
+          "sourcePage": "https://zh.moegirl.org.cn/Miku_Symphony_2016",
+          "sourceLabel": "初音ミクシンフォニー 2016",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-miku-symphony-2024": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-symphony-2024.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-symphony-2024-01.webp",
+          "sourceUrl": "https://pbs.twimg.com/media/GVAv1hJbYAA8rYR?format=webp&name=large",
+          "sourcePage": "https://x.com/Rellakinoko/status/1824010475270779017",
+          "sourceLabel": "初音ミクシンフォニー 2024",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-miku-symphony-2027": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-symphony-2027.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-symphony-2027-01.jpg",
+          "sourceUrl": "https://sp.wmg.jp/mikusymphony/images/2027/main0911.jpg",
+          "sourcePage": "https://sp.wmg.jp/mikusymphony/",
+          "sourceLabel": "初音ミクシンフォニー 2027",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "miku-fes-2009": {
+      "posters": [
+        {
+          "src": "/posters/miku-fes-2009.webp",
+          "originalSrc": "/posters/originals/miku-fes-2009-01.jpg",
+          "sourceUrl": "https://a.ltrbxd.com/resized/film-poster/1/3/9/7/6/5/6/1397656-miku-fes09-natsu-0-230-0-345-crop.jpg?v=95d2d00460",
+          "sourcePage": "https://letterboxd.com/film/miku-fes09-natsu/?fc=alwaysshow&fctype=gdpr",
+          "sourceLabel": "ミクFES '09（夏）",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "end-of-summer-39-2012": {
+      "posters": [
+        {
+          "src": "/posters/end-of-summer-39-2012.webp",
+          "originalSrc": "/posters/originals/end-of-summer-39-2012-01.jpg",
+          "sourceUrl": "https://blog.piapro.net/120803_02.jpg",
+          "sourcePage": "https://blog.piapro.net/2012/08/project-diva-f-39.html",
+          "sourceLabel": "夏の終わりの39祭り",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
+    },
+    "hatsune-appearance-2013": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-appearance-2013.webp",
+          "originalSrc": "/posters/originals/hatsune-appearance-2013-01.jpg",
+          "sourceUrl": "https://p2.bahamut.com.tw/B/2KU/15/0000838615.JPG",
+          "sourcePage": "https://gnn.gamer.com.tw/detail.php?sn=83070",
+          "sourceLabel": "夏祭初音鑑",
+          "accessedAt": "2026-11-29",
+          "artistCredit": null,
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+        }
+      ]
     }
   }
 }

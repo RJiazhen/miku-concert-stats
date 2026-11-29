@@ -202,6 +202,13 @@ export default {
     ko: '{n}개',
     en: '{n}',
   },
+  'common.tours': {
+    zh: '{n} 个巡演',
+    'zh-Hant': '{n} 個巡演',
+    ja: 'ツアー {n} 件',
+    ko: '{n}개 투어',
+    en: '{n} tours',
+  },
   'common.producers': {
     zh: '{n} 位制作人',
     'zh-Hant': '{n} 位製作人',

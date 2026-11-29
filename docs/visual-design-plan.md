@@ -6,7 +6,7 @@ Living visible design plan for this project’s web GUI. Agents update this file
 
 - Product name: Hatsune Miku Concert Setlist Statistics (`miku-concert-stats`)
 - Platforms: web (Nuxt 3 + Nuxt UI 4 on Cloudflare Workers)
-- One-sentence visual direction: dark-first catalog site with near-black surfaces, teal/magenta concert-stage glow, and data-led pages (home banner, rankings, timeline, show detail) rather than a marketing landing stack.
+- One-sentence visual direction: dark-first catalog site with near-black surfaces, teal/magenta concert-stage glow, and data-led pages (home banner, rankings, timeline, tour detail) rather than a marketing landing stack.
 - Dark theme first (default); light theme required. `@nuxtjs/color-mode` follows system when possible; header `UColorModeButton` toggles and remembers.
 
 ## Typography
@@ -27,7 +27,7 @@ Living visible design plan for this project’s web GUI. Agents update this file
 
 - First viewport / home: banner (tour posters) then compact site-wide stat tiles, then Upcoming — one reading order, not a dashboard of competing cards in the hero.
 - Hero / banner: full page width; posters `object-fit: cover` with tunable `--home-banner-poster-max-width` and side fades; no floating promo chips on the artwork.
-- One job per section / screen region (rank filters+table, timeline chart+filters, show setlist).
+- One job per section / screen region (rank filters+table, timeline chart+filters, tour setlist).
 
 ## Motion
 
@@ -41,7 +41,8 @@ Living visible design plan for this project’s web GUI. Agents update this file
 | `/` | web | Home: banner, stats tiles, upcoming | Poster max width / stage bg CSS vars on `HomeSetlistCarousel.vue` |
 | `/rank` | web | Song appearance ranking | Filters + sortable table |
 | `/timeline` | web | Series/year charts | Sticky rail at `rail` (91rem)+; floating filters when narrow |
-| `/shows/:id` | web | 演出 detail + setlist | 场次 notes / parse |
+| `/tours/:id` | web | Tour detail + setlists | Title + snake under links (left) / poster right (click → light lightbox); snake columns/width track section width; shared programme collapses to one setlist |
+| `/series` | web | Series + Tours overview | Tours table: one row per tour with locations column |
 | `/series/:id` | web | Series index of 演出 | Links from ranking |
 
 ## Iteration log
@@ -49,3 +50,9 @@ Living visible design plan for this project’s web GUI. Agents update this file
 | Date | Change |
 | --- | --- |
 | 2026-11-27 | Initial scaffold from new-repo-setup; seeded from existing `docs/design.md` / architecture notes |
+| 2026-11-27 | Tour detail (`/tours/:id`) replaces show detail as the primary concert page; city tabs for multi-stop setlists |
+| 2026-11-27 | Tour detail layout: poster on the right; stops as compact vertical timeline instead of a rigid list |
+| 2026-11-27 | Tour stops: serpentine L→R snake path (4 cols default) under the header for a denser schedule |
+| 2026-11-27 | Tour poster: one-click fullscreen `UModal` lightbox; snake numbered with continuous rails |
+| 2026-11-28 | Tour poster lightbox shows retained `originalSrc`; page/banner use packaged WebP; multi-poster registry (UI shows first) |
+| 2026-11-29 | `/series` second table is Tours (not flat 演出); locations column lists stop cities |

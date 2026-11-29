@@ -93,7 +93,18 @@ const columns = computed<TableColumn<SetlistTableRow>[]>(() => [
   },
   { id: 'song', header: t('col.song') },
   { id: 'characters', header: t('col.characters') },
-  { id: 'note', header: t('col.note') },
+  {
+    id: 'note',
+    header: t('col.note'),
+    // Fixed width so city-tab switches do not reflow the whole table.
+    // Override UTable’s whitespace-nowrap and keep pe room so long remarks wrap, not clip.
+    meta: {
+      class: {
+        th: 'w-56 min-w-56 max-w-56 pe-5',
+        td: 'w-56 min-w-56 max-w-56 align-top whitespace-normal break-words pe-5',
+      },
+    },
+  },
 ])
 
 /** Song ids of one printed item, with a medley expanded to its parts. */
@@ -204,6 +215,9 @@ const remarkOf = (item: ShowSetlistPrintItem): string => {
     :columns="columns"
     :meta="{ class: { tr: rowClass } }"
   >
+    <template v-if="$slots['before-table']" #before-table>
+      <slot name="before-table" />
+    </template>
     <template #position-cell="{ row }">
       {{ row.original.position }}
     </template>
@@ -234,7 +248,7 @@ const remarkOf = (item: ShowSetlistPrintItem): string => {
       <CharacterChips :names="charactersOf(row.original.entry.item)" />
     </template>
     <template #note-cell="{ row }">
-      <span class="text-xs">{{ remarkOf(row.original.entry) }}</span>
+      <span class="block text-xs break-words">{{ remarkOf(row.original.entry) }}</span>
     </template>
   </TableSection>
 </template>

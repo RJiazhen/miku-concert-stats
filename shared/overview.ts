@@ -1,6 +1,7 @@
 import { showsForPerformance } from './event-schedule.ts'
 import { performanceHeaderFacts } from './performance-header.ts'
 import { performanceYear } from './stats.ts'
+import type { Tour } from './tours.ts'
 import type { PerformanceRow, SeriesRow } from './types.ts'
 
 /** Performance fields the overview reads. */
@@ -47,6 +48,29 @@ export type PerformanceOverviewRow = {
   venue: string | null
   shows: number
   /** False when the performance has no setlist at all. */
+  hasSetlist: boolean
+}
+
+/** One tour with the facts the series-index tours table prints. */
+export type TourOverviewRow = {
+  id: string
+  /** Registry tour name, untranslated. */
+  name: string
+  seriesId: number
+  /** Earliest stop start date (`YYYY-MM-DD`), or null when undated. */
+  firstDate: string | null
+  /** Latest stop start date (`YYYY-MM-DD`), or null when undated. */
+  lastDate: string | null
+  /** Single date or `first – last` across stops; null when undated. */
+  dates: string | null
+  /** Calendar year of the latest dated stop; null when undated. */
+  year: number | null
+  /** Catalog stops in chronological order (only ids present in the catalog). */
+  performanceIds: readonly number[]
+  /** Catalog venue names per stop (same order); used by `?place=` filtering. */
+  venues: readonly (string | null)[]
+  shows: number
+  /** True when at least one stop has a setlist. */
   hasSetlist: boolean
 }
 
@@ -146,4 +170,72 @@ export const buildPerformanceOverview = (
       shows: showsOf(performance, showCounts),
       hasSetlist: setlistIds === undefined ? performance.song_list_id !== null : setlistIds.has(performance.id),
     }))
+}
+
+/** Formats a tour’s date span from the earliest and latest stop starts. */
+const tourDateLabel = (firstDate: string | null, lastDate: string | null): string | null => {
+  if (firstDate === null) return null
+  if (lastDate === null || lastDate === firstDate) return firstDate
+  return `${firstDate} – ${lastDate}`
+}
+
+/**
+ * One flat row per registry tour for the series-index tours table.
+ * Stops missing from the catalog are skipped. Dated tours come newest-first by
+ * last stop date; undated tours sink to the end.
+ */
+export const buildTourOverview = (
+  tours: readonly Tour[],
+  performances: readonly OverviewPerformance[],
+  showCounts?: ShowCounts,
+  setlistIds?: ReadonlySet<number>,
+): TourOverviewRow[] => {
+  const byId = new Map(performances.map((row) => [row.id, row]))
+  const rows: TourOverviewRow[] = []
+  for (const tour of tours) {
+    const stops = tour.performanceIds
+      .map((id) => byId.get(id))
+      .filter((row): row is OverviewPerformance => row !== undefined)
+      .sort(
+        (left, right) =>
+          (left.start_date ?? '').localeCompare(right.start_date ?? '') || left.id - right.id,
+      )
+    if (stops.length === 0) continue
+    let firstDate: string | null = null
+    let lastDate: string | null = null
+    let shows = 0
+    let hasSetlist = false
+    const venues: (string | null)[] = []
+    const performanceIds: number[] = []
+    for (const stop of stops) {
+      performanceIds.push(stop.id)
+      venues.push(stop.venue_name)
+      shows += showsOf(stop, showCounts)
+      const listed =
+        setlistIds === undefined ? stop.song_list_id !== null : setlistIds.has(stop.id)
+      if (listed) hasSetlist = true
+      const date = stop.start_date
+      if (date !== null) {
+        if (firstDate === null || date.localeCompare(firstDate) < 0) firstDate = date
+        if (lastDate === null || date.localeCompare(lastDate) > 0) lastDate = date
+      }
+    }
+    rows.push({
+      id: tour.id,
+      name: tour.name,
+      seriesId: tour.seriesId,
+      firstDate,
+      lastDate,
+      dates: tourDateLabel(firstDate, lastDate),
+      year: performanceYear(lastDate),
+      performanceIds,
+      venues,
+      shows,
+      hasSetlist,
+    })
+  }
+  return rows.sort(
+    (left, right) =>
+      compareNewestFirst(left.lastDate, right.lastDate) || left.name.localeCompare(right.name, 'ja'),
+  )
 }

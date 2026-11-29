@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { buildPerformanceOverview, buildSeriesOverview, type OverviewPerformance } from '../shared/overview.ts'
+import {
+  buildPerformanceOverview,
+  buildSeriesOverview,
+  buildTourOverview,
+  type OverviewPerformance,
+} from '../shared/overview.ts'
+import type { Tour } from '../shared/tours.ts'
 
 /** 演出 fixture; defaults are one day in Tokyo with a setlist. */
 const performance = (overrides: Partial<OverviewPerformance> & Pick<OverviewPerformance, 'id' | 'series_id'>): OverviewPerformance => ({
@@ -89,5 +95,52 @@ describe('buildPerformanceOverview', () => {
     expect(buildPerformanceOverview([wikiOnly], undefined, new Set([1]))[0]?.hasSetlist).toBe(true)
     // An id absent from the set stays without a setlist.
     expect(buildPerformanceOverview([wikiOnly], undefined, new Set([2]))[0]?.hasSetlist).toBe(false)
+  })
+})
+
+/** Minimal tour fixture for overview rows. */
+const tour = (overrides: Partial<Tour> & Pick<Tour, 'id' | 'performanceIds'>): Tour => ({
+  name: overrides.name ?? overrides.id,
+  seriesId: overrides.seriesId ?? 81,
+  sourceUrl: overrides.sourceUrl ?? null,
+  ...overrides,
+})
+
+describe('buildTourOverview', () => {
+  it('prints one row per tour, newest last-stop first, with locations-ready stop order', () => {
+    const rows = buildTourOverview(
+      [
+        tour({ id: 'older', performanceIds: [1], seriesId: 81 }),
+        tour({ id: 'newer', performanceIds: [3, 2], seriesId: 82 }),
+        tour({ id: 'empty', performanceIds: [99], seriesId: 81 }),
+      ],
+      [
+        performance({ id: 1, series_id: 81, start_date: '2019-08-30', venue_name: 'Tokyo' }),
+        performance({ id: 2, series_id: 82, start_date: '2024-05-01', venue_name: 'Osaka' }),
+        performance({ id: 3, series_id: 82, start_date: '2024-04-01', venue_name: 'Nagoya' }),
+      ],
+    )
+    expect(rows.map((row) => row.id)).toEqual(['newer', 'older'])
+    expect(rows[0]).toMatchObject({
+      dates: '2024-04-01 – 2024-05-01',
+      year: 2024,
+      performanceIds: [3, 2],
+      venues: ['Nagoya', 'Osaka'],
+      shows: 2,
+      hasSetlist: true,
+    })
+  })
+
+  it('marks a tour with a setlist when any stop is listed', () => {
+    const rows = buildTourOverview(
+      [tour({ id: 'mixed', performanceIds: [1, 2] })],
+      [
+        performance({ id: 1, series_id: 81, song_list_id: null }),
+        performance({ id: 2, series_id: 81, song_list_id: null }),
+      ],
+      undefined,
+      new Set([2]),
+    )
+    expect(rows[0]?.hasSetlist).toBe(true)
   })
 })

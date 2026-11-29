@@ -34,14 +34,14 @@ export default {
     ko: '카탈로그에 아직 시리즈가 없습니다.',
     en: 'The catalog has no series yet.',
   },
-  'series.emptyPerformances': {
-    zh: '没有符合条件的演出',
-    'zh-Hant': '沒有符合條件的演出',
-    ja: '条件に合う公演がありません',
-    ko: '조건에 맞는 공연이 없습니다',
-    en: 'No performances match',
+  'series.emptyTours': {
+    zh: '没有符合条件的巡演',
+    'zh-Hant': '沒有符合條件的巡演',
+    ja: '条件に合うツアーがありません',
+    ko: '조건에 맞는 투어가 없습니다',
+    en: 'No tours match',
   },
-  'series.emptyPerformancesDesc': {
+  'series.emptyToursDesc': {
     zh: '换一个系列或地点筛选。',
     'zh-Hant': '換一個系列或地點篩選。',
     ja: 'シリーズか会場の条件を変えてください。',
@@ -70,9 +70,9 @@ export default {
     en: '{shown} / {total} after filtering',
   },
   'series.heading1': {
-    zh: '系列与演出',
-    'zh-Hant': '系列與演出',
-    ja: 'シリーズと公演',
+    zh: '系列与巡演',
+    'zh-Hant': '系列與巡演',
+    ja: 'シリーズとツアー',
     ko: '시리즈와',
     en: 'Series and',
   },
@@ -80,16 +80,16 @@ export default {
     zh: '总览',
     'zh-Hant': '總覽',
     ja: '一覧',
-    ko: '공연',
+    ko: '투어',
     // Leading space: desktop joins heading1+heading2 without a break (`<br class="sm:hidden">`).
-    en: ' performances',
+    en: ' tours',
   },
   'series.indexTitle': {
-    zh: '系列与演出总览',
-    'zh-Hant': '系列與演出總覽',
-    ja: 'シリーズと公演の一覧',
-    ko: '시리즈와 공연',
-    en: 'Series and performances',
+    zh: '系列与巡演总览',
+    'zh-Hant': '系列與巡演總覽',
+    ja: 'シリーズとツアーの一覧',
+    ko: '시리즈와 투어',
+    en: 'Series and tours',
   },
   'series.noPerformances': {
     zh: '这个系列没有演出记录。',
@@ -133,7 +133,7 @@ export default {
     ko: '시리즈 페이지 · {performances}개 공연 · {shows}개 회차',
     en: 'Series page · {performances} performances · {shows} shows',
   },
-  'series.performanceCount': {
+  'series.tourCount': {
     zh: '{n} 个',
     'zh-Hant': '{n} 個',
     ja: '{n} 件',
@@ -147,12 +147,19 @@ export default {
     ko: '공연',
     en: 'Performances',
   },
-  'series.performancesTitle': {
-    zh: '演出',
-    'zh-Hant': '演出',
-    ja: '公演',
-    ko: '공연',
-    en: 'Performances',
+  'series.toursTitle': {
+    zh: '巡演',
+    'zh-Hant': '巡演',
+    ja: 'ツアー',
+    ko: '투어',
+    en: 'Tours',
+  },
+  'series.unknownLocation': {
+    zh: '未知地点',
+    'zh-Hant': '未知地點',
+    ja: '不明な場所',
+    ko: '알 수 없는 장소',
+    en: 'Unknown location',
   },
   'series.seriesFallback': {
     zh: '系列 {id}',
