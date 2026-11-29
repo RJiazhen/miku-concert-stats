@@ -19,6 +19,9 @@ const resolveAnchor = (anchor: AnchorTarget): HTMLElement | null => {
   return element instanceof HTMLElement ? element : null
 }
 
+/** True when the document cannot scroll further up. */
+const isPageAtTop = (): boolean => window.scrollY <= EDGE_SLOP
+
 /** True when the document cannot scroll further down. */
 const isPageAtBottom = (): boolean => {
   const root = document.documentElement
@@ -78,25 +81,47 @@ const tableUnderPointer = (target: EventTarget | null, deltaY: number): HTMLElem
 }
 
 /**
- * Forwards wheel deltas into a ranking table once the page is pinned at its bottom,
- * so further scrolling reveals that the table itself scrolls. Prefers the table under
- * the pointer; otherwise picks the most visible table that still has room.
+ * Applies a wheel delta to a ranking table, consuming the event so the page does not move.
+ */
+const scrollTableBy = (table: HTMLElement, deltaY: number, event: WheelEvent): void => {
+  const room = scrollRoom(table, deltaY)
+  if (room <= EDGE_SLOP) return
+  event.preventDefault()
+  const applied = deltaY > 0 ? Math.min(deltaY, room) : Math.max(deltaY, -room)
+  table.scrollTop += applied
+}
+
+/**
+ * Coordinates page and ranking-table scroll from window wheel events.
+ *
+ * - Scroll down: page first; once the page is at the bottom, further deltas go into the table.
+ * - Scroll up: page first; the table only scrolls up after the page has reached the top
+ *   (so a mid-scrolled table under the pointer cannot steal upward page scroll).
  */
 const onWindowWheel = (event: WheelEvent): void => {
   const deltaY = wheelDeltaYPx(event)
   if (deltaY === 0 || event.ctrlKey) return
   if (registeredTables.size === 0) return
-  if (!isPageAtBottom()) return
+
+  if (deltaY < 0 && !isPageAtTop()) {
+    const blocking = tableUnderPointer(event.target, deltaY)
+    if (blocking === null) return
+    event.preventDefault()
+    // `behavior: 'auto'` still follows CSS `scroll-behavior: smooth` here; use
+    // instant so one wheel tick moves the page instead of starting a smooth tween.
+    window.scrollTo({
+      top: Math.max(0, window.scrollY + deltaY),
+      left: 0,
+      behavior: 'instant',
+    })
+    return
+  }
+
+  if (deltaY > 0 && !isPageAtBottom()) return
 
   const table = tableUnderPointer(event.target, deltaY) ?? pickHandoffTable(deltaY)
   if (table === null) return
-
-  const room = scrollRoom(table, deltaY)
-  if (room <= EDGE_SLOP) return
-
-  event.preventDefault()
-  const applied = deltaY > 0 ? Math.min(deltaY, room) : Math.max(deltaY, -room)
-  table.scrollTop += applied
+  scrollTableBy(table, deltaY, event)
 }
 
 /** Attaches the shared window wheel listener when the first table registers. */
@@ -116,7 +141,7 @@ const releaseListener = (): void => {
 }
 
 /**
- * Registers a fill ranking table for page-bottom → table wheel handoff.
+ * Registers a fill ranking table for page ↔ table wheel handoff.
  * No-op while `enabled` is false (non-fill tables are not bounded scroll panes).
  *
  * @param tableAnchor - template ref on the table root (the scroll container)
