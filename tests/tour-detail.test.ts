@@ -5,8 +5,10 @@ import {
   groupTourSetlists,
 } from '../shared/tour-setlists.ts'
 import {
+  adjacentTours,
   parseTours,
   performanceIdFromTourHash,
+  tourAdjacentScopeFromQuery,
   tourPath,
   tourPathForPerformance,
   tourPathForPerformanceId,
@@ -20,9 +22,17 @@ describe('tour paths', () => {
 
   it('builds tour and stop deep-links', () => {
     expect(tourPath('japan-tour-2023-thunderbolt')).toBe('/tours/japan-tour-2023-thunderbolt')
+    expect(tourPath('japan-tour-2023-thunderbolt', { nav: 'series' })).toBe(
+      '/tours/japan-tour-2023-thunderbolt?nav=series',
+    )
     expect(tourPathForPerformance('japan-tour-2023-thunderbolt', 4765)).toBe(
       '/tours/japan-tour-2023-thunderbolt#p-4765',
     )
+    expect(tourPathForPerformance('japan-tour-2023-thunderbolt', 4765, { nav: 'series' })).toBe(
+      '/tours/japan-tour-2023-thunderbolt?nav=series#p-4765',
+    )
+    expect(tourAdjacentScopeFromQuery({ nav: 'series' })).toBe('series')
+    expect(tourAdjacentScopeFromQuery({})).toBe('all')
   })
 
   it('resolves a known 演出 to its tour deep-link', () => {
@@ -35,6 +45,53 @@ describe('tour paths', () => {
     expect(performanceIdFromTourHash('#p-4765')).toBe(4765)
     expect(performanceIdFromTourHash('p-4765')).toBe(4765)
     expect(performanceIdFromTourHash('#tour')).toBeNull()
+  })
+
+  it('walks neighbors globally by default and same-series when scoped', () => {
+    const mini = parseTours({
+      version: 1,
+      checkedAt: '2026-11-29',
+      tours: [
+        {
+          id: 'alpha-2013',
+          name: 'Alpha 2013',
+          seriesId: 1,
+          sourceUrl: null,
+          performanceIds: [1],
+        },
+        {
+          id: 'other-2014',
+          name: 'Other 2014',
+          seriesId: 2,
+          sourceUrl: null,
+          performanceIds: [2],
+        },
+        {
+          id: 'alpha-2015',
+          name: 'Alpha 2015',
+          seriesId: 1,
+          sourceUrl: null,
+          performanceIds: [3],
+        },
+      ],
+    })
+    const performances = [
+      { id: 1, start_date: '2013-01-01' },
+      { id: 2, start_date: '2014-01-01' },
+      { id: 3, start_date: '2015-01-01' },
+    ]
+    expect(adjacentTours(mini, 'alpha-2013', performances, 'series')).toEqual({
+      previous: null,
+      next: { id: 'alpha-2015', name: 'Alpha 2015' },
+    })
+    expect(adjacentTours(mini, 'alpha-2013', performances, 'all')).toEqual({
+      previous: null,
+      next: { id: 'other-2014', name: 'Other 2014' },
+    })
+    expect(adjacentTours(mini, 'other-2014', performances, 'all').next).toEqual({
+      id: 'alpha-2015',
+      name: 'Alpha 2015',
+    })
   })
 })
 

@@ -119,15 +119,49 @@ export const parseTours = (value: unknown): TourIndex => {
 export const tourForPerformance = (index: TourIndex, performanceId: number): Tour | null =>
   index.byPerformanceId.get(performanceId) ?? null
 
-/** Canonical tour detail path. */
-export const tourPath = (tourId: string): string => `/tours/${tourId}`
+/** Query key that scopes tour prev/next to the same series. */
+export const TOUR_NAV_QUERY = 'nav'
+
+/** Query value for same-series prev/next (set when opening a tour from a series page). */
+export const TOUR_NAV_SERIES = 'series'
+
+/** How tour detail prev/next walks neighbors. */
+export type TourAdjacentScope = 'all' | 'series'
+
+/** Optional query on a tour detail path. */
+export type TourPathOptions = {
+  /** When `series`, prev/next stays inside the tour’s series. */
+  nav?: 'series'
+}
+
+/** Canonical tour detail path, optionally with a series-nav query. */
+export const tourPath = (tourId: string, options?: TourPathOptions): string => {
+  const base = `/tours/${tourId}`
+  if (options?.nav === 'series') return `${base}?${TOUR_NAV_QUERY}=${TOUR_NAV_SERIES}`
+  return base
+}
+
+/**
+ * Reads the tour-nav scope from a route query.
+ * Only `nav=series` enables same-series neighbors; everything else is global.
+ */
+export const tourAdjacentScopeFromQuery = (
+  query: Record<string, unknown> | { [key: string]: unknown },
+): TourAdjacentScope => {
+  const raw = query[TOUR_NAV_QUERY]
+  const value = Array.isArray(raw) ? raw[0] : raw
+  return value === TOUR_NAV_SERIES ? 'series' : 'all'
+}
 
 /** In-page hash for one 演出 stop on a tour page. */
 export const tourPerformanceHash = (performanceId: number): string => `p-${performanceId}`
 
 /** Tour detail path scrolled to one stop (`/tours/{id}#p-{performanceId}`). */
-export const tourPathForPerformance = (tourId: string, performanceId: number): string =>
-  `${tourPath(tourId)}#${tourPerformanceHash(performanceId)}`
+export const tourPathForPerformance = (
+  tourId: string,
+  performanceId: number,
+  options?: TourPathOptions,
+): string => `${tourPath(tourId, options)}#${tourPerformanceHash(performanceId)}`
 
 /**
  * Resolves a 演出 to its tour deep-link, or null when the registry has no tour.
@@ -135,10 +169,11 @@ export const tourPathForPerformance = (tourId: string, performanceId: number): s
 export const tourPathForPerformanceId = (
   index: TourIndex,
   performanceId: number,
+  options?: TourPathOptions,
 ): string | null => {
   const tour = tourForPerformance(index, performanceId)
   if (tour === null) return null
-  return tourPathForPerformance(tour.id, performanceId)
+  return tourPathForPerformance(tour.id, performanceId, options)
 }
 
 /** Parses `#p-123` from a location hash; returns null when the hash is not a stop anchor. */
@@ -148,4 +183,76 @@ export const performanceIdFromTourHash = (hash: string): number | null => {
   if (match === null) return null
   const id = Number(match[1])
   return Number.isInteger(id) ? id : null
+}
+
+/** Minimal performance fields used to order tours chronologically. */
+export type TourDatePerformance = {
+  id: number
+  start_date: string | null
+}
+
+/** One neighboring tour for prev/next navigation on the detail page. */
+export type TourNeighbor = {
+  id: string
+  name: string
+}
+
+/**
+ * Earliest catalog start date among a tour's stops, or empty when none are dated.
+ * Undated tours sort after dated ones when the empty string is used as the key.
+ */
+const earliestTourStartDate = (
+  tour: Tour,
+  byPerformanceId: ReadonlyMap<number, TourDatePerformance>,
+): string => {
+  let earliest = ''
+  for (const performanceId of tour.performanceIds) {
+    const date = byPerformanceId.get(performanceId)?.start_date
+    if (date === null || date === undefined || date === '') continue
+    if (earliest === '' || date.localeCompare(earliest) < 0) earliest = date
+  }
+  return earliest
+}
+
+/**
+ * Previous and next tours ordered oldest → newest by first stop date.
+ * `scope: 'series'` limits the walk to the current tour’s series (series-page entry);
+ * `scope: 'all'` walks the full registry (default).
+ */
+export const adjacentTours = (
+  index: TourIndex,
+  tourId: string,
+  performances: readonly TourDatePerformance[],
+  scope: TourAdjacentScope = 'all',
+): { previous: TourNeighbor | null; next: TourNeighbor | null } => {
+  const current = index.byId.get(tourId)
+  if (current === undefined) return { previous: null, next: null }
+
+  const byPerformanceId = new Map(performances.map((row) => [row.id, row]))
+  const pool =
+    scope === 'series'
+      ? index.tours.filter((tour) => tour.seriesId === current.seriesId)
+      : index.tours
+  const ordered = pool
+    .map((tour) => ({
+      id: tour.id,
+      name: tour.name,
+      start: earliestTourStartDate(tour, byPerformanceId),
+    }))
+    .sort(
+      (left, right) =>
+        (left.start === '' ? 1 : 0) - (right.start === '' ? 1 : 0) ||
+        left.start.localeCompare(right.start) ||
+        left.id.localeCompare(right.id),
+    )
+
+  const position = ordered.findIndex((tour) => tour.id === tourId)
+  if (position < 0) return { previous: null, next: null }
+
+  const previous = position > 0 ? ordered[position - 1]! : null
+  const next = position < ordered.length - 1 ? ordered[position + 1]! : null
+  return {
+    previous: previous === null ? null : { id: previous.id, name: previous.name },
+    next: next === null ? null : { id: next.id, name: next.name },
+  }
 }

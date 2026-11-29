@@ -408,7 +408,7 @@ useHead({ title: computed(() => t('series.indexTitle')) })
           <div class="flex min-w-0 items-center gap-2">
             <UTooltip :text="row.original.label" :content="{ side: 'top' }">
               <NuxtLink
-                :to="tourPath(row.original.id)"
+                :to="tourPath(row.original.id, { nav: 'series' })"
                 class="min-w-0 truncate text-highlighted no-underline hover:text-primary"
               >
                 {{ row.original.label }}

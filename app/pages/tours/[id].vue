@@ -13,8 +13,10 @@ import {
   tourSetlistGroupForPerformance,
 } from '~~/shared/tour-setlists.ts'
 import {
+  adjacentTours as resolveAdjacentTours,
   parseTours,
   performanceIdFromTourHash,
+  tourAdjacentScopeFromQuery,
   tourPath,
 } from '~~/shared/tours.ts'
 import type { PerformanceRow } from '~~/shared/types.ts'
@@ -280,22 +282,26 @@ const activeGroupValue = computed({
  * Applies a stop selection from timeline or tabs and keeps the hash in sync.
  * Does not scroll — setlist switches should leave the viewport where it is.
  */
+/** Keeps stop-hash updates without dropping `?nav=series` from a series-page entry. */
+const replaceStopHash = (performanceId: string): void => {
+  const nextHash = `#p-${performanceId}`
+  if (route.hash === nextHash) return
+  void navigateTo(
+    { path: tourPath(tourId.value), query: { ...route.query }, hash: nextHash },
+    { replace: true },
+  )
+}
+
 const selectStop = (performanceId: string | number): void => {
   const value = String(performanceId)
   if (!value) return
   activeStopId.value = value
-  const nextHash = `#p-${value}`
-  if (route.hash !== nextHash) {
-    void navigateTo({ path: tourPath(tourId.value), hash: nextHash }, { replace: true })
-  }
+  replaceStopHash(value)
 }
 
 watch(activeStopId, (value, previous) => {
   if (!value || value === previous) return
-  const nextHash = `#p-${value}`
-  if (route.hash !== nextHash) {
-    void navigateTo({ path: tourPath(tourId.value), hash: nextHash }, { replace: true })
-  }
+  replaceStopHash(value)
 })
 
 /** Breadcrumb: series → tour. */
@@ -308,6 +314,22 @@ const breadcrumb = computed(() => {
   }
   items.push({ label: current.name, to: tourPath(current.id) })
   return items
+})
+
+/**
+ * Prev/next scope: same series only when the URL carries `?nav=series`
+ * (set when opening the tour from a series page); otherwise all tours.
+ */
+const adjacentScope = computed(() => tourAdjacentScopeFromQuery(route.query))
+
+/**
+ * Previous/next tours (oldest → newest by first stop date).
+ * Empty while the catalog is loading or when the tour sits alone in the active pool.
+ */
+const adjacentTours = computed(() => {
+  const current = tour.value
+  if (!catalog.value || !current) return { previous: null, next: null }
+  return resolveAdjacentTours(tours, current.id, catalog.value.performances, adjacentScope.value)
 })
 
 useHead({ title: computed(() => tour.value?.name || t('tour.notFound')) })
@@ -459,6 +481,12 @@ useHead({ title: computed(() => tour.value?.name || t('tour.notFound')) })
           </template>
         </ShowSetlistSection>
       </section>
+
+      <TourAdjacentNav
+        :previous="adjacentTours.previous"
+        :next="adjacentTours.next"
+        :scope="adjacentScope"
+      />
     </template>
   </main>
 </template>

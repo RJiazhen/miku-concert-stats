@@ -6,7 +6,9 @@ import { usePlaceNames } from '~/composables/usePlaceNames.ts'
 import { useSeriesTitles } from '~/composables/useSeriesTitles.ts'
 import { useLocale } from '~/composables/useLocale.ts'
 import { useVenueNames } from '~/composables/useVenueNames.ts'
+import toursFile from '~~/data/tours.json'
 import { showPath } from '~~/shared/homepage.ts'
+import { parseTours, tourPathForPerformanceId } from '~~/shared/tours.ts'
 import { setlistPerformanceIds, showCountsByPerformance } from '~~/shared/performance-setlists.ts'
 import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance-date-label.ts'
 import { reviewRotations } from '~~/shared/rotation.ts'
@@ -18,6 +20,15 @@ const { localizePlace } = usePlaceNames()
 const { localizeVenue } = useVenueNames()
 const { localizePerformanceSeries, seriesTitle } = useSeriesTitles()
 const { t } = useLocale()
+/** Tour registry for series-scoped deep-links into tour detail. */
+const tours = parseTours(toursFile)
+
+/**
+ * Tour detail href from this series page (`?nav=series` so prev/next stay in-series).
+ * Falls back to the generic show path when the registry has no tour.
+ */
+const performanceHref = (performanceId: number): string =>
+  tourPathForPerformanceId(tours, performanceId, { nav: 'series' }) ?? showPath(performanceId)
 
 /** Starts the browser catalog load after hydration. */
 const startLoad = (): void => {
@@ -126,7 +137,7 @@ useHead({ title: computed(() => seriesView.value.primary) })
         <ul class="divide-y divide-default/40">
           <li v-for="entry in entries" :key="entry.performance.id" class="flex flex-wrap items-start justify-between gap-3 py-3 first:pt-0 last:pb-0">
             <div class="min-w-0 space-y-1">
-              <NuxtLink :to="showPath(entry.performance.id)" class="text-primary hover:underline">
+              <NuxtLink :to="performanceHref(entry.performance.id)" class="text-primary hover:underline">
                 {{ entry.label }}
               </NuxtLink>
               <p class="text-xs text-muted">

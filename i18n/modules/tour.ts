@@ -111,4 +111,18 @@ export default {
     ko: '클릭하여 포스터 닫기',
     en: 'Click to close poster',
   },
+  'tour.previous': {
+    zh: '上一巡演',
+    'zh-Hant': '上一巡演',
+    ja: '前のツアー',
+    ko: '이전 투어',
+    en: 'Previous tour',
+  },
+  'tour.next': {
+    zh: '下一巡演',
+    'zh-Hant': '下一巡演',
+    ja: '次のツアー',
+    ko: '다음 투어',
+    en: 'Next tour',
+  },
 } satisfies Record<string, Record<Locale, string>>
