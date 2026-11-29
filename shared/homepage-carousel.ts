@@ -1,23 +1,25 @@
 /**
- * Homepage setlist banner: recently held 演出 that already have an available
- * setlist, plus poster mapping and display facts.
+ * Homepage setlist banner: recently held tours that already have an available
+ * setlist at least at one stop, plus poster mapping and display facts.
  *
- * Eligibility follows `buildRecentConcerts` (dated, already started, not
- * cancelled or postponed, has a setlist) and a 12-month concert-date lookback.
+ * Eligibility walks `buildRecentConcerts` (dated, already started, not
+ * cancelled or postponed, has a setlist) and a 12-month concert-date lookback,
+ * then collapses matching 演出 into one slide per tour (newest stop first).
  * Concerts are ordered by concert `start_date`, not by catalog programme
  * revisions, `retrieved_at`, or `accessed_at`. A historical setlist backfill
  * does not qualify.
  *
- * Poster art is resolved 演出 → tour (`data/tours.json`) → tour poster
- * (`data/tour-posters.json`). Packaged previews live under `public/posters/`;
- * retained originals under `public/posters/originals/` (fullscreen).
+ * Poster art is resolved tour → `data/tour-posters.json` (via 演出 → tour when
+ * looking up from a performance id). Packaged previews live under
+ * `public/posters/`; retained originals under `public/posters/originals/`
+ * (fullscreen).
  */
 import tourPostersFile from '../data/tour-posters.json'
 import toursFile from '../data/tours.json'
 import { performanceHeaderFacts } from './performance-header.ts'
 import { derivedItemsByShow } from './performance-setlist-query.ts'
-import { buildRecentConcerts, showPath } from './homepage.ts'
-import { parseTours, tourForPerformance, type TourIndex } from './tours.ts'
+import { buildRecentConcerts } from './homepage.ts'
+import { parseTours, tourForPerformance, tourPath, type Tour, type TourIndex } from './tours.ts'
 import type { Catalog, PerformanceRow, PerformanceShowSetlistItemRow } from './types.ts'
 
 /** Default number of recently held setlist slides the homepage banner can show. */
@@ -88,16 +90,30 @@ export type TourPostersFile = {
 
 /** One homepage carousel slide, ready for the Vue view. */
 export type HomepageSetlistSlide = {
-  id: number
+  /** Tour registry id (slug). */
+  id: string
   href: string
+  /** Registry tour name, shown as-is (matches the tour detail page). */
   name: string
   seriesId: number
   seriesName: string
-  seriesNumber: number | null
+  /** Tour calendar span across catalog stops; null when undated. */
   dates: string | null
+  /** Catalog stop count for this tour (present in the catalog). */
+  stopCount: number
+  /**
+   * Local start time when the tour has exactly one catalog stop that records
+   * one; otherwise null (multi-stop tours omit a single showtime).
+   */
   showtime: string | null
+  /**
+   * Venue when the tour has exactly one catalog stop; otherwise null so a
+   * multi-city tour does not pretend to have one venue.
+   */
   venue: string | null
+  /** Song count from the newest eligible setlisted stop. */
   songCount: number | null
+  /** Estimated duration from the newest eligible setlisted stop. */
   estimatedSongDurationSeconds: number | null
   poster: HomepagePosterRecord | null
 }
@@ -248,35 +264,75 @@ export const splitDuration = (seconds: number): { hours: number; minutes: number
   return { hours: Math.floor(minutes / 60), minutes: minutes % 60 }
 }
 
-/** Builds one slide from a catalog 演出. */
-const slideFrom = (
+/** Formats a tour’s date span from the earliest and latest stop starts. */
+const tourDateLabel = (firstDate: string | null, lastDate: string | null): string | null => {
+  if (firstDate === null) return null
+  if (lastDate === null || lastDate === firstDate) return firstDate
+  return `${firstDate} – ${lastDate}`
+}
+
+/**
+ * Calendar span across a tour’s catalog stops, falling back to registry
+ * original dates when every stop is undated (cancelled tours).
+ */
+export const tourSlideDates = (
   catalog: Catalog,
-  performance: PerformanceRow,
+  tour: Tour,
+): string | null => {
+  const byId = new Map(catalog.performances.map((row) => [row.id, row]))
+  let firstDate: string | null = null
+  let lastDate: string | null = null
+  for (const performanceId of tour.performanceIds) {
+    const performance = byId.get(performanceId)
+    const date = performance?.start_date?.trim() || null
+    if (date === null || date === '') continue
+    if (firstDate === null || date.localeCompare(firstDate) < 0) firstDate = date
+    if (lastDate === null || date.localeCompare(lastDate) > 0) lastDate = date
+  }
+  if (firstDate === null && tour.originalFirstDate !== undefined) {
+    firstDate = tour.originalFirstDate
+    lastDate = tour.originalLastDate ?? tour.originalFirstDate
+  }
+  return tourDateLabel(firstDate, lastDate)
+}
+
+/** Builds one slide from a tour, using the newest eligible stop for setlist facts. */
+const slideFromTour = (
+  catalog: Catalog,
+  tour: Tour,
+  representative: PerformanceRow,
   posters: TourPostersFile,
-  tours: TourIndex,
 ): HomepageSetlistSlide => {
-  const facts = performanceHeaderFacts(performance)
-  const seriesName = catalog.series.find((row) => row.id === performance.series_id)?.name ?? ''
+  const byId = new Map(catalog.performances.map((row) => [row.id, row]))
+  const stops = tour.performanceIds
+    .map((id) => byId.get(id))
+    .filter((row): row is PerformanceRow => row !== undefined)
+  const single = stops.length === 1 ? stops[0]! : null
+  const facts = single !== null ? performanceHeaderFacts(single) : null
+  const seriesName = catalog.series.find((row) => row.id === tour.seriesId)?.name ?? ''
   return {
-    id: performance.id,
-    href: showPath(performance.id),
-    name: performance.name,
-    seriesId: performance.series_id,
+    id: tour.id,
+    href: tourPath(tour.id),
+    name: tour.name,
+    seriesId: tour.seriesId,
     seriesName,
-    seriesNumber: performance.series_number,
-    dates: facts.dates,
-    showtime: facts.showtime,
-    venue: facts.venue,
-    songCount: songCountOf(catalog, performance.id),
-    estimatedSongDurationSeconds: estimatedSongDurationSeconds(catalog, performance.id),
-    poster: posterForPerformance(performance.id, posters, tours),
+    // Single-stop tours keep the performance date range (including end_date);
+    // multi-stop tours use the first–last stop start span.
+    dates: facts?.dates ?? tourSlideDates(catalog, tour),
+    stopCount: stops.length,
+    showtime: facts?.showtime ?? null,
+    venue: facts?.venue ?? null,
+    songCount: songCountOf(catalog, representative.id),
+    estimatedSongDurationSeconds: estimatedSongDurationSeconds(catalog, representative.id),
+    poster: posterForTour(tour.id, posters),
   }
 }
 
 /**
- * Homepage banner slides: recently held 演出 that already have a setlist,
- * newest concert date first, inside the lookback window. Historical
- * catalogue backfills are not selected from revision timestamps.
+ * Homepage banner slides: recently held tours that already have a setlist at
+ * a stop inside the lookback window, newest triggering concert date first.
+ * Multiple stops of the same tour collapse to one slide. Historical catalogue
+ * backfills are not selected from revision timestamps.
  */
 export const buildRecentSetlistBannerSlides = (
   catalog: Catalog,
@@ -296,11 +352,15 @@ export const buildRecentSetlistBannerSlides = (
   const cutoff = utcCalendarDateMonthsAgo(now, lookbackMonths)
   const performances = new Map(catalog.performances.map((row) => [row.id, row]))
   const recent = buildRecentConcerts(catalog, catalog.performances.length, now)
+  const seenTours = new Set<string>()
   const slides: HomepageSetlistSlide[] = []
   for (const row of recent) {
     const performance = performances.get(row.id)
     if (performance === undefined || !isWithinRecentLookback(performance, cutoff)) continue
-    slides.push(slideFrom(catalog, performance, posters, tours))
+    const tour = tourForPerformance(tours, performance.id)
+    if (tour === null || seenTours.has(tour.id)) continue
+    seenTours.add(tour.id)
+    slides.push(slideFromTour(catalog, tour, performance, posters))
     if (slides.length >= limit) break
   }
   return slides

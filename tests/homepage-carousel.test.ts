@@ -143,7 +143,18 @@ const fixtureTours = parseTours({
     { id: 'tour-1', name: 'Tour 1', seriesId: 10, sourceUrl: null, performanceIds: [1] },
     { id: 'tour-2', name: 'Tour 2', seriesId: 10, sourceUrl: null, performanceIds: [2] },
     { id: 'tour-3', name: 'Tour 3', seriesId: 10, sourceUrl: null, performanceIds: [3] },
+    { id: 'tour-5', name: 'Tour 5', seriesId: 1, sourceUrl: null, performanceIds: [5] },
+    { id: 'tour-6', name: 'Tour 6', seriesId: 1, sourceUrl: null, performanceIds: [6] },
     { id: 'tour-9', name: 'Tour 9', seriesId: 10, sourceUrl: null, performanceIds: [9] },
+    { id: 'tour-11', name: 'Tour 11', seriesId: 1, sourceUrl: null, performanceIds: [11] },
+    { id: 'tour-12', name: 'Tour 12', seriesId: 1, sourceUrl: null, performanceIds: [12] },
+    {
+      id: 'shared-europe',
+      name: 'Shared Europe Tour',
+      seriesId: 10,
+      sourceUrl: null,
+      performanceIds: [21, 22, 23],
+    },
   ],
 })
 
@@ -161,7 +172,7 @@ const loadCommittedCatalog = (): { catalog: Catalog; close: () => void } => {
 describe('buildRecentSetlistBannerSlides', () => {
   const now = new Date('2026-11-23T12:00:00.000Z')
 
-  it('orders recently held concerts by concert date, not retrieval stamps or historical backfills', () => {
+  it('orders recently held tours by newest setlisted stop date, not retrieval stamps or historical backfills', () => {
     const catalog = emptyCatalog({
       performances: [
         performance({
@@ -197,12 +208,65 @@ describe('buildRecentSetlistBannerSlides', () => {
         'tour-2': posterRecord('/posters/tour-2.png'),
       }),
     })
-    expect(slides.map((row) => row.id)).toEqual([2, 1])
+    expect(slides.map((row) => row.id)).toEqual(['tour-2', 'tour-1'])
+    expect(slides[0]?.name).toBe('Tour 2')
+    expect(slides[0]?.href).toBe('/tours/tour-2')
     expect(slides[0]?.showtime).toBe('18:00')
     expect(slides[0]?.songCount).toBe(8)
     expect(slides[0]?.poster?.src).toBe('/posters/tour-2.png')
     expect(slides[1]?.showtime).toBeNull()
     expect(slides[1]?.poster).toBeNull()
+  })
+
+  it('collapses multiple recent stops of the same tour into one slide', () => {
+    const catalog = emptyCatalog({
+      performances: [
+        performance({
+          id: 21,
+          series_id: 10,
+          name: 'Europe stop A',
+          start_date: '2026-11-22',
+          venue_name: 'Paris',
+        }),
+        performance({
+          id: 22,
+          series_id: 10,
+          name: 'Europe stop B',
+          start_date: '2026-11-20',
+          venue_name: 'Berlin',
+        }),
+        performance({
+          id: 23,
+          series_id: 10,
+          name: 'Europe stop C',
+          start_date: '2026-11-18',
+          venue_name: 'London',
+        }),
+        performance({
+          id: 1,
+          series_id: 10,
+          name: 'Older recent concert',
+          start_date: '2026-11-10',
+        }),
+      ],
+      performanceSetlists: [setlistRow(21, 10), setlistRow(22, 10), setlistRow(23, 10), setlistRow(1, 4)],
+    })
+    const slides = buildRecentSetlistBannerSlides(catalog, {
+      now,
+      tours: fixtureTours,
+      posters: posters({
+        'shared-europe': posterRecord('/posters/shared-europe.png'),
+      }),
+    })
+    expect(slides.map((row) => row.id)).toEqual(['shared-europe', 'tour-1'])
+    expect(slides[0]?.name).toBe('Shared Europe Tour')
+    expect(slides[0]?.href).toBe('/tours/shared-europe')
+    expect(slides[0]?.stopCount).toBe(3)
+    expect(slides[0]?.dates).toBe('2026-11-18 – 2026-11-22')
+    expect(slides[0]?.venue).toBeNull()
+    expect(slides[0]?.showtime).toBeNull()
+    expect(slides[0]?.songCount).toBe(10)
+    expect(slides[0]?.poster?.src).toBe('/posters/shared-europe.png')
   })
 
   it('excludes a historical concert whose setlist was only recently catalogued', () => {
@@ -227,8 +291,8 @@ describe('buildRecentSetlistBannerSlides', () => {
       performanceSetlists: [setlistRow(3000000012, 8), setlistRow(12940, 18)],
     })
     const slides = buildRecentSetlistBannerSlides(catalog, { now, posters: posters({}) })
-    expect(slides.map((row) => row.id)).toEqual([12940])
-    expect(slides.some((row) => row.id === 3000000012)).toBe(false)
+    expect(slides.map((row) => row.id)).toEqual(['hatsune-miku-x-kodo-2026'])
+    expect(slides.some((row) => row.id === 'wowow-2014')).toBe(false)
   })
 
   it('drops concerts outside the 12-month lookback even when they have a setlist', () => {
@@ -253,8 +317,8 @@ describe('buildRecentSetlistBannerSlides', () => {
     expect(cutoff).toBe('2025-11-23')
     expect(isWithinRecentLookback({ start_date: '2025-10-23', end_date: null }, cutoff)).toBe(false)
     expect(isWithinRecentLookback({ start_date: '2025-11-20', end_date: '2025-11-23' }, cutoff)).toBe(true)
-    const slides = buildRecentSetlistBannerSlides(catalog, { now, posters: posters({}) })
-    expect(slides.map((row) => row.id)).toEqual([12])
+    const slides = buildRecentSetlistBannerSlides(catalog, { now, tours: fixtureTours, posters: posters({}) })
+    expect(slides.map((row) => row.id)).toEqual(['tour-12'])
   })
 
   it('skips unknown or missing 演出 and does not guess a poster filename', () => {
@@ -270,7 +334,7 @@ describe('buildRecentSetlistBannerSlides', () => {
       }),
     })
     expect(slides).toHaveLength(1)
-    expect(slides[0]?.id).toBe(9)
+    expect(slides[0]?.id).toBe('tour-9')
     expect(slides[0]?.poster).toBeNull()
     expect(
       posterForPerformance(
@@ -289,7 +353,7 @@ describe('buildRecentSetlistBannerSlides', () => {
       performanceShowSetlistItems: [item(5, 1, 11), item(5, 2, 12)],
     })
     expect(estimatedSongDurationSeconds(catalog, 5)).toBeNull()
-    const slides = buildRecentSetlistBannerSlides(catalog, { now, posters: posters({}) })
+    const slides = buildRecentSetlistBannerSlides(catalog, { now, tours: fixtureTours, posters: posters({}) })
     expect(slides[0]?.songCount).toBe(2)
     expect(slides[0]?.estimatedSongDurationSeconds).toBeNull()
   })
@@ -306,30 +370,39 @@ describe('buildRecentSetlistBannerSlides', () => {
     expect(splitDuration(3720)).toEqual({ hours: 1, minutes: 2 })
   })
 
-  it('uses recently held concerts with setlists on the live catalog, excluding the WOWOW 2014 backfill', () => {
+  it('uses recently held tours with setlists on the live catalog, excluding the WOWOW 2014 backfill', () => {
     const { catalog, close } = loadCommittedCatalog()
     try {
       const slides = buildRecentSetlistBannerSlides(catalog, { now })
-      expect(slides.map((row) => row.id)).toEqual([12227, 12940, 12226, 12225, 12224])
+      expect(slides.map((row) => row.id)).toEqual([
+        'miku-expo-2026-europe',
+        'hatsune-miku-x-kodo-2026',
+        'miku-with-you-2026',
+        'hatsune-miku-symphony-2026-2027',
+        'magical-mirai-2026',
+      ])
       expect(slides).toHaveLength(5)
-      expect(slides.some((row) => row.id === 12223)).toBe(false)
       expect(slides.length).toBeLessThanOrEqual(SETLIST_CAROUSEL_LIMIT)
-      expect(slides.some((row) => row.id === 3000000012)).toBe(false)
+      expect(slides.some((row) => row.id === 'wowow-2014')).toBe(false)
       const paris = slides[0]
       const kodo = slides[1]
-      expect(paris?.dates).toBe('2026-11-22')
+      expect(paris?.name).toBe('HATSUNE MIKU EXPO 2026 EUROPE')
+      expect(paris?.dates).toBe('2026-11-12 – 2026-11-27')
+      expect(paris?.stopCount).toBe(8)
+      expect(paris?.venue).toBeNull()
       expect(paris?.showtime).toBeNull()
       expect(paris?.songCount).toBe(26)
       expect(paris?.poster?.src).toBe('/posters/miku-expo-2026-europe.webp')
       expect(paris?.poster?.sourcePage).toBe('https://mikuexpo.com/europe2026/')
-      expect(paris?.href).toBe('/tours/miku-expo-2026-europe#p-12227')
+      expect(paris?.href).toBe('/tours/miku-expo-2026-europe')
       expect(paris?.estimatedSongDurationSeconds).toBe(5916)
       expect(kodo?.dates).toBe('2026-11-20 – 2026-11-21')
+      expect(kodo?.stopCount).toBe(1)
       expect(kodo?.showtime).toBeNull()
       expect(kodo?.songCount).toBe(18)
       expect(kodo?.poster?.src).toBe('/posters/hatsune-miku-x-kodo-2026.webp')
       expect(kodo?.estimatedSongDurationSeconds).toBeNull()
-      expect(kodo?.href).toBe('/tours/hatsune-miku-x-kodo-2026#p-12940')
+      expect(kodo?.href).toBe('/tours/hatsune-miku-x-kodo-2026')
       for (const slide of slides) {
         if (slide.estimatedSongDurationSeconds !== null) {
           expect(slide.estimatedSongDurationSeconds).toBeGreaterThan(0)
@@ -463,7 +536,9 @@ describe('homepage setlist carousel source files', () => {
     expect(component).not.toContain('i-lucide-play')
     expect(component).not.toContain('userPaused')
 
-    expect(component).toContain('home.viewConcert')
+    expect(component).toContain('home.viewTour')
+    expect(component).toContain('home.tourStopCount')
+    expect(component).not.toContain('home.viewConcert')
     expect(component).not.toContain('home-carousel-heading')
     expect(component).not.toContain('home.carouselSubtitle')
     expect(component).not.toMatch(/Main visual|carouselCredit|sourcePage/)

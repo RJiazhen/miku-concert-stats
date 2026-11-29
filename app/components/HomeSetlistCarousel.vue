@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useLocale } from '~/composables/useLocale.ts'
-import { useSeriesTitles } from '~/composables/useSeriesTitles.ts'
 import { usePlaceNames } from '~/composables/usePlaceNames.ts'
 import {
   SETLIST_BANNER_AUTOPLAY_MS,
@@ -17,7 +16,6 @@ const props = defineProps<{
 }>()
 
 const { t } = useLocale()
-const { localizePerformanceSeries } = useSeriesTitles()
 const { localizePlace } = usePlaceNames()
 
 const current = ref(0)
@@ -44,9 +42,8 @@ let havePointerSample = false
 
 const slideCount = computed(() => props.slides.length)
 
-/** Localizes a catalog 演出 name the same way other homepage cards do. */
-const slideLabel = (slide: HomepageSetlistSlide): string =>
-  localizePlace(localizePerformanceSeries(slide.name, slide.seriesName, slide.seriesNumber))
+/** Tour registry name as shown on the tour detail page. */
+const slideLabel = (slide: HomepageSetlistSlide): string => slide.name
 
 const venueLabel = (slide: HomepageSetlistSlide): string | null =>
   slide.venue ? localizePlace(slide.venue) : null
@@ -502,7 +499,7 @@ onUnmounted(() => {
                 {{ slideLabel(slide) }}
               </h3>
               <span class="inline-flex items-center gap-1 text-sm font-medium">
-                {{ t('home.viewConcert') }}
+                {{ t('home.viewTour') }}
                 <UIcon name="i-lucide-arrow-right" class="size-3.5 shrink-0" aria-hidden="true" />
               </span>
             </NuxtLink>
@@ -512,6 +509,16 @@ onUnmounted(() => {
                 <dd class="inline-flex items-center gap-1.5">
                   <UIcon name="i-lucide-calendar" class="size-3.5 shrink-0" aria-hidden="true" />
                   <span>{{ slide.dates }}</span>
+                </dd>
+              </div>
+              <div
+                v-if="slide.stopCount > 1"
+                class="banner-chip inline-flex items-center gap-1.5 rounded-full px-3 py-1 backdrop-blur-sm"
+              >
+                <dt class="sr-only">{{ t('home.tourStopCountLabel') }}</dt>
+                <dd class="inline-flex items-center gap-1.5">
+                  <UIcon name="i-lucide-route" class="size-3.5 shrink-0" aria-hidden="true" />
+                  <span>{{ t('home.tourStopCount', { n: slide.stopCount }) }}</span>
                 </dd>
               </div>
               <div v-if="slide.showtime" class="banner-chip inline-flex items-center gap-1.5 rounded-full px-3 py-1 backdrop-blur-sm">

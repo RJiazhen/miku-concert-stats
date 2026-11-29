@@ -38,7 +38,7 @@ Living visible design plan for this project’s web GUI. Agents update this file
 
 | Screen / route | Platform | Purpose | Notes |
 | --- | --- | --- | --- |
-| `/` | web | Home: banner, stats tiles, upcoming | Poster max width / stage bg CSS vars on `HomeSetlistCarousel.vue` |
+| `/` | web | Home: banner (one slide per recent tour), stats tiles, upcoming | Poster max width / stage bg CSS vars on `HomeSetlistCarousel.vue` |
 | `/rank` | web | Song appearance ranking | Filters + sortable table |
 | `/timeline` | web | Series/year charts | Sticky rail at `rail` (91rem)+; floating filters when narrow |
 | `/tours/:id` | web | Tour detail + setlists | Title + snake under links (left) / poster right (click → light lightbox); snake columns/width track section width; shared programme collapses to one setlist; bottom prev/next tour links (global chronology by default; same-series when opened with `?nav=series` from a series page) |
@@ -59,3 +59,4 @@ Living visible design plan for this project’s web GUI. Agents update this file
 | 2026-11-29 | Tour detail: bottom prev/next tour nav with neighbor names; series-scoped only via `?nav=series` from series pages |
 | 2026-11-29 | `/series/:id` lists tours for the series (not flat 演出); links to `/tours/{id}?nav=series` |
 | 2026-11-29 | Home banner: width matches `max-w-body`; side fades gated off when cover fills stage width |
+| 2026-11-29 | Home banner slides are tours (not individual 演出); multi-stop tours collapse to one slide linking to `/tours/{id}` |

@@ -20,12 +20,6 @@ vi.mock('~/composables/useLocale.ts', () => ({
   }),
 }))
 
-vi.mock('~/composables/useSeriesTitles.ts', () => ({
-  useSeriesTitles: () => ({
-    localizePerformanceSeries: (name: string) => name,
-  }),
-}))
-
 vi.mock('~/composables/usePlaceNames.ts', () => ({
   usePlaceNames: () => ({
     localizePlace: (name: string) => name,
@@ -241,7 +235,7 @@ describe('HomeSetlistCarousel', () => {
     expect(wrapper.find('#home-carousel-heading').exists()).toBe(false)
     expect(wrapper.find('h2').exists()).toBe(false)
     const first = wrapper.get('article')
-    expect(first.get('img').attributes('alt')).toBe('Official poster for MIKU EXPO Paris')
+    expect(first.get('img').attributes('alt')).toBe('Official poster for Tour 2')
     expect(first.get('img').attributes('src')).toBe('/posters/tour-2.png')
     expect(first.get('img').classes()).toContain('object-cover')
     expect(first.get('img').classes()).toContain('object-top')
@@ -253,10 +247,11 @@ describe('HomeSetlistCarousel', () => {
     expect(first.get('.poster-side-fade').exists()).toBe(true)
     expect(first.get('.poster-readability-mask').exists()).toBe(true)
     expect(first.get('.banner-chip').exists()).toBe(true)
+    expect(first.text()).toContain('Tour 2')
     expect(first.text()).toContain('8 songs')
-    expect(first.text()).toContain('View concert details')
-    expect(first.findAll('a[href="/shows/2"]')).toHaveLength(1)
-    expect(first.get('a[data-carousel-slide-link]').attributes('href')).toBe('/shows/2')
+    expect(first.text()).toContain('View tour details')
+    expect(first.findAll('a[href="/tours/tour-2"]')).toHaveLength(1)
+    expect(first.get('a[data-carousel-slide-link]').attributes('href')).toBe('/tours/tour-2')
     const durationChip = first.get('[title="Estimated duration of listed songs, not the concert’s running time"]')
     const durationText = durationChip.get('dd').text().trim()
     expect(durationText).toBe('5 min')
@@ -267,7 +262,7 @@ describe('HomeSetlistCarousel', () => {
     expect(first.text()).not.toMatch(/Setlist added to this catalog|Main visual/i)
     expect(first.text()).toContain('Estimated duration of listed songs, not the concert’s running time')
     expect(first.text()).not.toMatch(/event duration/i)
-    expect(wrapper.get('a[href="/shows/2"]').attributes('href')).toBe('/shows/2')
+    expect(wrapper.get('a[href="/tours/tour-2"]').attributes('href')).toBe('/tours/tour-2')
     const icons = first.findAll('dl [data-icon]').map((node) => node.attributes('data-icon'))
     expect(icons).toEqual(['i-lucide-calendar', 'i-lucide-map-pin', 'i-lucide-music', 'i-lucide-timer'])
     expect(first.findAll('[data-icon]').every((node) => node.attributes('aria-hidden') === 'true')).toBe(true)
@@ -276,17 +271,17 @@ describe('HomeSetlistCarousel', () => {
     wrapper.unmount()
   })
 
-  it('hides a missing poster with a fallback surface and still links to the show', async () => {
+  it('hides a missing poster with a fallback surface and still links to the tour', async () => {
     const wrapper = render()
     await wrapper.get('button[aria-label="Next slide"]').trigger('click')
     const visible = wrapper.findAll('article').find((node) => !node.attributes('aria-hidden'))
     expect(visible).toBeDefined()
     expect(visible?.find('img').exists()).toBe(false)
-    expect(visible?.text()).toContain('Kodo Kyouen')
+    expect(visible?.text()).toContain('Tour 1')
     expect(visible?.text()).toContain('18 songs')
     expect(visible?.text()).not.toContain('of listed songs')
-    expect(visible?.find('a[href="/shows/1"]').exists()).toBe(true)
-    expect(visible?.text()).toContain('View concert details')
+    expect(visible?.find('a[href="/tours/tour-1"]').exists()).toBe(true)
+    expect(visible?.text()).toContain('View tour details')
     const icons = visible?.findAll('dl [data-icon]').map((node) => node.attributes('data-icon'))
     expect(icons).toEqual(['i-lucide-calendar', 'i-lucide-map-pin', 'i-lucide-music'])
     wrapper.unmount()
@@ -434,12 +429,12 @@ describe('HomeSetlistCarousel', () => {
     wrapper.unmount()
   })
 
-  it('does not follow the show-page link after a horizontal drag, and does follow a plain click', async () => {
+  it('does not follow the tour-page link after a horizontal drag, and does follow a plain click', async () => {
     const wrapper = render()
     const region = wrapper.get('[role="region"]')
     const link = wrapper.get('a[data-carousel-slide-link]')
-    expect(link.attributes('href')).toBe('/shows/2')
-    expect(link.text()).toContain('View concert details')
+    expect(link.attributes('href')).toBe('/tours/tour-2')
+    expect(link.text()).toContain('View tour details')
 
     await region.trigger('pointerdown', { clientX: 220, clientY: 90, pointerType: 'touch', button: 0 })
     await region.trigger('pointermove', { clientX: 150, clientY: 92, pointerType: 'touch', button: 0 })
@@ -450,7 +445,7 @@ describe('HomeSetlistCarousel', () => {
     expect(afterDrag.defaultPrevented).toBe(true)
 
     const afterSettle = wrapper.findAll('article')[1]?.get('a[data-carousel-slide-link]')
-    expect(afterSettle?.attributes('href')).toBe('/shows/1')
+    expect(afterSettle?.attributes('href')).toBe('/tours/tour-1')
     const plain = new MouseEvent('click', { bubbles: true, cancelable: true })
     afterSettle?.element.dispatchEvent(plain)
     expect(plain.defaultPrevented).toBe(false)

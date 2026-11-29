@@ -339,7 +339,7 @@ The homepage does not show a “recently updated statistics data” section. Cat
 
 ### Homepage setlist banner (issue #67)
 
-The homepage banner is a poster carousel of *recently held* 演出 that already have an available setlist. It is not a “recently catalogued programmes” list. A historical concert does not appear merely because its setlist was recently backfilled into this catalog. `retrieved_at`, `accessed_at`, and `announced_at` (currently always null) are never treated as programme-update times, and a catalog revision timestamp is not used for eligibility or ordering.
+The homepage banner is a poster carousel of *recently held* tours that already have an available setlist at least at one stop. Multiple recent stops of the same tour collapse to one slide linking to `/tours/{id}`. It is not a “recently catalogued programmes” list. A historical concert does not appear merely because its setlist was recently backfilled into this catalog. `retrieved_at`, `accessed_at`, and `announced_at` (currently always null) are never treated as programme-update times, and a catalog revision timestamp is not used for eligibility or ordering.
 
 Selection reuses the existing Recent-concert eligibility already used by `buildRecentConcerts`:
 
