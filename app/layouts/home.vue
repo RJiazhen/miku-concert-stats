@@ -3,7 +3,7 @@ import { useLocale, useLocaleDocument } from '~/composables/useLocale.ts'
 
 const { t } = useLocale()
 
-/** Homepage layout: the banner can be full viewport width; the page itself contains the rest. */
+/** Homepage layout: banner shares the body column width; the page slot holds the rest. */
 
 /** Keeps `<html lang>` and the title template in step with the language switch. */
 useLocaleDocument()

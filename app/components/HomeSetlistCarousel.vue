@@ -433,7 +433,7 @@ onUnmounted(() => {
 
 <template>
   <section
-    class="banner-root w-full max-w-full"
+    class="banner-root mx-auto w-full max-w-body px-4 sm:px-6"
     :aria-label="t('home.carouselTitle')"
     @pointerdown.capture="onInteractPointerDown"
     @pointermove="onInteractPointerMove"
@@ -606,17 +606,21 @@ onUnmounted(() => {
 <style scoped>
 /*
  * Banner cover knobs — edit the custom properties on .banner-root.
+ * The carousel root uses max-w-body so its width matches the page main column.
  * --home-banner-poster-max-width: max width of the cover IMAGE only (not the carousel).
- *   Examples: 900px, 1100px, 1400px, or 100% for no cap.
+ *   Default 72rem matches the body column; use a shorter length (e.g. 900px) for letterboxed sides.
  * --home-banner-stage-bg: stage/page-matching background (dark #05070d, light --color-neutral-50).
- * --home-banner-side-fade-width: how far the left/right fades run inward from the image edges.
+ * --home-banner-side-fade-width: how far the left/right fades run inward from the image edges
+ *   (opacity is 0 when the image already fills the stage/window width).
  * --home-banner-readability-mid / --home-banner-readability-end: tall bottom fade while the cover is full-bleed.
  * --home-banner-readability-mid-capped / --home-banner-readability-end-capped: shorter fade once the stage
  *   is wider than --home-banner-poster-max-width and side background appears.
  * --home-banner-ink / --home-banner-chip-bg / --home-banner-chip-ring: type and chips in each theme.
  */
 .banner-root {
-  --home-banner-poster-max-width: 1100px;
+  /* Same as --container-body so the cover fills the padded body column; use a shorter length
+   * (e.g. 900px) if you want letterboxed sides + edge fades again. */
+  --home-banner-poster-max-width: 72rem;
   --home-banner-stage-bg: #05070d;
   --home-banner-ink: #f4f4f5;
   --home-banner-side-fade-width: clamp(2.5rem, 12vw, 6rem);
@@ -633,6 +637,12 @@ onUnmounted(() => {
   background-color: var(--home-banner-stage-bg);
   container-type: inline-size;
   container-name: banner-stage;
+  /* 0 when the cover fills the stage/window width, 1 once the stage is wider than the image cap. */
+  --home-banner-poster-is-capped: clamp(
+    0,
+    (100cqi - var(--home-banner-poster-max-width)) / 1px,
+    1
+  );
 }
 
 .poster-frame {
@@ -653,6 +663,8 @@ onUnmounted(() => {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  /* Hide left/right edge fades when the image already fills the stage width. */
+  opacity: var(--home-banner-poster-is-capped);
   background-image:
     linear-gradient(to right, var(--home-banner-stage-bg) 0%, transparent var(--home-banner-side-fade-width)),
     linear-gradient(to left, var(--home-banner-stage-bg) 0%, transparent var(--home-banner-side-fade-width));
@@ -662,12 +674,6 @@ onUnmounted(() => {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  /* 0 when the cover is full-bleed, 1 once the stage is wider than the image cap. */
-  --home-banner-poster-is-capped: clamp(
-    0,
-    (100cqi - var(--home-banner-poster-max-width)) / 1px,
-    1
-  );
   --home-banner-readability-mid-used: calc(
     var(--home-banner-readability-mid)
     - var(--home-banner-poster-is-capped)

@@ -26,7 +26,7 @@ Living visible design plan for this project’s web GUI. Agents update this file
 ## Layout principles
 
 - First viewport / home: banner (tour posters) then compact site-wide stat tiles, then Upcoming — one reading order, not a dashboard of competing cards in the hero.
-- Hero / banner: full page width; posters `object-fit: cover` with tunable `--home-banner-poster-max-width` and side fades; no floating promo chips on the artwork.
+- Hero / banner: aligned to the page body column (`max-w-body` + same `px-4 sm:px-6` as the sections below); posters `object-fit: cover` filling that column by default (`--home-banner-poster-max-width: 72rem`); side fades only when the stage is wider than the image (hidden when the cover fills the stage/window width); no floating promo chips on the artwork.
 - One job per section / screen region (rank filters+table, timeline chart+filters, tour setlist).
 
 ## Motion
@@ -58,3 +58,4 @@ Living visible design plan for this project’s web GUI. Agents update this file
 | 2026-11-29 | `/series` second table is Tours (not flat 演出); locations column lists stop cities |
 | 2026-11-29 | Tour detail: bottom prev/next tour nav with neighbor names; series-scoped only via `?nav=series` from series pages |
 | 2026-11-29 | `/series/:id` lists tours for the series (not flat 演出); links to `/tours/{id}?nav=series` |
+| 2026-11-29 | Home banner: width matches `max-w-body`; side fades gated off when cover fills stage width |
