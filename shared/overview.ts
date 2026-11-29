@@ -51,19 +51,25 @@ export type PerformanceOverviewRow = {
   hasSetlist: boolean
 }
 
+/** Calendar year from a full or year-only tour date string. */
+const yearFromTourDate = (date: string | null): number | null => {
+  if (date === null || !/^\d{4}/.test(date)) return null
+  return Number(date.slice(0, 4))
+}
+
 /** One tour with the facts the series-index tours table prints. */
 export type TourOverviewRow = {
   id: string
   /** Registry tour name, untranslated. */
   name: string
   seriesId: number
-  /** Earliest stop start date (`YYYY-MM-DD`), or null when undated. */
+  /** Earliest stop start date, or registry `originalFirstDate` when stops are undated. */
   firstDate: string | null
-  /** Latest stop start date (`YYYY-MM-DD`), or null when undated. */
+  /** Latest stop start date, or registry `originalLastDate` / first when stops are undated. */
   lastDate: string | null
   /** Single date or `first – last` across stops; null when undated. */
   dates: string | null
-  /** Calendar year of the latest dated stop; null when undated. */
+  /** Calendar year of the latest dated stop (or original span); null when undated. */
   year: number | null
   /** Catalog stops in chronological order (only ids present in the catalog). */
   performanceIds: readonly number[]
@@ -182,7 +188,8 @@ const tourDateLabel = (firstDate: string | null, lastDate: string | null): strin
 /**
  * One flat row per registry tour for the series-index tours table.
  * Stops missing from the catalog are skipped. Dated tours come newest-first by
- * last stop date; undated tours sink to the end.
+ * last stop date (falling back to registry original dates for cancelled undated
+ * tours); tours with neither sink to the end.
  */
 export const buildTourOverview = (
   tours: readonly Tour[],
@@ -220,6 +227,10 @@ export const buildTourOverview = (
         if (lastDate === null || date.localeCompare(lastDate) > 0) lastDate = date
       }
     }
+    if (firstDate === null && tour.originalFirstDate !== undefined) {
+      firstDate = tour.originalFirstDate
+      lastDate = tour.originalLastDate ?? tour.originalFirstDate
+    }
     rows.push({
       id: tour.id,
       name: tour.name,
@@ -227,7 +238,7 @@ export const buildTourOverview = (
       firstDate,
       lastDate,
       dates: tourDateLabel(firstDate, lastDate),
-      year: performanceYear(lastDate),
+      year: yearFromTourDate(lastDate),
       performanceIds,
       venues,
       shows,

@@ -308,7 +308,9 @@
         2879,
         2880
       ],
-      "note": "Cancelled tour. The catalog keeps the stops and does not store their planned dates."
+      "originalFirstDate": "2020-09-04",
+      "originalLastDate": "2020-10-24",
+      "note": "Cancelled tour. Catalog stops stay undated; original span is from https://mikuexpo.com/history (Orlando 2020-09-04 through Atlanta 2020-10-24)."
     },
     {
       "id": "miku-expo-2021-online",
@@ -692,7 +694,9 @@
       "performanceIds": [
         2886
       ],
-      "note": "Cancelled upstream, with no date stored."
+      "originalFirstDate": "2020-06-20",
+      "originalLastDate": "2020-06-21",
+      "note": "Cancelled upstream. Catalog stop stays undated; original NHK Hall dates 2020-06-20/21 from the Crypton announcement before postponement and cancellation."
     },
     {
       "id": "hatsune-miku-x-kodo-2023",

@@ -143,4 +143,38 @@ describe('buildTourOverview', () => {
     )
     expect(rows[0]?.hasSetlist).toBe(true)
   })
+
+  it('uses registry original dates for undated cancelled tours and sorts by them', () => {
+    const rows = buildTourOverview(
+      [
+        tour({ id: 'dated-2019', performanceIds: [1] }),
+        tour({
+          id: 'cancelled-2020',
+          performanceIds: [2],
+          originalFirstDate: '2020-09-04',
+          originalLastDate: '2020-10-24',
+        }),
+        tour({ id: 'dated-2021', performanceIds: [3] }),
+        tour({ id: 'still-undated', performanceIds: [4] }),
+      ],
+      [
+        performance({ id: 1, series_id: 81, start_date: '2019-08-30' }),
+        performance({ id: 2, series_id: 82, start_date: null, song_list_id: null }),
+        performance({ id: 3, series_id: 81, start_date: '2021-06-01' }),
+        performance({ id: 4, series_id: 81, start_date: null, song_list_id: null }),
+      ],
+    )
+    expect(rows.map((row) => row.id)).toEqual([
+      'dated-2021',
+      'cancelled-2020',
+      'dated-2019',
+      'still-undated',
+    ])
+    expect(rows[1]).toMatchObject({
+      dates: '2020-09-04 – 2020-10-24',
+      year: 2020,
+      firstDate: '2020-09-04',
+      lastDate: '2020-10-24',
+    })
+  })
 })

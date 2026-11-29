@@ -13,6 +13,12 @@ const FILE_VERSION = 1
 /** Stable slug: lowercase letters, digits, and single hyphens. */
 const TOUR_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
+/**
+ * Planned calendar span for a cancelled (or otherwise undated) tour.
+ * Prefer `YYYY-MM-DD`; year-only `YYYY` is allowed when the precise day is unknown.
+ */
+const ORIGINAL_DATE = /^\d{4}(-\d{2}-\d{2})?$/
+
 /** One official tour and the 演出 that belong to it. */
 export type Tour = {
   id: string
@@ -21,6 +27,16 @@ export type Tour = {
   /** Official page for the whole tour, or null when the catalog stores none. */
   sourceUrl: string | null
   performanceIds: readonly number[]
+  /**
+   * Earliest planned stop date when catalog stops store no `start_date`
+   * (typically a fully cancelled tour). `YYYY-MM-DD` or year-only `YYYY`.
+   */
+  originalFirstDate?: string
+  /**
+   * Latest planned stop date when catalog stops store no `start_date`.
+   * `YYYY-MM-DD` or year-only `YYYY`; omit when it matches `originalFirstDate`.
+   */
+  originalLastDate?: string
   note?: string
 }
 
@@ -78,6 +94,23 @@ const parseTour = (value: unknown): Tour => {
     seriesId: record.seriesId,
     sourceUrl: record.sourceUrl,
     performanceIds,
+  }
+  if (record.originalFirstDate !== undefined) {
+    const first = requiredText(record.originalFirstDate, `Tour ${id} originalFirstDate`)
+    if (!ORIGINAL_DATE.test(first)) {
+      throw new Error(`Tour ${id} originalFirstDate must be YYYY or YYYY-MM-DD`)
+    }
+    tour.originalFirstDate = first
+  }
+  if (record.originalLastDate !== undefined) {
+    if (tour.originalFirstDate === undefined) {
+      throw new Error(`Tour ${id} originalLastDate requires originalFirstDate`)
+    }
+    const last = requiredText(record.originalLastDate, `Tour ${id} originalLastDate`)
+    if (!ORIGINAL_DATE.test(last)) {
+      throw new Error(`Tour ${id} originalLastDate must be YYYY or YYYY-MM-DD`)
+    }
+    tour.originalLastDate = last
   }
   if (record.note !== undefined) {
     tour.note = requiredText(record.note, `Tour ${id} note`)

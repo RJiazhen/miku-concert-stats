@@ -132,13 +132,22 @@ const locationLabelsOf = (performanceIds: readonly number[]): string[] => {
   return labels
 }
 
+/** True when every listed stop has a hand-checked cancelled status. */
+const tourIsCancelled = (
+  performanceIds: readonly number[],
+  statuses: readonly { performance_id: number; status: string }[],
+): boolean => {
+  if (performanceIds.length === 0) return false
+  return performanceIds.every((id) => performanceStatusOf(statuses, id) === 'cancelled')
+}
+
 /** One row of the tours table. */
 type TourView = {
   id: string
   label: string
   seriesId: number
   seriesLabel: string
-  /** Calendar range, or a status/blank marker when undated. */
+  /** Calendar range, original planned span, or a status/blank marker when undated. */
   dates: string
   year: number | null
   /** Catalog venues of stops; used only for `?place=` matching. */
@@ -147,12 +156,15 @@ type TourView = {
   locations: string
   shows: number
   hasSetlist: boolean
+  /** True when every stop is a sourced cancellation. */
+  cancelled: boolean
 }
 
 const tourRows = computed<TourView[]>(() => {
   const statuses = catalog.value?.performanceStatus ?? []
   return tourOverview.value.map((row) => {
     const series = seriesById.value.get(row.seriesId)
+    const cancelled = tourIsCancelled(row.performanceIds, statuses)
     const dates =
       row.dates ??
       (() => {
@@ -172,6 +184,8 @@ const tourRows = computed<TourView[]>(() => {
       locations: locationLabelsOf(row.performanceIds).join(' / ') || '—',
       shows: row.shows,
       hasSetlist: row.hasSetlist,
+      // Badge when dates already print the planned span; undated cancelled still use the dates-cell label.
+      cancelled: cancelled && row.dates !== null,
     }
   })
 })
@@ -414,6 +428,15 @@ useHead({ title: computed(() => t('series.indexTitle')) })
                 {{ row.original.label }}
               </NuxtLink>
             </UTooltip>
+            <UBadge
+              v-if="row.original.cancelled"
+              color="error"
+              variant="subtle"
+              size="sm"
+              class="shrink-0"
+            >
+              {{ t('common.dateCancelled') }}
+            </UBadge>
             <UBadge
               v-if="!row.original.hasSetlist"
               color="neutral"

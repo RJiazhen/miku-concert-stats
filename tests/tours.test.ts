@@ -33,6 +33,16 @@ describe('tour registry', () => {
       expect(index.byPerformanceId.get(13209)?.id).toBe('hatsune-miku-symphony-2026-2027')
       expect(index.byPerformanceId.get(13210)?.id).toBe('hatsune-miku-symphony-2026-2027')
       expect(index.byPerformanceId.get(2504)?.id).toBe('hatsune-miku-symphony-2018-2019')
+      const cancelledExpo = index.byId.get('miku-expo-2020-usa-canada')
+      expect(cancelledExpo).toMatchObject({
+        originalFirstDate: '2020-09-04',
+        originalLastDate: '2020-10-24',
+      })
+      const cancelledKodo = index.byId.get('hatsune-miku-x-kodo-2020')
+      expect(cancelledKodo).toMatchObject({
+        originalFirstDate: '2020-06-20',
+        originalLastDate: '2020-06-21',
+      })
     } finally {
       db.close()
     }

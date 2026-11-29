@@ -184,18 +184,26 @@ const distinctSongCount = computed(() => {
   return songs.size
 })
 
-/** Date span across all dated stops. */
+/** Date span across dated stops, falling back to registry original dates for cancelled tours. */
 const dateSpan = computed(() => {
   const dates = stopEntries.value
     .map((entry) => entry.performance.start_date)
     .filter((value): value is string => value !== null && value !== '')
     .sort()
-  if (dates.length === 0) return null
-  const first = dates[0]!
-  const lastStop = stopEntries.value[stopEntries.value.length - 1]
-  const last = lastStop?.performance.end_date?.trim() || lastStop?.performance.start_date || dates[dates.length - 1]!
-  if (first === last) return performanceDateLabel(first, t)
-  return `${performanceDateLabel(first, t)} – ${performanceDateLabel(last, t)}`
+  if (dates.length > 0) {
+    const first = dates[0]!
+    const lastStop = stopEntries.value[stopEntries.value.length - 1]
+    const last =
+      lastStop?.performance.end_date?.trim() || lastStop?.performance.start_date || dates[dates.length - 1]!
+    if (first === last) return performanceDateLabel(first, t)
+    return `${performanceDateLabel(first, t)} – ${performanceDateLabel(last, t)}`
+  }
+  const current = tour.value
+  const originalFirst = current?.originalFirstDate
+  if (originalFirst === undefined) return null
+  const originalLast = current.originalLastDate ?? originalFirst
+  if (originalFirst === originalLast) return originalFirst
+  return `${originalFirst} – ${originalLast}`
 })
 
 /** One muted summary line under the title. */
