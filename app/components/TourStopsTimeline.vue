@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed } from 'vue'
 import { useElementWidth } from '~/composables/useElementWidth.ts'
 import { useLocale } from '~/composables/useLocale.ts'
 
@@ -60,31 +60,6 @@ const COLUMN_WIDTH_TIERS: readonly { minWidth: number; columns: number }[] = [
 const { widthAnchor, elementWidth } = useElementWidth()
 
 /**
- * `md` and up: left-align with the title. Below that: center the snake.
- * Defaults to center for SSR / first paint on narrow screens.
- */
-const alignStart = ref(false)
-
-/** `md` media query; set on mount so SSR stays center-aligned. */
-let alignMedia: MediaQueryList | null = null
-
-/** Syncs `alignStart` with the Tailwind `md` breakpoint. */
-const syncAlignStart = (): void => {
-  alignStart.value = alignMedia?.matches ?? false
-}
-
-onMounted(() => {
-  alignMedia = window.matchMedia('(min-width: 768px)')
-  syncAlignStart()
-  alignMedia.addEventListener('change', syncAlignStart)
-})
-
-onUnmounted(() => {
-  alignMedia?.removeEventListener('change', syncAlignStart)
-  alignMedia = null
-})
-
-/**
  * Picks the column tier for a measured section width (SSR / pre-measure → 3).
  */
 const columnsForWidth = (width: number): number => {
@@ -127,7 +102,8 @@ type SnakeRow = {
 /**
  * Builds serpentine rows, order indexes, gapped rail segments, and turn stubs
  * (odd rows run right→left). Horizontal and vertical strokes both stop short
- * of the numbered dots — one connector language.
+ * of the numbered dots — one connector language. Rails run through cell
+ * centers so city/date labels stay centered under each dot.
  */
 const rows = computed((): SnakeRow[] => {
   const cols = columns.value
@@ -146,13 +122,9 @@ const rows = computed((): SnakeRow[] => {
     const segments: RailSegment[] = []
     for (let slot = 0; slot < count - 1; slot += 1) {
       const leftCol = Math.min(colOf(slot), colOf(slot + 1))
-      // Narrow: rails through cell centers. Wide: rails through left-aligned dots.
-      const railStart = alignStart.value
-        ? `calc(${leftCol * cell}% + var(--tour-snake-dot-x) + var(--tour-snake-rail-inset))`
-        : `calc(${(leftCol + 0.5) * cell}% + var(--tour-snake-rail-inset))`
       segments.push({
         style: {
-          left: railStart,
+          left: `calc(${(leftCol + 0.5) * cell}% + var(--tour-snake-rail-inset))`,
           width: `calc(${cell}% - (2 * var(--tour-snake-rail-inset)))`,
         },
       })
@@ -189,7 +161,6 @@ const statusLabelOf = (status: TourTimelineStop['status']): string | null => {
   <div
     ref="widthAnchor"
     class="tour-snake flex w-full flex-col gap-y-[var(--tour-snake-row-gap,1.25rem)]"
-    :class="alignStart ? 'tour-snake--start' : 'tour-snake--center'"
     role="list"
   >
     <div
@@ -225,18 +196,16 @@ const statusLabelOf = (status: TourTimelineStop['status']): string | null => {
 
       <!--
         Equal grid tracks avoid flex pe-2 skew. Explicit gridRow keeps every
-        stop on one line when RTL columns are assigned high→low.
+        stop on one line when RTL columns are assigned high→low. Dot + labels
+        are centered in every cell (left and right columns alike).
       -->
       <button
         v-for="(stop, slot) in row.stops"
         :key="stop.performanceId"
         type="button"
         role="listitem"
-        class="tour-snake-node relative z-[1] flex min-w-0 rounded-md py-1 transition-colors"
-        :class="[
-          alignStart ? 'items-start justify-start pe-2 text-start' : 'items-center justify-center px-1 text-center',
-          isProgrammeStop(stop.performanceId) ? 'text-primary' : 'text-muted',
-        ]"
+        class="tour-snake-node relative z-[1] flex min-w-0 items-center justify-center rounded-md px-1 py-1 text-center transition-colors"
+        :class="isProgrammeStop(stop.performanceId) ? 'text-primary' : 'text-muted'"
         :style="{
           gridColumn: row.reversed ? columns - slot : slot + 1,
           gridRow: 1,
@@ -250,11 +219,8 @@ const statusLabelOf = (status: TourTimelineStop['status']): string | null => {
           (so the rail between stops does not open the detail panel).
         -->
         <span
-          class="tour-snake-node-hit group relative inline-flex max-w-full flex-col gap-1"
-          :class="[
-            alignStart ? 'items-start' : 'items-center',
-            isProgrammeStop(stop.performanceId) ? '' : 'hover:text-highlighted',
-          ]"
+          class="tour-snake-node-hit group relative inline-flex max-w-full flex-col items-center gap-1"
+          :class="isProgrammeStop(stop.performanceId) ? '' : 'hover:text-highlighted'"
         >
           <span
             class="tour-snake-dot flex size-5 shrink-0 items-center justify-center rounded-full border-2 text-[0.625rem] font-semibold leading-none tabular-nums transition-colors"
@@ -268,16 +234,15 @@ const statusLabelOf = (status: TourTimelineStop['status']): string | null => {
           >
             {{ stop.order }}
           </span>
-          <span class="max-w-full truncate text-xs font-medium leading-tight text-highlighted">
+          <span class="max-w-full truncate text-center text-xs font-medium leading-tight text-highlighted">
             {{ stop.cityLabel }}
           </span>
-          <span class="truncate text-[0.65rem] leading-tight text-muted tabular-nums">
+          <span class="truncate text-center text-[0.65rem] leading-tight text-muted tabular-nums">
             {{ stop.dates }}
           </span>
 
           <span
-            class="tour-snake-detail pointer-events-none absolute bottom-[calc(100%+0.35rem)] z-20 w-max max-w-52 rounded-md border border-default bg-elevated px-2.5 py-1.5 text-start text-xs leading-snug shadow-sm opacity-0 transition-opacity duration-100 group-hover:opacity-100"
-            :class="alignStart ? 'start-0' : 'left-1/2 -translate-x-1/2'"
+            class="tour-snake-detail pointer-events-none absolute bottom-[calc(100%+0.35rem)] left-1/2 z-20 w-max max-w-52 -translate-x-1/2 rounded-md border border-default bg-elevated px-2.5 py-1.5 text-start text-xs leading-snug shadow-sm opacity-0 transition-opacity duration-100 group-hover:opacity-100"
             aria-hidden="true"
           >
             <span class="block font-medium text-highlighted">{{ stop.cityLabel }}</span>
@@ -299,8 +264,6 @@ const statusLabelOf = (status: TourTimelineStop['status']): string | null => {
  * to transparent. Horizontal and vertical strokes share one gapped style.
  */
 .tour-snake {
-  /* Half of size-5 dot — left-aligned nodes share the title’s left edge. */
-  --tour-snake-dot-x: 0.625rem;
   --tour-snake-rail-inset: 0.85rem;
   --tour-snake-rail: color-mix(in oklab, var(--ui-text-muted, #9ca3af) 70%, transparent);
 }
@@ -322,18 +285,11 @@ const statusLabelOf = (status: TourTimelineStop['status']): string | null => {
   position: absolute;
   top: 0;
   bottom: 0;
+  left: 50%;
   width: 2px;
   margin-left: -1px;
   background-color: var(--tour-snake-rail);
   border-radius: 1px;
-}
-
-.tour-snake--center .tour-snake-turn::before {
-  left: 50%;
-}
-
-.tour-snake--start .tour-snake-turn::before {
-  left: var(--tour-snake-dot-x);
 }
 
 /* Keep the hover panel above neighboring nodes / rails. */

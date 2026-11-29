@@ -41,7 +41,7 @@ Living visible design plan for this project’s web GUI. Agents update this file
 | `/` | web | Home: banner (one slide per recent tour), stats tiles, upcoming | Poster max width / stage bg CSS vars on `HomeSetlistCarousel.vue` |
 | `/rank` | web | Song appearance ranking | Filters + sortable table |
 | `/timeline` | web | Series/year charts | Sticky rail at `rail` (91rem)+; floating filters when narrow |
-| `/tours/:id` | web | Tour detail + setlists | Title + snake under links (left) / poster right (click → light lightbox); snake columns/width track section width; curated tour programme → one Magical Mirai-style table with `when_display` notes (no city A/B tabs); otherwise fingerprint groups may still tab; bottom prev/next tour links (global chronology by default; same-series when opened with `?nav=series` from a series page) |
+| `/tours/:id` | web | Tour detail + setlists | Title + snake under links (left) / poster right (click → light lightbox); snake columns/width track section width; stop city/date labels centered under each numbered node (left and right columns); curated tour programme → one Magical Mirai-style table with `when_display` notes (no city A/B tabs); otherwise fingerprint groups may still tab; bottom prev/next tour links (global chronology by default; same-series when opened with `?nav=series` from a series page) |
 | `/series` | web | Series + Tours overview | Tours table: one row per tour with locations column |
 | `/series/:id` | web | Series index of tours | One row per registry tour → `/tours/{id}?nav=series` |
 
@@ -64,3 +64,4 @@ Living visible design plan for this project’s web GUI. Agents update this file
 | 2026-11-29 | Home banner dots: index-order multi-slide scroll (no wrap across ends; intermediates pass through) |
 | 2026-11-29 | Tour programme model: EXPO 2026 Europe single table; alt notes list concrete cities/dates (not A/B日程) |
 | 2026-11-29 | Magical Mirai 2026 programme from Moegirl: 場替 日场/夜场 + 地替 浜松/大阪/东京 on one table |
+| 2026-11-29 | Tour stop snake: city/date text centered under each node (rails through cell centers) |
