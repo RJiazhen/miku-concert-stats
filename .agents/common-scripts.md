@@ -96,3 +96,13 @@ When: after editing `temp/tour-poster-review-from-snow-miku-live-2019.md` (title
 uv run scripts/sync-tour-posters-from-review.py
 vp run posters:package
 ```
+
+### Tune carousel poster Y percent
+
+When: a homepage banner poster crops the wrong vertical region under the default top focal point.
+
+```bash
+# With the feature worktree's Nuxt dev server running:
+open "$DEV_URL/dev/carousel-poster-y"
+# Slider writes optional carouselYPercent into data/tour-posters.json (omit / 0 = top).
+```

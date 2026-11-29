@@ -121,6 +121,32 @@ export const bannerSlideParkOffsetPercent = (
 /** How far back a concert date may fall and still count as recently held. */
 export const RECENT_SETLIST_BANNER_LOOKBACK_MONTHS = 12
 
+/** Page body column width in rem (`--container-body` / `max-w-body`). */
+export const BODY_COLUMN_REM = 72
+
+/** Homepage banner stage min-height below `sm` (`min-h-[24rem]`). */
+export const SETLIST_BANNER_STAGE_HEIGHT_REM = 24
+
+/** Homepage banner stage min-height from `sm` (`sm:min-h-[28rem]`). */
+export const SETLIST_BANNER_STAGE_HEIGHT_SM_REM = 28
+
+/**
+ * Homepage banner stage aspect ratio (width ÷ height) for a viewport width.
+ * Mirrors `.banner-root` (`max-w-body` + `px-4` / `sm:px-6`) over the stage
+ * min-heights so the Y-offset tuner crops like the live carousel.
+ */
+export const homepageBannerStageAspectRatio = (
+  viewportWidthPx: number,
+  remPx = 16,
+): number => {
+  const sm = viewportWidthPx >= 640
+  const padXRem = sm ? 1.5 : 1
+  const heightRem = sm ? SETLIST_BANNER_STAGE_HEIGHT_SM_REM : SETLIST_BANNER_STAGE_HEIGHT_REM
+  const rootWidth = Math.min(viewportWidthPx, BODY_COLUMN_REM * remPx)
+  const stageWidth = Math.max(1, rootWidth - padXRem * 2 * remPx)
+  return stageWidth / (heightRem * remPx)
+}
+
 /**
  * One poster asset for a tour: compressed preview (`src`) plus retained original
  * (`originalSrc`) for fullscreen. Provenance stays on the record.
@@ -136,7 +162,35 @@ export type HomepagePosterRecord = {
   accessedAt: string
   artistCredit: string | null
   rightsNote: string
+  /**
+   * Vertical focal point for homepage carousel `object-fit: cover`, as a CSS
+   * `object-position` Y percent (0 = top, 50 = center, 100 = bottom). Omitted
+   * or null means the default top crop.
+   */
+  carouselYPercent?: number | null
 }
+
+/** Default carousel cover Y percent — matches the former Tailwind `object-top`. */
+export const DEFAULT_CAROUSEL_Y_PERCENT = 0
+
+/**
+ * Clamps a poster’s carousel Y percent into `[0, 100]`, falling back to the
+ * default top focal point when missing or non-finite.
+ */
+export const carouselYPercentOf = (
+  poster: Pick<HomepagePosterRecord, 'carouselYPercent'> | null | undefined,
+): number => {
+  const raw = poster?.carouselYPercent
+  if (raw == null || !Number.isFinite(raw)) return DEFAULT_CAROUSEL_Y_PERCENT
+  return Math.min(100, Math.max(0, raw))
+}
+
+/**
+ * CSS `object-position` for a carousel poster cover (`50% <y>%`).
+ */
+export const carouselPosterObjectPosition = (
+  poster: Pick<HomepagePosterRecord, 'carouselYPercent'> | null | undefined,
+): string => `50% ${carouselYPercentOf(poster)}%`
 
 /** Tour poster registry entry; may list several assets (page shows the first). */
 export type TourPosterEntry = {
@@ -231,6 +285,7 @@ export const postersForTourEntry = (
       accessedAt: legacy.accessedAt,
       artistCredit: legacy.artistCredit,
       rightsNote: legacy.rightsNote,
+      carouselYPercent: legacy.carouselYPercent,
     },
   ]
 }

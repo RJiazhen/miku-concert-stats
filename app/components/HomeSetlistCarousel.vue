@@ -9,6 +9,7 @@ import {
   bannerSlideOffsetPercent,
   bannerSlideParkOffsetPercent,
   bannerSlideStepDelta,
+  carouselPosterObjectPosition,
   splitDuration,
   type HomepageSetlistSlide,
 } from '~~/shared/homepage-carousel.ts'
@@ -383,6 +384,10 @@ const durationLabel = (seconds: number): string => {
 const posterAlt = (slide: HomepageSetlistSlide): string =>
   t('home.carouselPosterAlt', { name: slideLabel(slide) })
 
+/** Inline `object-position` for a slide poster (per-tour Y percent from the registry). */
+const posterObjectPosition = (slide: HomepageSetlistSlide): string =>
+  carouselPosterObjectPosition(slide.poster)
+
 const neighbor = (delta: 1 | -1): number | null => {
   const count = slideCount.value
   if (count < 2) return null
@@ -523,7 +528,8 @@ onUnmounted(() => {
                 v-if="slide.poster"
                 :src="slide.poster.src"
                 :alt="posterAlt(slide)"
-                class="poster-image object-cover object-top"
+                class="poster-image object-cover"
+                :style="{ objectPosition: posterObjectPosition(slide) }"
               >
               <div
                 v-else

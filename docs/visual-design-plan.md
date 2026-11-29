@@ -26,7 +26,7 @@ Living visible design plan for this project’s web GUI. Agents update this file
 ## Layout principles
 
 - First viewport / home: banner (tour posters) then compact site-wide stat tiles, then Upcoming — one reading order, not a dashboard of competing cards in the hero.
-- Hero / banner: aligned to the page body column (`max-w-body` + same `px-4 sm:px-6` as the sections below); posters `object-fit: cover` filling that column by default (`--home-banner-poster-max-width: 72rem`); side fades only when the stage is wider than the image (hidden when the cover fills the stage/window width); no floating promo chips on the artwork.
+- Hero / banner: aligned to the page body column (`max-w-body` + same `px-4 sm:px-6` as the sections below); posters `object-fit: cover` filling that column by default (`--home-banner-poster-max-width: 72rem`); per-poster vertical focal point via `carouselYPercent` in `data/tour-posters.json` (`object-position: 50% Y%`, default `0%` / top); side fades only when the stage is wider than the image (hidden when the cover fills the stage/window width); no floating promo chips on the artwork.
 - One job per section / screen region (rank filters+table, timeline chart+filters, tour setlist).
 
 ## Motion
@@ -55,6 +55,7 @@ Living visible design plan for this project’s web GUI. Agents update this file
 | 2026-11-27 | Tour stops: serpentine L→R snake path (4 cols default) under the header for a denser schedule |
 | 2026-11-27 | Tour poster: one-click fullscreen `UModal` lightbox; snake numbered with continuous rails |
 | 2026-11-28 | Tour poster lightbox shows retained `originalSrc`; page/banner use packaged WebP; multi-poster registry (UI shows first) |
+| 2026-11-29 | Homepage banner poster Y focal point via optional `carouselYPercent`; tune at `/dev/carousel-poster-y` |
 | 2026-11-29 | `/series` second table is Tours (not flat 演出); locations column lists stop cities |
 | 2026-11-29 | Tour detail: bottom prev/next tour nav with neighbor names; series-scoped only via `?nav=series` from series pages |
 | 2026-11-29 | `/series/:id` lists tours for the series (not flat 演出); links to `/tours/{id}?nav=series` |

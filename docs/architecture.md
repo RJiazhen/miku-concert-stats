@@ -18,7 +18,7 @@ There is **no D1 and no R2**. The catalog is a built SQLite file (`public/data/c
 | `data/schema.sql` + `data/increments/` | Source of truth for the catalog |
 | `data/tours.json` + `shared/tours.ts` | Hand registry of tours and which 演出 belong to each; tour detail paths |
 | `data/tour-programmes.json` + `shared/tour-programme.ts` | Optional tour-level setlist skeleton (`tour_setlists` / `tour_shows` / `tour_setlist_alts`); curated `when_display` notes; `vp run derive:tour-programmes` → `0015` and overlays covered `performance_show_setlist_*` rows |
-| `data/tour-posters.json` | Tour poster provenance (`posters[]` per tour). Originals in `public/posters/originals/`; packaged WebP previews via `vp run posters:package` (max width 1800). UI shows the first poster; fullscreen uses `originalSrc`. Source rank: official vertical → horizontal → site OG → cleaned screenshot → homemade (`poster-intake/README.md`). Homepage banner and `/tours/{id}` resolve 演出 → tour → poster |
+| `data/tour-posters.json` | Tour poster provenance (`posters[]` per tour). Optional `carouselYPercent` (0–100) sets homepage banner `object-position` Y. Originals in `public/posters/originals/`; packaged WebP previews via `vp run posters:package` (max width 1800). UI shows the first poster; fullscreen uses `originalSrc`. Source rank: official vertical → horizontal → site OG → cleaned screenshot → homemade (`poster-intake/README.md`). Homepage banner and `/tours/{id}` resolve 演出 → tour → poster. Tune Y at `/dev/carousel-poster-y` (dev-only) |
 | `scripts/vocadb/*`, derive/report scripts | Offline data pipeline |
 | `scripts/report-tour-posters.ts` | Writes gitignored `temp/tour-poster-audit.md` for poster review |
 | `scripts/build-catalog.ts` / `build-api.ts` | Emit sqlite + static `/api/v1` JSON (songs, series, **tours**, performances, producers, cities, reports) plus Worker rank/timeline assets |
@@ -28,6 +28,7 @@ There is **no D1 and no R2**. The catalog is a built SQLite file (`public/data/c
 | `skills/query-concert-stats/` | Public API skill: facade `SKILL.md` + per-endpoint docs under `endpoints/` (served as `/skill.md` and `/skill/endpoints/<name>.md`) |
 | `server/api/feedback*`, `/admin*`, analytics | Maintainer ops (Cloudflare bindings) |
 | `/raw` + `server/api/dev/raw/*` | Dev-only source browser (ignored in production builds) |
+| `/dev/carousel-poster-y` + `server/api/dev/carousel-posters` | Dev-only carousel poster Y-percent tuner (writes `data/tour-posters.json`; ignored in production builds) |
 
 ## Public read-only JSON API
 

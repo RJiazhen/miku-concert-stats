@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "note": "Tour posters: originals under public/posters/originals/; packaged WebP previews under public/posters/ via `vp run posters:package`. Each tour may list multiple posters; the UI shows the first until a multi-poster view exists. Lookup: 演出 → data/tours.json → tour id.",
+  "note": "Tour posters: originals under public/posters/originals/; packaged WebP previews under public/posters/ via `vp run posters:package`. Optional carouselYPercent (0–100) sets homepage banner object-position Y (default 0 = top); tune at /dev/carousel-poster-y. Each tour may list multiple posters; the UI shows the first until a multi-poster view exists. Lookup: 演出 → data/tours.json → tour id.",
   "tours": {
     "magical-mirai-2013": {
       "posters": [
@@ -682,7 +682,8 @@
           "sourceLabel": "MIKU WITH YOU 2026",
           "accessedAt": "2026-11-28",
           "artistCredit": "归零不是龟苓膏",
-          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
+          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement.",
+          "carouselYPercent": 26
         }
       ]
     },

@@ -32,13 +32,16 @@ export default defineNuxtConfig({
     host: '127.0.0.1',
     port: 3939,
   },
-  // Dev-only source browser: omitted from production so `/raw` and `/api/dev/raw/*` 404 with no middleware.
+  // Dev-only tools: omitted from production so `/raw`, `/dev/*`, and `/api/dev/*` 404 with no middleware.
   ignore: isProdBuild
     ? [
         'app/pages/raw.vue',
+        'app/pages/dev/**',
         'app/composables/useDevRaw.ts',
+        'app/composables/useDevCarouselPosters.ts',
         'server/api/dev/**',
         'server/utils/dev-raw-*.ts',
+        'server/utils/dev-carousel-posters.ts',
       ]
     : [],
   // i18n-split must run before @nuxtjs/i18n so langDir JSON already exists.
