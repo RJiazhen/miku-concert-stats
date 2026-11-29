@@ -79,6 +79,17 @@ describe('city matching', () => {
       city: '札幌',
       original: 'Sapporo',
     })
+    expect(
+      matchCity(
+        show({
+          id: 8,
+          series_suffix: null,
+          name: '初音ミク×TOUCH！WOWOW2014 スペシャルライブ',
+          venue_name: 'チームスマイル／豊洲PIT',
+        }),
+        index,
+      ),
+    ).toEqual({ city: '东京', original: '豊洲' })
     expect(matchCity(show({ id: 4, series_suffix: null, name: 'MIKU EXPO 2021 Online' }), index)).toBeNull()
   })
 

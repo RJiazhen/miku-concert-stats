@@ -31,7 +31,7 @@ type SegmentParse = {
 
 /** Canonical city key and the spellings that appear in notes or event names. */
 export const CITY_ALIASES: readonly (readonly [string, readonly string[]])[] = [
-  ['tokyo', ['tokyo', '東京']],
+  ['tokyo', ['tokyo', '東京', '豊洲', 'toyosu']],
   ['osaka', ['osaka', '大阪']],
   ['fukuoka', ['fukuoka', '福岡']],
   ['sapporo', ['sapporo', '札幌']],

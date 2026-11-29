@@ -142,14 +142,18 @@ describe('Official schedule corrections and WOWOW 2014 metadata (issue #66)', ()
       )
 
       const links = catalog.performanceLinks.filter((row) => row.performance_id === 3000000012).map((row) => row.url)
-      expect(links).toHaveLength(3)
+      expect(links).toHaveLength(5)
       expect([...links].sort()).toEqual(
         [
+          'https://blog.piapro.net/2014/08/z1408293-1.html',
           'https://blog.piapro.net/2014/11/z1411081-1.html',
           'https://mikudoc.blogspot.com/2014/11/wowow_1.html',
           'https://prtimes.jp/main/html/rd/p/000002279.000001355.html',
+          'https://prtimes.jp/main/html/rd/p/000002339.000001355.html',
         ].sort(),
       )
+      expect(series[0]?.description).toContain('not a MIKU EXPO stop')
+      expect(series[0]?.description).toContain('2014-11-22')
 
       const premiere = catalog.premieres.filter((row) => row.series_id === 900000007)
       expect(premiere).toHaveLength(1)

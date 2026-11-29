@@ -885,18 +885,24 @@ INSERT OR IGNORE INTO performance_links (performance_id, url, description) VALUE
 (3000000011, 'https://miku.sega.jp/39/', 'Official website');
 
 -- 900000007 / 3000000012  初音ミク×TOUCH！WOWOW2014 スペシャルライブ, 2014-11-01 at
---             チームスマイル／豊洲PIT. A one-off subscriber concert, not a MIKU EXPO stop
---             and not the 2014-11-22 WOWOW television broadcast. VocaDB event and series
---             searches for "WOWOW 2014" and "TOUCH WOWOW" returned no mapping, so this
---             uses the next unused local ids. Metadata only: no setlist or placeholders.
--- Sources: https://blog.piapro.net/2014/11/z1411081-1.html (official retrospective; held)
---          https://prtimes.jp/main/html/rd/p/000002279.000001355.html (18:00 start, venue)
+--             チームスマイル／豊洲PIT. One-night Crypton × WOWOW subscriber special marking
+--             WOWOW's exclusive broadcast of HATSUNE MIKU EXPO 2014 in New York. Not a
+--             MIKU EXPO tour stop and not the 2014-11-22 WOWOW television programmes.
+--             VocaDB event and series searches for "WOWOW 2014" and "TOUCH WOWOW" returned
+--             no mapping, so this uses the next unused local ids.
+-- Sources: https://prtimes.jp/main/html/rd/p/000002279.000001355.html (18:00 start, venue, lottery)
+--          https://prtimes.jp/main/html/rd/p/000002339.000001355.html (main visual)
+--          https://blog.piapro.net/2014/08/z1408293-1.html (Piapro collaboration announcement)
+--          https://blog.piapro.net/2014/11/z1411081-1.html (official retrospective; held)
+--          https://toyosu.pia-pit.jp/schedule-list/2014/11/index.html (venue schedule archive)
 INSERT OR IGNORE INTO series (id, name, name_ja, description, source_url, retrieved_at) VALUES
-(900000007, '初音ミク×TOUCH！WOWOW2014 スペシャルライブ', '初音ミク×TOUCH！WOWOW2014 スペシャルライブ', 'One-off Hatsune Miku concert for TOUCH! WOWOW2014 subscribers, held at Toyosu PIT on 2014-11-01. This catalog group represents only this standalone concert, not a tour or a recurring event series.', 'https://blog.piapro.net/2014/11/z1411081-1.html', '2026-11-20T16:24:00.000Z');
+(900000007, '初音ミク×TOUCH！WOWOW2014 スペシャルライブ', '初音ミク×TOUCH！WOWOW2014 スペシャルライブ', 'One-night Hatsune Miku × WOWOW subscriber special at Toyosu PIT on 2014-11-01, organized with Crypton to mark WOWOW''s exclusive broadcast of HATSUNE MIKU EXPO 2014 in New York. This catalog group is only that concert — not a MIKU EXPO stop, not the 2014-11-22 television programmes, and not a recurring series.', 'https://blog.piapro.net/2014/11/z1411081-1.html', '2026-11-20T16:24:00.000Z');
 INSERT OR IGNORE INTO performances (id, series_id, name, name_ja, venue_name, country_code, start_date, end_date, showtime_local, timezone, time_precision, time_evidence, role, series_number, series_suffix, song_list_id, vocadb_status, source_url, retrieved_at) VALUES
 (3000000012, 900000007, '初音ミク×TOUCH！WOWOW2014 スペシャルライブ', '初音ミク×TOUCH！WOWOW2014 スペシャルライブ', 'チームスマイル／豊洲PIT', 'JP', '2014-11-01', NULL, '18:00', 'Asia/Tokyo', 'day', 'WOWOW organizer announcement explicitly gives 2014-11-01 18:00 scheduled start; https://prtimes.jp/main/html/rd/p/000002279.000001355.html. The official retrospective confirms the concert was held at Toyosu PIT; https://blog.piapro.net/2014/11/z1411081-1.html.', 'show', 2014, NULL, NULL, NULL, 'https://blog.piapro.net/2014/11/z1411081-1.html', '2026-11-20T16:24:00.000Z');
 INSERT OR IGNORE INTO performance_links (performance_id, url, description) VALUES
 (3000000012, 'https://prtimes.jp/main/html/rd/p/000002279.000001355.html', 'Official organizer announcement (WOWOW)'),
+(3000000012, 'https://prtimes.jp/main/html/rd/p/000002339.000001355.html', 'Official main visual announcement (WOWOW)'),
+(3000000012, 'https://blog.piapro.net/2014/08/z1408293-1.html', 'Official collaboration announcement (Hatsune Miku Official Blog / Piapro)'),
 (3000000012, 'https://blog.piapro.net/2014/11/z1411081-1.html', 'Official retrospective (Hatsune Miku Official Blog)'),
 (3000000012, 'https://mikudoc.blogspot.com/2014/11/wowow_1.html', 'Attendee report and eight-song programme; recording variants not adjudicated');
 INSERT OR IGNORE INTO edition_premieres (series_id, series_number, premiere_performance_id, premiere_date, premiere_showtime_local, rule) VALUES
