@@ -43,7 +43,7 @@ Living visible design plan for this project’s web GUI. Agents update this file
 | `/timeline` | web | Series/year charts | Sticky rail at `rail` (91rem)+; floating filters when narrow |
 | `/tours/:id` | web | Tour detail + setlists | Title + snake under links (left) / poster right (click → light lightbox); snake columns/width track section width; shared programme collapses to one setlist; bottom prev/next tour links (global chronology by default; same-series when opened with `?nav=series` from a series page) |
 | `/series` | web | Series + Tours overview | Tours table: one row per tour with locations column |
-| `/series/:id` | web | Series index of 演出 | Links from ranking |
+| `/series/:id` | web | Series index of tours | One row per registry tour → `/tours/{id}?nav=series` |
 
 ## Iteration log
 
@@ -57,3 +57,4 @@ Living visible design plan for this project’s web GUI. Agents update this file
 | 2026-11-28 | Tour poster lightbox shows retained `originalSrc`; page/banner use packaged WebP; multi-poster registry (UI shows first) |
 | 2026-11-29 | `/series` second table is Tours (not flat 演出); locations column lists stop cities |
 | 2026-11-29 | Tour detail: bottom prev/next tour nav with neighbor names; series-scoped only via `?nav=series` from series pages |
+| 2026-11-29 | `/series/:id` lists tours for the series (not flat 演出); links to `/tours/{id}?nav=series` |

@@ -91,12 +91,12 @@ export default {
     ko: '시리즈와 투어',
     en: 'Series and tours',
   },
-  'series.noPerformances': {
-    zh: '这个系列没有演出记录。',
-    'zh-Hant': '這個系列沒有演出記錄。',
-    ja: 'このシリーズには公演の記録がありません。',
-    ko: '이 시리즈에는 수록된 공연이 없습니다.',
-    en: 'This series has no recorded performances.',
+  'series.noTours': {
+    zh: '这个系列没有巡演记录。',
+    'zh-Hant': '這個系列沒有巡演記錄。',
+    ja: 'このシリーズにはツアーの記録がありません。',
+    ko: '이 시리즈에는 수록된 투어가 없습니다.',
+    en: 'This series has no recorded tours.',
   },
   'series.noSetlist': {
     zh: '暂无歌单',
@@ -127,11 +127,11 @@ export default {
     en: 'Series not found',
   },
   'series.pageSummary': {
-    zh: '系列主页 · {performances} 个演出 · {shows} 个场次',
-    'zh-Hant': '系列主頁 · {performances} 個演出 · {shows} 個場次',
-    ja: 'シリーズページ · 公演 {performances} 件 · 実施回 {shows} 回',
-    ko: '시리즈 페이지 · {performances}개 공연 · {shows}개 회차',
-    en: 'Series page · {performances} performances · {shows} shows',
+    zh: '系列主页 · {tours} 个巡演 · {shows} 个场次',
+    'zh-Hant': '系列主頁 · {tours} 個巡演 · {shows} 個場次',
+    ja: 'シリーズページ · ツアー {tours} 件 · 実施回 {shows} 回',
+    ko: '시리즈 페이지 · {tours}개 투어 · {shows}개 회차',
+    en: 'Series page · {tours} tours · {shows} shows',
   },
   'series.tourCount': {
     zh: '{n} 个',
@@ -139,13 +139,6 @@ export default {
     ja: '{n} 件',
     ko: '{n}개',
     en: '{n}',
-  },
-  'series.performancesHeading': {
-    zh: '演出',
-    'zh-Hant': '演出',
-    ja: '公演',
-    ko: '공연',
-    en: 'Performances',
   },
   'series.toursTitle': {
     zh: '巡演',
@@ -176,11 +169,11 @@ export default {
     en: '· {n} shows',
   },
   'series.sourcePage': {
-    zh: '查看这个演出的来源页面',
-    'zh-Hant': '檢視這個演出的來源頁面',
-    ja: 'この公演の出典ページを見る',
-    ko: '이 공연의 출처 페이지 보기',
-    en: 'View this performance’s source page',
+    zh: '查看这个巡演的来源页面',
+    'zh-Hant': '檢視這個巡演的來源頁面',
+    ja: 'このツアーの出典ページを見る',
+    ko: '이 투어의 출처 페이지 보기',
+    en: 'View this tour’s source page',
   },
   'series.tableTitle': {
     zh: '系列',

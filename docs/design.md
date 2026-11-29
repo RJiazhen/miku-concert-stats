@@ -159,7 +159,7 @@ When uncertain, keep identified 场次 and record why: city only but multiple �
 
 Within one setlist, count setlist rows per 场次 after parsing. 场次 whose row count differs from the mode get `setlist length mismatch: X vs expected Y`; affected rows (with notes or excluded from a 场次) are marked uncertain.
 
-场次-based ranking uses parse results; `showsForNotes` narrows a row to 场次 meant by `Day N` / matinee / evening. Unreliable counts show “≈”; hover lists 演出 with unconfirmed 场次 counts. The page also lists unresolved rows and 演出. `/shows/:id` shows 场次 list, raw notes, and parse results; `/series/:id` lists all 演出 in the series and links from ranking and 演出 pages.
+场次-based ranking uses parse results; `showsForNotes` narrows a row to 场次 meant by `Day N` / matinee / evening. Unreliable counts show “≈”; hover lists 演出 with unconfirmed 场次 counts. The page also lists unresolved rows and 演出. `/shows/:id` redirects to the tour deep-link; `/series/:id` lists registry tours for the series (one row each → `/tours/{id}`) and is linked from ranking and tour breadcrumbs.
 
 Appearance uses Nuxt UI color mode: system default, dark when no system preference. `@nuxtjs/color-mode` sets `html.dark`; header `UColorModeButton` toggles and remembers. Dark is the art-direction baseline: near-black with teal `#39C5BB` and magenta `#E12885` radial glow; light theme required. Glow on fixed `-z-10`, not in content, for contrast.
 
