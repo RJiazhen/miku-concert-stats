@@ -60,3 +60,4 @@ Living visible design plan for this project’s web GUI. Agents update this file
 | 2026-11-29 | `/series/:id` lists tours for the series (not flat 演出); links to `/tours/{id}?nav=series` |
 | 2026-11-29 | Home banner: width matches `max-w-body`; side fades gated off when cover fills stage width |
 | 2026-11-29 | Home banner slides are tours (not individual 演出); multi-stop tours collapse to one slide linking to `/tours/{id}` |
+| 2026-11-29 | Home banner dots: index-order multi-slide scroll (no wrap across ends; intermediates pass through) |

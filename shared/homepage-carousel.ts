@@ -36,21 +36,87 @@ export type BannerSlidePositionState = {
   current: number
   previous: number | null
   direction: 1 | -1
+  /**
+   * How many slide widths this transition travels. `1` is a normal adjacent
+   * move; indicator jumps use the linear index distance (2+ when skipping).
+   */
+  steps?: number
+  /** Total slide count; required when `steps` is greater than 1. */
+  count?: number
 }
+
+/**
+ * Signed step count from `from` to `to` in slide-index order (no ring wrap).
+ * Indicator jumps stay inside the deck: 0→4 scrolls through 1,2,3 — never 0→4
+ * the short way around the ends. `count` is accepted for call-site symmetry.
+ */
+export const bannerSlideStepDelta = (from: number, to: number, _count?: number): number =>
+  to - from
 
 /** Horizontal offset, in percentages of slide width, for one stacked slide. */
 export const bannerSlideOffsetPercent = (
   index: number,
   state: BannerSlidePositionState,
 ): number => {
+  const steps = state.steps ?? 1
+  if (steps <= 1 || state.previous === null || state.count === undefined || state.count < 2) {
+    if (index === state.current) return 0
+    if (state.previous !== null && index === state.previous) {
+      return state.direction === 1 ? -100 : 100
+    }
+    return state.direction === 1 ? 100 : -100
+  }
+
+  const count = state.count
   if (index === state.current) return 0
-  if (state.previous !== null && index === state.previous) return state.direction === 1 ? -100 : 100
-  return state.direction === 1 ? 100 : -100
+
+  // Distance behind `current` along the travel path (toward `previous`).
+  const behind =
+    state.direction === 1
+      ? (state.current - index + count) % count
+      : (index - state.current + count) % count
+  // Distance ahead of `previous` along the travel path (toward `current`).
+  const fromPrevious =
+    state.direction === 1
+      ? (index - state.previous + count) % count
+      : (state.previous - index + count) % count
+
+  if (fromPrevious <= steps) {
+    return state.direction === 1 ? -behind * 100 : behind * 100
+  }
+  // Off the travel path: park on the incoming side past the jump.
+  return state.direction === 1 ? steps * 100 : -steps * 100
 }
 
-/** Off-screen start side the incoming slide must travel from. */
-export const bannerIncomingStartPercent = (direction: 1 | -1): number =>
-  direction === 1 ? 100 : -100
+/**
+ * Off-screen start side the incoming slide must travel from.
+ * Multi-slide jumps park farther out by `steps` widths.
+ */
+export const bannerIncomingStartPercent = (direction: 1 | -1, steps = 1): number =>
+  direction === 1 ? 100 * steps : -100 * steps
+
+/**
+ * Park offsets before a multi-slide animation: each slide on the path sits at
+ * its strip position relative to `from`, so the settle shift paints intermediates.
+ */
+export const bannerSlideParkOffsetPercent = (
+  index: number,
+  from: number,
+  direction: 1 | -1,
+  steps: number,
+  count: number,
+): number => {
+  if (index === from) return 0
+  if (steps <= 1 || count < 2) {
+    return bannerIncomingStartPercent(direction, steps)
+  }
+  const ahead =
+    direction === 1 ? (index - from + count) % count : (from - index + count) % count
+  if (ahead > 0 && ahead <= steps) {
+    return direction === 1 ? ahead * 100 : -ahead * 100
+  }
+  return bannerIncomingStartPercent(direction, steps)
+}
 
 /** How far back a concert date may fall and still count as recently held. */
 export const RECENT_SETLIST_BANNER_LOOKBACK_MONTHS = 12

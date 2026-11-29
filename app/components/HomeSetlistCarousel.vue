@@ -7,6 +7,8 @@ import {
   bannerAutoplayEnabled,
   bannerIncomingStartPercent,
   bannerSlideOffsetPercent,
+  bannerSlideParkOffsetPercent,
+  bannerSlideStepDelta,
   splitDuration,
   type HomepageSetlistSlide,
 } from '~~/shared/homepage-carousel.ts'
@@ -21,6 +23,10 @@ const { localizePlace } = usePlaceNames()
 const current = ref(0)
 const previous = ref<number | null>(null)
 const direction = ref<1 | -1>(1)
+/** Slide widths for the in-flight (or last) transition; 1 for adjacent moves. */
+const travelSteps = ref(1)
+/** When true, park offsets lay slides on a multi-step strip before the settle. */
+const parkingStrip = ref(false)
 const dragX = ref(0)
 const dragging = ref(false)
 const pointerStart = ref<{ x: number; y: number; axis: 'pending' | 'horizontal' | 'vertical' } | null>(null)
@@ -77,9 +83,17 @@ const scheduleAutoplay = (): void => {
   }, SETLIST_BANNER_AUTOPLAY_MS)
 }
 
-const settleSlide = (from: number, next: number, dir: 1 | -1, withMotion: boolean): void => {
+const settleSlide = (
+  from: number,
+  next: number,
+  dir: 1 | -1,
+  withMotion: boolean,
+  steps = 1,
+): void => {
   animate.value = withMotion
   direction.value = dir
+  travelSteps.value = Math.max(1, steps)
+  parkingStrip.value = false
   previous.value = from
   current.value = next
   dragX.value = 0
@@ -87,10 +101,17 @@ const settleSlide = (from: number, next: number, dir: 1 | -1, withMotion: boolea
   scheduleAutoplay()
 }
 
-const parkAndAnimate = async (from: number, next: number, dir: 1 | -1): Promise<void> => {
+const parkAndAnimate = async (
+  from: number,
+  next: number,
+  dir: 1 | -1,
+  steps = 1,
+): Promise<void> => {
   const generation = ++animGeneration
   animate.value = false
   direction.value = dir
+  travelSteps.value = Math.max(1, steps)
+  parkingStrip.value = steps > 1
   previous.value = null
   current.value = from
   dragX.value = 0
@@ -98,7 +119,7 @@ const parkAndAnimate = async (from: number, next: number, dir: 1 | -1): Promise<
   await nextTick()
   if (generation !== animGeneration) return
   void viewportEl.value?.offsetWidth
-  settleSlide(from, next, dir, true)
+  settleSlide(from, next, dir, true, steps)
 }
 
 const goTo = (index: number, deltaHint?: number, fromDrag = false): void => {
@@ -114,27 +135,40 @@ const goTo = (index: number, deltaHint?: number, fromDrag = false): void => {
   const from = current.value
   const delta = deltaHint ?? (next > current.value ? 1 : -1)
   const dir: 1 | -1 = delta >= 0 ? 1 : -1
+  const steps = Math.max(1, Math.abs(delta))
   if (reducedMotion.value) {
     animGeneration += 1
-    settleSlide(from, next, dir, false)
+    settleSlide(from, next, dir, false, steps)
     return
   }
   const incomingOffset = bannerSlideOffsetPercent(next, {
     current: current.value,
     previous: previous.value,
     direction: direction.value,
+    steps: travelSteps.value,
+    count,
   })
-  if (!fromDrag && incomingOffset !== bannerIncomingStartPercent(dir)) {
-    void parkAndAnimate(from, next, dir)
+  const needsPark =
+    !fromDrag &&
+    (steps > 1 || incomingOffset !== bannerIncomingStartPercent(dir, steps))
+  if (needsPark) {
+    void parkAndAnimate(from, next, dir, steps)
     return
   }
   animGeneration += 1
-  settleSlide(from, next, dir, true)
+  settleSlide(from, next, dir, true, steps)
 }
 
 const go = (delta: number, fromDrag = false): void => {
   if (delta === 0) return
   goTo(current.value + delta, delta, fromDrag)
+}
+
+/** Indicator click: linear index delta so jumps scroll 1…n without wrapping the ends. */
+const goToIndicator = (index: number): void => {
+  const count = slideCount.value
+  const delta = bannerSlideStepDelta(current.value, index, count)
+  goTo(index, delta === 0 ? undefined : delta)
 }
 
 const isModifierKey = (key: string): boolean =>
@@ -357,11 +391,24 @@ const neighbor = (delta: 1 | -1): number | null => {
 
 /** Horizontal offset in percentages for a slide, plus any live drag in pixels. */
 const slideStyle = (index: number): Record<string, string> => {
-  let x = bannerSlideOffsetPercent(index, {
-    current: current.value,
-    previous: previous.value,
-    direction: direction.value,
-  })
+  let x: number
+  if (parkingStrip.value && travelSteps.value > 1) {
+    x = bannerSlideParkOffsetPercent(
+      index,
+      current.value,
+      direction.value,
+      travelSteps.value,
+      slideCount.value,
+    )
+  } else {
+    x = bannerSlideOffsetPercent(index, {
+      current: current.value,
+      previous: previous.value,
+      direction: direction.value,
+      steps: travelSteps.value,
+      count: slideCount.value,
+    })
+  }
   if (dragging.value && dragX.value < 0 && index === neighbor(1)) x = 100
   else if (dragging.value && dragX.value > 0 && index === neighbor(-1)) x = -100
   const drag =
@@ -602,7 +649,7 @@ onUnmounted(() => {
             role="tab"
             :aria-selected="index === current ? 'true' : 'false'"
             :aria-label="t('home.carouselGoToSlide', { current: index + 1, total: slideCount, name: slideLabel(slide) })"
-            @click="goTo(index)"
+            @click="goToIndicator(index)"
           />
         </div>
       </div>

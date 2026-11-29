@@ -493,6 +493,87 @@ describe('HomeSetlistCarousel', () => {
     reduced.unmount()
   })
 
+  it('scrolls indicators in index order without wrapping across the ends', async () => {
+    const manyTours = parseTours({
+      version: 1,
+      checkedAt: '2026-11-24',
+      tours: [1, 2, 3, 4, 5].map((n) => ({
+        id: `tour-${n}`,
+        name: `Tour ${n}`,
+        seriesId: 10,
+        officialUrl: null,
+        sourceUrl: null,
+        performanceIds: [n],
+      })),
+    })
+    const manySlides = buildRecentSetlistBannerSlides(
+      emptyCatalog({
+        performances: [1, 2, 3, 4, 5].map((n) =>
+          performance({
+            id: n,
+            series_id: 1,
+            name: `Show ${n}`,
+            start_date: `2026-11-${10 + n}`,
+            venue_name: 'Hall',
+          }),
+        ),
+        performanceSetlists: [1, 2, 3, 4, 5].map((n) => setlistRow(n, 4)),
+      }),
+      {
+        now: new Date('2026-11-23T12:00:00.000Z'),
+        tours: manyTours,
+        posters: posters({}),
+      },
+    )
+    expect(manySlides.length).toBe(5)
+
+    const wrapper = render(manySlides)
+    await nextTick()
+    const dots = wrapper.findAll('[role="tablist"] [role="tab"]')
+    expect(dots.length).toBe(5)
+
+    // Adjacent forward: one slide width.
+    await dots[1]!.trigger('click')
+    await flushSlide()
+    expect(wrapper.findAll('article')[1]?.attributes('aria-hidden')).toBeUndefined()
+    expect(wrapper.findAll('article')[0]?.attributes('style')).toContain('translateX(calc(-100% + 0px))')
+
+    // Back to first (one step).
+    await dots[0]!.trigger('click')
+    await flushSlide()
+    expect(wrapper.findAll('article')[0]?.attributes('aria-hidden')).toBeUndefined()
+
+    // 0 → 2 scrolls two widths with intermediates on the strip.
+    await dots[2]!.trigger('click')
+    await flushSlide()
+    const afterMulti = wrapper.findAll('article')
+    expect(afterMulti[2]?.attributes('aria-hidden')).toBeUndefined()
+    expect(afterMulti[2]?.attributes('style')).toContain('translateX(calc(0% + 0px))')
+    expect(afterMulti[1]?.attributes('style')).toContain('translateX(calc(-100% + 0px))')
+    expect(afterMulti[0]?.attributes('style')).toContain('translateX(calc(-200% + 0px))')
+
+    // 0 → last scrolls forward through the deck (not the short wrap).
+    await dots[0]!.trigger('click')
+    await flushSlide()
+    await dots[4]!.trigger('click')
+    await flushSlide()
+    const afterEnd = wrapper.findAll('article')
+    expect(afterEnd[4]?.attributes('aria-hidden')).toBeUndefined()
+    expect(afterEnd[4]?.attributes('style')).toContain('translateX(calc(0% + 0px))')
+    expect(afterEnd[3]?.attributes('style')).toContain('translateX(calc(-100% + 0px))')
+    expect(afterEnd[0]?.attributes('style')).toContain('translateX(calc(-400% + 0px))')
+
+    // Last → first scrolls backward through 4,3,2,1 — not a forward wrap.
+    await dots[0]!.trigger('click')
+    await flushSlide()
+    const afterStart = wrapper.findAll('article')
+    expect(afterStart[0]?.attributes('aria-hidden')).toBeUndefined()
+    expect(afterStart[0]?.attributes('style')).toContain('translateX(calc(0% + 0px))')
+    expect(afterStart[4]?.attributes('style')).toContain('translateX(calc(400% + 0px))')
+    expect(afterStart[1]?.attributes('style')).toContain('translateX(calc(100% + 0px))')
+    wrapper.unmount()
+  })
+
   it('shows the empty catalog copy when there are no qualifying updates', () => {
     const wrapper = render([])
     expect(wrapper.text()).toContain('No recently held concerts with a setlist to show yet.')

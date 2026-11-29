@@ -11,6 +11,8 @@ import {
   bannerAutoplayEnabled,
   bannerIncomingStartPercent,
   bannerSlideOffsetPercent,
+  bannerSlideParkOffsetPercent,
+  bannerSlideStepDelta,
   buildRecentSetlistBannerSlides,
   estimatedSongDurationSeconds,
   isWithinRecentLookback,
@@ -443,6 +445,8 @@ describe('homepage setlist banner slide offsets', () => {
     expect(SETLIST_BANNER_SLIDE_MS).toBe(500)
     expect(bannerIncomingStartPercent(1)).toBe(100)
     expect(bannerIncomingStartPercent(-1)).toBe(-100)
+    expect(bannerIncomingStartPercent(1, 3)).toBe(300)
+    expect(bannerIncomingStartPercent(-1, 2)).toBe(-200)
 
     const forward = { current: 1, previous: 0, direction: 1 as const }
     expect(bannerSlideOffsetPercent(1, forward)).toBe(0)
@@ -462,6 +466,49 @@ describe('homepage setlist banner slide offsets', () => {
     // After a forward move, the previous slide sits at -100, so a forward wrap
     // onto that same slide is not yet on the incoming start side.
     expect(bannerSlideOffsetPercent(0, forward)).not.toBe(bannerIncomingStartPercent(1))
+  })
+
+  it('uses linear index order for indicator step counts (no end wrap)', () => {
+    expect(bannerSlideStepDelta(0, 0, 5)).toBe(0)
+    expect(bannerSlideStepDelta(0, 1, 5)).toBe(1)
+    expect(bannerSlideStepDelta(2, 0, 5)).toBe(-2)
+    expect(bannerSlideStepDelta(0, 4, 5)).toBe(4)
+    expect(bannerSlideStepDelta(4, 0, 5)).toBe(-4)
+    expect(bannerSlideStepDelta(0, 2, 5)).toBe(2)
+    expect(bannerSlideStepDelta(0, 3, 5)).toBe(3)
+  })
+
+  it('lays multi-slide jumps on a strip so intermediates scroll through', () => {
+    const multi = {
+      current: 3,
+      previous: 0,
+      direction: 1 as const,
+      steps: 3,
+      count: 5,
+    }
+    expect(bannerSlideOffsetPercent(3, multi)).toBe(0)
+    expect(bannerSlideOffsetPercent(2, multi)).toBe(-100)
+    expect(bannerSlideOffsetPercent(1, multi)).toBe(-200)
+    expect(bannerSlideOffsetPercent(0, multi)).toBe(-300)
+    expect(bannerSlideOffsetPercent(4, multi)).toBe(300)
+
+    expect(bannerSlideParkOffsetPercent(0, 0, 1, 3, 5)).toBe(0)
+    expect(bannerSlideParkOffsetPercent(1, 0, 1, 3, 5)).toBe(100)
+    expect(bannerSlideParkOffsetPercent(2, 0, 1, 3, 5)).toBe(200)
+    expect(bannerSlideParkOffsetPercent(3, 0, 1, 3, 5)).toBe(300)
+    expect(bannerSlideParkOffsetPercent(4, 0, 1, 3, 5)).toBe(300)
+
+    const back = {
+      current: 1,
+      previous: 3,
+      direction: -1 as const,
+      steps: 2,
+      count: 5,
+    }
+    expect(bannerSlideOffsetPercent(1, back)).toBe(0)
+    expect(bannerSlideOffsetPercent(2, back)).toBe(100)
+    expect(bannerSlideOffsetPercent(3, back)).toBe(200)
+    expect(bannerSlideOffsetPercent(0, back)).toBe(-200)
   })
 })
 
