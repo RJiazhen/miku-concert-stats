@@ -732,7 +732,7 @@
       ]
     },
     {
-      "id": "hatsune-miku-symphony-2018",
+      "id": "hatsune-miku-symphony-2018-2019",
       "name": "初音ミクシンフォニー 2018-2019",
       "seriesId": 256,
       "sourceUrl": null,
@@ -837,19 +837,11 @@
       "sourceUrl": "https://blog.piapro.net/2026/09/ob2609161.html",
       "performanceIds": [
         12739,
-        12740
-      ]
-    },
-    {
-      "id": "hatsune-miku-symphony-2027",
-      "name": "初音ミクシンフォニー 2027",
-      "seriesId": 256,
-      "sourceUrl": null,
-      "performanceIds": [
+        12740,
         13209,
         13210
       ],
-      "note": "Both catalog names are 初音ミクシンフォニー 2027. A 2026-10-10 Sports Hochi report of the Yokohama Melodies show says this next season is Yokohama on 2027-03-13 and Tokyo on 2027-04-10. Tokyo's date is not stored on the performance."
+      "note": "VocaDB still labels 13209/13210 as 初音ミクシンフォニー 2027. A 2026-10-10 Sports Hochi report of the Yokohama Melodies show says this next season is Yokohama on 2027-03-13 and Tokyo on 2027-04-10. Tokyo's date is not stored on the performance."
     },
     {
       "id": "japan-tour-2023-thunderbolt",

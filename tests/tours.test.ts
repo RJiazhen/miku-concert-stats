@@ -30,7 +30,9 @@ describe('tour registry', () => {
       expect(index.byId.get('japan-tour-2023-thunderbolt')?.performanceIds).toHaveLength(5)
       expect(index.byPerformanceId.get(12739)?.id).toBe('hatsune-miku-symphony-2026-2027')
       expect(index.byPerformanceId.get(12713)?.id).toBe('hatsune-miku-symphony-2026')
-      expect(index.byPerformanceId.get(13209)?.id).toBe(index.byPerformanceId.get(13210)?.id)
+      expect(index.byPerformanceId.get(13209)?.id).toBe('hatsune-miku-symphony-2026-2027')
+      expect(index.byPerformanceId.get(13210)?.id).toBe('hatsune-miku-symphony-2026-2027')
+      expect(index.byPerformanceId.get(2504)?.id).toBe('hatsune-miku-symphony-2018-2019')
     } finally {
       db.close()
     }

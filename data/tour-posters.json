@@ -1032,11 +1032,11 @@
         }
       ]
     },
-    "hatsune-miku-symphony-2018": {
+    "hatsune-miku-symphony-2018-2019": {
       "posters": [
         {
-          "src": "/posters/hatsune-miku-symphony-2018.webp",
-          "originalSrc": "/posters/originals/hatsune-miku-symphony-2018-01.png",
+          "src": "/posters/hatsune-miku-symphony-2018-2019.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-symphony-2018-2019-01.png",
           "sourceUrl": "https://voca.wiki/images/9/95/%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%E3%82%B7%E3%83%B3%E3%83%95%E3%82%A9%E3%83%8B%E3%83%BC2018-2019.png",
           "sourcePage": "https://voca.wiki/File:%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%E3%82%B7%E3%83%B3%E3%83%95%E3%82%A9%E3%83%8B%E3%83%BC2018-2019.png",
           "sourceLabel": "初音ミクシンフォニー 2018-2019",
@@ -1250,20 +1250,6 @@
           "sourceUrl": "https://pbs.twimg.com/media/GVAv1hJbYAA8rYR?format=webp&name=large",
           "sourcePage": "https://x.com/Rellakinoko/status/1824010475270779017",
           "sourceLabel": "初音ミクシンフォニー 2024",
-          "accessedAt": "2026-11-29",
-          "artistCredit": null,
-          "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
-        }
-      ]
-    },
-    "hatsune-miku-symphony-2027": {
-      "posters": [
-        {
-          "src": "/posters/hatsune-miku-symphony-2027.webp",
-          "originalSrc": "/posters/originals/hatsune-miku-symphony-2027-01.jpg",
-          "sourceUrl": "https://sp.wmg.jp/mikusymphony/images/2027/main0911.jpg",
-          "sourcePage": "https://sp.wmg.jp/mikusymphony/",
-          "sourceLabel": "初音ミクシンフォニー 2027",
           "accessedAt": "2026-11-29",
           "artistCredit": null,
           "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
