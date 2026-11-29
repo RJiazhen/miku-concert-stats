@@ -9,6 +9,20 @@ export default tseslint.config(
   },
   {
     rules: {
+      /*
+       * A leading underscore marks intentionally unused bindings (callback
+       * arity, omitted rest keys, unused options) — the convention already
+       * used across `shared/`, `server/`, and `modules/`.
+       */
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+          ignoreRestSiblings: true,
+        },
+      ],
       'no-restricted-syntax': [
         'error',
         {
