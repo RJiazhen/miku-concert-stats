@@ -1,0 +1,1017 @@
+{
+  "version": 1,
+  "tours": {
+    "miku-expo-2026-europe": {
+      "sourceUrl": "https://w.atwiki.jp/hmiku/pages/71517.html",
+      "accessedAt": "2026-11-29",
+      "confidence": "medium",
+      "note": "Hand-read from data/wiki-raw/expo2026-eu.json 公演替; A/B city mapping from wiki_raw_spec.",
+      "shows": [
+        {
+          "showKey": "12222:2026-11-12",
+          "performanceId": 12222,
+          "date": "2026-11-12",
+          "half": null,
+          "shortName": "伦敦"
+        },
+        {
+          "showKey": "12223:2026-11-14",
+          "performanceId": 12223,
+          "date": "2026-11-14",
+          "half": null,
+          "shortName": "布鲁塞尔"
+        },
+        {
+          "showKey": "12224:2026-11-15",
+          "performanceId": 12224,
+          "date": "2026-11-15",
+          "half": null,
+          "shortName": "阿姆斯特丹"
+        },
+        {
+          "showKey": "12225:2026-11-17",
+          "performanceId": 12225,
+          "date": "2026-11-17",
+          "half": null,
+          "shortName": "柏林"
+        },
+        {
+          "showKey": "12226:2026-11-20",
+          "performanceId": 12226,
+          "date": "2026-11-20",
+          "half": null,
+          "shortName": "杜塞尔多夫"
+        },
+        {
+          "showKey": "12227:2026-11-22",
+          "performanceId": 12227,
+          "date": "2026-11-22",
+          "half": null,
+          "shortName": "巴黎"
+        },
+        {
+          "showKey": "12228:2026-11-24",
+          "performanceId": 12228,
+          "date": "2026-11-24",
+          "half": null,
+          "shortName": "马德里 11/24"
+        },
+        {
+          "showKey": "12228:2026-11-25",
+          "performanceId": 12228,
+          "date": "2026-11-25",
+          "half": null,
+          "shortName": "马德里 11/25"
+        },
+        {
+          "showKey": "12449:2026-11-27",
+          "performanceId": 12449,
+          "date": "2026-11-27",
+          "half": null,
+          "shortName": "里斯本"
+        }
+      ],
+      "slots": [
+        {
+          "position": 1,
+          "alts": [
+            {
+              "songId": 24149,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "alts": [
+            {
+              "songId": 392049,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "alts": [
+            {
+              "songId": 460547,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "alts": [
+            {
+              "songId": 293286,
+              "whenDisplay": "伦敦、阿姆斯特丹、杜塞尔多夫、马德里 11/24、里斯本",
+              "whenShowKeys": [
+                "12222:2026-11-12",
+                "12224:2026-11-15",
+                "12226:2026-11-20",
+                "12228:2026-11-24",
+                "12449:2026-11-27"
+              ],
+              "notes": null
+            },
+            {
+              "songId": 129109,
+              "whenDisplay": "布鲁塞尔、柏林、巴黎、马德里 11/25",
+              "whenShowKeys": [
+                "12223:2026-11-14",
+                "12225:2026-11-17",
+                "12227:2026-11-22",
+                "12228:2026-11-25"
+              ],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "alts": [
+            {
+              "songId": 20,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "alts": [
+            {
+              "songId": 443687,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 7,
+          "alts": [
+            {
+              "songId": 503050,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 8,
+          "alts": [
+            {
+              "songId": 7238,
+              "whenDisplay": "伦敦、阿姆斯特丹、杜塞尔多夫、马德里 11/24、里斯本",
+              "whenShowKeys": [
+                "12222:2026-11-12",
+                "12224:2026-11-15",
+                "12226:2026-11-20",
+                "12228:2026-11-24",
+                "12449:2026-11-27"
+              ],
+              "notes": null
+            },
+            {
+              "songId": 146056,
+              "whenDisplay": "布鲁塞尔、柏林、巴黎、马德里 11/25",
+              "whenShowKeys": [
+                "12223:2026-11-14",
+                "12225:2026-11-17",
+                "12227:2026-11-22",
+                "12228:2026-11-25"
+              ],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 9,
+          "alts": [
+            {
+              "songId": 354245,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 10,
+          "alts": [
+            {
+              "songId": 393333,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 11,
+          "alts": [
+            {
+              "songId": 878942,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "楽曲コンテ’26 GP"
+            }
+          ]
+        },
+        {
+          "position": 12,
+          "alts": [
+            {
+              "songId": 1320,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 13,
+          "alts": [
+            {
+              "songId": 58632,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 14,
+          "alts": [
+            {
+              "songId": 258338,
+              "whenDisplay": "伦敦、阿姆斯特丹、杜塞尔多夫、马德里 11/24、里斯本",
+              "whenShowKeys": [
+                "12222:2026-11-12",
+                "12224:2026-11-15",
+                "12226:2026-11-20",
+                "12228:2026-11-24",
+                "12449:2026-11-27"
+              ],
+              "notes": null
+            },
+            {
+              "songId": 3254,
+              "whenDisplay": "布鲁塞尔、柏林、巴黎、马德里 11/25",
+              "whenShowKeys": [
+                "12223:2026-11-14",
+                "12225:2026-11-17",
+                "12227:2026-11-22",
+                "12228:2026-11-25"
+              ],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 15,
+          "alts": [
+            {
+              "songId": 114805,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 16,
+          "alts": [
+            {
+              "songId": 6387,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 17,
+          "alts": [
+            {
+              "songId": 176937,
+              "whenDisplay": "伦敦、阿姆斯特丹、杜塞尔多夫、马德里 11/24、里斯本",
+              "whenShowKeys": [
+                "12222:2026-11-12",
+                "12224:2026-11-15",
+                "12226:2026-11-20",
+                "12228:2026-11-24",
+                "12449:2026-11-27"
+              ],
+              "notes": null
+            },
+            {
+              "songId": 8739,
+              "whenDisplay": "布鲁塞尔、柏林、巴黎、马德里 11/25",
+              "whenShowKeys": [
+                "12223:2026-11-14",
+                "12225:2026-11-17",
+                "12227:2026-11-22",
+                "12228:2026-11-25"
+              ],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 18,
+          "alts": [
+            {
+              "songId": 13086,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 19,
+          "alts": [
+            {
+              "songId": 121110,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 20,
+          "alts": [
+            {
+              "songId": 192291,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 21,
+          "alts": [
+            {
+              "songId": 11593,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 22,
+          "alts": [
+            {
+              "songId": 540085,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "楽曲コンテ 10th GP"
+            }
+          ]
+        },
+        {
+          "position": 23,
+          "alts": [
+            {
+              "songId": 907752,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "EXPO'26 テーマソング※"
+            }
+          ]
+        },
+        {
+          "position": 24,
+          "alts": [
+            {
+              "songId": 848950,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "EXPO'25 テーマソング"
+            }
+          ]
+        },
+        {
+          "position": 25,
+          "alts": [
+            {
+              "songId": 525396,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 26,
+          "alts": [
+            {
+              "songId": 45245,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        }
+      ]
+    },
+    "magical-mirai-2026": {
+      "sourceUrl": "https://zh.moegirl.org.cn/MAGICAL_MIRAI_2026",
+      "accessedAt": "2026-11-29",
+      "confidence": "medium",
+      "note": "Hand-curated from Moegirl MAGICAL MIRAI 2026 setlist table: 場替 = day/night only (same across cities); 地替 = city only (H/O/T). Do not expand shared wiki parsers for this layout.",
+      "shows": [
+        {
+          "showKey": "12249:2026-07-24:day",
+          "performanceId": 12249,
+          "date": "2026-07-24",
+          "half": "day",
+          "shortName": "浜松 7/24 昼"
+        },
+        {
+          "showKey": "12249:2026-07-24:night",
+          "performanceId": 12249,
+          "date": "2026-07-24",
+          "half": "night",
+          "shortName": "浜松 7/24 夜"
+        },
+        {
+          "showKey": "12249:2026-07-25:day",
+          "performanceId": 12249,
+          "date": "2026-07-25",
+          "half": "day",
+          "shortName": "浜松 7/25 昼"
+        },
+        {
+          "showKey": "12249:2026-07-25:night",
+          "performanceId": 12249,
+          "date": "2026-07-25",
+          "half": "night",
+          "shortName": "浜松 7/25 夜"
+        },
+        {
+          "showKey": "12249:2026-07-26:day",
+          "performanceId": 12249,
+          "date": "2026-07-26",
+          "half": "day",
+          "shortName": "浜松 7/26 昼"
+        },
+        {
+          "showKey": "12249:2026-07-26:night",
+          "performanceId": 12249,
+          "date": "2026-07-26",
+          "half": "night",
+          "shortName": "浜松 7/26 夜"
+        },
+        {
+          "showKey": "12250:2026-08-14:day",
+          "performanceId": 12250,
+          "date": "2026-08-14",
+          "half": "day",
+          "shortName": "大阪 8/14 昼"
+        },
+        {
+          "showKey": "12250:2026-08-14:night",
+          "performanceId": 12250,
+          "date": "2026-08-14",
+          "half": "night",
+          "shortName": "大阪 8/14 夜"
+        },
+        {
+          "showKey": "12250:2026-08-15:day",
+          "performanceId": 12250,
+          "date": "2026-08-15",
+          "half": "day",
+          "shortName": "大阪 8/15 昼"
+        },
+        {
+          "showKey": "12250:2026-08-15:night",
+          "performanceId": 12250,
+          "date": "2026-08-15",
+          "half": "night",
+          "shortName": "大阪 8/15 夜"
+        },
+        {
+          "showKey": "12250:2026-08-16:day",
+          "performanceId": 12250,
+          "date": "2026-08-16",
+          "half": "day",
+          "shortName": "大阪 8/16 昼"
+        },
+        {
+          "showKey": "12250:2026-08-16:night",
+          "performanceId": 12250,
+          "date": "2026-08-16",
+          "half": "night",
+          "shortName": "大阪 8/16 夜"
+        },
+        {
+          "showKey": "12251:2026-08-28:day",
+          "performanceId": 12251,
+          "date": "2026-08-28",
+          "half": "day",
+          "shortName": "东京 8/28 昼"
+        },
+        {
+          "showKey": "12251:2026-08-28:night",
+          "performanceId": 12251,
+          "date": "2026-08-28",
+          "half": "night",
+          "shortName": "东京 8/28 夜"
+        },
+        {
+          "showKey": "12251:2026-08-29:day",
+          "performanceId": 12251,
+          "date": "2026-08-29",
+          "half": "day",
+          "shortName": "东京 8/29 昼"
+        },
+        {
+          "showKey": "12251:2026-08-29:night",
+          "performanceId": 12251,
+          "date": "2026-08-29",
+          "half": "night",
+          "shortName": "东京 8/29 夜"
+        },
+        {
+          "showKey": "12251:2026-08-30:day",
+          "performanceId": 12251,
+          "date": "2026-08-30",
+          "half": "day",
+          "shortName": "东京 8/30 昼"
+        },
+        {
+          "showKey": "12251:2026-08-30:night",
+          "performanceId": 12251,
+          "date": "2026-08-30",
+          "half": "night",
+          "shortName": "东京 8/30 夜"
+        }
+      ],
+      "slots": [
+        {
+          "position": 1,
+          "alts": [
+            {
+              "songId": 425435,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "以Crypton23模型演出"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "alts": [
+            {
+              "songId": 248865,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "以Crypton23模型演出"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "alts": [
+            {
+              "songId": 121935,
+              "whenDisplay": "日场",
+              "whenShowKeys": [
+                "12249:2026-07-24:day",
+                "12249:2026-07-25:day",
+                "12249:2026-07-26:day",
+                "12250:2026-08-14:day",
+                "12250:2026-08-15:day",
+                "12250:2026-08-16:day",
+                "12251:2026-08-28:day",
+                "12251:2026-08-29:day",
+                "12251:2026-08-30:day"
+              ],
+              "notes": null
+            },
+            {
+              "songId": 1500,
+              "whenDisplay": "夜场",
+              "whenShowKeys": [
+                "12249:2026-07-24:night",
+                "12249:2026-07-25:night",
+                "12249:2026-07-26:night",
+                "12250:2026-08-14:night",
+                "12250:2026-08-15:night",
+                "12250:2026-08-16:night",
+                "12251:2026-08-28:night",
+                "12251:2026-08-29:night",
+                "12251:2026-08-30:night"
+              ],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "alts": [
+            {
+              "songId": 478851,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "以Crypton23模型演出"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "alts": [
+            {
+              "songId": 913761,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "以Crypton23模型演出"
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "alts": [
+            {
+              "songId": 107188,
+              "whenDisplay": "日场",
+              "whenShowKeys": [
+                "12249:2026-07-24:day",
+                "12249:2026-07-25:day",
+                "12249:2026-07-26:day",
+                "12250:2026-08-14:day",
+                "12250:2026-08-15:day",
+                "12250:2026-08-16:day",
+                "12251:2026-08-28:day",
+                "12251:2026-08-29:day",
+                "12251:2026-08-30:day"
+              ],
+              "notes": null
+            },
+            {
+              "songId": 315565,
+              "whenDisplay": "夜场",
+              "whenShowKeys": [
+                "12249:2026-07-24:night",
+                "12249:2026-07-25:night",
+                "12249:2026-07-26:night",
+                "12250:2026-08-14:night",
+                "12250:2026-08-15:night",
+                "12250:2026-08-16:night",
+                "12251:2026-08-28:night",
+                "12251:2026-08-29:night",
+                "12251:2026-08-30:night"
+              ],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 7,
+          "alts": [
+            {
+              "songId": 753184,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "以Crypton23模型演出"
+            }
+          ]
+        },
+        {
+          "position": 8,
+          "alts": [
+            {
+              "songId": 63276,
+              "whenDisplay": "日场",
+              "whenShowKeys": [
+                "12249:2026-07-24:day",
+                "12249:2026-07-25:day",
+                "12249:2026-07-26:day",
+                "12250:2026-08-14:day",
+                "12250:2026-08-15:day",
+                "12250:2026-08-16:day",
+                "12251:2026-08-28:day",
+                "12251:2026-08-29:day",
+                "12251:2026-08-30:day"
+              ],
+              "notes": null
+            },
+            {
+              "songId": 321205,
+              "whenDisplay": "夜场",
+              "whenShowKeys": [
+                "12249:2026-07-24:night",
+                "12249:2026-07-25:night",
+                "12249:2026-07-26:night",
+                "12250:2026-08-14:night",
+                "12250:2026-08-15:night",
+                "12250:2026-08-16:night",
+                "12251:2026-08-28:night",
+                "12251:2026-08-29:night",
+                "12251:2026-08-30:night"
+              ],
+              "notes": "以Crypton23模型演出"
+            }
+          ]
+        },
+        {
+          "position": 9,
+          "alts": [
+            {
+              "songId": 49871,
+              "whenDisplay": "浜松",
+              "whenShowKeys": [
+                "12249:2026-07-24:day",
+                "12249:2026-07-24:night",
+                "12249:2026-07-25:day",
+                "12249:2026-07-25:night",
+                "12249:2026-07-26:day",
+                "12249:2026-07-26:night"
+              ],
+              "notes": null
+            },
+            {
+              "songId": 79100,
+              "whenDisplay": "大阪",
+              "whenShowKeys": [
+                "12250:2026-08-14:day",
+                "12250:2026-08-14:night",
+                "12250:2026-08-15:day",
+                "12250:2026-08-15:night",
+                "12250:2026-08-16:day",
+                "12250:2026-08-16:night"
+              ],
+              "notes": null
+            },
+            {
+              "songId": 164111,
+              "whenDisplay": "东京",
+              "whenShowKeys": [
+                "12251:2026-08-28:day",
+                "12251:2026-08-28:night",
+                "12251:2026-08-29:day",
+                "12251:2026-08-29:night",
+                "12251:2026-08-30:day",
+                "12251:2026-08-30:night"
+              ],
+              "notes": "以Crypton23模型演出"
+            }
+          ]
+        },
+        {
+          "position": 10,
+          "alts": [
+            {
+              "songId": 742688,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "Crash Fever×雪未来2025联动曲；以Crypton23模型演出"
+            }
+          ]
+        },
+        {
+          "position": 11,
+          "alts": [
+            {
+              "songId": 306270,
+              "whenDisplay": "日场",
+              "whenShowKeys": [
+                "12249:2026-07-24:day",
+                "12249:2026-07-25:day",
+                "12249:2026-07-26:day",
+                "12250:2026-08-14:day",
+                "12250:2026-08-15:day",
+                "12250:2026-08-16:day",
+                "12251:2026-08-28:day",
+                "12251:2026-08-29:day",
+                "12251:2026-08-30:day"
+              ],
+              "notes": "以Crypton23模型演出"
+            },
+            {
+              "songId": 437831,
+              "whenDisplay": "夜场",
+              "whenShowKeys": [
+                "12249:2026-07-24:night",
+                "12249:2026-07-25:night",
+                "12249:2026-07-26:night",
+                "12250:2026-08-14:night",
+                "12250:2026-08-15:night",
+                "12250:2026-08-16:night",
+                "12251:2026-08-28:night",
+                "12251:2026-08-29:night",
+                "12251:2026-08-30:night"
+              ],
+              "notes": "以Crypton23模型演出"
+            }
+          ]
+        },
+        {
+          "position": 12,
+          "alts": [
+            {
+              "songId": 400280,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "以Crypton24模型演出"
+            }
+          ]
+        },
+        {
+          "position": 13,
+          "alts": [
+            {
+              "songId": 121116,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 14,
+          "alts": [
+            {
+              "songId": 220728,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "以Crypton24模型演出"
+            }
+          ]
+        },
+        {
+          "position": 15,
+          "alts": [
+            {
+              "songId": 2879,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "以感谢祭时期初音未来模型演出"
+            }
+          ]
+        },
+        {
+          "position": 16,
+          "alts": [
+            {
+              "songId": 146056,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "以Crypton23模型演出"
+            }
+          ]
+        },
+        {
+          "position": 17,
+          "alts": [
+            {
+              "songId": 393333,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "以Crypton23模型演出"
+            }
+          ]
+        },
+        {
+          "position": 18,
+          "alts": [
+            {
+              "songId": 495802,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "公演使用双子版《天樂 -双響-》；以Crypton23模型演出"
+            }
+          ]
+        },
+        {
+          "position": 19,
+          "alts": [
+            {
+              "songId": 127519,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "魔法未来2016主题曲；以Crypton24模型演出"
+            }
+          ]
+        },
+        {
+          "position": 20,
+          "alts": [
+            {
+              "songId": 501613,
+              "whenDisplay": "日场",
+              "whenShowKeys": [
+                "12249:2026-07-24:day",
+                "12249:2026-07-25:day",
+                "12249:2026-07-26:day",
+                "12250:2026-08-14:day",
+                "12250:2026-08-15:day",
+                "12250:2026-08-16:day",
+                "12251:2026-08-28:day",
+                "12251:2026-08-29:day",
+                "12251:2026-08-30:day"
+              ],
+              "notes": "魔法未来2023主题曲"
+            },
+            {
+              "songId": 234901,
+              "whenDisplay": "夜场",
+              "whenShowKeys": [
+                "12249:2026-07-24:night",
+                "12249:2026-07-25:night",
+                "12249:2026-07-26:night",
+                "12250:2026-08-14:night",
+                "12250:2026-08-15:night",
+                "12250:2026-08-16:night",
+                "12251:2026-08-28:night",
+                "12251:2026-08-29:night",
+                "12251:2026-08-30:night"
+              ],
+              "notes": "魔法未来2019主题曲"
+            }
+          ]
+        },
+        {
+          "position": 21,
+          "alts": [
+            {
+              "songId": 789209,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "魔法未来2025主题曲；以Crypton24模型演出"
+            }
+          ]
+        },
+        {
+          "position": 22,
+          "alts": [
+            {
+              "songId": 10951,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 23,
+          "alts": [
+            {
+              "songId": 954657,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "魔法未来2026主题曲；以Crypton24模型演出"
+            }
+          ]
+        },
+        {
+          "position": 24,
+          "alts": [
+            {
+              "songId": 772578,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "初音未来2025日本巡演主题曲；以Crypton24模型演出"
+            }
+          ]
+        },
+        {
+          "position": 25,
+          "alts": [
+            {
+              "songId": 680530,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "魔法未来2015主题曲；六人同台；以Crypton23模型演出"
+            }
+          ]
+        },
+        {
+          "position": 26,
+          "alts": [
+            {
+              "songId": 884096,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "魔法未来2026征稿活动优胜曲；以Crypton23模型演出"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

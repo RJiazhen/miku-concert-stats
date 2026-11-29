@@ -8,6 +8,11 @@ import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance
 import { setlistPerformanceIds, showCountsByPerformance } from '~~/shared/performance-setlists.ts'
 import { reviewRotations } from '~~/shared/rotation.ts'
 import {
+  programmePrintRows,
+  programmeShowRows,
+  tourProgrammeOf,
+} from '~~/shared/tour-programme.ts'
+import {
   buildTourSetlistTabs,
   compareTourStops,
   tourSetlistGroupForPerformance,
@@ -216,6 +221,11 @@ const summaryLine = computed(() => {
   return parts.filter((part): part is string => part !== null && part !== '').join(' · ')
 })
 
+/** Curated tour-level programme when present (one Magical Mirai-style table). */
+const tourProgramme = computed(() =>
+  catalog.value ? tourProgrammeOf(catalog.value, tourId.value) : null,
+)
+
 /** Programme groups / city tabs for setlist switching. */
 const setlistView = computed(() => {
   if (!catalog.value) return { groups: [], tabs: [], useTabs: false }
@@ -227,8 +237,19 @@ const setlistView = computed(() => {
       startDate: entry.performance.start_date,
       hasSetlist: entry.hasSetlist,
     })),
+    tourId.value,
   )
 })
+
+/** Print rows for the curated tour programme table. */
+const programmeRows = computed(() =>
+  tourProgramme.value === null ? [] : programmePrintRows(tourProgramme.value),
+)
+
+/** Show rows passed into the programme table for helpers that need the full cast. */
+const programmeShows = computed(() =>
+  tourProgramme.value === null ? [] : programmeShowRows(tourProgramme.value),
+)
 
 /** Active stop performance id (timeline / hash). */
 const activeStopId = ref<string>('')
@@ -460,11 +481,19 @@ useHead({ title: computed(() => tour.value?.name || t('tour.notFound')) })
         />
 
         <UAlert
-          v-if="setlistView.tabs.length === 0"
+          v-if="setlistView.tabs.length === 0 && tourProgramme === null"
           color="warning"
           variant="subtle"
           icon="i-lucide-info"
           :title="t('tour.noSetlistStops')"
+        />
+        <ShowSetlistTable
+          v-else-if="catalog && tourProgramme !== null"
+          :catalog="catalog"
+          :rows="programmeRows"
+          :shows="programmeShows"
+          :title="t('setlist.mergedTitle')"
+          :count="t('setlist.everyShow', { n: tourProgramme.slots.length })"
         />
         <ShowSetlistSection
           v-else-if="catalog && setlistPerformanceId !== null"

@@ -39,6 +39,9 @@ const baseCatalog = (): Catalog => ({
   medleys: [],
   medleySongs: [],
   performanceStatus: [],
+  tourSetlists: [],
+  tourShows: [],
+  tourSetlistAlts: [],
 })
 
 /** One song list row for provenance tests. */

@@ -263,5 +263,8 @@ const lengthCatalog = (): Catalog => {
   medleys: [],
   medleySongs: [],
   performanceStatus: [],
+  tourSetlists: [],
+  tourShows: [],
+  tourSetlistAlts: [],
   }
 }

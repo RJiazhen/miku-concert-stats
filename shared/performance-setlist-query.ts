@@ -121,6 +121,11 @@ export type ShowSetlistPrintItem = {
   item: PerformanceShowSetlistItemRow
   /** 场次 that played this item; omitted when the table prints a single 场次. */
   shows?: PerformanceShowSetlistRow[]
+  /**
+   * Curated appearance note from a tour programme alt (`when_display`).
+   * When set, the table prints this instead of joining show scopes at render time.
+   */
+  whenDisplay?: string | null
 }
 
 /**

@@ -29,6 +29,9 @@ const catalog = (): Catalog => ({
   medleys: [],
   medleySongs: [],
   performanceStatus: [],
+  tourSetlists: [],
+  tourShows: [],
+  tourSetlistAlts: [],
 })
 
 /** Performance fixture with a setlist. */

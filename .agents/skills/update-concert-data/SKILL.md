@@ -33,6 +33,7 @@ disable-model-invocation: true
 | --- | --- | --- |
 | `data/wiki-raw/<key>.json` | 页面表格的原始单元格（含表头）+ `page` | **人工/agent 抓取后直接写入** |
 | `.agents/skills/update-concert-data/scripts/wiki_raw_spec.py` | 每张 raw 表的标记 → 演出映射 | 手改 |
+| `data/tour-programmes.json` | 巡演级歌单骨架（场次 `shortName` + 槽位备选 `whenDisplay`/`whenShowKeys`） | 手策展或独立小脚本；**解析失败时不要继续堆 wiki 通用脚本特例** |
 | `.agents/skills/update-concert-data/scripts/wiki_tour_tables.py` | 手抄的城市级表（EXPO 2014–2020、Live Party、鼓童、未来有你、魔法未来 2014） | 手改 |
 | `data/wiki-setlists.json` | 逐行数据（`title` + `when`） | `wiki-setlists-source.py` |
 | `data/wiki-title-aliases.json` | 百科写法 → catalog 写法 | 手改 |

@@ -268,6 +268,9 @@ export const timelineCatalogFromAsset = (asset: TimelineAsset): Catalog => {
     medleys: [],
     medleySongs: [],
     performanceStatus: [],
+  tourSetlists: [],
+  tourShows: [],
+  tourSetlistAlts: [],
   }
 }
 

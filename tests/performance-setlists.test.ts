@@ -38,6 +38,9 @@ const catalog = (): Catalog => ({
   medleys: [],
   medleySongs: [],
   performanceStatus: [],
+  tourSetlists: [],
+  tourShows: [],
+  tourSetlistAlts: [],
 })
 
 /** Series row with only the fields the derivation reads. */

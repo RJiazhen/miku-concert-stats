@@ -255,3 +255,40 @@ CREATE TABLE videos (
   publish_date TEXT,
   disabled INTEGER NOT NULL
 );
+
+-- Tour-level programme: one shared setlist skeleton per tour (see data/tour-programmes.json).
+-- Tours themselves stay in data/tours.json; `tour_id` matches that file.
+CREATE TABLE tour_setlists (
+  tour_id TEXT PRIMARY KEY,
+  source_url TEXT,
+  accessed_at TEXT,
+  confidence TEXT NOT NULL,
+  note TEXT
+);
+
+-- One 场次 belonging to a tour programme, with a short display name for remarks.
+CREATE TABLE tour_shows (
+  tour_id TEXT NOT NULL,
+  show_key TEXT NOT NULL,
+  performance_id INTEGER NOT NULL,
+  date TEXT,
+  half TEXT,
+  short_name TEXT NOT NULL,
+  PRIMARY KEY (tour_id, show_key)
+);
+
+-- One alternative at a programme slot. `alt_index` 0 is the default / A-side.
+-- `when_display` is the curated note text; `when_show_keys` is a JSON array of show_key values
+-- (empty = every show in the tour). UI must not rebuild notes by joining which shows picked an alt.
+CREATE TABLE tour_setlist_alts (
+  tour_id TEXT NOT NULL,
+  position INTEGER NOT NULL,
+  alt_index INTEGER NOT NULL,
+  song_id INTEGER,
+  medley_id INTEGER,
+  when_display TEXT,
+  when_show_keys TEXT NOT NULL,
+  notes TEXT,
+  PRIMARY KEY (tour_id, position, alt_index),
+  CHECK ((song_id IS NULL) <> (medley_id IS NULL))
+);

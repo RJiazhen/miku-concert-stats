@@ -44,6 +44,9 @@ const emptyCatalog = (overrides: Partial<Catalog> = {}): Catalog => ({
   medleys: [],
   medleySongs: [],
   performanceStatus: [],
+  tourSetlists: [],
+  tourShows: [],
+  tourSetlistAlts: [],
   ...overrides,
 })
 
@@ -397,7 +400,8 @@ describe('buildRecentSetlistBannerSlides', () => {
       expect(paris?.poster?.src).toBe('/posters/miku-expo-2026-europe.webp')
       expect(paris?.poster?.sourcePage).toBe('https://mikuexpo.com/europe2026/')
       expect(paris?.href).toBe('/tours/miku-expo-2026-europe')
-      expect(paris?.estimatedSongDurationSeconds).toBe(5916)
+      // Paris is B日程 on the Europe programme (overlay from tour-programmes).
+      expect(paris?.estimatedSongDurationSeconds).toBe(5828)
       expect(kodo?.dates).toBe('2026-11-20 – 2026-11-21')
       expect(kodo?.stopCount).toBe(1)
       expect(kodo?.showtime).toBeNull()

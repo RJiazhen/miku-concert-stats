@@ -1,8 +1,10 @@
 /**
  * Tour detail setlist grouping: one shared table when stops share a programme;
  * city-named tabs only when programmes differ.
+ * A curated tour programme (`tour_setlists`) forces a single group for every stop.
  */
 import { derivedItemsByShow } from './performance-setlist-query.ts'
+import { tourProgrammeOf } from './tour-programme.ts'
 import type { Catalog, PerformanceRow, PerformanceShowSetlistItemRow } from './types.ts'
 
 /** One stop candidate for tour setlist grouping / tabs. */
@@ -120,11 +122,45 @@ export const groupTourSetlists = (
  * Builds setlist tabs from programme groups.
  * `useTabs` is true only when two or more distinct programmes exist.
  * When every stop shares one programme, returns a single tab and `useTabs: false`.
+ * When `tourId` has a curated tour programme, collapses every setlist stop into one group.
  */
 export const buildTourSetlistTabs = (
   catalog: Catalog,
   stops: readonly TourSetlistStopInput[],
+  tourId?: string,
 ): { groups: TourSetlistGroup[]; tabs: TourSetlistTab[]; useTabs: boolean } => {
+  if (tourId !== undefined && tourProgrammeOf(catalog, tourId) !== null) {
+    const withSetlist = stops.filter((stop) => stop.hasSetlist)
+    const cityCounts = new Map<string, number>()
+    for (const stop of withSetlist) {
+      cityCounts.set(stop.cityLabel, (cityCounts.get(stop.cityLabel) ?? 0) + 1)
+    }
+    const labels = withSetlist.map((stop) => cityTabLabel(stop, cityCounts))
+    const performanceIds = withSetlist.map((stop) => stop.performanceId)
+    const representativeId = performanceIds[0]
+    if (representativeId === undefined) {
+      return { groups: [], tabs: [], useTabs: false }
+    }
+    const group: TourSetlistGroup = {
+      fingerprint: `tour-programme:${tourId}`,
+      representativeId,
+      performanceIds,
+      cityLabels: labels,
+      label: labels.join(' / '),
+    }
+    return {
+      groups: [group],
+      tabs: [
+        {
+          value: group.fingerprint,
+          label: group.label,
+          performanceId: representativeId,
+          performanceIds,
+        },
+      ],
+      useTabs: false,
+    }
+  }
   const groups = groupTourSetlists(catalog, stops)
   const tabs: TourSetlistTab[] = groups.map((group) => ({
     value: group.fingerprint,

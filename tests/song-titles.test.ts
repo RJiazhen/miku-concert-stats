@@ -233,6 +233,9 @@ describe('Chinese song titles', () => {
       medleys: [],
       medleySongs: [],
       performanceStatus: [],
+  tourSetlists: [],
+  tourShows: [],
+  tourSetlistAlts: [],
     }
 
     const result = localSongMatches(catalog, 'melt')

@@ -28,6 +28,9 @@ import type {
   SongRow,
   SourceRow,
   SqlRow,
+  TourSetlistAltRow,
+  TourSetlistRow,
+  TourShowRow,
   VideoRow,
 } from './types.ts'
 
@@ -358,6 +361,41 @@ export const loadCatalog = (db: Queryable): Catalog => {
       source_url: text(row, 'source_url'),
       accessed_at: text(row, 'accessed_at'),
     }))
+  const tourSetlists = db.all('SELECT * FROM tour_setlists ORDER BY tour_id').map(
+    (row): TourSetlistRow => ({
+      tour_id: text(row, 'tour_id'),
+      source_url: textOrNull(row, 'source_url'),
+      accessed_at: textOrNull(row, 'accessed_at'),
+      confidence: setlistConfidence(row),
+      note: textOrNull(row, 'note'),
+    }),
+  )
+  const tourShows = db
+    .all('SELECT * FROM tour_shows ORDER BY tour_id, date, half, show_key')
+    .map(
+      (row): TourShowRow => ({
+        tour_id: text(row, 'tour_id'),
+        show_key: text(row, 'show_key'),
+        performance_id: int(row, 'performance_id'),
+        date: textOrNull(row, 'date'),
+        half: showHalf(row),
+        short_name: text(row, 'short_name'),
+      }),
+    )
+  const tourSetlistAlts = db
+    .all('SELECT * FROM tour_setlist_alts ORDER BY tour_id, position, alt_index')
+    .map(
+      (row): TourSetlistAltRow => ({
+        tour_id: text(row, 'tour_id'),
+        position: int(row, 'position'),
+        alt_index: int(row, 'alt_index'),
+        song_id: intOrNull(row, 'song_id'),
+        medley_id: intOrNull(row, 'medley_id'),
+        when_display: textOrNull(row, 'when_display'),
+        when_show_keys: text(row, 'when_show_keys'),
+        notes: textOrNull(row, 'notes'),
+      }),
+    )
   return {
     sources,
     series,
@@ -377,5 +415,8 @@ export const loadCatalog = (db: Queryable): Catalog => {
     medleys,
     medleySongs,
     performanceStatus: performanceStatusRows,
+    tourSetlists,
+    tourShows,
+    tourSetlistAlts,
   }
 }

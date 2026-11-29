@@ -67,6 +67,9 @@ const catalogOf = (
   medleys: [],
   medleySongs: [],
   performanceStatus: [],
+  tourSetlists: [],
+  tourShows: [],
+  tourSetlistAlts: [],
 })
 
 const t = translator('zh')

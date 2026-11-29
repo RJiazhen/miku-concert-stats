@@ -275,6 +275,38 @@ export type VideoRow = {
   disabled: number
 }
 
+/** Tour-level programme header (`tour_setlists`). */
+export type TourSetlistRow = {
+  tour_id: string
+  source_url: string | null
+  accessed_at: string | null
+  confidence: SetlistConfidence
+  note: string | null
+}
+
+/** One 场次 on a tour programme (`tour_shows`). */
+export type TourShowRow = {
+  tour_id: string
+  show_key: string
+  performance_id: number
+  date: string | null
+  half: 'day' | 'night' | null
+  short_name: string
+}
+
+/** One slot alternative on a tour programme (`tour_setlist_alts`). */
+export type TourSetlistAltRow = {
+  tour_id: string
+  position: number
+  alt_index: number
+  song_id: number | null
+  medley_id: number | null
+  when_display: string | null
+  /** JSON array of show_key strings; empty means every show. */
+  when_show_keys: string
+  notes: string | null
+}
+
 /** Tables the browser loads before aggregating in TypeScript. */
 export type Catalog = {
   sources: SourceRow[]
@@ -300,4 +332,8 @@ export type Catalog = {
   medleySongs: MedleySongRow[]
   /** Hand-checked outcome for 演出 that have no setlist row (cancelled, postponed, upcoming). */
   performanceStatus: PerformanceStatusRow[]
+  /** Tour-level programmes (one shared setlist per tour when curated). */
+  tourSetlists: TourSetlistRow[]
+  tourShows: TourShowRow[]
+  tourSetlistAlts: TourSetlistAltRow[]
 }

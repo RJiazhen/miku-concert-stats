@@ -17,6 +17,7 @@ There is **no D1 and no R2**. The catalog is a built SQLite file (`public/data/c
 | --- | --- |
 | `data/schema.sql` + `data/increments/` | Source of truth for the catalog |
 | `data/tours.json` + `shared/tours.ts` | Hand registry of tours and which 演出 belong to each; tour detail paths |
+| `data/tour-programmes.json` + `shared/tour-programme.ts` | Optional tour-level setlist skeleton (`tour_setlists` / `tour_shows` / `tour_setlist_alts`); curated `when_display` notes; `vp run derive:tour-programmes` → `0015` and overlays covered `performance_show_setlist_*` rows |
 | `data/tour-posters.json` | Tour poster provenance (`posters[]` per tour). Originals in `public/posters/originals/`; packaged WebP previews via `vp run posters:package` (max width 1800). UI shows the first poster; fullscreen uses `originalSrc`. Source rank: official vertical → horizontal → site OG → cleaned screenshot → homemade (`poster-intake/README.md`). Homepage banner and `/tours/{id}` resolve 演出 → tour → poster |
 | `scripts/vocadb/*`, derive/report scripts | Offline data pipeline |
 | `scripts/report-tour-posters.ts` | Writes gitignored `temp/tour-poster-audit.md` for poster review |

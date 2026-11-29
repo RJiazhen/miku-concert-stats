@@ -100,7 +100,11 @@ RAW_SPEC: dict[str, dict] = {
             12222: "伦敦", 12223: "布鲁塞尔", 12224: "阿姆斯特丹", 12225: "柏林",
             12226: "杜塞尔多夫", 12227: "巴黎", 12228: "马德里", 12449: "里斯本",
         },
-        "markers": {},
+        # Wiki: A=London/Amsterdam/Düsseldorf/Madrid day1/Lisbon; B=Brussels/Berlin/Paris/Madrid day2
+        "markers": {
+            "A日程": ["12222", "12224", "12226", "12228#1", "12449"],
+            "B日程": ["12223", "12225", "12227", "12228#2"],
+        },
     },
     "mwy2018": {
         "performances": [2085, 2086, 2087],

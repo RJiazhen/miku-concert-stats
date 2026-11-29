@@ -45,6 +45,9 @@ const emptyCatalog = (overrides: Partial<Catalog> = {}): Catalog => ({
   medleys: [],
   medleySongs: [],
   performanceStatus: [],
+  tourSetlists: [],
+  tourShows: [],
+  tourSetlistAlts: [],
   ...overrides,
 })
 

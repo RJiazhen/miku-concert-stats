@@ -49,6 +49,9 @@ const emptyCatalog = (): Catalog => ({
   medleys: [],
   medleySongs: [],
   performanceStatus: [],
+  tourSetlists: [],
+  tourShows: [],
+  tourSetlistAlts: [],
 })
 
 /** Series row with the fields the timeline reads. */

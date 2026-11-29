@@ -140,6 +140,9 @@ const producerCatalog = (): Catalog => ({
   medleys: [],
   medleySongs: [],
   performanceStatus: [],
+  tourSetlists: [],
+  tourShows: [],
+  tourSetlistAlts: [],
 })
 
 /** Series row with the only fields the producer index reads. */

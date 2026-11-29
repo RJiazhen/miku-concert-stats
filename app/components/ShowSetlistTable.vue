@@ -195,12 +195,16 @@ const songRemark = (notes: string | null): string => {
 }
 
 /**
- * 备注 cell: 场次 scope, then a non-VOCALOID category, then a remark that belongs to this song.
- * An ordinary shared vocaloid row prints `—`.
+ * 备注 cell: curated `whenDisplay` when present, else 场次 scope; then category / song remark.
+ * Tour programmes must not rebuild notes by joining which shows picked an alt.
  */
 const remarkOf = (item: ShowSetlistPrintItem): string => {
   const category = noteOf(item.item)
-  const parts = [showScopeOf(item), category === '—' ? '' : category, songRemark(item.item.notes)].filter((part) => part !== '')
+  const scope =
+    item.whenDisplay !== undefined && item.whenDisplay !== null && item.whenDisplay !== ''
+      ? item.whenDisplay
+      : showScopeOf(item)
+  const parts = [scope, category === '—' ? '' : category, songRemark(item.item.notes)].filter((part) => part !== '')
   return parts.length === 0 ? '—' : parts.join(' · ')
 }
 </script>
