@@ -165,7 +165,7 @@ useHead({ title: computed(() => t('home.title')) })
                     {{ concertLabel(concert) }}
                   </NuxtLink>
                   <UBadge
-                    v-if="concert.status"
+                    v-if="concert.status && concert.status !== 'upcoming'"
                     color="neutral"
                     variant="subtle"
                     size="sm"
