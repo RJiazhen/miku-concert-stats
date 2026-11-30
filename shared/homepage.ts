@@ -53,6 +53,9 @@ export const RELATED_LINK_PERFORMANCE_LIMIT = 16
 /** Series and performances overview. */
 export const SERIES_INDEX_PATH = '/series'
 
+/** Immersive poster wall (blank layout; open in a new tab from `/series`). */
+export const SERIES_WALL_PATH = '/series/wall'
+
 /**
  * Stable, locale-independent fragment ids of the visible Series and Tours
  * `h2` headings on `/series`.

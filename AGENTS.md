@@ -77,6 +77,11 @@ vp run derive:setlists -- --check
 vp run task -- status|start|dev-url|dev-stop|ship|clean
 ```
 
+**Verify on the dev server, never a production build.** During development, check UI and behaviour
+against the worktree's `vp run dev` server (`vp run task -- dev-url <branch>`). Do not run
+`vp run build` / `nuxt build` / `wrangler dev --cwd .output` just to verify something — those belong to
+deployment. See [`.agents/common-scripts.md`](.agents/common-scripts.md) → “Verify UI on the dev server”.
+
 Wiki curation helpers under `.agents/skills/update-concert-data/` may need `uv` / Python.
 
 ## Process capture
@@ -103,11 +108,21 @@ Maintain [`docs/visual-design-plan.md`](docs/visual-design-plan.md). Deeper prod
 - After meaningful UI work, update the plan in the same effort so it stays accurate.
 - Refine weak or outdated sections when you notice them.
 
-## Visual inspection after UI bugs
+## Verifying UI: dev server only
 
-Whenever a **UI bug** is fixed, run a **visual inspection** of the affected UI (browser snapshot, screenshot, and/or device preview) before marking the fix complete. Do this even if automated tests pass.
+**Verify on the worktree's dev server (`vp run dev`), never a production build.** Do not run
+`vp run build` / `nuxt build` / `wrangler dev --cwd .output` just to check something; a rebuild can
+invalidate or race the server the user is looking at. Get the live URL with
+`vp run task -- dev-url <branch>`.
 
-Style *polish* (spacing, colors, type) still follows [.agents/rules/ui-style-review.md](.agents/rules/ui-style-review.md): hand off parameters to the user; do not screenshot-verify style alone.
+**No screenshots.** Do not take screenshots, run screenshot comparisons, or drive a browser just to
+eyeball layout. The user does all visual judgment. After a UI change, report the change (file,
+element/class/CSS variable, the concrete values) and hand it off; see
+[.agents/rules/ui-style-review.md](.agents/rules/ui-style-review.md).
+
+Automated checks stay welcome for non-visual correctness: `vp test`, `vp exec tsc --noEmit`,
+`vp lint`, and DOM/console probes against the dev server's URL when a behaviour needs confirming
+(e.g. a click opens the right element). Assert behaviour, not appearance.
 
 ## Conventions
 

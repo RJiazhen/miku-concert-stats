@@ -26,6 +26,7 @@
     "report:names": "tsx scripts/name-coverage-report.ts",
     "report:tour-posters": "tsx scripts/report-tour-posters.ts",
     "posters:compress": "tsx scripts/compress-poster.ts",
+    "posters:artworks": "tsx scripts/poster-artworks.ts",
     "task": "tsx scripts/task.ts"
   },
   "devDependencies": {

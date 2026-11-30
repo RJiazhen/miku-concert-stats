@@ -13,6 +13,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { compressPosterImage } from './compress-poster.ts'
+import { writePosterArtworkIndex } from './poster-artworks.ts'
 import { postersForTourEntry, type TourPostersFile } from '../shared/homepage-carousel.ts'
 
 /**
@@ -50,6 +51,8 @@ const packageAllPosters = async (): Promise<number> => {
       count += 1
     }
   }
+  // Refresh the artwork index once the previews on disk are up to date.
+  await writePosterArtworkIndex()
   return count
 }
 

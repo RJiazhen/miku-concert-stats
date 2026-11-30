@@ -39,6 +39,18 @@ vp run task -- status --worktree <branch>   # confirm dev_url=
 vp run task -- dev-stop <branch>            # only after Merge cleanup or user asks
 ```
 
+### Verify UI on the dev server (no production build)
+
+When: verifying or testing UI during development. **Never** run `vp run build` / `nuxt build` /
+`wrangler dev --cwd .output` for local verification. The worktree's `vp run dev` server (HMR) is the
+only verification target, so a rebuild can never invalidate or race the server the user is looking at.
+
+```bash
+vp run task -- dev-url <branch> --wait          # prints the live dev_url (e.g. 127.0.0.1:3939)
+curl -s -o /dev/null -w '%{http_code}\n' "$DEV_URL/series/wall"
+# Open $DEV_URL/<route> in the browser tab, check behaviour, then re-run the snippets above.
+```
+
 ### Task status / worktree / ship / clean
 
 When: continue skill phases; any worktree lifecycle op.
@@ -94,7 +106,16 @@ When: after editing `temp/tour-poster-review-from-snow-miku-live-2019.md` (title
 
 ```bash
 uv run scripts/sync-tour-posters-from-review.py
-vp run posters:package
+vp run posters:package   # also rewrites data/poster-artworks.json
+```
+
+### Refresh the poster artwork index
+
+When: posters were replaced or added without a full `posters:package`, a wall row shows the same artwork twice, or wall slots/skeletons look the wrong shape (the index also records pixel sizes).
+
+```bash
+vp run posters:artworks   # rewrite data/poster-artworks.json from file bytes + sizes
+vp test -- --run tests/poster-artworks.test.ts
 ```
 
 ### Tune carousel poster Y percent

@@ -1,0 +1,477 @@
+{
+  "version": 2,
+  "artworks": {
+    "/posters/decomiku-live-2026.webp": "art-480adc2b8814",
+    "/posters/end-of-summer-39-2012.webp": "art-06bacdac7000",
+    "/posters/galaxy-live-2020.webp": "art-9ecb65f2ba3b",
+    "/posters/galaxy-live-2021.webp": "art-e6818f7a57c1",
+    "/posters/hatsune-appearance-2013.webp": "art-b2f2a1e6086a",
+    "/posters/hatsune-miku-symphony-2016.webp": "art-dc1cc9f21011",
+    "/posters/hatsune-miku-symphony-2017.webp": "art-ae5847ab1fa7",
+    "/posters/hatsune-miku-symphony-2018-2019.webp": "art-40d9b7d762f1",
+    "/posters/hatsune-miku-symphony-2019.webp": "art-9e4898b30e3d",
+    "/posters/hatsune-miku-symphony-2020.webp": "art-82a06601055f",
+    "/posters/hatsune-miku-symphony-2021.webp": "art-24b14cae4c11",
+    "/posters/hatsune-miku-symphony-2022.webp": "art-9eef23af8b6b",
+    "/posters/hatsune-miku-symphony-2023.webp": "art-51eb0e406900",
+    "/posters/hatsune-miku-symphony-2024.webp": "art-55f25ba50df0",
+    "/posters/hatsune-miku-symphony-2025.webp": "art-11f9a000cb9b",
+    "/posters/hatsune-miku-symphony-2026-2027.webp": "art-562b5e3edf0e",
+    "/posters/hatsune-miku-symphony-2026.webp": "art-4ccae1bfdd8a",
+    "/posters/hatsune-miku-x-kodo-2017.webp": "art-9b86bee0df19",
+    "/posters/hatsune-miku-x-kodo-2018.webp": "art-837e0eaa9df7",
+    "/posters/hatsune-miku-x-kodo-2020.webp": "art-d2ac52338f8c",
+    "/posters/hatsune-miku-x-kodo-2023.webp": "art-3d8d46414b77",
+    "/posters/hatsune-miku-x-kodo-2026.webp": "art-5a847c7530c4",
+    "/posters/japan-live-tour-2025-blooming.webp": "art-070d46549a4e",
+    "/posters/japan-tour-2023-thunderbolt.webp": "art-3784e84a37ab",
+    "/posters/lawson-50th-2026.webp": "art-67e0f2ec038e",
+    "/posters/magical-mirai-10th-anniversary.webp": "art-8595b1b81100",
+    "/posters/magical-mirai-2013.webp": "art-0dd3bf6d43e5",
+    "/posters/magical-mirai-2014.webp": "art-90cc007f0ed5",
+    "/posters/magical-mirai-2015.webp": "art-f24192a54c30",
+    "/posters/magical-mirai-2016.webp": "art-8df6ddada02a",
+    "/posters/magical-mirai-2017.webp": "art-24496f09e642",
+    "/posters/magical-mirai-2018.webp": "art-c654d3ecfa53",
+    "/posters/magical-mirai-2019.webp": "art-ccb43d8d367d",
+    "/posters/magical-mirai-2020.webp": "art-0583af3fd451",
+    "/posters/magical-mirai-2021.webp": "art-8be1f3dcd013",
+    "/posters/magical-mirai-2023.webp": "art-3bb186c5be17",
+    "/posters/magical-mirai-2024.webp": "art-9a3a0bb2a770",
+    "/posters/magical-mirai-2025.webp": "art-ab433f175460",
+    "/posters/magical-mirai-2026.webp": "art-e963a6e121c5",
+    "/posters/miku-expo-2014-indonesia.webp": "art-98604d585109",
+    "/posters/miku-expo-2014-los-angeles.webp": "art-04f9658556ef",
+    "/posters/miku-expo-2014-new-york.webp": "art-04f9658556ef",
+    "/posters/miku-expo-2015-shanghai.webp": "art-e2d896f3d733",
+    "/posters/miku-expo-2016-china.webp": "art-97e5f1d195e9",
+    "/posters/miku-expo-2016-japan.webp": "art-5cf3b234f2f9",
+    "/posters/miku-expo-2016-north-america.webp": "art-f885b7f93f9c",
+    "/posters/miku-expo-2016-taiwan.webp": "art-e12499a2ec73",
+    "/posters/miku-expo-2017-malaysia.webp": "art-0b45a30a4a57",
+    "/posters/miku-expo-2018-europe.webp": "art-ebe227289fd6",
+    "/posters/miku-expo-2018-usa-mexico.webp": "art-507bca2e011a",
+    "/posters/miku-expo-2019-taiwan-hong-kong.webp": "art-7ea62b4b2627",
+    "/posters/miku-expo-2020-europe.webp": "art-e1e8622aae4c",
+    "/posters/miku-expo-2020-usa-canada.webp": "art-094817dcede4",
+    "/posters/miku-expo-2021-online.webp": "art-75938aea229f",
+    "/posters/miku-expo-2022-rewind-plus.webp": "art-73676ace6ed8",
+    "/posters/miku-expo-2022-rewind.webp": "art-2d4c3048357a",
+    "/posters/miku-expo-2023-vr.webp": "art-1e62ed8b7bf4",
+    "/posters/miku-expo-2024-europe.webp": "art-7110cf7c61a4",
+    "/posters/miku-expo-2024-new-zealand-australia.webp": "art-d9384c197817",
+    "/posters/miku-expo-2024-north-america.webp": "art-ca907236f75a",
+    "/posters/miku-expo-2025-asia.webp": "art-ec5f7eb1fe60",
+    "/posters/miku-expo-2026-europe.webp": "art-ff78be40ac65",
+    "/posters/miku-expo-2026-north-america.webp": "art-7e2b0c8376bd",
+    "/posters/miku-fes-2009.webp": "art-61d3fc3f2138",
+    "/posters/miku-fes-2024.webp": "art-dba5b32dffcf",
+    "/posters/miku-no-hi-2012-finale.webp": "art-fe41ec762b68",
+    "/posters/miku-with-you-2017.webp": "art-a8692b349a54",
+    "/posters/miku-with-you-2018.webp": "art-a7fa9239e182",
+    "/posters/miku-with-you-2019-2.webp": "art-29c8fb92717c",
+    "/posters/miku-with-you-2019-3.webp": "art-b97db471a519",
+    "/posters/miku-with-you-2019-4.webp": "art-a482f1adcb8e",
+    "/posters/miku-with-you-2019-5.webp": "art-57d9b43e914c",
+    "/posters/miku-with-you-2019.webp": "art-e59431ecc8bf",
+    "/posters/miku-with-you-2020.webp": "art-fcceef468d24",
+    "/posters/miku-with-you-2021.webp": "art-40de71c4629c",
+    "/posters/miku-with-you-2024.webp": "art-739ba597fab0",
+    "/posters/miku-with-you-2025.webp": "art-8ed72ca0cce4",
+    "/posters/miku-with-you-2026.webp": "art-ab610e5a9f38",
+    "/posters/mikunopolis-2011-los-angeles.webp": "art-0a9666a11040",
+    "/posters/mikupa-2010-giving-day.webp": "art-06342287b853",
+    "/posters/mikupa-2011-sapporo.webp": "art-29794b60ec74",
+    "/posters/mikupa-2011-singapore.webp": "art-29794b60ec74",
+    "/posters/mikupa-2011-tokyo.webp": "art-29794b60ec74",
+    "/posters/mikupa-2012-hong-kong-taiwan.webp": "art-27f32eaa43ac",
+    "/posters/mikupa-2012-tokyo.webp": "art-fe41ec762b68",
+    "/posters/mikupa-2013-kansai.webp": "art-20e094cb2a63",
+    "/posters/mikupa-2013-sapporo.webp": "art-4d8d2c49e02f",
+    "/posters/project-voltage-live-2026.webp": "art-d18326e756d1",
+    "/posters/snow-miku-live-2015.webp": "art-5226bf8da668",
+    "/posters/snow-miku-live-2018-2.webp": "art-b702866e9c22",
+    "/posters/snow-miku-live-2018.webp": "art-e7ae5da26191",
+    "/posters/snow-miku-live-2019.webp": "art-38cacf83d3d0",
+    "/posters/snow-miku-live-2027.webp": "art-0ebbaa620cf5",
+    "/posters/wowow-2014.webp": "art-e70c90f87c76"
+  },
+  "sizes": {
+    "/posters/decomiku-live-2026.webp": {
+      "width": 1800,
+      "height": 1013
+    },
+    "/posters/end-of-summer-39-2012.webp": {
+      "width": 403,
+      "height": 500
+    },
+    "/posters/galaxy-live-2020.webp": {
+      "width": 1000,
+      "height": 1414
+    },
+    "/posters/galaxy-live-2021.webp": {
+      "width": 1200,
+      "height": 1600
+    },
+    "/posters/hatsune-appearance-2013.webp": {
+      "width": 708,
+      "height": 1001
+    },
+    "/posters/hatsune-miku-symphony-2016.webp": {
+      "width": 1280,
+      "height": 720
+    },
+    "/posters/hatsune-miku-symphony-2017.webp": {
+      "width": 1000,
+      "height": 625
+    },
+    "/posters/hatsune-miku-symphony-2018-2019.webp": {
+      "width": 1200,
+      "height": 850
+    },
+    "/posters/hatsune-miku-symphony-2019.webp": {
+      "width": 1200,
+      "height": 850
+    },
+    "/posters/hatsune-miku-symphony-2020.webp": {
+      "width": 1200,
+      "height": 850
+    },
+    "/posters/hatsune-miku-symphony-2021.webp": {
+      "width": 1200,
+      "height": 850
+    },
+    "/posters/hatsune-miku-symphony-2022.webp": {
+      "width": 1000,
+      "height": 1412
+    },
+    "/posters/hatsune-miku-symphony-2023.webp": {
+      "width": 1800,
+      "height": 1275
+    },
+    "/posters/hatsune-miku-symphony-2024.webp": {
+      "width": 1800,
+      "height": 1200
+    },
+    "/posters/hatsune-miku-symphony-2025.webp": {
+      "width": 1800,
+      "height": 1800
+    },
+    "/posters/hatsune-miku-symphony-2026-2027.webp": {
+      "width": 1800,
+      "height": 1271
+    },
+    "/posters/hatsune-miku-symphony-2026.webp": {
+      "width": 1800,
+      "height": 1012
+    },
+    "/posters/hatsune-miku-x-kodo-2017.webp": {
+      "width": 500,
+      "height": 706
+    },
+    "/posters/hatsune-miku-x-kodo-2018.webp": {
+      "width": 1280,
+      "height": 720
+    },
+    "/posters/hatsune-miku-x-kodo-2020.webp": {
+      "width": 1078,
+      "height": 1500
+    },
+    "/posters/hatsune-miku-x-kodo-2023.webp": {
+      "width": 943,
+      "height": 1200
+    },
+    "/posters/hatsune-miku-x-kodo-2026.webp": {
+      "width": 1800,
+      "height": 1265
+    },
+    "/posters/japan-live-tour-2025-blooming.webp": {
+      "width": 1200,
+      "height": 1100
+    },
+    "/posters/japan-tour-2023-thunderbolt.webp": {
+      "width": 1000,
+      "height": 1410
+    },
+    "/posters/lawson-50th-2026.webp": {
+      "width": 1800,
+      "height": 1350
+    },
+    "/posters/magical-mirai-10th-anniversary.webp": {
+      "width": 1200,
+      "height": 630
+    },
+    "/posters/magical-mirai-2013.webp": {
+      "width": 1280,
+      "height": 720
+    },
+    "/posters/magical-mirai-2014.webp": {
+      "width": 1800,
+      "height": 1248
+    },
+    "/posters/magical-mirai-2015.webp": {
+      "width": 1800,
+      "height": 1484
+    },
+    "/posters/magical-mirai-2016.webp": {
+      "width": 1800,
+      "height": 869
+    },
+    "/posters/magical-mirai-2017.webp": {
+      "width": 1200,
+      "height": 630
+    },
+    "/posters/magical-mirai-2018.webp": {
+      "width": 1200,
+      "height": 630
+    },
+    "/posters/magical-mirai-2019.webp": {
+      "width": 1200,
+      "height": 630
+    },
+    "/posters/magical-mirai-2020.webp": {
+      "width": 1200,
+      "height": 630
+    },
+    "/posters/magical-mirai-2021.webp": {
+      "width": 1200,
+      "height": 630
+    },
+    "/posters/magical-mirai-2023.webp": {
+      "width": 1200,
+      "height": 630
+    },
+    "/posters/magical-mirai-2024.webp": {
+      "width": 1200,
+      "height": 630
+    },
+    "/posters/magical-mirai-2025.webp": {
+      "width": 1200,
+      "height": 630
+    },
+    "/posters/magical-mirai-2026.webp": {
+      "width": 1200,
+      "height": 630
+    },
+    "/posters/miku-expo-2014-indonesia.webp": {
+      "width": 1200,
+      "height": 627
+    },
+    "/posters/miku-expo-2014-los-angeles.webp": {
+      "width": 1280,
+      "height": 720
+    },
+    "/posters/miku-expo-2014-new-york.webp": {
+      "width": 1280,
+      "height": 720
+    },
+    "/posters/miku-expo-2015-shanghai.webp": {
+      "width": 1314,
+      "height": 739
+    },
+    "/posters/miku-expo-2016-china.webp": {
+      "width": 1200,
+      "height": 630
+    },
+    "/posters/miku-expo-2016-japan.webp": {
+      "width": 1082,
+      "height": 600
+    },
+    "/posters/miku-expo-2016-north-america.webp": {
+      "width": 1800,
+      "height": 1178
+    },
+    "/posters/miku-expo-2016-taiwan.webp": {
+      "width": 1024,
+      "height": 690
+    },
+    "/posters/miku-expo-2017-malaysia.webp": {
+      "width": 1082,
+      "height": 600
+    },
+    "/posters/miku-expo-2018-europe.webp": {
+      "width": 849,
+      "height": 1200
+    },
+    "/posters/miku-expo-2018-usa-mexico.webp": {
+      "width": 1000,
+      "height": 867
+    },
+    "/posters/miku-expo-2019-taiwan-hong-kong.webp": {
+      "width": 750,
+      "height": 1060
+    },
+    "/posters/miku-expo-2020-europe.webp": {
+      "width": 1000,
+      "height": 1420
+    },
+    "/posters/miku-expo-2020-usa-canada.webp": {
+      "width": 1800,
+      "height": 2546
+    },
+    "/posters/miku-expo-2021-online.webp": {
+      "width": 1000,
+      "height": 1414
+    },
+    "/posters/miku-expo-2022-rewind-plus.webp": {
+      "width": 1000,
+      "height": 1414
+    },
+    "/posters/miku-expo-2022-rewind.webp": {
+      "width": 1000,
+      "height": 1414
+    },
+    "/posters/miku-expo-2023-vr.webp": {
+      "width": 1000,
+      "height": 1414
+    },
+    "/posters/miku-expo-2024-europe.webp": {
+      "width": 1000,
+      "height": 1414
+    },
+    "/posters/miku-expo-2024-new-zealand-australia.webp": {
+      "width": 1697,
+      "height": 2400
+    },
+    "/posters/miku-expo-2024-north-america.webp": {
+      "width": 1000,
+      "height": 1414
+    },
+    "/posters/miku-expo-2025-asia.webp": {
+      "width": 848,
+      "height": 1200
+    },
+    "/posters/miku-expo-2026-europe.webp": {
+      "width": 842,
+      "height": 1190
+    },
+    "/posters/miku-expo-2026-north-america.webp": {
+      "width": 842,
+      "height": 1190
+    },
+    "/posters/miku-fes-2009.webp": {
+      "width": 230,
+      "height": 345
+    },
+    "/posters/miku-fes-2024.webp": {
+      "width": 1800,
+      "height": 1012
+    },
+    "/posters/miku-no-hi-2012-finale.webp": {
+      "width": 600,
+      "height": 837
+    },
+    "/posters/miku-with-you-2017.webp": {
+      "width": 720,
+      "height": 1018
+    },
+    "/posters/miku-with-you-2018.webp": {
+      "width": 1751,
+      "height": 2480
+    },
+    "/posters/miku-with-you-2019-2.webp": {
+      "width": 1080,
+      "height": 1854
+    },
+    "/posters/miku-with-you-2019-3.webp": {
+      "width": 1080,
+      "height": 1854
+    },
+    "/posters/miku-with-you-2019-4.webp": {
+      "width": 1080,
+      "height": 1854
+    },
+    "/posters/miku-with-you-2019-5.webp": {
+      "width": 1080,
+      "height": 1854
+    },
+    "/posters/miku-with-you-2019.webp": {
+      "width": 1053,
+      "height": 1489
+    },
+    "/posters/miku-with-you-2020.webp": {
+      "width": 800,
+      "height": 1131
+    },
+    "/posters/miku-with-you-2021.webp": {
+      "width": 1080,
+      "height": 1527
+    },
+    "/posters/miku-with-you-2024.webp": {
+      "width": 1052,
+      "height": 1488
+    },
+    "/posters/miku-with-you-2025.webp": {
+      "width": 1800,
+      "height": 2468
+    },
+    "/posters/miku-with-you-2026.webp": {
+      "width": 849,
+      "height": 1200
+    },
+    "/posters/mikunopolis-2011-los-angeles.webp": {
+      "width": 549,
+      "height": 543
+    },
+    "/posters/mikupa-2010-giving-day.webp": {
+      "width": 899,
+      "height": 669
+    },
+    "/posters/mikupa-2011-sapporo.webp": {
+      "width": 765,
+      "height": 1000
+    },
+    "/posters/mikupa-2011-singapore.webp": {
+      "width": 765,
+      "height": 1000
+    },
+    "/posters/mikupa-2011-tokyo.webp": {
+      "width": 765,
+      "height": 1000
+    },
+    "/posters/mikupa-2012-hong-kong-taiwan.webp": {
+      "width": 900,
+      "height": 694
+    },
+    "/posters/mikupa-2012-tokyo.webp": {
+      "width": 600,
+      "height": 837
+    },
+    "/posters/mikupa-2013-kansai.webp": {
+      "width": 400,
+      "height": 565
+    },
+    "/posters/mikupa-2013-sapporo.webp": {
+      "width": 960,
+      "height": 540
+    },
+    "/posters/project-voltage-live-2026.webp": {
+      "width": 849,
+      "height": 1200
+    },
+    "/posters/snow-miku-live-2015.webp": {
+      "width": 700,
+      "height": 926
+    },
+    "/posters/snow-miku-live-2018-2.webp": {
+      "width": 1200,
+      "height": 1696
+    },
+    "/posters/snow-miku-live-2018.webp": {
+      "width": 1200,
+      "height": 630
+    },
+    "/posters/snow-miku-live-2019.webp": {
+      "width": 1200,
+      "height": 630
+    },
+    "/posters/snow-miku-live-2027.webp": {
+      "width": 710,
+      "height": 1000
+    },
+    "/posters/wowow-2014.webp": {
+      "width": 636,
+      "height": 450
+    }
+  }
+}

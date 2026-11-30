@@ -31,8 +31,60 @@ Living visible design plan for this project’s web GUI. Agents update this file
 
 ## Motion
 
-- Intentional motions: home banner carousel transitions; timeline/chart hover and filter panel open on narrow viewports; color-mode transition via Nuxt UI where present.
-- What not to animate: decorative glow pulsing that hurts contrast; gratuitous card entrance spam on data tables.
+- Intentional motions: home banner carousel transitions; timeline/chart hover and filter panel open on narrow viewports; color-mode transition via Nuxt UI where present; poster wall enter fade, endless drift with alternating row directions, pointer drag and wheel scrolling that pan the wall endlessly in both axes, release momentum, zoom that glides as one scaled plane (never a layout snap), hover pauses only that row and reveals its name; clicking a poster flies it into the tour dialog alone on the bare wall, and the card background + page dimming fade in only after it lands, followed by the basic info; closing runs in three beats — the text fades, the card surface and page dimming clear, then the (still opaque) poster flies back into its frozen slot and reattaches without a fade before the drift resumes; list-row expand — all gated by `prefers-reduced-motion` (Apple HIG: purposeful, interruptible, optional).
+
+## Tour dialog tuning
+
+Motion lives in one object at the top of [`app/components/SeriesTourModal.vue`](../app/components/SeriesTourModal.vue) → `MOTION`. All fades use `fadeEasing` and the poster flight uses `flightEasing`, so changing those two curves retunes the whole feel.
+
+| Key | Meaning |
+| --- | --- |
+| `fadeEasing` | Curve for scrim / card surface / text fades (default `cubic-bezier(0.4, 0, 0.2, 1)`, ease-in-out). |
+| `flightEasing` | Curve for the poster flight in and out (default `cubic-bezier(0.65, 0, 0.35, 1)`). |
+| `backdropInDelay` | Wait after the click before the backdrop appears (ms); keep it at or above `flightIn` so the poster lands on the bare wall first. No flight (missing source box) skips the wait. |
+| `scrimIn` | Page dimming fade-in (ms). |
+| `surfaceIn` | Card background fade-in (ms). |
+| `flightIn` | Poster flight from the wall into the dialog (ms). |
+| `copyInDelay` | Wait after the backdrop starts before the text appears (ms). |
+| `copyIn` | Text fade-in (ms). |
+| `copyOut` | Text fade-out on close (ms); also delays the rest. |
+| `surfaceOut` | Card background and scrim fade-out on close (ms). |
+| `flightOut` | Poster flight back into its frozen slot (ms). |
+
+The poster’s **corners are part of the flight** and are unified: `--poster-radius` (`0.4rem`, defined once in `app/assets/css/main.css`) is the radius on the wall posters and on the dialog poster slot, with no breakpoint override. The dialog divides that radius by the flight’s starting scale, then animates it back to the rest value — a transform scales corners with the poster, so this compensation is what keeps the corner exactly the same size on screen from the click to the landing (and back on close). One shared value means the flight never interpolates between two different radii; reduced motion skips the compensation.
+
+Poster size inside the dialog is CSS, not JS: `.tour-modal__panel` sets `--poster-max-height` and `--poster-max-width`, and `.tour-modal__poster-wrap` derives its width as `min(var(--poster-max-width), calc(var(--poster-max-height) * var(--poster-aspect)))`. Raise `--poster-max-height` for a taller image (it currently caps portrait posters well below full height) or `--poster-max-width` for a wider landscape one; each breakpoint (`640px`, `1024px`, short-viewport `max-height: 620px`) overrides both.
+
+## Poster wall tuning
+
+All wall knobs live in one object: [`shared/poster-wall.ts`](../shared/poster-wall.ts) → `POSTER_WALL_CONFIG`. Edit it there and the wall picks the change up on reload.
+
+| Key | Meaning |
+| --- | --- |
+| `gapX` | Horizontal gap between two posters in a row (px). |
+| `gapY` | Vertical gap between two rows (px). |
+| `speed` | Drift speed of a row (px/s); rows vary by ±`speedJitter`. |
+| `speedJitter` | Per-row speed variation as a share of `speed`. |
+| `rowHeightWidthRatio` / `rowHeightHeightRatio` | Row height from the viewport width / height (whichever is bigger). |
+| `minRowHeight` / `maxRowHeight` | Bounds for the row height (px). |
+| `minWidthRatio` / `maxWidthRatio` | Poster box width limits, as a multiple of the row height. |
+| `portraitFirst` | Whether row 0 shows vertical posters or horizontal ones. |
+| `minCellsPerRow` | Fewest posters a row may hold; a family never takes more rows than it can fill this way, so no row is one poster repeated. |
+| `minPeriodViewports` | Shortest row period as a multiple of the viewport width (default 1). A narrower period repeats the same artwork inside one screen, so the layout spends more cells per row instead. Raise it to demand wider rows, lower it for more but denser rows. |
+| `hoverPausesRow` | Pause the hovered row (default) or let every row keep drifting. |
+| `zoomMin` / `zoomMax` / `zoomStep` | Page zoom range and the − / + step (applied as one transform on the wall plane). |
+| `zoomSmoothingMs` | Time constant of the zoom glide after a button, key, or pinch step. |
+| `barIdleMs` | Idle time before the top-left control bar hides (ms). |
+| `dragOverscanRows` | Extra rows kept outside the viewport, per side, so zooming out and vertical panning never show a seam. |
+| `dragThreshold` | Pointer travel (px) before a press becomes a drag instead of a click. |
+| `dragMomentumMs` | Decay time constant for the glide that follows a drag release. |
+| `loadMarginPx` | Extra margin (px) around the viewport that still counts as on-screen when choosing what downloads first. |
+| `viewportLoadDelayMs` | How long (ms) the viewport-only load window lasts before the rest of the wall is allowed to download. |
+
+Skeletons: the wall lays out from precomputed poster sizes (`data/poster-artworks.json` → `sizes`, written by `vp run posters:artworks`), so every cell — and the flat empty slot behind it — is already the poster’s exact shape before any image downloads. No images are preloaded to measure them. The first paint comes straight from the server render (positions are a deterministic function of the layout), so entering the tab shows a **drifting** skeleton wall (the same drift loop moves bones and posters; the bones have no highlight or shimmer) instead of a loading sentence. Loading order is `loadMarginPx` / `viewportLoadDelayMs`: posters on screen get a `src` immediately, the rest follow once the window closes, and each poster appears on its own as soon as it decodes. Fade duration is the `--poster-wall-fade` CSS variable on `.poster-wall` (default `180ms`); `prefers-reduced-motion` removes it.
+
+Row order internals: posters are split by family (vertical vs horizontal art), each row is filled from one family, and duplicate artwork is detected by **file content** (`data/poster-artworks.json`) rather than path, because several tours reuse one image through different files. Every poster goes to the emptiest row that does not already hold its artwork, so duplicates land on different rows and rows stay balanced. A family’s row count is planned so each row’s `period` is at least `minPeriodViewports` viewport widths wide, then topped up to fill the viewport height while keeping `minCellsPerRow` — otherwise a narrow period wraps inside one screen and shows the same artwork twice. The stack always ends on an **even** row count (a row is added when the posters allow it, otherwise dropped): rows alternate drift direction and the stack wraps vertically, so an odd stack would put two same-direction rows at the seam and they would read as one wide row sliding left. Panning is endless in both axes: each row wraps by its own width, and its tiling copies are **anchored on whole periods** around the wrapped base (never a half period) so a zoom-out that needs one more copy extends the row instead of sliding it sideways — that half-period slide used to make the artwork under the pointer look swapped mid-zoom. The row stack wraps by `periodY` (one row pitch of gap at the seam) and is tiled vertically with an **odd, symmetric** tile count for the same reason, when the zoomed-out plane is taller than one period. Zoom transforms the whole plane, so poster size, gaps, and row count never change mid-zoom; dragging and wheel scrolling freeze the drift and hand the remaining speed to a short momentum glide.
+- What not to animate: decorative glow pulsing that hurts contrast; gratuitous card entrance spam on data tables; auto-scrolling poster walls.
 
 ## Key screens
 
@@ -42,8 +94,9 @@ Living visible design plan for this project’s web GUI. Agents update this file
 | `/rank` | web | Song appearance ranking | Filters + sortable table |
 | `/timeline` | web | Series/year charts | Sticky rail at `rail` (91rem)+; floating filters when narrow |
 | `/tours/:id` | web | Tour detail + setlists | Title + snake under links (left) / poster right (click → light lightbox); snake columns/width track section width; stop city/date labels centered under each numbered node (left and right columns); curated tour programme → one Magical Mirai-style table with `when_display` notes (no city A/B tabs); otherwise fingerprint groups may still tab; bottom prev/next tour links (global chronology by default; same-series when opened with `?nav=series` from a series page) |
-| `/series` | web | Series + Tours overview | Tours table: one row per tour with locations column |
-| `/series/:id` | web | Series index of tours | One row per registry tour → `/tours/{id}?nav=series` |
+| `/series` | web | Series + Tours overview | Series table unchanged; Tours list has hover-expand rows (swipe-focused on mobile) → `/tours/{id}`; each row's poster is shown whole (`contain`, never cropped) in a slot shaped to the artwork, so rows size themselves from the poster and text; the “Poster wall” entry lives at the top of the homepage, not here |
+| `/series/wall` | web | Immersive tour poster wall (new tab) | `layout: 'blank'` — no header/footer; a **poster marquee**: rows drift slowly sideways with **adjacent rows moving in opposite directions**, each row tiles so it never runs out, and **vertical and horizontal posters alternate row by row**; a row holds posters of similar aspect ratio, landscape rows drift slightly faster than portrait ones, and two tours sharing one poster image are kept in different rows. Poster size and gaps are **constant** — nothing zooms on hover. The wall is **endless in both axes**: drag it or scroll the wheel (plain wheel / trackpad pans, ⌘/Ctrl + wheel or pinch zooms) and the rows wrap smoothly, with release momentum and the drift frozen while dragging. On an odd stack the vertical seam would put two same-direction rows together, so the row count is always **even**, and copies/tiles are anchored on **whole periods** so a zoom-out that adds one never slides the artwork sideways. Names stay hidden while drifting and appear only on the hovered poster; hovering also pauses that row. The wall’s **first paint is a drifting skeleton wall** — no loading text and no shimmer inside the slots — because slot shapes come from the precomputed poster sizes; posters on screen load first, then the rest, and **each poster appears on its own slot the moment it decodes**. Zoom (0.6×–2.2×) **glides as one transform on the wall plane** — the layout never snaps to a new row size — from ⌘/Ctrl + wheel, pinch, `+`/`-`/`0`, or the − / reset / + controls. Clicking a poster **flies it into a centered tour dialog** (series, dates, shows, locations, tour link), flying alone on the bare wall first; the card background and page dimming fade in only after it lands, then the basic info. Closing plays three beats — **text out → card surface and dimming out → poster flies back** into its frozen slot and **reattaches it with no fade** before the drift resumes. The poster keeps **one corner radius everywhere** (`--poster-radius`, shared with the wall and the series list), and the flight divides it by its own scale so the corners never snap. The dialog has **no close button and no scrollbar** (scrim / Escape dismiss it) and scales up to a 60rem card with a 26rem poster on wide screens; its **action row** carries the tour link and, at its right edge, an icon-only language menu that folds out of a small popover above the dialog. The top-left control bar is a **hamburger by default**; clicking it reveals, left to right, a **close button (`×`)**, the series-page link (list icon, so it cannot read as “close”), icon-only zoom controls, and a **light/dark switch**. An idle visitor sees the menu fold back after 2.5 s and the bar disappear after 4 s; a press anywhere outside also folds the menu, and any activity brings the bar back. `?series=` / `?place=` scope it |
+| `/series/:id` | web | Series index of tours | List rows → `/tours/{id}?nav=series` |
 
 ## Iteration log
 
@@ -67,3 +120,27 @@ Living visible design plan for this project’s web GUI. Agents update this file
 | 2026-11-29 | Tour stop snake: city/date text centered under each node (rails through cell centers) |
 | 2026-11-29 | Header search lists tours (not individual 演出); a tour row opens `/tours/{id}` |
 | 2026-11-29 | Tour search rows show the tour poster thumbnail (uncropped, contained in a 56×40 slot) instead of the type icon |
+| 2026-11-29 | `/series` (+ `/series/:id`) tours: poster wall default + list mode; wall overlay covers window with poster/meta left and locations/setlist right |
+| 2026-11-29 | Poster wall moved to its own headerless tab (`/series/wall`); posters show complete (`contain`), wall adds an enter fade with staggered cells |
+| 2026-11-29 | Wall reads as a ball: Fibonacci-disc packing, focus poster at 1.6× with rim at 0.54×, names fade in near the center, click opens a centered basic-info modal |
+| 2026-11-29 | Wall packing guarantees no poster covers another: the radial perspective (center 1.45× → rim 0.72×) is baked into the layout and boxes are separated until they stop intersecting |
+| 2026-11-29 | Wall is now endless and zooming: periodic offset-row layout (no edge, no blank patch), fisheye focus zoom 1× → 0.82× with the offset tightened by the same factor so gaps follow the zoom, and a centered info modal on click |
+| 2026-11-29 | Wall now follows the Apple Watch honeycomb grid: half-pitch staggered rows sitting half a bubble apart (interlocked cells), a Gaussian fisheye lens that tracks the cursor/touch point (1× → 0.5×), gaps pulled with the zoom, still endless and still overlap-free |
+| 2026-11-30 | Wall became a marquee wall: rows drift slowly in alternating directions, posters are grouped by aspect ratio per row, names show only on hover (hover pauses the row), and clicking still opens the tour info modal |
+| 2026-11-30 | Wall tuning centralised in `POSTER_WALL_CONFIG`; vertical/horizontal posters now alternate rows, shared poster images stay on different rows, hover no longer zooms or flickers (constant size/gaps), page zoom 0.6×–2.2× added, and the top-left bar starts collapsed and auto-hides |
+| 2026-11-30 | Wall is draggable: horizontal pan wraps endlessly, vertical pan uses overscan rows, release glides with momentum, and dragging freezes the drift; clicking a poster morphs it into the dialog (poster flies out first, info expands after landing) and closing flies it back into its frozen slot before drifting resumes; the dialog drops its close button and scrollbar; the top-left bar is a hamburger that reveals the back button + icon-only zoom on click |
+| 2026-11-30 | Wall accepts a plain wheel/trackpad scroll and wraps **vertically** too (period-wrapped row stack, tiled when zoomed out), so both axes are endless; zoom is one glided transform on the wall plane instead of a layout snap; the returned poster reattaches with `visibility` (no opacity fade) and its row stays frozen until the overlay is gone; the tour dialog grows to a 60rem card with a 26rem poster on wide screens; the hamburger menu gains a language switch that translates tour names via `useTourTitles` |
+| 2026-11-30 | Wall rows rebalanced: artwork identity now comes from file bytes (`data/poster-artworks.json`), so tours reusing one image through different paths are no longer placed side by side; every poster goes to the emptiest row that lacks its artwork, so rows hold 5–7 posters with sizes within one and no row is ever a single repeated poster; tiling copies are centred, which removed the empty strip on the left |
+| 2026-11-30 | Tour dialog close re-sequenced to text out → card surface + scrim out → poster flies home (190 / 230 / 540 ms), so the poster no longer starts moving while the card is still visible |
+| 2026-11-30 | Tour dialog eased: every fade and flight now uses an ease-in-out curve and longer durations (scrim 300 / surface 340 / flight 600 / text 340 ms in; 190 / 230 / 540 ms out); portrait posters are capped by `--poster-max-height` so they no longer fill the card height |
+| 2026-11-30 | Wall rows re-planned by period width: a family takes fewer rows when its rows would wrap inside one screen, so no viewport shows the same artwork twice; the row stack still fills the viewport height |
+| 2026-11-30 | Wall first paint is a drifting skeleton wall (no loading text): slot shapes come from precomputed poster sizes in `data/poster-artworks.json`, positions are server-rendered, and each poster fades in over its own empty slot when decoded (shimmer stops per slot). Control bar adds a leftmost close button and the series link switches to a list icon so the two cannot be confused |
+| 2026-11-30 | Skeleton slots are flat (no inner highlight/shimmer) and drift with the wall; posters load on-screen first (`loadMarginPx` / `viewportLoadDelayMs`) and each one appears the instant it decodes instead of waiting for the batch; control-bar buttons gained hover tooltips |
+| 2026-11-30 | Tour dialog opens poster-first: the poster flies onto the bare wall and only after it lands do the page dimming + card surface fade in (`backdropInDelay`, tuned just below `flightIn`), then the text; the backdrop starts immediately when there is no source box to fly from |
+| 2026-11-30 | Wall drift direction fixed at the vertical wrap seam: the row stack now always has an **even** row count (adds a row when posters allow, otherwise drops one), so the last row and the first row drift opposite ways instead of sliding left together |
+| 2026-11-30 | Zooming no longer swaps posters: row copies and row-stack tiles are anchored on whole periods (`posterWallCopyOffset` / `posterWallTileOffset`, odd symmetric `posterWallTileCount`), so a zoom-out that adds a copy or tile extends the wall instead of re-centring it by half a period |
+| 2026-11-30 | Tour dialog poster corners stay continuous: one shared `--poster-radius` (`0.4rem`) covers the wall posters and the dialog slot (the old `0.7rem` / `0.9rem` dialog radii are gone), and the flight divides it by its own scale so the corner keeps its on-screen size from the click through the landing instead of snapping |
+| 2026-11-30 | Landscape wall rows drift a little faster than portrait ones (`landscapeSpeedFactor`); the wall control bar drops its language menu for a light/dark switch and folds back to its hamburger on idle (2.5 s) or an outside press before the whole bar hides (4 s) |
+| 2026-11-30 | The poster-wall entry moved to the top of the homepage as its own button (no longer a button on `/series` or `/series/:id`); the tour dialog gained an icon-only language popover on its action row, raised above the dialog with a scoped popup z-index |
+| 2026-11-30 | Series tour rows are content-sized: the poster slot takes the artwork's own aspect (so landscape rows lose the empty band and shrink from ~94 px to ~63 px), the row gap tightened to 2 px, the collapsed landscape poster nudges down with a top margin, and expanding a row eases the poster column, padding, and revealed facts instead of jumping |
+| 2026-11-30 | Agent workflow: UI is verified on the worktree dev server only (no production builds) and the user does all visual judgment (no screenshots), per `AGENTS.md` and `.agents/rules/ui-style-review.md` |

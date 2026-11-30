@@ -1,0 +1,79 @@
+import { describe, expect, it } from 'vitest'
+import { buildSeriesPosterRows, seriesPosterCards } from '../shared/series-poster-rows.ts'
+import type { PerformanceRow } from '../shared/types.ts'
+
+/** One catalog 演出 with the fields the row builder reads. */
+const performance = (id: number, seriesId: number, startDate: string | null): PerformanceRow => ({
+  id,
+  series_id: seriesId,
+  name: `Show ${id}`,
+  name_ja: null,
+  venue_name: 'Venue',
+  country_code: 'JP',
+  start_date: startDate,
+  end_date: null,
+  showtime_local: null,
+  timezone: null,
+  time_precision: 'day',
+  time_evidence: null,
+  role: 'show',
+  series_number: null,
+  series_suffix: null,
+  song_list_id: null,
+  vocadb_status: null,
+  source_url: `https://example.test/${id}`,
+  retrieved_at: '2026-01-01',
+})
+
+const labels = {
+  seriesLabel: () => 'Series',
+  cityLabel: () => 'City',
+  dateLabel: () => 'Date',
+}
+
+describe('series poster rows', () => {
+  it('uses the localized tour name when the caller supplies one', () => {
+    const rows = buildSeriesPosterRows({
+      ...labels,
+      tours: [
+        { id: 'a', name: '初音ミク「マジカルミライ 2024」', seriesId: 1, sourceUrl: null, performanceIds: [1] },
+        { id: 'b', name: 'HATSUNE MIKU EXPO 2024 North America', seriesId: 2, sourceUrl: null, performanceIds: [2] },
+      ],
+      performances: [performance(1, 1, '2024-08-17'), performance(2, 2, '2024-05-01')],
+      tourLabel: (name, seriesId) => `${name} [${seriesId}]`,
+    })
+    expect(rows.map((row) => row.label)).toEqual([
+      '初音ミク「マジカルミライ 2024」 [1]',
+      'HATSUNE MIKU EXPO 2024 North America [2]',
+    ])
+  })
+
+  it('keeps the registry name when no translator is passed', () => {
+    const rows = buildSeriesPosterRows({
+      ...labels,
+      tours: [
+        { id: 'a', name: '初音ミク「マジカルミライ 2024」', seriesId: 1, sourceUrl: null, performanceIds: [1] },
+      ],
+      performances: [performance(1, 1, '2024-08-17')],
+    })
+    expect(rows[0]?.label).toBe('初音ミク「マジカルミライ 2024」')
+  })
+
+  it('attaches the poster artwork id, its shape, and the detail href', () => {
+    const rows = buildSeriesPosterRows({
+      ...labels,
+      tours: [
+        { id: 'magical-mirai-2024', name: '初音ミク「マジカルミライ 2024」', seriesId: 81, sourceUrl: null, performanceIds: [1] },
+      ],
+      performances: [performance(1, 81, '2024-08-17')],
+    })
+    const cards = seriesPosterCards(rows)
+    const card = cards[0]
+    expect(card).toBeDefined()
+    // Call the builder for real: a poster helper missing from the import list
+    // only surfaces here, not in the row-only tests or a typecheck of the module.
+    expect(card?.posterKey).toMatch(/^art-[0-9a-f]{12}$/)
+    expect(card?.posterAspect).toBeGreaterThan(0)
+    expect(card?.href).toBe('/tours/magical-mirai-2024?nav=series')
+  })
+})

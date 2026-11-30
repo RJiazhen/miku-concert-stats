@@ -4,18 +4,22 @@ import { LOCALES } from '../shared/i18n/locale.ts'
 import { catalogForLocale } from '../shared/i18n/split-modules.ts'
 
 describe('series detail tours list', () => {
-  it('lists tours for the series via tourPath, not a flat showPath performance list', () => {
+  it('lists tours for the series and keeps the wall link off this page', () => {
     const page = readFileSync(new URL('../app/pages/series/[id].vue', import.meta.url), 'utf8')
-    expect(page).toContain('buildTourOverview')
+    const rows = readFileSync(new URL('../shared/series-poster-rows.ts', import.meta.url), 'utf8')
+    expect(page).toContain('buildSeriesPosterRows')
+    expect(page).toContain('seriesPosterCards')
     expect(page).toContain('parseTours')
-    expect(page).toContain('tourPath')
-    expect(page).toContain("nav: 'series'")
     expect(page).toContain("t('series.toursTitle')")
     expect(page).toContain("t('series.pageSummary'")
     expect(page).toContain("t('series.noTours')")
+    expect(page).toContain('SeriesPosterList')
+    // The wall button moved to the top of the homepage, so this page no longer links to it.
+    expect(page).not.toContain('SERIES_WALL_PATH')
+    expect(page).not.toContain('wallHref')
     expect(page).not.toContain('showPath')
-    expect(page).not.toContain("t('series.performancesHeading')")
-    expect(page).not.toContain("t('series.noPerformances')")
+    // Tour deep links keep series-scoped prev/next navigation.
+    expect(rows).toContain("nav: 'series'")
     for (const locale of LOCALES) {
       const messages = catalogForLocale(locale)
       expect(messages['series.toursTitle'].length).toBeGreaterThan(0)

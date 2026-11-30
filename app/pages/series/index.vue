@@ -7,23 +7,26 @@ import { useLocale } from '~/composables/useLocale.ts'
 import { placeNames, usePlaceNames } from '~/composables/usePlaceNames.ts'
 import { useSeriesTitles } from '~/composables/useSeriesTitles.ts'
 import { useSortableHeader } from '~/composables/useSortableHeader.ts'
+import { useTourTitles } from '~/composables/useTourTitles.ts'
 import { buildCityIndex, cityLabel, matchCity } from '~~/shared/cities.ts'
 import { RANKING_PATH, SERIES_PAGE_HEADING_IDS } from '~~/shared/homepage.ts'
-import { buildSeriesOverview, buildTourOverview } from '~~/shared/overview.ts'
-import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance-date-label.ts'
+import { buildSeriesOverview } from '~~/shared/overview.ts'
+import { performanceDateLabel } from '~~/shared/performance-date-label.ts'
 import { setlistPerformanceIds, showCountsByPerformance } from '~~/shared/performance-setlists.ts'
 import { reviewRotations } from '~~/shared/rotation.ts'
-import { parseTours, tourPath } from '~~/shared/tours.ts'
-import type { PerformanceRow } from '~~/shared/types.ts'
+import { buildSeriesPosterRows, seriesPosterCards } from '~~/shared/series-poster-rows.ts'
+import { parseTours } from '~~/shared/tours.ts'
+import type { PerformanceRow, PerformanceStatusValue } from '~~/shared/types.ts'
 
 const { catalog, error, pending, load } = useCatalog()
 const { localizePlace } = usePlaceNames()
 const { localizeSeries, seriesTitle } = useSeriesTitles()
+const { localizeTourName } = useTourTitles()
 const { t, locale } = useLocale()
 
 /** Parsed once: city matcher only depends on the static place list. */
 const cityIndex = buildCityIndex(placeNames)
-/** Hand registry of tours used for the tours table. */
+/** Hand registry of tours used for the tours section. */
 const tours = parseTours(toursFile)
 
 /** Starts the browser catalog load after hydration. */
@@ -47,21 +50,8 @@ const seriesOverview = computed(() =>
   catalog.value ? buildSeriesOverview(catalog.value.series, catalog.value.performances, showCounts.value) : [],
 )
 
-const tourOverview = computed(() =>
-  catalog.value
-    ? buildTourOverview(tours.tours, catalog.value.performances, showCounts.value, setlistIds.value)
-    : [],
-)
-
 /** Series lookup used for series labels on tour rows. */
 const seriesById = computed(() => new Map((catalog.value?.series ?? []).map((row) => [row.id, row])))
-
-/** Performance lookup for city labels on tour stops. */
-const performanceById = computed(() => {
-  const map = new Map<number, PerformanceRow>()
-  for (const row of catalog.value?.performances ?? []) map.set(row.id, row)
-  return map
-})
 
 /** Year span of one series, or null when it has no dated 演出. */
 const yearSpan = (first: number | null, last: number | null): string | null => {
@@ -114,81 +104,39 @@ const cityNameOf = (performance: PerformanceRow): string => {
   return cityLabel(cityIndex, match.city, locale.value)
 }
 
-/**
- * Ordered unique city labels for a tour’s stops (first occurrence wins so a
- * return visit does not repeat the same city in the locations cell).
- */
-const locationLabelsOf = (performanceIds: readonly number[]): string[] => {
-  const labels: string[] = []
-  const seen = new Set<string>()
-  for (const id of performanceIds) {
-    const performance = performanceById.value.get(id)
-    if (performance === undefined) continue
-    const label = cityNameOf(performance)
-    if (seen.has(label)) continue
-    seen.add(label)
-    labels.push(label)
-  }
-  return labels
-}
+/** Date text for an undated tour stop, falling back to its hand-checked status. */
+const dateLabelOf = (status: PerformanceStatusValue | null): string =>
+  performanceDateLabel(null, t, { status })
 
-/** True when every listed stop has a hand-checked cancelled status. */
-const tourIsCancelled = (
-  performanceIds: readonly number[],
-  statuses: readonly { performance_id: number; status: string }[],
-): boolean => {
-  if (performanceIds.length === 0) return false
-  return performanceIds.every((id) => performanceStatusOf(statuses, id) === 'cancelled')
-}
-
-/** One row of the tours table. */
-type TourView = {
-  id: string
-  label: string
-  seriesId: number
-  seriesLabel: string
-  /** Calendar range, original planned span, or a status/blank marker when undated. */
-  dates: string
-  year: number | null
-  /** Catalog venues of stops; used only for `?place=` matching. */
-  venues: readonly (string | null)[]
-  /** Localized city list for the locations column. */
-  locations: string
-  shows: number
-  hasSetlist: boolean
-  /** True when every stop is a sourced cancellation. */
-  cancelled: boolean
-}
-
-const tourRows = computed<TourView[]>(() => {
-  const statuses = catalog.value?.performanceStatus ?? []
-  return tourOverview.value.map((row) => {
-    const series = seriesById.value.get(row.seriesId)
-    const cancelled = tourIsCancelled(row.performanceIds, statuses)
-    const dates =
-      row.dates ??
-      (() => {
-        const firstId = row.performanceIds[0]
-        if (firstId === undefined) return '—'
-        return performanceDateLabel(null, t, { status: performanceStatusOf(statuses, firstId) })
-      })()
-    return {
-      id: row.id,
-      label: row.name,
-      seriesId: row.seriesId,
-      seriesLabel:
-        series === undefined ? t('series.seriesFallback', { id: row.seriesId }) : localizeSeries(series.name),
-      dates,
-      year: row.year,
-      venues: row.venues,
-      locations: locationLabelsOf(row.performanceIds).join(' / ') || '—',
-      shows: row.shows,
-      hasSetlist: row.hasSetlist,
-      // Badge when dates already print the planned span; undated cancelled still use the dates-cell label.
-      cancelled: cancelled && row.dates !== null,
-    }
+/** One row per tour, newest-first, with localized tour names, cities, and series labels. */
+const tourRows = computed(() => {
+  if (!catalog.value) return []
+  return buildSeriesPosterRows({
+    tours: tours.tours,
+    performances: catalog.value.performances,
+    showCounts: showCounts.value,
+    setlistIds: setlistIds.value,
+    statuses: catalog.value.performanceStatus,
+    seriesLabel: (id) => {
+      const series = seriesById.value.get(id)
+      return series === undefined ? t('series.seriesFallback', { id }) : localizeSeries(series.name)
+    },
+    cityLabel: cityNameOf,
+    dateLabel: dateLabelOf,
+    tourLabel: (name, seriesId) =>
+      localizeTourName(name, seriesById.value.get(seriesId)?.name ?? ''),
   })
 })
+
+/** Poster cards (with art + href) for the filtered tour set. */
+const posterCards = computed(() => seriesPosterCards(filteredTours.value))
+
+/** List mode: navigate straight to the tour detail page. */
+const openTourPage = (tourId: string): void => {
+  const card = posterCards.value.find((row) => row.id === tourId)
+  if (card === undefined) return
+  void navigateTo(card.href)
+}
 
 /** Selected series for the tours table; empty means 全部. */
 const selectedSeries = ref<number[]>([])
@@ -245,8 +193,6 @@ const totals = computed(() => {
 
 /** Default order of the series table: most tours first. */
 const seriesSorting = ref([{ id: 'tours', desc: true }])
-/** Default order of the tours table: the overview’s newest-first date order. */
-const tourSorting = ref<{ id: string; desc: boolean }[]>([])
 
 /** Sortable header button, shared with every other table on the site. */
 const sortableHeader = useSortableHeader()
@@ -264,46 +210,15 @@ const seriesColumns = computed<TableColumn<SeriesView>[]>(() => [
   { accessorKey: 'lastDate', header: sortableHeader(t('col.lastShow')), enableSorting: true },
 ])
 
-/**
- * Column widths keep every tours-table column on-screen at the 72rem body
- * width (~1100px content). Tour name absorbs leftover space; series/locations
- * stay narrow and truncate.
- */
-const tourColumns = computed<TableColumn<TourView>[]>(() => [
-  {
-    accessorKey: 'dates',
-    header: sortableHeader(t('col.date')),
-    enableSorting: true,
-    meta: { class: { th: 'w-36', td: 'w-36' } },
-  },
-  {
-    accessorKey: 'label',
-    header: sortableHeader(t('col.tour')),
-    enableSorting: true,
-    meta: { class: { th: 'w-full min-w-0', td: 'min-w-0' } },
-  },
-  {
-    accessorKey: 'seriesLabel',
-    header: sortableHeader(t('col.series')),
-    enableSorting: true,
-    meta: { class: { th: 'w-28', td: 'w-28 max-w-48' } },
-  },
-  {
-    accessorKey: 'locations',
-    header: sortableHeader(t('col.locations')),
-    enableSorting: true,
-    meta: { class: { th: 'w-36', td: 'w-36 max-w-56' } },
-  },
-  {
-    accessorKey: 'shows',
-    header: sortableHeader(t('col.shows')),
-    enableSorting: true,
-    meta: { class: { th: 'w-14', td: 'w-14' } },
-  },
-])
-
 /** Blank marker for a missing value. */
 const cell = (value: string | null): string => (value === null || value === '' ? '—' : value)
+
+/** Tours section count label (filtered vs total). */
+const toursCountLabel = computed(() =>
+  filteredTours.value.length !== tourRows.value.length
+    ? t('series.filteredCount', { shown: filteredTours.value.length, total: tourRows.value.length })
+    : t('series.tourCount', { n: tourRows.value.length }),
+)
 
 useHead({ title: computed(() => t('series.indexTitle')) })
 </script>
@@ -371,104 +286,60 @@ useHead({ title: computed(() => t('series.indexTitle')) })
         </template>
       </TableSection>
 
-      <TableSection
+      <section
         v-if="catalog || pending"
-        :heading-id="SERIES_PAGE_HEADING_IDS.tours"
-        :title="t('series.toursTitle')"
-        :count="filteredTours.length !== tourRows.length
-          ? t('series.filteredCount', { shown: filteredTours.length, total: tourRows.length })
-          : t('series.tourCount', { n: tourRows.length })"
-        :fill="false"
-        v-model:sorting="tourSorting"
-        :data="filteredTours"
-        :columns="tourColumns"
-        :loading="pending"
-        empty-icon="i-lucide-route"
-        :empty-title="t('series.emptyTours')"
-        :empty-description="t('series.emptyToursDesc')"
-        :ui="{ table: 'table-fixed w-full' }"
+        class="space-y-4"
       >
-        <template #actions>
-          <FilterField :label="t('col.series')">
-            <USelectMenu
-              v-model="selectedSeries"
-              :items="seriesItems"
-              value-key="value"
-              multiple
-              search-input
-              :filter-fields="['label']"
-              :placeholder="t('series.allSeries')"
-              size="sm"
-              class="w-44"
-            />
-          </FilterField>
-          <UButton
-            v-if="placeFilter"
-            color="neutral"
-            variant="subtle"
-            size="sm"
-            trailing-icon="i-lucide-x"
-            :label="t('series.filterPlace', { place: placeFilter })"
-            :aria-label="t('series.clearPlace')"
-            @click="clearPlaceFilter"
-          />
-        </template>
-        <template #dates-cell="{ row }">
-          <span class="block truncate tabular-nums text-muted" :title="row.original.dates">
-            {{ cell(row.original.dates) }}
-          </span>
-        </template>
-        <template #label-cell="{ row }">
-          <div class="flex min-w-0 items-center gap-2">
-            <UTooltip :text="row.original.label" :content="{ side: 'top' }">
-              <NuxtLink
-                :to="tourPath(row.original.id, { nav: 'series' })"
-                class="min-w-0 truncate text-highlighted no-underline hover:text-primary"
-              >
-                {{ row.original.label }}
-              </NuxtLink>
-            </UTooltip>
-            <UBadge
-              v-if="row.original.cancelled"
-              color="error"
-              variant="subtle"
-              size="sm"
-              class="shrink-0"
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div class="min-w-0">
+            <h2
+              :id="SERIES_PAGE_HEADING_IDS.tours"
+              class="scroll-mt-24 text-lg font-semibold tracking-tight text-highlighted"
             >
-              {{ t('common.dateCancelled') }}
-            </UBadge>
-            <UBadge
-              v-if="!row.original.hasSetlist"
+              {{ t('series.toursTitle') }}
+            </h2>
+            <p class="mt-1 text-xs text-muted">{{ toursCountLabel }}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <FilterField :label="t('col.series')">
+              <USelectMenu
+                v-model="selectedSeries"
+                :items="seriesItems"
+                value-key="value"
+                multiple
+                search-input
+                :filter-fields="['label']"
+                :placeholder="t('series.allSeries')"
+                size="sm"
+                class="w-44"
+              />
+            </FilterField>
+            <UButton
+              v-if="placeFilter"
               color="neutral"
               variant="subtle"
               size="sm"
-              class="shrink-0"
-            >
-              {{ t('series.noSetlist') }}
-            </UBadge>
+              trailing-icon="i-lucide-x"
+              :label="t('series.filterPlace', { place: placeFilter })"
+              :aria-label="t('series.clearPlace')"
+              @click="clearPlaceFilter"
+            />
           </div>
-        </template>
-        <template #seriesLabel-cell="{ row }">
-          <UTooltip :text="row.original.seriesLabel" :content="{ side: 'top' }">
-            <NuxtLink
-              :to="`/series/${row.original.seriesId}`"
-              class="block truncate text-muted no-underline hover:text-primary"
-            >
-              {{ row.original.seriesLabel }}
-            </NuxtLink>
-          </UTooltip>
-        </template>
-        <template #locations-cell="{ row }">
-          <UTooltip :text="row.original.locations" :content="{ side: 'top' }">
-            <span class="block truncate text-muted">
-              {{ row.original.locations }}
-            </span>
-          </UTooltip>
-        </template>
-        <template #shows-cell="{ row }">
-          <span class="tabular-nums text-muted">{{ row.original.shows }}</span>
-        </template>
-      </TableSection>
+        </div>
+
+        <PageSkeleton v-if="pending && !catalog" />
+        <UEmpty
+          v-else-if="posterCards.length === 0"
+          icon="i-lucide-route"
+          :title="t('series.emptyTours')"
+          :description="t('series.emptyToursDesc')"
+        />
+        <SeriesPosterList
+          v-else
+          :tours="posterCards"
+          @open="openTourPage"
+        />
+      </section>
     </template>
   </main>
 </template>

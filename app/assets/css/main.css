@@ -32,6 +32,11 @@
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
+  /* Corner radius of every tour poster, on the wall and inside the tour dialog. One value for both
+     places, so a poster keeps its corners while it flies into the dialog: the flight only has to
+     compensate for its own scale, never interpolate between two different radii. */
+  --poster-radius: 0.4rem;
+
   /* Page body keeps its 72rem column. The header rail is body + the timeline chart-rail gutter
      (w-36 = 9rem plus mr-4 = 1rem) on both sides, so its inner content lines up with that rail's
      left edge and mirrors the same overhang on the right.
@@ -65,6 +70,13 @@ body {
    are raised above the header, footer, and buttons so nothing in the page can cover them. */
 [data-reka-popper-content-wrapper] {
   z-index: 70 !important;
+}
+
+/* The tour dialog owns the screen at `z-80`, so the one popup that opens from inside it has to
+   clear the dialog as well as everything else. Matched by the menu's own class, which is scoped
+   to the teleported content and therefore has to be targeted from global CSS. */
+[data-reka-popper-content-wrapper]:has(.tour-modal__language-menu) {
+  z-index: 90 !important;
 }
 
 /* Radial glows are painted on a fixed layer so page content keeps full contrast. */

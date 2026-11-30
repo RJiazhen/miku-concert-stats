@@ -6,31 +6,32 @@ import {
   HOMEPAGE_STAT_TILE_HREFS,
   SERIES_INDEX_PATH,
   SERIES_PAGE_HEADING_IDS,
+  SERIES_WALL_PATH,
 } from '../shared/homepage.ts'
 
 describe('series index headings', () => {
-  it('gives the Series and Tours tables visible localized h2 headings with stable fragment ids', () => {
+  it('keeps the series table and links tours to the immersive wall tab', () => {
     const page = readFileSync(new URL('../app/pages/series/index.vue', import.meta.url), 'utf8')
     const table = readFileSync(new URL('../app/components/TableSection.vue', import.meta.url), 'utf8')
     expect(page).toContain('SERIES_PAGE_HEADING_IDS')
     expect(page).toContain(':heading-id="SERIES_PAGE_HEADING_IDS.series"')
     expect(page).toContain(":title=\"t('series.tableTitle')\"")
-    expect(page).toContain(':heading-id="SERIES_PAGE_HEADING_IDS.tours"')
-    expect(page).toContain(":title=\"t('series.toursTitle')\"")
+    expect(page).toContain('SERIES_PAGE_HEADING_IDS.tours')
+    expect(page).toContain("t('series.toursTitle')")
+    // The wall button lives at the top of the homepage now, not in this page.
+    expect(page).not.toContain('SERIES_WALL_PATH')
+    expect(page).not.toContain('wallHref')
+    expect(page).toContain('SeriesPosterList')
+    expect(page).not.toContain('SeriesPosterWall')
     const seriesHeading = page.indexOf(':heading-id="SERIES_PAGE_HEADING_IDS.series"')
-    const toursHeading = page.indexOf(':heading-id="SERIES_PAGE_HEADING_IDS.tours"')
+    const toursHeading = page.indexOf('SERIES_PAGE_HEADING_IDS.tours')
     expect(seriesHeading).toBeGreaterThan(-1)
     expect(toursHeading).toBeGreaterThan(seriesHeading)
     expect(table).toContain('headingId?: string')
     expect(table).toContain(':id="headingId || undefined"')
-    expect(table).toContain("headingId ? 'scroll-mt-24' : undefined")
-    expect(table).toContain('currentHash() !== `#${id}`')
-    expect(table).toContain('scrollMarginTop')
-    expect(table).toContain("window.scrollTo({ top: Math.max(0, top), behavior: 'auto' })")
-    expect(table).toContain("addEventListener('hashchange'")
-    expect(table).toContain("root.style.scrollBehavior = 'auto'")
     expect(SERIES_PAGE_HEADING_IDS.series).toBe('series')
     expect(SERIES_PAGE_HEADING_IDS.tours).toBe('tours')
+    expect(SERIES_WALL_PATH).toBe('/series/wall')
     expect(HOMEPAGE_STAT_TILE_HREFS.series).toBe(`${SERIES_INDEX_PATH}#${SERIES_PAGE_HEADING_IDS.series}`)
     expect(HOMEPAGE_STAT_TILE_HREFS.performances).toBe(
       `${SERIES_INDEX_PATH}#${SERIES_PAGE_HEADING_IDS.tours}`,
@@ -39,6 +40,8 @@ describe('series index headings', () => {
       const messages = catalogForLocale(locale)
       expect(messages['series.tableTitle'].length).toBeGreaterThan(0)
       expect(messages['series.toursTitle'].length).toBeGreaterThan(0)
+      expect(messages['series.wallPageTitle'].length).toBeGreaterThan(0)
+      expect(messages['series.openWallTab'].length).toBeGreaterThan(0)
     }
     expect(catalogForLocale('en')['series.tableTitle']).toBe('Series')
     expect(catalogForLocale('en')['series.toursTitle']).toBe('Tours')

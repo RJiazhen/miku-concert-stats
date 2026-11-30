@@ -1,10 +1,11 @@
 # Style changes: hand off to the user for acceptance
 
-Style outcomes (size, spacing, color, type size, breakpoints, alignment, wrapping, overflow, hover/selected states) have no objective assert. Agent screenshot self-checks are slow and unreliable. After a style change, deliver to the user and let them judge.
+Style outcomes (size, spacing, color, type size, breakpoints, alignment, wrapping, overflow, hover/selected states) have no objective assert. The user makes every visual judgment: no screenshots, no screenshot comparisons, no browser runs purely to eyeball layout.
 
 ## Do not
 
-- Use screenshots to decide whether style is “done”: do not start a browser or `cursor-ide-browser` only to eyeball layout; do not run `take_screenshot` / `screencapture` as visual acceptance.
+- Take screenshots or screenshot comparisons for style or bug-fix acceptance: no `take_screenshot`, `screencapture`, or opening a browser only to look at layout.
+- Run a production build to check UI. Verify on the worktree dev server (`vp run task -- dev-url <branch>`, `vp run dev`).
 - Restart the dev server, resize viewports, or pixel-compare renders just to “confirm it looks fine.”
 - Replace the user’s eye with browser automation for final visual sign-off.
 - After the user manually tunes style values, do not revert them or “unify” back to your previous numbers.
@@ -22,6 +23,6 @@ When the user then edits those parameters, their values win: later work only bui
 
 ## Exceptions
 
-- Screenshot or browser check only when the user explicitly asks; treat that as reference, still user’s call.
-- For logic or data correctness, use tests or CLI output — not screenshots.
-- **UI bug fixes** (broken layout, wrong visibility, regression): follow `AGENTS.md` visual inspection before calling the fix done. That is separate from style-polish handoff above.
+- A browser or DOM probe is fine when a **behaviour** needs confirming (a click opens the right element, a class toggles, a menu is on top); assert behaviour, never appearance, and never screenshot it.
+- For logic or data correctness, use tests or CLI output.
+- Production builds (`vp run build` / `nuxt build` / `wrangler dev --cwd .output`) are for deployment only, never for verification.
