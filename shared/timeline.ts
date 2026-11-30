@@ -544,8 +544,11 @@ export const buildTimeline = (catalog: Catalog, options: TimelineOptions = {}): 
       else if (country === 'online') bucket.online += 1
       else bucket.unknownCountry += 1
       if (candidate.city === null) {
-        unknownCityPerformances += 1
-        unknownCityShows += candidate.shows
+        // An online-only 演出 has no city by design; it is not a missing place name.
+        if (country !== 'online') {
+          unknownCityPerformances += 1
+          unknownCityShows += candidate.shows
+        }
       } else {
         bucket.cities.add(candidate.city.city)
         const citySpan = citySpans.get(candidate.city.city) ?? {

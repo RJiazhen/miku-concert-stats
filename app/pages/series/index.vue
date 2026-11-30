@@ -4,7 +4,7 @@ import type { TableColumn } from '@nuxt/ui'
 import toursFile from '~~/data/tours.json'
 import { useCatalog } from '~/composables/useCatalog.ts'
 import { useLocale } from '~/composables/useLocale.ts'
-import { placeNames, usePlaceNames } from '~/composables/usePlaceNames.ts'
+import { placeNames } from '~/composables/usePlaceNames.ts'
 import { useSeriesTitles } from '~/composables/useSeriesTitles.ts'
 import { useSortableHeader } from '~/composables/useSortableHeader.ts'
 import { useTourTitles } from '~/composables/useTourTitles.ts'
@@ -19,7 +19,6 @@ import { parseTours } from '~~/shared/tours.ts'
 import type { PerformanceRow, PerformanceStatusValue } from '~~/shared/types.ts'
 
 const { catalog, error, pending, load } = useCatalog()
-const { localizePlace } = usePlaceNames()
 const { localizeSeries, seriesTitle } = useSeriesTitles()
 const { localizeTourName } = useTourTitles()
 const { t, locale } = useLocale()
@@ -96,11 +95,11 @@ const seriesRows = computed<SeriesView[]>(() =>
   }),
 )
 
-/** Localized city (or fallback) for one catalog 演出. */
+/** Localized location for one catalog 演出: online, city, or unknown. */
 const cityNameOf = (performance: PerformanceRow): string => {
+  if (performance.country_code === 'ONLINE') return t('common.locationOnline')
   const match = matchCity(performance, cityIndex)
   if (match === null) return t('series.unknownLocation')
-  if (locale.value === 'en') return localizePlace(match.original)
   return cityLabel(cityIndex, match.city, locale.value)
 }
 

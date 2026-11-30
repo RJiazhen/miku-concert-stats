@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import toursFile from '~~/data/tours.json'
 import { useCatalog } from '~/composables/useCatalog.ts'
-import { placeNames, usePlaceNames } from '~/composables/usePlaceNames.ts'
+import { placeNames } from '~/composables/usePlaceNames.ts'
 import { useSeriesTitles } from '~/composables/useSeriesTitles.ts'
 import { useTourTitles } from '~/composables/useTourTitles.ts'
 import { useLocale } from '~/composables/useLocale.ts'
@@ -23,7 +23,6 @@ definePageMeta({ layout: 'blank' })
 
 const route = useRoute()
 const { catalog, error, load } = useCatalog()
-const { localizePlace } = usePlaceNames()
 const { seriesTitle } = useSeriesTitles()
 const { localizeTourName } = useTourTitles()
 const { t, locale } = useLocale()
@@ -73,11 +72,11 @@ const seriesNameOf = (id: number): string =>
 const tourLabelOf = (name: string, seriesId: number): string =>
   localizeTourName(name, seriesNameOf(seriesId))
 
-/** Localized city (or fallback) for one catalog 演出. */
+/** Localized location for one catalog 演出: online, city, or unknown. */
 const cityNameOf = (performance: PerformanceRow): string => {
+  if (performance.country_code === 'ONLINE') return t('common.locationOnline')
   const match = matchCity(performance, cityIndex)
   if (match === null) return t('series.unknownLocation')
-  if (locale.value === 'en') return localizePlace(match.original)
   return cityLabel(cityIndex, match.city, locale.value)
 }
 

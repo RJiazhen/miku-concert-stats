@@ -9,7 +9,10 @@ import type { PerformanceRow } from './types.ts'
 export type CityShow = Pick<
   PerformanceRow,
   'id' | 'name' | 'name_ja' | 'venue_name' | 'series_suffix' | 'start_date' | 'end_date' | 'role'
->
+> & {
+  /** Optional so fixtures and callers that only rank places need not carry it. */
+  country_code?: string | null
+}
 
 /** One spelling that identifies a city inside a performance label. */
 type CitySpelling = {
@@ -233,6 +236,8 @@ export const rankCities = (
 
   for (const performance of performances) {
     if (options.includeBroadcast !== true && isBroadcastAppearance(performance)) continue
+    // Online-only 演出 have no geographic city; they are charted separately, not as unknown.
+    if (performance.country_code?.trim().toUpperCase() === 'ONLINE') continue
     const shows = options.showCounts?.get(performance.id) ?? showCount(performance)
     const match = matchCity(performance, index)
     if (match === null) {

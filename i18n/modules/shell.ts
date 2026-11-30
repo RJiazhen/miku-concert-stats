@@ -307,6 +307,13 @@ export default {
     ko: '미정',
     en: 'Date undetermined',
   },
+  'common.locationOnline': {
+    zh: '线上',
+    'zh-Hant': '線上',
+    ja: 'オンライン',
+    ko: '온라인',
+    en: 'Online',
+  },
   'common.versions': {
     zh: '{n} 个版本',
     'zh-Hant': '{n} 個版本',

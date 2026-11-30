@@ -109,11 +109,11 @@ onUnmounted(() => {
   document.body.style.overflow = ''
 })
 
-/** Localized city label for one 演出. */
+/** Localized location for one 演出: online, city, or null when neither is known. */
 const cityNameOf = (performance: PerformanceRow): string | null => {
+  if (performance.country_code === 'ONLINE') return t('common.locationOnline')
   const match = matchCity(performance, cityIndex)
   if (match === null) return null
-  if (locale.value === 'en') return localizePlace(match.original)
   return cityLabel(cityIndex, match.city, locale.value)
 }
 

@@ -41,7 +41,7 @@ Mashups (`songType = Mashup`) are split into component songs before counting. Ro
 
 ## Online 演出 designation
 
-Online, livestream, and VR 演出 with no physical venue do not use geographic country codes. They use `performances.country_code = ONLINE` (not ISO 3166-1 alpha-2), counted separately from city-based 演出, shown as their own “online” bar segment on the timeline city-migration chart without affecting domestic Japan, overseas, or true unknown country. List maintained in `data/increments/0014-online-designation.sql`; `pnpm collect` rewrites `0001`, but `0014` runs after `0001` and `0013` so designation is not lost.
+Online, livestream, and VR 演出 with no physical venue do not use geographic country codes. They use `performances.country_code = ONLINE` (not ISO 3166-1 alpha-2), counted separately from city-based 演出, shown as their own “online” bar segment on the timeline city-migration chart without affecting domestic Japan, overseas, or true unknown country. Series and tour pages print 「线上」 for these rows instead of 「未知地点」, and city ranking / timeline unknown-city counters skip them. List maintained in `data/increments/0014-online-designation.sql` (currently 8: Twitch, bilibili, and オンライン streams); `pnpm collect` rewrites `0001`, but `0014` runs after `0001` and `0013` so designation is not lost.
 
 ## Modules and responsibilities
 

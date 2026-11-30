@@ -41,9 +41,9 @@ UPDATE performances SET country_code = 'CA'
 WHERE (country_code IS NULL OR trim(country_code) = '') AND id IN (…);
 ```
 
-**Vs VocaDB**: Keep upstream `JP` / `CN` / `ID` unchanged; this table fills by **city of the 演出**, from official tour pages and venue city, not waiting for VocaDB. If upstream later disagrees, `pnpm locations --sync` / `--set` prints **conflict** and **does not overwrite** existing values. After fill, the only rows still without a country are **6** online 演出 (Twitch / オンライン), which are not in any country and default out of domestic/overseas splits.
+**Vs VocaDB**: Keep upstream `JP` / `CN` / `ID` unchanged; this table fills by **city of the 演出**, from official tour pages and venue city, not waiting for VocaDB. If upstream later disagrees, `pnpm locations --sync` / `--set` prints **conflict** and **does not overwrite** existing values. The 8 online-only 演出 (Twitch / bilibili / オンライン) are not in any country: `0014-online-designation.sql` sets `country_code = 'ONLINE'`, so they stay out of the domestic/overseas splits and chart as their own segment.
 
-**Verify**: `pnpm locations --missing` should be empty; `sqlite3 public/data/catalog.sqlite "SELECT country_code, count(*) FROM performances GROUP BY country_code"` should show only **6** `NULL` rows.
+**Verify**: `pnpm locations --missing` should be empty; `sqlite3 public/data/catalog.sqlite "SELECT country_code, count(*) FROM performances GROUP BY country_code"` should show no `NULL` rows and **8** `ONLINE` rows.
 
 ## 2. Model and semantic tension
 
@@ -169,16 +169,15 @@ Known example: song list 31 row 25 (Starduster) note `Taiwan only` → only 2525
 
 **Suggestion**: Keep as-is; new code must not treat `series_suffix` as a unique key.
 
-### 2.6 演出 with no city
+### 2.6 演出 with no city (Resolved)
 
-**What we see**:
+**What we saw**:
 
 - `3224` (2021 Online): no city.
 - `1619` (2017 China Festival): no city, two 场次.
+- Venue-only rows (`NHK Hall`, `レクザムホール 大ホール`, `那覇文化芸術劇場なはーと 大劇場`, `国立代々木競技場第一体育館`) matched no place spelling, so the series pages printed 「未知地点」.
 
-**Impact**: City rankings bucket as `unknown`.
-
-**Suggestion**: Optional display location for these; do not force online shows into a city.
+**Fix (2026-11-30)**: Online 演出 keep no city by design and series / tour pages now print 「线上」 from `country_code = 'ONLINE'`; timeline and city ranking no longer count them as unknown. Physical venue aliases were added to `CITY_ALIASES` and `data/place-names.*.json` (`NHK Hall` → Tokyo, `レクザムホール` → 高松, `那覇文化芸術劇場` → 那霸, `国立代々木競技場` → Tokyo), verified against the venue pages.
 
 ---
 

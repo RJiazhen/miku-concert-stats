@@ -3,7 +3,7 @@ import { computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import toursFile from '~~/data/tours.json'
 import { useCatalog } from '~/composables/useCatalog.ts'
-import { placeNames, usePlaceNames } from '~/composables/usePlaceNames.ts'
+import { placeNames } from '~/composables/usePlaceNames.ts'
 import { useSeriesTitles } from '~/composables/useSeriesTitles.ts'
 import { useTourTitles } from '~/composables/useTourTitles.ts'
 import { useLocale } from '~/composables/useLocale.ts'
@@ -17,7 +17,6 @@ import type { PerformanceRow, PerformanceStatusValue } from '~~/shared/types.ts'
 
 const route = useRoute()
 const { catalog, error, pending, load } = useCatalog()
-const { localizePlace } = usePlaceNames()
 const { seriesTitle } = useSeriesTitles()
 const { localizeTourName } = useTourTitles()
 const { t, locale } = useLocale()
@@ -62,11 +61,11 @@ const seriesPerformances = computed(() =>
   catalog.value?.performances.filter((row) => row.series_id === seriesId.value) ?? [],
 )
 
-/** Localized city (or fallback) for one catalog 演出. */
+/** Localized location for one catalog 演出: online, city, or unknown. */
 const cityNameOf = (performance: PerformanceRow): string => {
+  if (performance.country_code === 'ONLINE') return t('common.locationOnline')
   const match = matchCity(performance, cityIndex)
   if (match === null) return t('series.unknownLocation')
-  if (locale.value === 'en') return localizePlace(match.original)
   return cityLabel(cityIndex, match.city, locale.value)
 }
 
