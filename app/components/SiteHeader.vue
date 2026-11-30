@@ -3,7 +3,8 @@ import { LOCALES, localeSelfName, type Locale } from '~~/shared/i18n/index.ts'
 import { useAiPrompt } from '~/composables/useAiPrompt.ts'
 import { useLocale } from '~/composables/useLocale.ts'
 import { headerSocialLinks } from '~~/shared/header-social.ts'
-import { RANKING_PATH } from '~~/shared/homepage.ts'
+import { RANKING_PATH, SERIES_WALL_PATH } from '~~/shared/homepage.ts'
+import type { MessageKey } from '~~/shared/i18n/index.ts'
 
 const { t, locale, setLocale, showOriginalTitle } = useLocale()
 const { copyPrompt: writePrompt } = useAiPrompt()
@@ -246,16 +247,40 @@ const setDark = (next: boolean): void => {
  * The first `PRIMARY_LINK_COUNT` entries stay visible on the desktop row; the rest fold into the
  * hover-opened "more" menu. The compact panel below `lg` still lists every entry.
  */
-const links = [
+type NavLink = {
+  /** Message key for the visible label. */
+  readonly key: MessageKey
+  /** Route the entry opens. */
+  readonly to: string
+  /** Icon shown before the label. */
+  readonly icon: string
+  /** Opens in its own tab (the poster wall is a full-viewport, headerless page). */
+  readonly newTab?: boolean
+  /** Accessible label when it must say more than the visible label (e.g. "opens in a new tab"). */
+  readonly ariaKey?: MessageKey
+}
+
+const links: readonly NavLink[] = [
   { key: 'nav.songs', to: RANKING_PATH, icon: 'i-lucide-music' },
   { key: 'nav.producers', to: '/producers', icon: 'i-lucide-user-round' },
   { key: 'nav.timeline', to: '/timeline', icon: 'i-lucide-chart-line' },
+  // Right after the timeline, and kept on the desktop row: the wall is a top-level view.
+  {
+    key: 'series.modeWall',
+    to: SERIES_WALL_PATH,
+    icon: 'i-lucide-layout-grid',
+    newTab: true,
+    ariaKey: 'series.openWallTab',
+  },
   { key: 'nav.series', to: '/series', icon: 'i-lucide-layers' },
   { key: 'nav.cities', to: '/cities', icon: 'i-lucide-map-pin' },
-] as const
+]
 
-/** How many leading links stay on the desktop row before the rest move into the "more" menu. */
-const PRIMARY_LINK_COUNT = 3
+/**
+ * How many leading links stay on the desktop row before the rest move into the "more" menu.
+ * Ends right after the poster-wall entry, so that entry is never folded away by default.
+ */
+const PRIMARY_LINK_COUNT = 4
 
 /** Links always visible on the desktop navigation row. */
 const primaryLinks = links.slice(0, PRIMARY_LINK_COUNT)
@@ -293,9 +318,11 @@ onBeforeUnmount(() => {
           v-for="link in primaryLinks"
           :key="link.to"
           :to="link.to"
+          :target="link.newTab ? '_blank' : undefined"
+          :rel="link.newTab ? 'noopener noreferrer' : undefined"
           :icon="link.icon"
           :label="t(link.key)"
-          :aria-label="t(link.key)"
+          :aria-label="t(link.ariaKey ?? link.key)"
           color="neutral"
           variant="ghost"
           size="sm"
@@ -335,8 +362,11 @@ onBeforeUnmount(() => {
                 v-for="link in overflowLinks"
                 :key="link.to"
                 :to="link.to"
+                :target="link.newTab ? '_blank' : undefined"
+                :rel="link.newTab ? 'noopener noreferrer' : undefined"
                 :icon="link.icon"
                 :label="t(link.key)"
+                :aria-label="t(link.ariaKey ?? link.key)"
                 color="neutral"
                 variant="ghost"
                 size="sm"
@@ -525,8 +555,11 @@ onBeforeUnmount(() => {
             v-for="link in links"
             :key="link.to"
             :to="link.to"
+            :target="link.newTab ? '_blank' : undefined"
+            :rel="link.newTab ? 'noopener noreferrer' : undefined"
             :icon="link.icon"
             :label="t(link.key)"
+            :aria-label="t(link.ariaKey ?? link.key)"
             color="neutral"
             variant="ghost"
             size="md"

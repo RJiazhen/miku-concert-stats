@@ -7,7 +7,6 @@ import { useLocale } from '~/composables/useLocale.ts'
 import {
   HOMEPAGE_FEATURE_MODULES,
   HOMEPAGE_STAT_TILE_HREFS,
-  SERIES_WALL_PATH,
   buildSiteWideStats,
   buildUpcomingConcerts,
   type RecentConcert,
@@ -102,22 +101,6 @@ useHead({ title: computed(() => t('home.title')) })
 <template>
   <main>
     <h1 class="sr-only">{{ t('home.heading1') }}<template v-if="headingJoinSpace">{{ " " }}</template>{{ t('home.heading2') }}</h1>
-
-    <!-- Immersive poster wall, opened in its own tab: a standalone entry at the top of the homepage. -->
-    <div class="mx-auto flex max-w-body justify-end px-4 pt-6 sm:px-6">
-      <UButton
-        :to="SERIES_WALL_PATH"
-        target="_blank"
-        rel="noopener"
-        size="sm"
-        color="primary"
-        variant="soft"
-        icon="i-lucide-layout-grid"
-        trailing-icon="i-lucide-arrow-up-right"
-        :label="t('series.modeWall')"
-        :aria-label="t('series.openWallTab')"
-      />
-    </div>
 
     <div v-if="error" class="mx-auto max-w-body px-4 pt-8 sm:px-6">
       <UAlert

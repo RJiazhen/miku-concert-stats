@@ -238,8 +238,50 @@ const offsets: number[] = []
  */
 const elements = new Map<
   string,
-  { poster: HTMLElement; name: HTMLElement | null; transform: string }
+  {
+    /** The poster button that gets positioned every frame. */
+    poster: HTMLElement
+    /** Its image, or `null` while its source is still waiting to be released. */
+    image: HTMLImageElement | null
+    /** Its hover name overlay, or `null` for a skeleton slot. */
+    name: HTMLElement | null
+    /** Last transform written, so an unchanged frame skips the style write. */
+    transform: string
+  }
 >()
+/** Images already revealed, so a reconcile pass never repeats the work. */
+const revealedImages = new WeakSet<HTMLImageElement>()
+
+/**
+ * Reveals one decoded poster and drops the flat slot under it. The image is painted
+ * opaque from the moment it is inserted: it is never faded in from `opacity: 0`,
+ * because a transparent image inside a drifting, GPU-composited layer can keep a
+ * stale raster — the file finishes downloading but the slot stays blank until some
+ * hover writes a style and forces the repaint.
+ */
+const revealImage = (image: HTMLImageElement): void => {
+  if (revealedImages.has(image)) return
+  revealedImages.add(image)
+  const src = image.getAttribute('src')
+  if (src !== null) loadedSrcs.add(src)
+  const skeleton = image.parentElement?.querySelector<HTMLElement>('.poster-wall__skeleton')
+  if (skeleton !== null && skeleton !== undefined) skeleton.style.visibility = 'hidden'
+}
+
+/**
+ * Reveals any poster whose image already finished while its `load` event was missed
+ * (a cache hit that completes before the listener is attached, or a source released
+ * in the same frame it decoded). Runs with the loading-priority scan, so a
+ * downloaded poster can never stay invisible until something else repaints it.
+ */
+const reconcileRevealed = (): void => {
+  for (const entry of elements.values()) {
+    const image = entry.image
+    if (image === null || revealedImages.has(image)) continue
+    if (image.complete && image.naturalWidth > 0) revealImage(image)
+  }
+}
+
 /**
  * Item lookup for the per-element ref callback. Without it every ref scans the
  * whole item list, which is quadratic in the number of rendered posters.
@@ -260,7 +302,7 @@ let paintedView = Number.NaN
  * released keeps its image even after it drifts off screen.
  */
 const readySrcs = ref<ReadonlySet<string>>(new Set())
-/** Sources whose image already finished, so later copies skip the fade-in. */
+/** Sources whose image already decoded, so later copies reveal instantly. */
 const loadedSrcs = new Set<string>()
 /** Wall clock when the loop started; opens the load window to every poster. */
 let startedAt = 0
@@ -472,6 +514,7 @@ const tick = (now: number): void => {
   if (now - priorityAt >= 200) {
     priorityAt = now
     refreshLoadingPriority(now - startedAt >= POSTER_WALL_CONFIG.viewportLoadDelayMs)
+    reconcileRevealed()
   }
   frame = requestAnimationFrame(tick)
 }
@@ -631,16 +674,16 @@ const setPosterElement = (key: string, el: unknown): void => {
     return
   }
   const name = el.querySelector<HTMLElement>('.poster-wall__name')
-  elements.set(key, { poster: el, name, transform: '' })
+  const image = el.querySelector<HTMLImageElement>('.poster-wall__img')
+  elements.set(key, { poster: el, image, name, transform: '' })
   const item = itemsByKey.value.get(key)
   if (item !== undefined) place(item)
   // A copy of an already decoded poster must not wait for another load event
   // (its bytes come straight from the cache), so reveal it immediately.
-  const image = el.querySelector<HTMLImageElement>('.poster-wall__img')
   if (image !== null) {
     const src = image.getAttribute('src')
     if (src !== null && (loadedSrcs.has(src) || (image.complete && image.naturalWidth > 0))) {
-      image.classList.add('poster-wall__img--loaded')
+      revealImage(image)
     }
   }
 }
@@ -659,19 +702,15 @@ watch(
   },
 )
 
-/** Reveals one decoded poster. Applied straight to the element (no reactive
- * state) so a slow image only fades its own slot in instead of re-rendering the
- * whole wall; the CSS transition does the short fade.
+/**
+ * Reveals one decoded poster. Applied straight to the element (no reactive
+ * state) so one slow image only reveals its own slot instead of re-rendering
+ * the whole wall.
  */
 const onImageLoad = (event: Event): void => {
   const image = event.target
   if (!(image instanceof HTMLImageElement)) return
-  const src = image.getAttribute('src')
-  if (src !== null) loadedSrcs.add(src)
-  image.classList.add('poster-wall__img--loaded')
-  // The image covers the flat slot; hide it so nothing is painted underneath.
-  const skeleton = image.parentElement?.querySelector<HTMLElement>('.poster-wall__skeleton')
-  if (skeleton !== null && skeleton !== undefined) skeleton.style.visibility = 'hidden'
+  revealImage(image)
 }
 
 /**
@@ -790,8 +829,6 @@ onBeforeUnmount(() => {
 <style scoped>
 .poster-wall {
   --poster-wall-height: min(70vh, 42rem);
-  /* Fade-in of each poster over its empty slot; tune here. */
-  --poster-wall-fade: 180ms;
   position: relative;
   height: var(--poster-wall-height);
   min-height: 22rem;
@@ -893,7 +930,13 @@ onBeforeUnmount(() => {
   box-shadow: inset 0 0 0 1px color-mix(in oklab, white 4%, transparent);
 }
 
-/* The image appears as soon as it decodes, over its own empty slot, in place. */
+/*
+ * The image covers its slot the moment it decodes. It is deliberately painted
+ * opaque from the start, with no opacity fade: a transparent image inside a
+ * drifting, GPU-composited layer can keep a stale raster, so a downloaded poster
+ * stayed blank until a hover wrote a style and forced the repaint. The flat slot
+ * under it is hidden by the reveal instead — a plain box always paints.
+ */
 .poster-wall__img {
   position: absolute;
   inset: 0;
@@ -906,12 +949,6 @@ onBeforeUnmount(() => {
   /* A plain shadow instead of a drop-shadow filter: no filter repaint on hover. */
   box-shadow: 0 8px 18px color-mix(in oklab, black 45%, transparent);
   pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--poster-wall-fade, 180ms) linear;
-}
-
-.poster-wall__img--loaded {
-  opacity: 1;
 }
 
 .poster-wall__poster:focus-visible .poster-wall__img {
@@ -969,9 +1006,7 @@ onBeforeUnmount(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .poster-wall__poster,
-  .poster-wall__name,
-  .poster-wall__img {
+  .poster-wall__name {
     transition: none;
   }
 }
