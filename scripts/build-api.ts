@@ -466,6 +466,7 @@ export const buildApiFiles = (root = repoRoot()): void => {
       tour: '/api/v1/tours/{id}.json',
       performances: '/api/v1/performances.json',
       performance: '/api/v1/performances/{id}.json',
+      setlist: '/api/v1/setlist?id={performanceId}&show={index|key|all}&limit=40&format=tuple',
       producers: '/api/v1/producers.json',
       producer: '/api/v1/producers/{id}.json',
       cities: '/api/v1/cities.json',
@@ -527,6 +528,9 @@ export const buildApiFiles = (root = repoRoot()): void => {
 
   const schedules = catalogSchedules(catalog)
   const fallbackSchedules = performanceSchedules(catalog, review)
+  // Compact setlists for the parameterised `/api/v1/setlist` endpoint: the per-performance
+  // files are static, so the dynamic route needs its own bundled index.
+  const setlistIndex: Array<Record<string, unknown>> = []
   for (const performance of catalog.performances) {
     const derived = schedules.get(performance.id)
     const schedule = derived ?? fallbackSchedules.get(performance.id) ?? []
@@ -543,6 +547,41 @@ export const buildApiFiles = (root = repoRoot()): void => {
       seriesNames: seriesNamesOf(seriesName),
       venueEn: venueNameEn(venueNames, performance.venue_name),
     })
+    const detailShows = schedule.map((show) => {
+      const row = showRows.get(show.key)
+      return {
+        showKey: show.key,
+        date: show.date === '' ? null : show.date,
+        half: show.half,
+        label: show.label,
+        itemCount: row?.item_count ?? 0,
+        uncertain: row?.uncertain === 1,
+        reasons: row === undefined ? [] : parseReasons(row.reasons),
+        items: (items.get(show.key) ?? []).map((item) =>
+          setlistItemPayload(catalog, item, songsById, medleyNames, titlesZh, songAliases),
+        ),
+      }
+    })
+    const setlistShows = detailShows.filter((show) => show.items.length > 0)
+    if (setlistShows.length > 0) {
+      setlistIndex.push({
+        id: summary.id,
+        name: summary.name,
+        nameEn: summary.nameEn,
+        nameZh: summary.nameZh,
+        venue: summary.venue,
+        startDate: summary.startDate,
+        endDate: summary.endDate,
+        url: summary.url,
+        shows: setlistShows.map((show) => ({
+          key: show.showKey,
+          label: show.label,
+          date: show.date,
+          // Compact tuple rows keep the bundled index small: position, title, Chinese title, note.
+          items: show.items.map((item) => [item.position, item.name, item.nameZh ?? null, item.notes ?? null]),
+        })),
+      })
+    }
     writeJson(root, path.join(API_DIRECTORY, 'performances', `${performance.id}.json`), {
       ...summary,
       setlist:
@@ -558,21 +597,7 @@ export const buildApiFiles = (root = repoRoot()): void => {
               pageNote: setlist.page_note,
             },
       albumFallback: albumFallbackOf(catalog, performance),
-      shows: schedule.map((show) => {
-        const row = showRows.get(show.key)
-        return {
-          showKey: show.key,
-          date: show.date === '' ? null : show.date,
-          half: show.half,
-          label: show.label,
-          itemCount: row?.item_count ?? 0,
-          uncertain: row?.uncertain === 1,
-          reasons: row === undefined ? [] : parseReasons(row.reasons),
-          items: (items.get(show.key) ?? []).map((item) =>
-            setlistItemPayload(catalog, item, songsById, medleyNames, titlesZh, songAliases),
-          ),
-        }
-      }),
+      shows: detailShows,
       sources: catalog.performanceSetlistSources
         .filter((row) => row.performance_id === performance.id)
         .map((row) => ({
@@ -865,6 +890,7 @@ export const buildApiFiles = (root = repoRoot()): void => {
     yearTo: years.at(-1) ?? null,
   }
   writeJson(root, path.join(SERVER_ASSET_DIRECTORY, 'rank.json'), rankFile)
+  writeJson(root, path.join(SERVER_ASSET_DIRECTORY, 'setlists.json'), { performances: setlistIndex })
 
   // Compact per-演出 rows for the dynamic timeline endpoint: the Worker rebuilds an equivalent
   // catalog from this file and runs the page's own `buildTimeline`, so filters stay available

@@ -169,6 +169,7 @@ Each endpoint has its own reference file. Read only the ones a question needs: w
 | `GET /api/v1/debuts?year=<yyyy>` | `endpoints/debuts.md` | Songs first performed in a year or series year |
 | `GET /api/v1/performances.json` | `endpoints/performances.md` | All 演出 as a flat index; use it to find an id |
 | `GET /api/v1/performances/{id}.json` | `endpoints/performances.md` | One 演出: one ordered setlist per 場次, plus attribution |
+| `GET /api/v1/setlist?id=<id>&show=<n\|key\|all>` | `endpoints/performances.md` | One 演出's setlist, trimmed by show, song count, and shape — use it instead of the full detail file when only one 場次 is needed |
 | `GET /api/v1/producers.json` | `endpoints/producers.md` | Producer ranking |
 | `GET /api/v1/producers/{id}.json` | `endpoints/producers.md` | One producer: credited songs and every 演出 |
 | `GET /api/v1/series.json` | `endpoints/series.md` | Series index |

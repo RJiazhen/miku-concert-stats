@@ -1,6 +1,6 @@
 ---
 name: query-concert-stats-performances
-description: Read one 演出's ordered setlist per 場次, its attribution quality, album fallback, and sources from GET /api/v1/performances/{id}.json, or find a 演出 id in the flat GET /api/v1/performances.json index. Use for "what was the setlist of X", "how many 場次 did the show have", "which night played which song", or to turn a show name into an id.
+description: Read one 演出's ordered setlist per 場次, its attribution quality, album fallback, and sources from GET /api/v1/performances/{id}.json, or read the same setlist trimmed by 場次 and song count from GET /api/v1/setlist?id=&show=&limit=&format=, or find a 演出 id in the flat GET /api/v1/performances.json index. Use for "what was the setlist of X", "how many 場次 did the show have", "which night played which song", or to turn a show name into an id.
 ---
 
 # 演出 and setlists
@@ -61,14 +61,52 @@ Base URL: `https://miku-concert-stats.rjiazhen.top`
 - `broadcast: true` marks a livestream / online / VR 演出; `status` is only set for a hand-checked outcome such as `cancelled` or `upcoming`.
 - Every 演出 with a recorded setlist is counted: per-場次 rows come from whichever source recorded the list, including 演出 whose only list is a transcribed wiki table with no upstream VocaDB entry. `hasSetlist` and the counts agree.
 
+## Trimmed setlist: `GET /api/v1/setlist`
+
+`performances/{id}.json` always returns every 場次 with every song, which is expensive when only one is needed. `GET /api/v1/setlist` serves the same recorded data for one 演出, trimmed by parameters:
+
+```
+GET /api/v1/setlist?id=7215
+GET /api/v1/setlist?id=7215&show=1
+GET /api/v1/setlist?id=7215&show=all&limit=40&format=object&notes=0
+```
+
+| Parameter | Default | Meaning |
+| --- | --- | --- |
+| `id` | required | 演出 id from `performances.json`, `series/{id}.json`, `tours/{id}.json`, or a song's `performances[]` |
+| `show` | omitted | `1`, `2`, … (1-based 場次 index in the order the detail file lists them), a `showKey`, or `all`. Omitted returns the show labels **without songs** — the cheapest way to learn how many 場次 exist |
+| `limit` | `100` (max `200`) | Songs kept per returned show; `truncated` is `true` when songs were cut |
+| `format` | `tuple` | `tuple` rows are `[position, name, nameZh, notes]` (documented in `itemFields`); `object` returns `{ position, name, nameZh, notes }` |
+| `notes` | included | `0` or `false` drops the wiki note, so rows become `[position, name, nameZh]` |
+
+```json
+{
+  "performanceId": 7215,
+  "performance": { "name": "初音ミク「マジカルミライ 2024」in TOKYO", "nameEn": "Magical Mirai 2024 in Tokyo", "nameZh": "魔法未来 2024 东京", "venue": "幕張メッセ", "startDate": "2024-08-30", "endDate": "2024-09-01", "url": "/tours/magical-mirai-2024#p-7215" },
+  "showsTotal": 3,
+  "itemFields": ["position", "name", "nameZh", "notes"],
+  "shows": [
+    { "key": "7215:2024-08-30:day", "label": "2024-08-30 日场", "date": "2024-08-30", "itemCount": 24, "truncated": false, "items": [[1, "ブリキノダンス", "马口铁之舞", "初披露"]] },
+    { "key": "7215:2024-08-30:night", "label": "2024-08-30 夜场", "date": "2024-08-30", "itemCount": 24 }
+  ]
+}
+```
+
+- Rows keep printed order, and the tuple's `nameZh` / `notes` may be `null`.
+- `itemFields` states the tuple order, so never guess it: read the field for the caller's language from the tuple positions it names.
+- Songs only — medley rows are expanded into their parts exactly as in the detail file.
+- 404 when the id is unknown, 400 when `show` is out of range or not a key of that 演出.
+- Use the detail file when you need `sources`, `setlist` attribution, `albumFallback`, or `shows[].uncertain` / `reasons`; this endpoint returns the performance summary, the show labels, and the songs.
+
 ## How to answer with it
 
 **"Give me the setlist for show / performance X."**
 
 1. Find the id in `performances.json`, `series/{id}.json`, or a song's `performances[]`.
-2. `GET /api/v1/performances/{id}.json`.
-3. List each `shows[]` entry separately; that is the real 場次-level setlist. Keep printed order.
-4. Clarify 演出 vs 場次 when the user says "show": a 演出 can contain several 場次, so name which 場次 each list belongs to.
+2. `GET /api/v1/setlist?id={id}` first: it lists the 場次 without songs and is much smaller than the detail file. Then `GET /api/v1/setlist?id={id}&show={n}` for the night you need.
+3. Use `GET /api/v1/performances/{id}.json` instead when the answer needs `sources`, the setlist attribution, `albumFallback`, or per-場次 `uncertain` / `reasons`.
+4. List each `shows[]` entry separately; that is the real 場次-level setlist. Keep printed order.
+5. Clarify 演出 vs 場次 when the user says "show": a 演出 can contain several 場次, so name which 場次 each list belongs to.
 5. **Always surface 场替 when any exist.** Before writing the list, scan every `position` across `shows[]`. For each position that holds more than one song or medley, mark the substitution in the answer — do not print only one night's song as if the whole run shared it, and do not leave the reader to notice the difference themselves.
 6. Link the 演出 with the payload `url` (tour detail deep-link `/tours/{tourId}#p-{performanceId}`). Legacy `/shows/{id}` redirects there.
 
