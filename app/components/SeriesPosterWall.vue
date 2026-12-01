@@ -265,6 +265,8 @@ const elements = new Map<
 >()
 /** Images already revealed, so a reconcile pass never repeats the work. */
 const revealedImages = new WeakSet<HTMLImageElement>()
+/** Images waiting for their decode, so a second pass does not queue it twice. */
+const pendingReveals = new WeakSet<HTMLImageElement>()
 
 /**
  * Reveals one decoded poster and drops the flat slot under it. The image is painted
@@ -283,16 +285,50 @@ const revealImage = (image: HTMLImageElement): void => {
 }
 
 /**
+ * Reveals a poster only once its pixels are decoded, not merely downloaded.
+ *
+ * Hiding the flat slot is the style write that makes the poster's composited
+ * layer raster again with its artwork. Doing that on `load` alone was a race: the
+ * bytes are in memory but an asynchronously decoded image can still paint as
+ * nothing, so the layer kept a raster taken while it was empty and the poster
+ * stayed blank however long the visitor waited — until an unrelated repaint (a
+ * hover writing another style) drew it. `decode()` resolves when the image is
+ * ready to be presented, so the reveal that follows can never cache a blank
+ * raster. A failed decode (the source was replaced, or the file is broken) only
+ * reveals if the pixels really are there.
+ */
+const revealWhenDecoded = (image: HTMLImageElement): void => {
+  if (revealedImages.has(image) || pendingReveals.has(image)) return
+  pendingReveals.add(image)
+  const src = image.getAttribute('src')
+  const reveal = (): void => {
+    pendingReveals.delete(image)
+    // A later source on the same element owns the reveal, and an image without
+    // usable pixels would only cache another blank raster.
+    if (image.getAttribute('src') !== src) return
+    if (!(image.complete && image.naturalWidth > 0)) return
+    revealImage(image)
+  }
+  if (typeof image.decode === 'function') void image.decode().then(reveal, reveal)
+  else reveal()
+}
+
+/**
  * Reveals any poster whose image already finished while its `load` event was missed
  * (a cache hit that completes before the listener is attached, or a source released
  * in the same frame it decoded). Runs with the loading-priority scan, so a
  * downloaded poster can never stay invisible until something else repaints it.
+ * The image is looked up on the DOM, because the ref recorded at mount can predate
+ * the `<img>`: a source is released only after the poster has mounted.
  */
 const reconcileRevealed = (): void => {
   for (const entry of elements.values()) {
-    const image = entry.image
-    if (image === null || revealedImages.has(image)) continue
-    if (image.complete && image.naturalWidth > 0) revealImage(image)
+    const image =
+      entry.image ?? entry.poster.querySelector<HTMLImageElement>('.poster-wall__img')
+    if (image === null) continue
+    entry.image = image
+    if (revealedImages.has(image)) continue
+    if (image.complete && image.naturalWidth > 0) revealWhenDecoded(image)
   }
 }
 
@@ -796,11 +832,12 @@ const setPosterElement = (key: string, el: unknown): void => {
   const item = itemsByKey.value.get(key)
   if (item !== undefined) place(item)
   // A copy of an already decoded poster must not wait for another load event
-  // (its bytes come straight from the cache), so reveal it immediately.
+  // (its bytes come straight from the cache), so reveal it immediately — via the
+  // decode gate, which resolves at once for a source that is already decoded.
   if (image !== null) {
     const src = image.getAttribute('src')
     if (src !== null && (loadedSrcs.has(src) || (image.complete && image.naturalWidth > 0))) {
-      revealImage(image)
+      revealWhenDecoded(image)
     }
   }
 }
@@ -820,14 +857,14 @@ watch(
 )
 
 /**
- * Reveals one decoded poster. Applied straight to the element (no reactive
- * state) so one slow image only reveals its own slot instead of re-rendering
- * the whole wall.
+ * Reveals one poster's image once it is decoded. Applied straight to the element
+ * (no reactive state) so one slow image only reveals its own slot instead of
+ * re-rendering the whole wall.
  */
 const onImageLoad = (event: Event): void => {
   const image = event.target
   if (!(image instanceof HTMLImageElement)) return
-  revealImage(image)
+  revealWhenDecoded(image)
 }
 
 /**
