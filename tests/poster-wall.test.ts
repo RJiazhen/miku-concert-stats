@@ -6,6 +6,7 @@ import {
   posterWallBubble,
   posterWallCopyOffset,
   posterWallKindOf,
+  posterWallPinchZoom,
   posterWallRowCopies,
   posterWallRowCount,
   posterWallRowHeight,
@@ -321,6 +322,20 @@ describe('poster wall marquee', () => {
     expect(clampPosterWallZoom(99)).toBe(POSTER_WALL_CONFIG.zoomMax)
     expect(clampPosterWallZoom(0)).toBe(POSTER_WALL_CONFIG.zoomMin)
     expect(clampPosterWallZoom(Number.NaN)).toBe(1)
+  })
+
+  it('zooms a two-finger pinch by how far the fingers spread', () => {
+    // Spreading the fingers doubles the zoom; bringing them together halves it.
+    expect(posterWallPinchZoom(1, 200, 400)).toBeCloseTo(2, 6)
+    expect(posterWallPinchZoom(1.2, 300, 150)).toBeCloseTo(0.6, 6)
+    // An unchanged spread leaves the zoom alone.
+    expect(posterWallPinchZoom(0.8, 250, 250)).toBeCloseTo(0.8, 6)
+    // A pinch can never pass the same bounds as the buttons and the wheel.
+    expect(posterWallPinchZoom(1, 200, 4000)).toBe(POSTER_WALL_CONFIG.zoomMax)
+    expect(posterWallPinchZoom(1, 200, 1)).toBe(POSTER_WALL_CONFIG.zoomMin)
+    // A degenerate start (no spread measured yet) is a no-op, not a jump.
+    expect(posterWallPinchZoom(1.1, 0, 400)).toBeCloseTo(1.1, 6)
+    expect(posterWallPinchZoom(1.1, 200, 0)).toBeCloseTo(1.1, 6)
   })
 
   it('sizes posters from their aspect and keeps a single-family wall filled', () => {

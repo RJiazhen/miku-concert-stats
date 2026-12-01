@@ -221,6 +221,22 @@ export const clampPosterWallZoom = (zoom: number): number => {
   return Math.min(POSTER_WALL_CONFIG.zoomMax, Math.max(POSTER_WALL_CONFIG.zoomMin, zoom))
 }
 
+/**
+ * Zoom for a two-finger pinch: the zoom the gesture started from, scaled by how
+ * far the fingers spread since then. Spreading from 200 px to 400 px doubles the
+ * zoom, and the result stays inside the same bounds as every other zoom input.
+ */
+export const posterWallPinchZoom = (
+  startZoom: number,
+  startDistance: number,
+  distance: number,
+): number => {
+  if (!(startDistance > 0) || !Number.isFinite(distance) || distance <= 0) {
+    return clampPosterWallZoom(startZoom)
+  }
+  return clampPosterWallZoom(startZoom * (distance / startDistance))
+}
+
 /** Wraps `x` into `[0, period)`. */
 export const posterWallWrap = (x: number, period: number): number => {
   if (!Number.isFinite(period) || period <= 0) return 0

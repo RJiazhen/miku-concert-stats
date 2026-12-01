@@ -7,6 +7,7 @@ import {
   clampPosterWallZoom,
   layoutPosterWall,
   posterWallCopyOffset,
+  posterWallPinchZoom,
   posterWallTileCount,
   posterWallTileOffset,
   posterWallWrap,
@@ -229,6 +230,19 @@ let pressY = 0
 let lastX = 0
 let lastY = 0
 let lastMoveAt = 0
+
+/**
+ * Fingers currently on the wall (pointer id → last position). Two of them turn
+ * the wall into a pinch, which is how a touch screen zooms the page.
+ */
+const activePointers = new Map<number, { x: number; y: number }>()
+/** True from the second finger landing until the last one lifts. */
+let pinching = false
+/** Finger spread (px) and page zoom when the current pinch began. */
+let pinchStartDistance = 1
+let pinchStartZoom = 1
+/** Zoom the pinch last asked for; every move emits only the difference. */
+let pinchRequestedZoom = 1
 
 /** Drift offset per row, advanced each frame. */
 const offsets: number[] = []
@@ -522,7 +536,8 @@ const tick = (now: number): void => {
 /** Tracks the pointer so hover works even while rows drift. */
 const onPointerMove = (event: PointerEvent): void => {
   const el = wallRef.value
-  if (el === null || pressing) return
+  // A pinch owns the pointers; its window listener updates them instead.
+  if (el === null || pressing || pinching) return
   const rect = el.getBoundingClientRect()
   pointer.value = {
     x: event.clientX - rect.left - rect.width / 2,
@@ -560,15 +575,24 @@ const onDragMove = (event: PointerEvent): void => {
   lastMoveAt = event.timeStamp
 }
 
-/** Release handler shared by pointerup and pointercancel. */
-const onDragEnd = (): void => {
-  if (!pressing) return
+/** Stops the current press and detaches the window listeners that tracked it. */
+const stopPress = (): void => {
   pressing = false
   pressPointerId = null
   window.removeEventListener('pointermove', onDragMove)
   window.removeEventListener('pointerup', onDragEnd)
   window.removeEventListener('pointercancel', onDragEnd)
   window.removeEventListener('blur', onDragEnd)
+}
+
+/** Release handler shared by pointerup and pointercancel. */
+const onDragEnd = (event?: Event): void => {
+  if (!pressing) return
+  stopPress()
+  // The finger that lifted is no longer part of the wall's gesture set; a
+  // window blur (no pointer) ends every gesture at once.
+  if (event instanceof PointerEvent) activePointers.delete(event.pointerId)
+  else activePointers.clear()
   const wasDrag = moved
   if (!wasDrag) {
     velocityX = 0
@@ -585,12 +609,105 @@ const onDragEnd = (): void => {
   }
 }
 
+/** Spread (screen px) between the first two fingers on the wall. */
+const pinchDistance = (): number => {
+  const [first, second] = [...activePointers.values()]
+  if (first === undefined || second === undefined) return 0
+  return Math.hypot(second.x - first.x, second.y - first.y)
+}
+
+/**
+ * Eases the page zoom toward the current finger spread. The page owns the zoom
+ * value, so only the change against the last request is emitted: a pinch that
+ * reaches a bound stops asking for more, and one move costs one event.
+ */
+const updatePinch = (): void => {
+  if (!pinching || activePointers.size < 2) return
+  const target = posterWallPinchZoom(pinchStartZoom, pinchStartDistance, pinchDistance())
+  const delta = target - pinchRequestedZoom
+  if (Math.abs(delta) < 0.001) return
+  pinchRequestedZoom = target
+  emit('zoom', delta)
+}
+
+/** Tracks every finger during a pinch, including moves that leave the wall. */
+const onPinchMove = (event: PointerEvent): void => {
+  const tracked = activePointers.get(event.pointerId)
+  if (tracked === undefined) return
+  tracked.x = event.clientX
+  tracked.y = event.clientY
+  updatePinch()
+}
+
+/** Detaches the window listeners that track a pinch. */
+const detachPinchListeners = (): void => {
+  window.removeEventListener('pointermove', onPinchMove)
+  window.removeEventListener('pointerup', onPinchEnd)
+  window.removeEventListener('pointercancel', onPinchEnd)
+  window.removeEventListener('blur', onPinchEnd)
+}
+
+/** Ends the pinch once the last finger has lifted. */
+const endPinch = (): void => {
+  pinching = false
+  detachPinchListeners()
+}
+
+/** Release handler for a pinch: forgets the finger and ends after the last one. */
+const onPinchEnd = (event?: Event): void => {
+  if (!pinching) return
+  if (event instanceof PointerEvent) activePointers.delete(event.pointerId)
+  else activePointers.clear()
+  // One finger may still be down; the pinch only ends with the last one.
+  if (activePointers.size > 0) return
+  endPinch()
+  // The tap that can follow a pinch must not open a poster, but the next real
+  // tap must work again, so the flag is cleared as soon as the gesture is over.
+  window.setTimeout(() => {
+    swallowClick = false
+  }, 0)
+}
+
+/**
+ * Turns the wall into a pinch. A second finger cancels the press the first one
+ * started (a pinch is not a click), freezes the drift, and records the spread
+ * and zoom the gesture began from so every move maps to the same absolute zoom.
+ */
+const startPinch = (): void => {
+  if (pressing) stopPress()
+  pinching = true
+  dragging.value = false
+  moved = false
+  swallowClick = true
+  velocityX = 0
+  velocityY = 0
+  pointer.value = null
+  applyHover(null)
+  pinchStartDistance = Math.max(1, pinchDistance())
+  pinchStartZoom = props.zoom
+  pinchRequestedZoom = props.zoom
+  // Window listeners keep the gesture alive when a finger slides off the wall.
+  window.addEventListener('pointermove', onPinchMove, { passive: true })
+  window.addEventListener('pointerup', onPinchEnd)
+  window.addEventListener('pointercancel', onPinchEnd)
+  window.addEventListener('blur', onPinchEnd)
+  updatePinch()
+}
+
 /**
  * Starts a press. It stays a click until the pointer moves past the threshold,
  * so tapping a poster still opens its dialog.
  */
 const onPointerDown = (event: PointerEvent): void => {
   if (event.pointerType === 'mouse' && event.button !== 0) return
+  activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
+  // Two fingers always zoom: that overrides the press below.
+  if (activePointers.size >= 2) {
+    startPinch()
+    return
+  }
+  // A finger left down by a finished pinch does not start a new press.
+  if (pinching) return
   pressing = true
   moved = false
   swallowClick = false
@@ -754,6 +871,8 @@ onBeforeUnmount(() => {
   resizeObserver?.disconnect()
   resizeObserver = null
   if (pressing) onDragEnd()
+  if (pinching) endPinch()
+  activePointers.clear()
 })
 </script>
 

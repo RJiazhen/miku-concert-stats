@@ -172,7 +172,9 @@ const zoom = ref(1)
 
 /** Applies one zoom step (from the buttons, the keyboard, or a pinch). */
 const applyZoom = (delta: number): void => {
-  zoom.value = clampPosterWallZoom(Number((zoom.value + delta).toFixed(2)))
+  // Four decimals instead of whole percent: a pinch emits small, continuous
+  // deltas, and rounding each step to 0.01 would stall a slow pinch.
+  zoom.value = clampPosterWallZoom(Number((zoom.value + delta).toFixed(4)))
 }
 
 /** Restores the wall to 100% (icon-only control, no text label). */
