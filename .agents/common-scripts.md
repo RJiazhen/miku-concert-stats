@@ -39,6 +39,19 @@ vp run task -- status --worktree <branch>   # confirm dev_url=
 vp run task -- dev-stop <branch>            # only after Merge cleanup or user asks
 ```
 
+### LAN dev server (test on a phone)
+
+When: the user wants to open the worktree dev server on a phone or another device on the same network. `vp run dev -- --host 0.0.0.0` does **not** forward the flag (Nuxt still says "use --host to expose"); call the project dev script directly instead. Args after `scripts/dev.ts` reach `nuxt dev`, so the port stays 3939.
+
+```bash
+vp run task -- dev-stop <branch>                                  # free 3939 first
+cd "$WORKTREE" && env NUXT_IGNORE_LOCK=1 vp exec tsx scripts/dev.ts --host 0.0.0.0
+ipconfig getifaddr en0                                            # LAN IP for the phone
+curl -s -o /dev/null -w '%{http_code}\n' http://<lan-ip>:3939/series/wall
+```
+
+`vp dev --host 0.0.0.0` also exposes the server, but goes through Vite's handoff and ends up on Vite's port (5173) instead of 3939.
+
 ### Verify UI on the dev server (no production build)
 
 When: verifying or testing UI during development. **Never** run `vp run build` / `nuxt build` /
