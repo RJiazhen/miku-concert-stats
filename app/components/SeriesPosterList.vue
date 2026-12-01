@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { SeriesPosterCard } from '~~/shared/series-poster-rows.ts'
 
 const props = defineProps<{
@@ -12,86 +12,175 @@ const emit = defineEmits<{
 }>()
 
 const listRef = ref<HTMLElement | null>(null)
-const focusedId = ref<string | null>(null)
+/** Row opened by a tap on a touch screen (`null` = all rows closed). */
+const tappedId = ref<string | null>(null)
+/** Row opened under the pointer; fine pointers only. */
 const hoveredId = ref<string | null>(null)
+/** Row opened by keyboard focus; fine pointers only. */
+const focusedId = ref<string | null>(null)
 const isCoarse = ref(false)
 
-/** Detects coarse pointer (touch) so mobile uses swipe-focused rows. */
-const detectPointer = (): void => {
-  isCoarse.value = window.matchMedia('(pointer: coarse)').matches
-}
+/** Distance kept between a revealed row and the viewport edge, in pixels. */
+const REVEAL_MARGIN = 12
+/**
+ * Delay before the final reveal read, in ms: slightly longer than the row's open
+ * transition (220 ms), because until it ends the row is still growing.
+ */
+const REVEAL_SETTLE_DELAY = 260
+/** Bumped on every tap, so a stale delayed reveal cannot move a later row. */
+let revealToken = 0
 
-onMounted(() => {
-  detectPointer()
-  window.matchMedia('(pointer: coarse)').addEventListener('change', detectPointer)
-})
+/** The coarse-pointer query, kept so its listener can be removed on unmount. */
+let coarseQuery: MediaQueryList | null = null
+
+/** Finds the row element of a tour id inside this list. */
+const rowElement = (id: string): HTMLElement | null => {
+  const root = listRef.value
+  if (root === null) return null
+  for (const child of root.querySelectorAll<HTMLElement>('[data-tour-id]')) {
+    if (child.dataset.tourId === id) return child
+  }
+  return null
+}
 
 /**
- * Keeps the focused row valid when the list changes, but never highlights a row
- * on its own: the list starts at the default row height until the visitor
- * hovers, focuses, or swipes.
+ * Reads a row's live position and scrolls the smallest amount that shows it whole.
+ *
+ * `behavior: 'instant'` is required: the page sets `scroll-behavior: smooth`, so
+ * a plain `scrollBy` would animate and a second read could restart that animation
+ * instead of landing the row.
  */
-watch(
-  () => props.tours,
-  (rows) => {
-    if (rows.length === 0) {
-      focusedId.value = null
-      return
-    }
-    if (focusedId.value !== null && !rows.some((row) => row.id === focusedId.value)) {
-      focusedId.value = null
-    }
-  },
-)
+const revealStep = (id: string): void => {
+  const row = rowElement(id)
+  if (row === null) return
+  const rect = row.getBoundingClientRect()
+  const overflowBottom = rect.bottom - (window.innerHeight - REVEAL_MARGIN)
+  const overflowTop = REVEAL_MARGIN - rect.top
+  const delta = overflowTop > 0 ? -overflowTop : overflowBottom > 0 ? overflowBottom : 0
+  if (delta !== 0 && typeof window.scrollBy === 'function') {
+    window.scrollBy({ top: delta, behavior: 'instant' })
+  }
+}
 
-/** Whether a row should show the expanded poster + basic facts. */
+/**
+ * Scrolls the page just enough to keep a row that just opened whole.
+ *
+ * Opening a row grows it and collapses the previous one, and both move the rows
+ * by the difference; this measures the live layout, so the enlarged poster, the
+ * name, and the extra facts never land half outside the viewport. When the row
+ * cannot fit at all its top wins, so the poster stays in view instead of pulling
+ * the reader further down. It reads twice: once right away, for the rows that
+ * already moved, and once after the row has finished growing — a single early
+ * read measured the collapsed height and left the grown row hanging past the
+ * bottom. A newer tap cancels the late read, so it cannot move another row.
+ */
+const revealRow = (id: string): void => {
+  revealToken += 1
+  const token = revealToken
+  void nextTick(() => {
+    requestAnimationFrame(() => {
+      revealStep(id)
+      window.setTimeout(() => {
+        if (token !== revealToken || tappedId.value !== id) return
+        revealStep(id)
+      }, REVEAL_SETTLE_DELAY)
+    })
+  })
+}
+
+/**
+ * Handles a click on a row.
+ *
+ * A fine pointer keeps its hover expansion, so the whole row opens the tour. A
+ * touch screen has no hover, so the row is tapped instead: the text grows the
+ * row in place, the poster still goes straight to the tour while that row is
+ * closed, and once the row is open the whole row opens the tour.
+ */
+const onHit = (tour: SeriesPosterCard, event: MouseEvent): void => {
+  if (!isCoarse.value) {
+    emit('open', tour.id)
+    return
+  }
+  if (tappedId.value === tour.id) {
+    emit('open', tour.id)
+    return
+  }
+  const target = event.target
+  const onPoster = target instanceof Element && target.closest('.poster-list__thumb') !== null
+  if (onPoster) {
+    emit('open', tour.id)
+    return
+  }
+  tappedId.value = tour.id
+  revealRow(tour.id)
+}
+
+/** Whether a row shows the enlarged poster and its extra facts. */
 const isExpanded = (id: string): boolean => {
-  if (isCoarse.value) return focusedId.value === id
+  if (isCoarse.value) return tappedId.value === id
   return hoveredId.value === id || focusedId.value === id
-}
-
-/** Opens the tour detail page (list mode does not use the overlay). */
-const onActivate = (tourId: string): void => {
-  emit('open', tourId)
-}
-
-/** Tracks hover expand on fine pointers. */
-const onEnter = (tourId: string): void => {
-  if (isCoarse.value) return
-  hoveredId.value = tourId
-}
-
-/** Clears hover expand. */
-const onLeave = (): void => {
-  hoveredId.value = null
 }
 
 /** Whether a row holds landscape art, so it can grow instead of letterboxing. */
 const isLandscape = (tour: SeriesPosterCard): boolean =>
   (tour.posterAspect ?? 0) >= 1
 
-/**
- * On mobile, syncs the focused row to whichever item is closest to the list
- * mid-line while the user swipes (Apple Watch list glanceability).
- */
-const onScroll = (): void => {
-  if (!isCoarse.value || listRef.value === null) return
-  const root = listRef.value
-  const mid = root.scrollTop + root.clientHeight / 2
-  let bestId: string | null = null
-  let bestDist = Infinity
-  for (const child of root.querySelectorAll<HTMLElement>('[data-tour-id]')) {
-    const id = child.dataset.tourId
-    if (id === undefined) continue
-    const center = child.offsetTop + child.offsetHeight / 2
-    const dist = Math.abs(center - mid)
-    if (dist < bestDist) {
-      bestDist = dist
-      bestId = id
-    }
-  }
-  if (bestId !== null) focusedId.value = bestId
+/** Opens a row under the pointer; touch rows open by tap instead. */
+const onEnter = (tourId: string): void => {
+  if (isCoarse.value) return
+  hoveredId.value = tourId
 }
+
+/** Closes the row the pointer left. */
+const onLeave = (): void => {
+  hoveredId.value = null
+}
+
+/**
+ * Opens a row reached with the keyboard.
+ *
+ * Touch rows open by tap instead, so a stray focus (for example the browser
+ * focusing the tapped button before navigation) does not open another row.
+ */
+const onFocus = (tourId: string): void => {
+  if (isCoarse.value) return
+  focusedId.value = tourId
+}
+
+/**
+ * Detects a coarse pointer (touch): there the rows open by tap, while a fine
+ * pointer keeps opening them under the cursor and on keyboard focus.
+ */
+const detectPointer = (): void => {
+  isCoarse.value = window.matchMedia('(pointer: coarse)').matches
+  tappedId.value = null
+  if (isCoarse.value) {
+    hoveredId.value = null
+    focusedId.value = null
+  }
+}
+
+/** Drops an open row that the new tour list no longer contains. */
+watch(
+  () => props.tours,
+  (rows) => {
+    const exists = (id: string | null): boolean => rows.some((row) => row.id === id)
+    if (tappedId.value !== null && !exists(tappedId.value)) tappedId.value = null
+    if (hoveredId.value !== null && !exists(hoveredId.value)) hoveredId.value = null
+    if (focusedId.value !== null && !exists(focusedId.value)) focusedId.value = null
+  },
+)
+
+onMounted(() => {
+  coarseQuery = window.matchMedia('(pointer: coarse)')
+  coarseQuery.addEventListener('change', detectPointer)
+  detectPointer()
+})
+
+onBeforeUnmount(() => {
+  coarseQuery?.removeEventListener('change', detectPointer)
+  coarseQuery = null
+})
 
 const empty = computed(() => props.tours.length === 0)
 </script>
@@ -104,9 +193,7 @@ const empty = computed(() => props.tours.length === 0)
     v-else
     ref="listRef"
     class="poster-list"
-    :class="{ 'poster-list--coarse': isCoarse }"
     role="list"
-    @scroll.passive="onScroll"
   >
     <article
       v-for="tour in tours"
@@ -121,14 +208,13 @@ const empty = computed(() => props.tours.length === 0)
       :data-tour-id="tour.id"
       @mouseenter="onEnter(tour.id)"
       @mouseleave="onLeave"
-      @focusin="focusedId = tour.id"
+      @focusin="onFocus(tour.id)"
     >
       <button
         type="button"
         class="poster-list__hit"
         :aria-expanded="isExpanded(tour.id)"
-        @click="onActivate(tour.id)"
-        @focus="focusedId = tour.id"
+        @click="onHit(tour, $event)"
       >
         <div class="poster-list__thumb" aria-hidden="true">
           <img
@@ -196,16 +282,7 @@ const empty = computed(() => props.tours.length === 0)
   gap: 0.125rem;
 }
 
-.poster-list--coarse {
-  max-height: min(70vh, 36rem);
-  overflow-y: auto;
-  scroll-snap-type: y mandatory;
-  padding-block: 30%;
-  -webkit-overflow-scrolling: touch;
-}
-
 .poster-list__row {
-  scroll-snap-align: center;
   border-radius: 0.65rem;
 }
 

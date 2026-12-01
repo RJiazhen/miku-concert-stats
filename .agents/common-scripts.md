@@ -43,12 +43,21 @@ vp run task -- dev-stop <branch>            # only after Merge cleanup or user a
 
 When: the user wants to open the worktree dev server on a phone or another device on the same network. `vp run dev -- --host 0.0.0.0` does **not** forward the flag (Nuxt still says "use --host to expose"); call the project dev script directly instead. Args after `scripts/dev.ts` reach `nuxt dev`, so the port stays 3939.
 
+Start it **inside a `screen` session** named like the branch: a plain `… &` background start dies with the shell that launched it, while the screen session keeps the server alive after the call returns and lets `vp run task -- dev-stop <branch>` quit it (`screen_quit=true`).
+
 ```bash
-vp run task -- dev-stop <branch>                                  # free 3939 first
-cd "$WORKTREE" && env NUXT_IGNORE_LOCK=1 vp exec tsx scripts/dev.ts --host 0.0.0.0
-ipconfig getifaddr en0                                            # LAN IP for the phone
+vp run task -- dev-stop <branch>                                  # frees 3939
+W="/Users/<you>/projects/.../<repo>.worktrees/<branch>"
+screen -dmS "miku-<branch>" /bin/sh -c \
+  "cd '$W' && env NUXT_IGNORE_LOCK=1 vp exec tsx scripts/dev.ts --host 0.0.0.0 > tmp/dev-server.log 2>&1"
+for i in $(seq 1 60); do rg -q 'Network:' "$W/tmp/dev-server.log" && break; sleep 2; done
+rg -n 'Local:|Network:' "$W/tmp/dev-server.log"                  # bound to *:3939
+lsof -nP -iTCP:3939 -sTCP:LISTEN                                 # expect TCP *:3939
+ipconfig getifaddr en0                                           # LAN IP for the phone
 curl -s -o /dev/null -w '%{http_code}\n' http://<lan-ip>:3939/series/wall
 ```
+
+Give the user `http://<lan-ip>:3939/`. `vp run task -- dev-url <branch>` only reports `127.0.0.1`, so it does not serve as the phone URL. The log lists several `Network:` addresses (utun / bridges); use the `en0` one.
 
 `vp dev --host 0.0.0.0` also exposes the server, but goes through Vite's handoff and ends up on Vite's port (5173) instead of 3939.
 

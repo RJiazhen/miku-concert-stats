@@ -24,6 +24,7 @@
     "tests/timeline-chart-fit-width.test.ts",
     "tests/timeline-chart-export.test.ts",
     "tests/homepage-carousel-component.test.ts",
+    "tests/series-poster-list-tap.test.ts",
     "tests/poster-wall-gesture.test.ts",
     "tests/poster-wall-reveal.test.ts"
   ]
