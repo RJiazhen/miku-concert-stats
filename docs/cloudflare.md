@@ -14,6 +14,8 @@ This project hosts production on Cloudflare Workers. **Forks and local UI work d
 
 `wrangler.toml` sets top-level `keep_vars = true` (above any `[[...]]` tables, or TOML attaches it to the previous array entry) so the Cloudflare dashboard stays the source of truth for those omitted non-secret Variables (`ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `CF_ACCOUNT_TAG`, `CF_ANALYTICS_HOST`). Without it, a deploy can delete dashboard Variables that are missing from git. Trade-off: removing a var from wrangler config no longer removes it from the Worker — delete it in the dashboard instead. The secret `CF_ANALYTICS_API_TOKEN` is already preserved across deploys regardless of `keep_vars`.
 
+`keep_vars` only **preserves** Variables that already exist on the previously deployed version; it never **restores** ones a deploy already deleted. A deploy built from a commit that predates the flag (or a local deploy from an old worktree) therefore leaves them gone for good: every later deploy faithfully keeps the now-empty set, so the Variables look deleted "again". After such a wipe, re-add them once in the dashboard (or with `wrangler deploy --var NAME:value`). The old values are still readable from the last Worker version that had them (Dashboard → Deployments → that version, `wrangler versions view`, or the versions API), so they rarely need retyping.
+
 Missing Access on the Worker → all admin APIs **401** (fail closed). Missing KV binding → public feedback **503**.
 
 ## Access destinations
