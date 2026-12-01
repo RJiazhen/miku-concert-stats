@@ -9,6 +9,7 @@
 --   4. 2025 JAPAN LIVE TOUR display names and venues (series 799)
 --   5. 2010 感謝祭 venue (2520) corrected from the renamed VocaDB venue entity
 --   6. 2017 未来有你 (1619) renamed from the old `HATSUNE MIKU with YOU` branding
+--   7. 2027 symphony (13209 / 13210) branding and Tokyo date
 --
 -- Each section explains why; sources are in the section comments.
 
@@ -110,4 +111,21 @@ UPDATE performances SET venue_name = 'Zepp Tokyo' WHERE id = 2520;
 UPDATE performances
    SET name = 'MIKU WITH YOU 2017 in Shanghai'
  WHERE id = 1619;
+
+-- 13209 / 13210  初音ミクシンフォニー 2027 featuring 39ch
+--   VocaDB created both stops as Draft with only `初音ミクシンフォニー 2027 <city>` and left
+--   Tokyo's start_date empty. The official tour page and the 2026-12-01 announcement publish
+--   the full `2027 featuring 39ch` branding and both dates, so the display names and Tokyo's
+--   date follow them. Venue and upstream `vocadb_status` stay untouched.
+--   Sources: https://sp.wmg.jp/mikusymphony/2027featuring39ch/
+--            https://x.com/mikusymphony/status/2127704411732598901
+UPDATE performances
+   SET name = '初音ミクシンフォニー 2027 featuring 39ch 横浜',
+       name_ja = '初音ミクシンフォニー 2027 featuring 39ch 横浜'
+ WHERE id = 13209;
+UPDATE performances
+   SET name = '初音ミクシンフォニー 2027 featuring 39ch 東京',
+       name_ja = '初音ミクシンフォニー 2027 featuring 39ch 東京',
+       start_date = '2027-04-10'
+ WHERE id = 13210;
 COMMIT;

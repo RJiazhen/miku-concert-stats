@@ -206,8 +206,10 @@ describe('Official schedule corrections and WOWOW 2014 metadata (issue #66)', ()
       // Merging main's provisional 2026 Kodo programme adds two derived rows
       // (11/20 night and 11/21 day). Site-wide 场次 stay at 463, because those
       // two dates and WOWOW were already counted via date-range fallback.
+      // 13210 (2027 symphony Tokyo) gained its official 2027-04-10 date, so the
+      // site-wide schedule now counts one more 场次 than the derived table.
       expect(derivedShowRows).toBe(456)
-      expect(siteWideShows).toBe(463)
+      expect(siteWideShows).toBe(464)
       expect(catalog.series.some((row) => row.id === 900000007)).toBe(true)
       expect(catalog.performances.some((row) => row.id === 3000000012)).toBe(true)
     } finally {

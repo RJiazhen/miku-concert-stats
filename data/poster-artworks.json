@@ -18,6 +18,7 @@
     "/posters/hatsune-miku-symphony-2025.webp": "art-11f9a000cb9b",
     "/posters/hatsune-miku-symphony-2026-2027.webp": "art-562b5e3edf0e",
     "/posters/hatsune-miku-symphony-2026.webp": "art-4ccae1bfdd8a",
+    "/posters/hatsune-miku-symphony-2027.webp": "art-595e1fc2f1eb",
     "/posters/hatsune-miku-x-kodo-2017.webp": "art-9b86bee0df19",
     "/posters/hatsune-miku-x-kodo-2018.webp": "art-837e0eaa9df7",
     "/posters/hatsune-miku-x-kodo-2020.webp": "art-d2ac52338f8c",
@@ -164,6 +165,10 @@
     "/posters/hatsune-miku-symphony-2026.webp": {
       "width": 1800,
       "height": 1012
+    },
+    "/posters/hatsune-miku-symphony-2027.webp": {
+      "width": 900,
+      "height": 1200
     },
     "/posters/hatsune-miku-x-kodo-2017.webp": {
       "width": 500,

@@ -1298,6 +1298,20 @@
           "rightsNote": "Official event visual, used for identification on this unofficial catalog. Not an official endorsement."
         }
       ]
+    },
+    "hatsune-miku-symphony-2027": {
+      "posters": [
+        {
+          "src": "/posters/hatsune-miku-symphony-2027.webp",
+          "originalSrc": "/posters/originals/hatsune-miku-symphony-2027-01.jpg",
+          "sourceUrl": "https://pbs.twimg.com/media/HYb0RxlbQAAG7rs.jpg?name=orig",
+          "sourcePage": "https://x.com/mikusymphony/status/2127704411732598901",
+          "sourceLabel": "初音ミクシンフォニー 2027 featuring 39ch",
+          "accessedAt": "2026-12-01",
+          "artistCredit": "へちま",
+          "rightsNote": "Official event visual by へちま, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
+        }
+      ]
     }
   }
 }

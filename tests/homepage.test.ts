@@ -444,9 +444,9 @@ describe('buildRecentConcerts and buildUpcomingConcerts', () => {
       expect(recent.map((row) => row.id)).toEqual([12227, 12940, 12226, 12225])
       expect(recent.every((row) => row.startDate <= '2026-11-22')).toBe(true)
       expect(recent.some((row) => row.id === 12224)).toBe(false)
-      expect(upcoming.map((row) => row.id)).toEqual([12228, 12449, 3000000001, 12740, 13226, 13209])
+      expect(upcoming.map((row) => row.id)).toEqual([12228, 12449, 3000000001, 12740, 13226, 13209, 13210])
       expect(upcoming.every((row) => row.startDate > '2026-11-22' || row.id === 3000000001)).toBe(true)
-      expect(upcoming.some((row) => row.id === 13210)).toBe(false)
+      expect(upcoming.find((row) => row.id === 13210)?.startDate).toBe('2027-04-10')
       expect(upcoming.some((row) => row.id === 3000000001)).toBe(true)
     } finally {
       close()

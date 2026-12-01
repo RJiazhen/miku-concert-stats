@@ -2,7 +2,7 @@
 
 A log of confirmed data gaps and model tensions as of **2026-11-07**, for follow-up fixes (often one agent per item). Each entry covers: what we see, impact, evidence (catalog ids), and suggested direction; resolved items are marked **Resolved** with a verification method.
 
-One-line data snapshot (rechecked **2026-11-30**): the catalog has **234 演出**, of which **215 have setlists**, expanded to **456 场次 / 11,001 song rows**; pending review / conflict / uncertain 场次 are all 0. Among the 演出 still without setlists: the upcoming 未来有你 2026 Chengdu (`3000000001`), three 初音ミクシンフォニー dates (`12740` / `13209` / `13210`), SNOW MIKU LIVE! 2027 (`13226`), MIKU EXPO 2020 Barcelona (`2790`), and the 13 cancelled stops from 1.3.
+One-line data snapshot (rechecked **2026-12-01**): the catalog has **234 演出**, of which **215 have setlists**, expanded to **456 场次 / 11,001 song rows**; pending review / conflict / uncertain 场次 are all 0. Among the 演出 still without setlists: the upcoming 未来有你 2026 Chengdu (`3000000001`), three 初音ミクシンフォニー dates (`12740` / `13209` / `13210`), SNOW MIKU LIVE! 2027 (`13226`), MIKU EXPO 2020 Barcelona (`2790`), and the 13 cancelled stops from 1.3.
 
 Terminology:
 
@@ -37,10 +37,12 @@ Terminology:
 | performance id | Date | City | Reason |
 | --- | --- | --- | --- |
 | 12740 | 2027-01-10 | Osaka | 2026–2027 tour has not reached Osaka yet |
-| 13209 | 2027-03-13 | Yokohama | 2027 tour not held (VocaDB Draft) |
-| 13210 | No date (Draft) | Tokyo | Same |
+| 13209 | 2027-03-13 | Yokohama | 2027 featuring 39ch tour not held yet (VocaDB Draft) |
+| 13210 | 2027-04-10 | Tokyo | Same; date filled from the official tour page on 2026-12-01 |
 
 **Why**: Not “missing data” — **not happened yet**. Wiki tracklists are usually written after the show.
+
+**Vs VocaDB**: VocaDB keeps both 2027 stops as Draft events and had no date for Tokyo. The official page (https://sp.wmg.jp/mikusymphony/2027featuring39ch/) publishes the `2027 featuring 39ch` branding and both dates, so the catalog now stores that branding and Tokyo's 2027-04-10 date (see `data/increments/0011-manual-corrections.sql`). The two stops are grouped as their own `hatsune-miku-symphony-2027` tour, separate from 2026–2027 Melodies on the Keys.
 
 **Impact**: These 3 演出 contribute no songs to rankings; the 演出 page shows “still no setlist.”
 
@@ -326,9 +328,9 @@ Currently 20 (classical 5 / instrumental 8 / traditional 3 / VOCALOID covers fou
 
 **Resolved (2026-11-06)**: `performance_status` table with `status` (`cancelled` / `postponed` / `upcoming`), announcement `source_url`, access date. **13 `cancelled`** (12 MIKU EXPO 2020 stops + 鼓童 2020); 演出 page shows “这场演出已取消” with announcement link; index no longer mixes with “date TBD.”
 
-### 4.3 Fourteen 演出 with no date
+### 4.3 Thirteen 演出 with no date
 
-`2853`–`2861`, `2878`–`2880`, `2886`, `13210`. Also no setlist → excluded from rankings; index shows “date unknown.” No fix required now; affects 场次 vs 演出 counts (场次: no; 演出: still 1).
+`2853`–`2861`, `2878`–`2880`, `2886`. All thirteen are sourced cancellations (see 1.3), so their missing date is a real outcome rather than a data gap. Also no setlist → excluded from rankings; index shows “date unknown.” No fix required now; affects 场次 vs 演出 counts (场次: no; 演出: still 1).
 
 ### 4.4 Manual attribution of 39's Giving Day
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-11-24",
+  "checkedAt": "2026-12-01",
   "note": "Each catalog 演出 belongs to exactly one tour. A one-city or one-off event is a tour of a single show. Tours are not a VocaDB entity and are not written into catalog SQL. A shared official tour page decides membership when one exists. Otherwise the grouping follows the official event title, including https://mikuexpo.com/history for MIKU EXPO, or the catalog series when that series is itself one tour.",
   "tours": [
     {
@@ -841,11 +841,20 @@
       "sourceUrl": "https://blog.piapro.net/2026/09/ob2609161.html",
       "performanceIds": [
         12739,
-        12740,
+        12740
+      ],
+      "note": "Yokohama (2026-10-10) and Osaka (2027-01-10). The next season is the separate 2027 featuring 39ch tour."
+    },
+    {
+      "id": "hatsune-miku-symphony-2027",
+      "name": "初音ミクシンフォニー 2027 featuring 39ch",
+      "seriesId": 256,
+      "sourceUrl": "https://sp.wmg.jp/mikusymphony/2027featuring39ch/",
+      "performanceIds": [
         13209,
         13210
       ],
-      "note": "VocaDB still labels 13209/13210 as 初音ミクシンフォニー 2027. A 2026-10-10 Sports Hochi report of the Yokohama Melodies show says this next season is Yokohama on 2027-03-13 and Tokyo on 2027-04-10. Tokyo's date is not stored on the performance."
+      "note": "Yokohama 2027-03-13 at Pacifico Yokohama National Grand Hall (conductor 栗田博文) and Tokyo 2027-04-10 at Tokyo Opera City Concert Hall (conductor 佐々木新平), both with the Tokyo Philharmonic Orchestra. Tokyo is a full-orchestra performance with no Miku singing, screen production, or pipe organ. Further stops to be announced."
     },
     {
       "id": "japan-tour-2023-thunderbolt",
