@@ -3346,9 +3346,9 @@ These 演出 had rows hand-specified, excluded, or added; confirm the curation i
 
 ### E-182 · MIKU EXPO 2026 Madrid (演出 12228)
 
-- Source list: [null](https://vocadb.net/L/null), 26 rows
+- Source list: [null](https://vocadb.net/L/null), 30 rows
 - 场次: 2026-11-24, 2026-11-25
-- Note: 歌单来自初音ミク Wiki 的逐曲表（马德里），26 行
+- Note: 歌单来自初音ミク Wiki 的逐曲表（马德里），按场次分 2 份
 
 - [ ] Confirm the curation is correct
 - [ ] Needs adjustment (describe below)

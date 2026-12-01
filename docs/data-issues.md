@@ -2,7 +2,7 @@
 
 A log of confirmed data gaps and model tensions as of **2026-11-07**, for follow-up fixes (often one agent per item). Each entry covers: what we see, impact, evidence (catalog ids), and suggested direction; resolved items are marked **Resolved** with a verification method.
 
-One-line data snapshot: the catalog has **233 演出**, of which **214 have setlists**, expanded to **449 场次 / 10,838 song rows**; of those 214, **202** have songs row-by-row from wiki / official tracklists and **12** still use VocaDB setlists. **244** source records cover all 214 setlisted 演出; pending review / conflict / uncertain 场次 are all 0. Among the **19** 演出 without setlists: **13** are marked cancelled, **1** upcoming (未来有你 2026 Chengdu), **3** are upcoming symphony dates, **1** is MIKU EXPO 2020 Barcelona with no setlist, and **1** is SNOW MIKU LIVE! 2027.
+One-line data snapshot (rechecked **2026-11-30**): the catalog has **234 演出**, of which **215 have setlists**, expanded to **456 场次 / 11,001 song rows**; pending review / conflict / uncertain 场次 are all 0. Among the 演出 still without setlists: the upcoming 未来有你 2026 Chengdu (`3000000001`), three 初音ミクシンフォニー dates (`12740` / `13209` / `13210`), SNOW MIKU LIVE! 2027 (`13226`), MIKU EXPO 2020 Barcelona (`2790`), and the 13 cancelled stops from 1.3.
 
 Terminology:
 
@@ -13,6 +13,22 @@ Terminology:
 ---
 
 ## 1. Missing data (not in upstream)
+
+### 1.0a Digital Stars / YOZORA PARTY (2025) not in catalog
+
+**What we see** (audit 2026-11-29): Crypton’s piapro events list and VocaDB have **Digital Stars 2025 Japan Tour** (札幌 / 名古屋 / 東京, ids `9408`–`9410`), **Digital Stars @ MIKU EXPO** stops, and **HATSUNE MIKU YOZORA PARTY 2025** (`9316`). None are in this catalog.
+
+**Why**: Original scope listed Magical Mirai / EXPO / WITH YOU / Symphony / Live Party / SNOW MIKU LIVE! only. Digital Stars is a separate VocaDB series; later one-offs (LAWSON, VOLTAGE, デコミク, Japan Live Tour) were added case-by-case.
+
+**Suggestion**: Decide whether Digital Stars enters scope; if yes, ingest via `.agents/skills/update-concert-data/SKILL.md` (schedule + setlist sources).
+
+### 1.0b MIKU EXPO 2026 Europe A/B rotation was wrong (Resolved 2026-11-30)
+
+**What we saw**: Wiki page `71517` marks four slot swaps as `A日程` / `B日程` — A = London · Amsterdam · Düsseldorf · Madrid day 1 · Lisbon; B = Brussels · Berlin · Paris · Madrid day 2. `data/wiki-raw/expo2026-eu.json` and the `wiki_raw_spec.py` markers carried that split, but the derived layer had never been rebuilt, so every European stop got the A-only songs and Madrid's two days shared one programme.
+
+**Fix**: Rebuild `data/performance-setlists.json` + `0008-performance-setlists.sql` from the marked table. Brussels / Berlin / Paris now take the B songs at slots 4, 8, 14, 17, and Madrid keeps one programme per day.
+
+**Verify**: `tests/expo-2026-europe-rotations.test.ts` pins the two programmes, the four swapped slots, and Madrid's two 场次.
 
 ### 1.1 Three 初音ミクシンフォニー 演出 with no setlist at all
 

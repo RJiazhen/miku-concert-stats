@@ -831,13 +831,16 @@ for pid, dates in (
     add(pid, single_show=dates, sources=expo2026, note="萌娘百科：该站两天各演一场，共 2 场")
 
 # EXPO 2026 Europe：百科写明各城每天 1 场；马德里两天各一场，其余各一场。
+# A/B 公演替（伦敦·阿姆斯特丹·杜塞尔多夫·马德里1日目·里斯本 vs 布鲁塞尔·柏林·巴黎·马德里2日目）于 2026-11-29 再核对。
 expo2026_eu = [
     wiki(
         "https://w.atwiki.jp/hmiku/pages/71517.html",
         "初音ミク Wiki：HATSUNE MIKU EXPO 2026 EUROPE",
-        "8 城 9 场；马德里两天各一场，其余各一场；每场 26 首",
+        "8 城 9 场；马德里两天各一场，其余各一场；每场 26 首；4 处 A/B 公演替",
     )
 ]
+for _src in expo2026_eu:
+    _src["accessedAt"] = "2026-11-29"
 add(
     12228,
     single_show=["2026-11-24", "2026-11-25"],
@@ -1338,8 +1341,44 @@ for item in WIKI_SETLISTS["entries"]:
     }
     if slots:
         existing["setlist"]["slots"] = slots
-    existing["sources"] = [source_entry]
+    # Keep schedule sources from add() (official ticket pages, etc.); only replace the wiki row.
+    prior = existing.get("sources") or []
+    merged = [source_entry]
+    seen = {source_entry["url"]}
+    for source in prior:
+        url = source.get("url")
+        if url and url not in seen:
+            merged.append(source)
+            seen.add(url)
+    existing["sources"] = merged
     existing["note"] = note
+
+# Attendee-report programmes with no atwiki table: keep them in the generator so a rebuild
+# does not drop the curated song order (WOWOW 2014 was lost that way once).
+HAND_SETLISTS = {
+    "3000000012": {
+        "source": "https://nat.hatenadiary.com/entry/20141101/p1",
+        "title": "日替わり NAT’s Champloo：初音ミク×TOUCH！WOWOW2014 スペシャルライブ（豊洲PIT）",
+        "accessedAt": "2026-11-22",
+        "confidence": "medium",
+        "label": "豊洲PIT",
+        "note": "歌单 8 首，顺序来自两份互不依赖的同日观众记录；官方回顾证实开场 Sharing the World（日本演唱会初披露）并提到其后的 メルト、Yellow 与 秘密警察。主办公告只作日程证据，不是曲目顺序证据。Sharing The World 取 Expo 2014 原曲 66126（66752 是其 Cover）；Tell Your World 取正长版 8395（399060 是 61 秒 Google Chrome 广告原曲）。",
+        "songs": [
+            {"id": 66126, "title": "Sharing The World"},
+            {"id": 1322, "title": "メルト"},
+            {"id": 2905, "title": "Yellow"},
+            {"id": 1141, "title": "Parades"},
+            {"id": 50132, "title": "Glass Wall"},
+            {"id": 373, "title": "秘密警察"},
+            {"id": 1326, "title": "ワールドイズマイン"},
+            {"id": 8395, "title": "Tell Your World"},
+        ],
+    },
+}
+for pid, setlist in HAND_SETLISTS.items():
+    entry = performances.setdefault(pid, {})
+    entry["note"] = setlist.pop("note", None) or f"歌单 {len(setlist['songs'])} 首（观众记录逐曲表）"
+    entry["setlist"] = setlist
 
 # 逐曲表循环会用表格说明覆盖 note；只看日程的百科证据在这里补回，避免昼夜结构无处留档。
 SCHEDULE_NOTES = {
@@ -1376,6 +1415,21 @@ for pid, schedule_note in SCHEDULE_NOTES.items():
     entry = performances.get(str(pid))
     if entry is not None:
         entry["note"] = f"{entry.get('note', '')}；日程来源：{schedule_note}"
+
+# 百科逐曲表只看得到节目本身；场次结构与来源判断要在这里留档，否则重跑会把上面补回的说明冲掉。
+NOTE_SUFFIXES = {
+    2517: "Official ticket page lists separately scheduled daytime and evening concerts on 2014-08-30 at INTEX Osaka Hall 5 (START 12:30 / 17:00). Exhibition Hall 4 is not a concert. Existing programme and song IDs are preserved.",
+    2518: "Official ticket page lists separately scheduled daytime and evening concerts on 2014-09-20 at Tokyo Metropolitan Gymnasium (START 13:00 / 18:00). Existing programme and song IDs are preserved.",
+    4056: "Official SEGA announcement lists separately scheduled MikuPa daytime and evening concerts on 2012-03-08 (START 14:00 / 19:00). This is distinct from the 2012-03-09 Thanksgiving finale already catalogued as 3000000011. Existing programme and song IDs are preserved.",
+    2524: "Official retrospective confirms two shows on 2012-10-02 at KITEC Star Hall (15:00 and 20:00). Existing programme and song IDs are preserved.",
+    2525: "Sony Music Taiwan announcement lists two shows on 2012-10-06 at Taipei Show (台北展演二館), 14:00 and 19:00. Existing programme and song IDs are preserved.",
+    1924: "Schedule corrected against the final official 2016 tour page: June 4 has day and night shows (2:30pm / 8:30pm, both FINISHED); June 5 has only the daytime show (2:30pm FINISHED). June 5 night (8:30pm) is explicitly CANCEL and must not become a performed show.",
+    2947: "The official 2017-01-10 Kodo announcement adds the March 5 19:00 show. That page is schedule evidence only, not a programme source. The existing 22-song Hatsune Miku Wiki table for this concert has no per-show when values; it is an event-level programme already used for the other two shows. No independent half-specific setlist for the added evening show is recorded.",
+}
+for pid, suffix in NOTE_SUFFIXES.items():
+    entry = performances.get(str(pid))
+    if entry is not None:
+        entry["note"] = f"{entry.get('note', '')} | {suffix}"
 
 # 针对某一首的说明写进该行备注，不放进演出页页头。
 SONG_ROW_NOTES: dict[int, dict[int, str]] = {
@@ -1502,6 +1556,14 @@ EXTRA_SOURCES = {
     "3000000011": [
         official_page("https://miku.sega.jp/39/", "ミクの日大感謝祭 公式サイト", "2012-03-09 TOKYO DOME CITY HALL 昼 + 夜两场")
     ],
+    # Wiki loop replaces add() sources; keep the official Mexico City cancel note beside the atwiki table.
+    "1924": [
+        official_page(
+            "https://mikuexpo.com/na2016/",
+            "MIKU EXPO 2016 NORTH AMERICA — final official schedule",
+            "Mexico City El Plaza Condesa: June 4 2:30pm/8:30pm FINISHED; June 5 2:30pm FINISHED, 8:30pm CANCEL",
+        )
+    ],
 }
 for pid in (4765, 4766, 4767, 4768, 4769):
     EXTRA_SOURCES[str(pid)] = [
@@ -1524,7 +1586,14 @@ for pid, extra in EXTRA_SOURCES.items():
     if entry is not None:
         for source in extra:
             source["accessedAt"] = "2026-11-06"
-        entry["sources"] = extra + entry.get("sources", [])
+        seen = {s.get("url") for s in entry.get("sources") or [] if s.get("url")}
+        prepend = []
+        for source in extra:
+            url = source.get("url")
+            if url and url not in seen:
+                prepend.append(source)
+                seen.add(url)
+        entry["sources"] = prepend + entry.get("sources", [])
 
 # 版本归属的依据也留成来源：VocaDB 歌单页单列，演出页页脚能看到它和百科逐曲表并排。
 VERSION_SOURCES = {
@@ -1556,6 +1625,7 @@ lists.setdefault("1000040398", {}).update({
 
 # 演出页的读者提示：日程只写到「每天有日场/夜场」时，真实场次数只能放这里。
 PAGE_NOTES = {
+    "1924": "June 4 had daytime and evening shows; June 5 had a daytime show only. The June 5 evening show was cancelled.",
     "3000000005": "大阪是东京正式公演之前的先行公演，曲目与东京差异较大。5 天（8/3–8/7）共 27 场，"
     "本目录只区分日场 / 夜场，因此页面上是 10 个场次；另可能含日替曲目，暂未找到完整可信的逐场资料。",
     "3000000010": "东京是正式公演，9 天（8/21–8/29）共 38 场：工作日每天 4 场、周末每天 5 场，每场约 90 分钟。"

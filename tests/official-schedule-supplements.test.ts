@@ -77,11 +77,18 @@ describe('Official schedule corrections and WOWOW 2014 metadata (issue #66)', ()
   it('keeps official schedule pages and existing wiki programme sources on the corrected concerts', () => {
     const { catalog, close } = loadBuiltCatalog()
     try {
+      // The wiki loop now merges its row into the sources `add()` already recorded instead of
+      // replacing them, so the moegirl schedule table survives beside the official page.
       const required: Record<number, string[]> = {
-        1924: ['https://mikuexpo.com/na2016/', 'https://w.atwiki.jp/hmiku/pages/67134.html'],
+        1924: [
+          'https://mikuexpo.com/na2016/',
+          'https://w.atwiki.jp/hmiku/pages/67134.html',
+          'https://zh.moegirl.org.cn/MIKU_EXPO_2016',
+        ],
         2947: [
           'https://www.kodo.or.jp/blog/news/20170110_11807.html',
           'https://w.atwiki.jp/hmiku/pages/67219.html',
+          'https://zh.moegirl.org.cn/初音未来×鼓童特别演唱会',
         ],
         2517: ['https://magicalmirai.com/2014/ticket_osaka.html', 'https://w.atwiki.jp/hmiku/pages/67113.html'],
         2518: ['https://magicalmirai.com/2014/ticket_tokyo.html', 'https://w.atwiki.jp/hmiku/pages/67113.html'],
