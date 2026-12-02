@@ -28,6 +28,13 @@ id = "777b49ffd2744f12a54fc3611ff791e9"
 binding = "PAGEVIEWS"
 dataset = "miku_pageviews"
 
+# First-party anomaly statistics (/admin/anomalies > 异常统计). The Nitro recorder plugin writes
+# Worker exceptions and 4xx/5xx responses; browsers report failed JS/CSS chunk loads and render
+# errors through /api/analytics/anomaly. Dataset is created on the first write.
+[[analytics_engine_datasets]]
+binding = "ANOMALIES"
+dataset = "miku_anomalies"
+
 # Account-specific [vars] (ACCESS_TEAM_DOMAIN, ACCESS_AUD, CF_ACCOUNT_TAG,
 # CF_ANALYTICS_HOST) and the secret CF_ANALYTICS_API_TOKEN are NOT committed
 # here. Set them in the Cloudflare dashboard (Worker → Settings → Variables /

@@ -27,7 +27,7 @@ There is **no D1 and no R2**. The catalog is a built SQLite file (`public/data/c
 | `app/*` | Pages and UI; loads catalog client-side. `/` is the landing page; song rankings live at `/rank`; concert detail is `/tours/{id}` (legacy `/shows/{id}` redirects). Series browsing is `/series` + `/series/{id}`, and the immersive poster wall is `/series/wall` (`layout: 'blank'`, reached from the header nav right after the timeline and opened in a new tab; `?series=` / `?place=` scope it). The wall pans by drag or wheel (endless both ways), zooms from a two-finger touch pinch or ⌘/Ctrl + wheel, glides its zoom, and `SeriesTourModal` morphs the clicked poster into the dialog, freezing that row until the poster flies back. Posters load with a released-source window and are revealed by hiding their flat slot only after `HTMLImageElement.decode()` resolves (a `load`-time reveal could raster the composited poster before its pixels existed and leave it blank until a repaint); a 200 ms reconcile pass catches images that finished before their listener was attached. `useTourTitles` localizes registry tour names (series label + place names) for the wall and the series pages |
 | `server/api/v1/*` | Dynamic filters (search, rank, debuts, timeline) plus the parameterised `setlist` route, over build-time JSON assets |
 | `skills/query-concert-stats/` | Public API skill: facade `SKILL.md` + per-endpoint docs under `endpoints/` (served as `/skill.md` and `/skill/endpoints/<name>.md`) |
-| `server/api/feedback*`, `/admin*`, analytics | Maintainer ops (Cloudflare bindings) |
+| `server/api/feedback*`, `/admin*`, analytics | Maintainer ops (Cloudflare bindings): feedback KV, Access, first-party page views and anomaly counts |
 | `/raw` + `server/api/dev/raw/*` | Dev-only source browser (ignored in production builds) |
 | `/dev/carousel-poster-y` + `server/api/dev/carousel-posters` | Dev-only carousel poster Y-percent tuner (writes `data/tour-posters.json`; ignored in production builds) |
 
@@ -57,6 +57,12 @@ flowchart LR
   apiAssets --> v1["/api/v1"]
   pages --> worker[Worker SSR]
 ```
+
+First-party diagnostics write to two Analytics Engine datasets: `miku_pageviews` (one row per page
+view from the browser tracker) and `miku_anomalies` (Worker exceptions and 4xx/5xx responses from
+`server/plugins/anomaly-recorder.ts`, plus failed JS/CSS chunk loads and Vue errors reported by
+`app/plugins/anomaly-reporter.client.ts` through `/api/analytics/anomaly`). `/admin/analytics` and
+`/admin/anomalies` read them back through the Analytics Engine SQL API.
 
 ## Cloudflare vs local
 

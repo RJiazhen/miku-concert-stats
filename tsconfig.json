@@ -26,6 +26,7 @@
     "tests/homepage-carousel-component.test.ts",
     "tests/series-poster-list-tap.test.ts",
     "tests/poster-wall-gesture.test.ts",
-    "tests/poster-wall-reveal.test.ts"
+    "tests/poster-wall-reveal.test.ts",
+    "tests/admin-anomaly-stats.test.ts"
   ]
 }

@@ -8,6 +8,7 @@ This project hosts production on Cloudflare Workers. **Forks and local UI work d
 | --- | --- | --- |
 | `FEEDBACK` KV `id` | Feedback storage | **Yes** — resource id required for `wrangler deploy` (not a secret; forks replace with their own namespace) |
 | `PAGEVIEWS` Analytics Engine | First-party pageviews | **Yes** — dataset name only |
+| `ANOMALIES` Analytics Engine | First-party anomaly counts (`/admin/anomalies`) | **Yes** — dataset name only; created on the first write |
 | `ACCESS_TEAM_DOMAIN` / `ACCESS_AUD` | Cloudflare Access for `/admin` and admin APIs | **No** — dashboard Variables only |
 | `CF_ACCOUNT_TAG` / `CF_ANALYTICS_HOST` | First-party Analytics Engine query scope | **No** — dashboard Variables |
 | Secret `CF_ANALYTICS_API_TOKEN` | Account Analytics Read | **No** — dashboard Secrets / `wrangler secret put` |
@@ -16,7 +17,7 @@ This project hosts production on Cloudflare Workers. **Forks and local UI work d
 
 `keep_vars` only **preserves** Variables that already exist on the previously deployed version; it never **restores** ones a deploy already deleted. A deploy built from a commit that predates the flag (or a local deploy from an old worktree) therefore leaves them gone for good: every later deploy faithfully keeps the now-empty set, so the Variables look deleted "again". After such a wipe, re-add them once in the dashboard (or with `wrangler deploy --var NAME:value`). The old values are still readable from the last Worker version that had them (Dashboard → Deployments → that version, `wrangler versions view`, or the versions API), so they rarely need retyping.
 
-Missing Access on the Worker → all admin APIs **401** (fail closed). Missing KV binding → public feedback **503**.
+Missing Access on the Worker → all admin APIs **401** (fail closed). Missing KV binding → public feedback **503**. Missing `ANOMALIES` binding → anomaly writes are skipped (local dev and previews), so `/admin/anomalies` stays empty instead of failing.
 
 ## Access destinations
 
@@ -31,8 +32,12 @@ Do **not** use `/api/feedback*` — that would also gate the public `POST /api/f
 ## Admin surface
 
 - `/admin` → redirects to `/admin/feedback` when Access is configured
-- `/admin/feedback`, `/admin/data`, `/admin/system`, `/admin/analytics`
+- `/admin/feedback`, `/admin/data`, `/admin/system`, `/admin/analytics`, `/admin/anomalies`
 - Pages are not linked from the public chrome; open the URL directly after Access login
+
+`/admin/analytics` reads `PAGEVIEWS`; `/admin/anomalies` reads `ANOMALIES`. Both use the same
+`CF_ANALYTICS_API_TOKEN` / `CF_ACCOUNT_TAG` / `CF_ANALYTICS_HOST` settings through the Analytics
+Engine SQL API, so a token with Account Analytics read access covers both.
 
 ## Deploy (production)
 

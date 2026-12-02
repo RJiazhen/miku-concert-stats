@@ -8,7 +8,7 @@
  */
 import { createError, defineEventHandler, getQuery, type H3Event } from 'h3'
 import type { AdminVisitors } from '../../../shared/admin.ts'
-import { resolveAdminIdentity } from '../../utils/admin.ts'
+import { requireAdminIdentity } from '../../utils/admin.ts'
 import { analyticsRangeOf, analyticsSettingsOf } from '../../utils/analytics-settings.ts'
 import { fetchVisitorOverview } from '../../utils/visitor-analytics.ts'
 
@@ -16,13 +16,6 @@ import { fetchVisitorOverview } from '../../utils/visitor-analytics.ts'
 const rangeDaysOf = (value: unknown): 7 | 30 => {
   const raw = Array.isArray(value) ? value[0] : value
   return Number(raw) === 30 ? 30 : 7
-}
-
-/** Requires a valid Cloudflare Access identity, exactly like the other `/api/admin` routes. */
-const requireAdminIdentity = async (event: H3Event): Promise<void> => {
-  const identity = await resolveAdminIdentity(event)
-  if (identity !== null) return
-  throw createError({ statusCode: 401, statusMessage: 'Unauthorized', message: 'Unauthorized', data: null })
 }
 
 /** Loads the overview, mapping any upstream failure to a generic 502 without leaking details. */

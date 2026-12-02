@@ -2,6 +2,7 @@
  * Types and pure helpers for the maintainer backend under `/admin`.
  * Shared by the Nitro guard, the session endpoint, and the admin UI, so no Node or DOM access here.
  */
+import type { AnomalyKind, AnomalySource } from './anomalies.ts'
 
 /** Maintainer identity resolved from a Cloudflare Access JWT. Never includes any feedback data. */
 export type AdminIdentity = {
@@ -106,6 +107,110 @@ export type AdminVisitorsUnconfigured = { configured: false }
 
 /** Payload of `GET /api/admin/visitors`. */
 export type AdminVisitors = AdminVisitorsConfigured | AdminVisitorsUnconfigured
+
+/** One anomaly kind with its count in the window; every kind is present, zero when absent. */
+export type AdminAnomalyKind = {
+  /** Stored anomaly kind. */
+  kind: AnomalyKind
+  /** Sampling-corrected number of rows. */
+  count: number
+}
+
+/** One HTTP status with the number of requests that ended with it. */
+export type AdminAnomalyStatus = {
+  /** Response status; browser-reported anomalies are excluded because they carry no status. */
+  status: number
+  /** Sampling-corrected number of rows. */
+  count: number
+}
+
+/** One UTC calendar day of the anomaly trend; days without anomalies are zero-filled. */
+export type AdminAnomalyDay = {
+  /** `YYYY-MM-DD` in UTC. */
+  date: string
+  /** Total anomalies that day. */
+  total: number
+  /** Per-kind counts, every kind present. */
+  counts: Record<AnomalyKind, number>
+}
+
+/** One path in the anomaly top list, with the kind that produced it. */
+export type AdminAnomalyPath = {
+  /** Request path (server) or route path (browser), never containing the query string. */
+  path: string
+  /** Kind that produced the row. */
+  kind: AnomalyKind
+  /** Sampling-corrected number of rows. */
+  count: number
+}
+
+/** One error message in the anomaly top list. */
+export type AdminAnomalyMessage = {
+  /** Short message with whitespace collapsed; no stack trace. */
+  message: string
+  /** Kind that produced the row. */
+  kind: AnomalyKind
+  /** Sampling-corrected number of rows. */
+  count: number
+}
+
+/** One recent anomaly row, newest first. */
+export type AdminAnomalySample = {
+  /** `YYYY-MM-DD HH:mm:ss` in UTC. */
+  time: string
+  /** Stored anomaly kind. */
+  kind: AnomalyKind
+  /** Response status; 0 for browser-reported anomalies. */
+  status: number
+  /** Request path (server) or route path (browser). */
+  path: string
+  /** HTTP method for server rows, `GET` for browser rows. */
+  method: string
+  /** Short message; empty when only a status was recorded. */
+  message: string
+  /** `server` for the recorder plugin, `client` for a browser report. */
+  source: AnomalySource
+  /** ISO 3166-1 alpha-2 country code from the edge, or `unknown`. */
+  country: string
+  /** Failed script/style path for `asset-missing`, otherwise empty. */
+  asset: string
+}
+
+/**
+ * Answer of `GET /api/admin/anomalies` once the analytics settings are set and `miku_anomalies`
+ * has rows. Every count is weighted by `_sample_interval`, so sampling does not hide anomalies.
+ */
+export type AdminAnomaliesConfigured = {
+  configured: true
+  /** Length of the queried window in days (7 or 30). */
+  days: number
+  /** First calendar day of the window, `YYYY-MM-DD` (UTC). */
+  from: string
+  /** Last calendar day of the window, `YYYY-MM-DD` (UTC). */
+  to: string
+  /** Host whose rows are counted; other hosts in the account are excluded. */
+  host: string
+  /** Total anomalies in the window. */
+  total: number
+  /** Every kind with its count, in `ANOMALY_KINDS` order. */
+  kinds: AdminAnomalyKind[]
+  /** Response statuses, largest first. */
+  statuses: AdminAnomalyStatus[]
+  /** Every day in the window, oldest first. */
+  daily: AdminAnomalyDay[]
+  /** Most frequent paths, largest first. */
+  topPaths: AdminAnomalyPath[]
+  /** Most frequent messages, largest first. */
+  topMessages: AdminAnomalyMessage[]
+  /** Newest rows, most recent first. */
+  recent: AdminAnomalySample[]
+}
+
+/** Answer while the analytics settings are blank. */
+export type AdminAnomaliesUnconfigured = { configured: false }
+
+/** Payload of `GET /api/admin/anomalies`. */
+export type AdminAnomalies = AdminAnomaliesConfigured | AdminAnomaliesUnconfigured
 
 /**
  * Estimates a distinct count from Analytics Engine rows that may be sampled.
