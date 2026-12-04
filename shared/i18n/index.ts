@@ -1,4 +1,5 @@
 import type cities from '../../i18n/modules/cities.ts'
+import type chat from '../../i18n/modules/chat.ts'
 import type col from '../../i18n/modules/col.ts'
 import type feedback from '../../i18n/modules/feedback.ts'
 import type producers from '../../i18n/modules/producers.ts'
@@ -43,6 +44,7 @@ type MessageModules = typeof shell &
   typeof search &
   typeof report &
   typeof feedback &
+  typeof chat &
   typeof raw
 
 /** Every key the interface uses. */

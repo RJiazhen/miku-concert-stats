@@ -1,6 +1,7 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import cities from '../../i18n/modules/cities.ts'
+import chat from '../../i18n/modules/chat.ts'
 import col from '../../i18n/modules/col.ts'
 import feedback from '../../i18n/modules/feedback.ts'
 import home from '../../i18n/modules/home.ts'
@@ -40,6 +41,7 @@ const MODULES: Record<I18nModuleName, MessageModule> = {
   search,
   report,
   feedback,
+  chat,
   raw,
 }
 

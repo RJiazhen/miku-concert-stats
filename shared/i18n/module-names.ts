@@ -17,6 +17,7 @@ export const I18N_MODULE_NAMES = [
   'search',
   'report',
   'feedback',
+  'chat',
   'raw',
 ] as const
 

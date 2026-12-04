@@ -9,7 +9,8 @@ Use **[Vite+](https://viteplus.dev/) (`vp`)** for day-to-day work: `vp install`,
 ```bash
 vp install
 vp test
-vp dev                 # rebuilds catalog, then nuxt dev
+vp dev                 # rebuilds catalog + API assets, then nuxt dev with a streamed local chat reply
+vp run dev:ai          # same dev server, answering with the real Workers AI model via wrangler
 ```
 
 
@@ -48,8 +49,75 @@ Wiki curation helpers under `.agents/skills/` may need `uv` / Python; they are o
 | Endpoint / feature | Local behavior |
 | --- | --- |
 | `POST /api/feedback` | **503** (no KV binding in `nuxt dev`) |
+| `POST /api/chat` | Streamed preview reply in `vp dev`; the real Workers AI model in `vp run dev:ai` |
 | `POST /api/analytics/pageview` | **204** no-op |
 | `/admin/*` | Shell renders; Access redirect skipped in `import.meta.dev`; no real KV data |
+
+`dev:ai` sets `NUXT_CHAT_MODE=live`. The Cloudflare AI binding in `wrangler.toml` is marked `remote = true`, so Nitro's local Cloudflare runtime connects that binding to Workers AI while Nuxt keeps its normal dev server and hot reload. This needs an authenticated Wrangler session and uses the Cloudflare account's AI quota.
+
+### Test the production chat locally (`dev:ai`)
+
+`vp run dev:ai` is the only extra step: it is `vp dev` with `NUXT_CHAT_MODE=live`, so the dock talks to the real Workers AI model, runs the real tool loop (`query_concert_api`, `find_performances`, `navigate_to`), and returns the same Markdown answers and navigation actions as production.
+
+The default model is `@cf/meta/llama-3.3-70b-instruct-fp8-fast`; override it per run with `NUXT_CHAT_MODEL`:
+
+```bash
+NUXT_CHAT_MODEL=@cf/openai/gpt-oss-20b vp run dev:ai
+```
+
+Model choice is evidence-based, not price-based: `scripts/model-screen.ts` measures latency, tool-call validity, neurons, and `cached_tokens` per candidate. Cheaper models have already failed here — `glm-4.7-flash` timed out, `granite-4.0-h-micro` mangles Chinese titles, `llama-4-scout` ignored the refusal rule.
+
+Prerequisites, all checked by the binding itself:
+
+```bash
+pnpm exec wrangler login     # once per machine; `wrangler whoami` must list the account
+pnpm exec wrangler whoami    # shows the account + the `ai` scope
+```
+
+`[ai] binding = "AI"` with `remote = true` in `wrangler.toml` is what makes `getPlatformProxy` hand the Worker a live binding; the startup log prints `⎔ Establishing remote connection...` when it works.
+
+The free Workers AI plan stops answering after **10,000 neurons/day**, but the freeze does not lift at 00:00 UTC. Measured over four days: 11-30 used 12,384 neurons (124%) and 12-01 was blocked; 12-02 used 10,397 (104%) and 12-03 was still blocked past 08:00 UTC with zero inference that day. The behaviour fits a ~24h freeze from the moment the cap is crossed, not a midnight reset. Blocked requests record 0 tokens and 0 neurons, so the dashboard can read `0/10k` while the account is still frozen. Keep each day under the cap, or upgrade to Workers Paid. The route maps any Workers AI failure to one `503 AI 暂时无法回答，请稍后再试。` so the quota text never reaches the visitor. Audit usage with `scripts/ai-usage.ts` (`AccountAiInferenceAdaptiveGroups`).
+
+Reading the dev terminal while chatting:
+
+| Terminal line | Meaning |
+| --- | --- |
+| `[chat] round N {"tools":true,"calls":[...]}` | the model asked for tools; the next line shows the tool result |
+| `[chat] round N (final)` | last round, sent without `tools`, so the model must answer |
+| `[chat] tool query_concert_api {...}` | one public `/api/v1` call; the result is the same JSON the skill documents |
+| `[chat] tool find_performances {"mustClarify":true}` | several performances matched: the assistant must ask which one before answering |
+| `[chat] tool find_performances {"matchedOn":"visitor wording"}` | the model's query was corrupted (retyped title, literal `\u2014`), so the tool re-ran on the visitor's own message |
+| `[chat] tool find_performances {"songs":...}` | the performance has a single 場次, so its setlist came back inline and no extra round is needed |
+| `[chat] tool find_performances {"setlistHref":"/api/v1/setlist?id=…"}` | several 場次: the assistant must ask which one, then fetch that trimmed path instead of the full detail file |
+| `抱歉，我无法回答这个问题` 的显示 | the sentinel `0` rendered locally (`chat.unanswerable`): out of scope, no catalog record, or an empty generation |
+| `✓ 200 /api/chat` | streamed answer finished; navigation actions included in the `done` frame |
+
+Failure modes:
+
+| Symptom | Cause / fix |
+| --- | --- |
+| `503 AI 服务暂不可用` | no binding in the request context: the Wrangler session expired or `NUXT_CHAT_MODE=live` was set without the remote binding. Run `pnpm exec wrangler login`, restart `vp run dev:ai` |
+| `503 AI 数据不可用` | `server/assets/api/setlists.json` (or `tours.json`) is missing; run `vp run build:api` |
+| Quota exhausted (`4006: you have used up your daily free allocation`) | the free plan allows 10,000 neurons/day, but the reset does not behave like the documented 00:00 UTC. Measured over four days with `AccountAiInferenceAdaptiveGroups`: 11-30 served 12,384 neurons (124%) and 12-01 was blocked until late in the day; 12-02 served 10,397 (104%) and 12-03 08:00 UTC was still blocked with zero inference that day. The pattern fits a ~24h freeze from the moment the cap is crossed (12-02 12:00 UTC → 12-03 12:00 UTC), not a midnight reset. Every blocked request records 0 input/output tokens and 0 neurons, so the dashboard can read `0/10k today` while the account is still frozen — today's usage really is zero because nothing reached a model. Switching models does not help (all catalog models share the account limit). Keep a day under 10,000 or move to Workers Paid ($5/mo keeps the same 10,000 free neurons and bills $0.011/1,000 after) |
+| Probing models burns the same allowance | `scripts/model-screen.ts` and `scripts/verify-chat-live.ts` both call the live model. Two model screens plus one verification can exhaust a fresh 10,000-neuron day; check `scripts/ai-usage.ts` before a long sweep |
+| Model keeps calling tools, then answers with the placeholder | the round budget (`MAX_TOOL_ROUNDS`) is exhausted; check the `[chat] round` lines for failed tool arguments |
+| Local preview answer in `vp run dev:ai` | `NUXT_CHAT_MODE` did not reach the Nitro dev process; restart the command in a shell that keeps the env var |
+
+### Verify the chat end to end
+
+`scripts/verify-chat-live.ts` drives real conversations through `/api/chat` and asserts the
+answers: counts (102 / 67), the ambiguous-city clarification, a single-場次 setlist, a
+follow-up that keeps the tour context, and the `0` sentinel for out-of-scope questions.
+Each scenario fails on the quota fallback, so a `4006` is never mistaken for a pass.
+
+```bash
+npx tsx scripts/verify-chat-live.ts                        # one run against :3001
+npx tsx scripts/verify-chat-live.ts --base … --out temp/chat-verify.md
+npx tsx scripts/verify-chat-live.ts --wait --max-hours 48   # poll every 10 min until quota returns
+```
+
+It exits `0` only when every scenario passes and writes a markdown report (default
+`temp/chat-verify.md`). With `--wait` it logs one line per poll to that file.
 
 ## Production build (needs your Cloudflare project)
 

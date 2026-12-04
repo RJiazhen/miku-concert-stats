@@ -35,6 +35,12 @@ dataset = "miku_pageviews"
 binding = "ANOMALIES"
 dataset = "miku_anomalies"
 
+# Workers AI for the chat assistant. `remote = true` lets a local `dev:ai` reach the real
+# model through wrangler's platform proxy.
+[ai]
+binding = "AI"
+remote = true
+
 # Account-specific [vars] (ACCESS_TEAM_DOMAIN, ACCESS_AUD, CF_ACCOUNT_TAG,
 # CF_ANALYTICS_HOST) and the secret CF_ANALYTICS_API_TOKEN are NOT committed
 # here. Set them in the Cloudflare dashboard (Worker → Settings → Variables /

@@ -142,7 +142,8 @@ const submit = async (): Promise<void> => {
 
 <template>
   <UButton
-    class="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 rounded-full shadow-lg shadow-black/25 transition-[gap,padding] duration-200 motion-reduce:transition-none sm:right-6"
+    class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 rounded-full shadow-lg shadow-black/25 transition-[right,gap,padding] duration-200 motion-reduce:transition-none"
+    :style="{ right: 'calc(1rem + var(--ai-chat-inset, 0px))' }"
     :class="collapsed ? 'max-sm:gap-0 max-sm:px-2.5' : ''"
     color="primary"
     variant="solid"

@@ -9,6 +9,7 @@ This project hosts production on Cloudflare Workers. **Forks and local UI work d
 | `FEEDBACK` KV `id` | Feedback storage | **Yes** — resource id required for `wrangler deploy` (not a secret; forks replace with their own namespace) |
 | `PAGEVIEWS` Analytics Engine | First-party pageviews | **Yes** — dataset name only |
 | `ANOMALIES` Analytics Engine | First-party anomaly counts (`/admin/anomalies`) | **Yes** — dataset name only; created on the first write |
+| `AI` Workers AI binding | AI chat (`POST /api/chat`); `remote = true` also powers local `dev:ai` | **Yes** — `[ai] binding = "AI"` |
 | `ACCESS_TEAM_DOMAIN` / `ACCESS_AUD` | Cloudflare Access for `/admin` and admin APIs | **No** — dashboard Variables only |
 | `CF_ACCOUNT_TAG` / `CF_ANALYTICS_HOST` | First-party Analytics Engine query scope | **No** — dashboard Variables |
 | Secret `CF_ANALYTICS_API_TOKEN` | Account Analytics Read | **No** — dashboard Secrets / `wrangler secret put` |

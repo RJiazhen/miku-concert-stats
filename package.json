@@ -7,6 +7,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit && nuxt typecheck",
     "dev": "tsx scripts/dev.ts",
+    "dev:ai": "NUXT_CHAT_MODE=live tsx scripts/dev.ts",
     "build": "nuxt build",
     "prebuild": "tsx scripts/package-posters.ts && tsx scripts/build-catalog.ts",
     "build:catalog": "tsx scripts/build-catalog.ts",
@@ -27,7 +28,10 @@
     "report:tour-posters": "tsx scripts/report-tour-posters.ts",
     "posters:compress": "tsx scripts/compress-poster.ts",
     "posters:artworks": "tsx scripts/poster-artworks.ts",
-    "task": "tsx scripts/task.ts"
+    "task": "tsx scripts/task.ts",
+    "verify:chat": "tsx scripts/verify-chat-live.ts",
+    "ai:usage": "tsx scripts/ai-usage.ts",
+    "model:screen": "tsx scripts/model-screen.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
@@ -59,6 +63,7 @@
   "dependencies": {
     "@tanstack/charts": "^1.5.0",
     "jose": "^6.2.17",
+    "marked": "^18.3.0",
     "sql.js": "^1.14.2"
   }
 }

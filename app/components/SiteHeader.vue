@@ -1,15 +1,14 @@
 <script setup lang="ts">
 import { LOCALES, localeSelfName, type Locale } from '~~/shared/i18n/index.ts'
-import { useAiPrompt } from '~/composables/useAiPrompt.ts'
+import { useAiChatPanel } from '~/composables/useAiChatPanel.ts'
 import { useLocale } from '~/composables/useLocale.ts'
 import { headerSocialLinks } from '~~/shared/header-social.ts'
 import { RANKING_PATH, SERIES_WALL_PATH } from '~~/shared/homepage.ts'
 import type { MessageKey } from '~~/shared/i18n/index.ts'
 
 const { t, locale, setLocale, showOriginalTitle } = useLocale()
-const { copyPrompt: writePrompt } = useAiPrompt()
+const { openPanel } = useAiChatPanel()
 const colorMode = useColorMode()
-const toast = useToast()
 
 /** Language choices without flags or emoji: the active language first, then the rest in switcher order. */
 const languageItems = computed(() => {
@@ -133,14 +132,10 @@ const pickLanguage = (next: Locale): void => {
   menuOpen.value = false
 }
 
-/** Copies the AI prompt from the compact menu and reports the outcome as a toast. */
-const copyAiPrompt = async (): Promise<void> => {
-  const copied = await writePrompt()
-  toast.add({
-    title: copied ? t('ai.copiedHint') : t('ai.failedHint'),
-    color: copied ? 'success' : 'error',
-    icon: copied ? 'i-lucide-check' : 'i-lucide-circle-alert',
-  })
+/** Opens the trailing AI inspector from the compact menu and closes the menu. */
+const openAiChat = (): void => {
+  openPanel()
+  menuOpen.value = false
 }
 
 /** Closes the compact navigation panel after the visitor picks a destination. */
@@ -580,16 +575,16 @@ onBeforeUnmount(() => {
               />
             </label>
           </div>
-          <!-- AI prompt on its own full-width row, then GitHub, X, and Bilibili icons centred below. -->
+          <!-- AI inspector on its own full-width row, then GitHub, X, and Bilibili icons centred below. -->
           <div class="mt-1 flex flex-col gap-0.5 border-t border-default pt-1">
             <UButton
               icon="i-tabler:ai"
-              :label="t('ai.copyPrompt')"
+              :label="t('chat.open')"
               color="neutral"
               variant="ghost"
               size="md"
               class="justify-start"
-              @click="copyAiPrompt"
+              @click="openAiChat"
             />
           </div>
           <div class="mt-1 flex items-center justify-center gap-1 border-t border-default pt-1.5">

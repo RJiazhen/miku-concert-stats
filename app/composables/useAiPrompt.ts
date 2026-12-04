@@ -2,8 +2,8 @@ import { computed } from 'vue'
 import { useLocale } from './useLocale.ts'
 
 /**
- * The demo prompt that points an external AI at `/skill.md`, shared by the header button and the
- * compact menu, so both copy exactly the same three lines in the active language.
+ * The demo prompt that points an external AI at `/skill.md`.
+ * Copied from inside the AI inspector so the header entry can open the panel instead.
  */
 export const useAiPrompt = () => {
   const { t } = useLocale()

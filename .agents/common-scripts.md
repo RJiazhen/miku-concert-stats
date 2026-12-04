@@ -73,6 +73,71 @@ curl -s -o /dev/null -w '%{http_code}\n' "$DEV_URL/series/wall"
 # Open $DEV_URL/<route> in the browser tab, check behaviour, then re-run the snippets above.
 ```
 
+### Chat against the real Workers AI model
+
+When: checking the assistant's real answers, tool calls, or navigation actions locally instead of the fixed preview reply.
+
+```bash
+pnpm exec wrangler login        # once; needs the `ai` scope (`wrangler whoami`)
+cd "$WORKTREE" && env NUXT_IGNORE_LOCK=1 vp run dev:ai
+# the dev terminal prints [chat] round N … and the tool result for each round
+```
+
+### Audit Workers AI usage
+
+When: judging whether the chat is blocked by the free neuron cap, or checking what a change cost.
+
+```bash
+npx tsx scripts/ai-usage.ts --hours 48        # hourly requests / neurons / errorCode
+npx tsx scripts/ai-usage.ts --hours 168 --json
+```
+
+Reads the token wrangler already stored (`pnpm exec wrangler login` first). A blocked request is
+rejected before inference and records 0 neurons, so the dashboard can show `0/10k` while the
+account is still limited — this report keeps served hours and failed hours apart.
+
+### Screen a chat model
+
+When: considering a model switch, before changing `CHAT_MODEL`.
+
+```bash
+pnpm exec tsx scripts/model-screen.ts                          # default candidate list
+pnpm exec tsx scripts/model-screen.ts @cf/openai/gpt-oss-20b   # one model
+PROBE_TIMEOUT=60000 pnpm exec tsx scripts/model-screen.ts       # slower models
+```
+
+Two calls per model: it reports latency, whether a valid tool call comes back, the reported
+`neurons`, and `cached_tokens`. Costs neurons, so run it when the daily allowance is fresh.
+
+Measured on 2026-12-02 (same tool payload, two calls each):
+
+| Model | neurons/call | latency | notes |
+| --- | --- | --- | --- |
+| `llama-3.3-70b-instruct-fp8-fast` | 29.62 | 1.4–1.8s | current default; works |
+| `mistral-small-3.1-24b-instruct` | 26.08 | 1.1s | −12% cost |
+| `llama-4-scout-17b-16e-instruct` | 21.59 | 0.6–1.0s | −27%, but leaked English reasoning and answered an out-of-scope question instead of the sentinel |
+| `gpt-oss-20b` | 17.7–18.4 | 1.3–2.2s | −38%, unverified end to end |
+| `ibm-granite/granite-4.0-h-micro` | **1.93** | 2.3–2.9s | −93%, but mangles Chinese titles when retyping them |
+| `zai-org/glm-4.7-flash` | 8.14 | 4.5s → timeout | rejected: unreliable (145s once, `3046` timeout, `8001` invalid input) |
+| `qwen3.8-27b` | 68.38 | 2.4–2.8s | 2.3x more expensive |
+
+`cached_tokens` was 0 for every model: prefix caching is only enabled for select models, and
+`llama-3.3-70b` does not advertise it. The chat still sends `x-session-affinity` so a
+caching-capable model would benefit without a code change.
+
+### Verify the chat live
+
+When: after changing the prompt, tools, or model, or when the Workers AI quota has reset.
+
+```bash
+npx tsx scripts/verify-chat-live.ts --base http://127.0.0.1:3939
+npx tsx scripts/verify-chat-live.ts --base http://127.0.0.1:3939 --wait --max-hours 48
+```
+
+Runs five real conversations (counts, ambiguous city, single-場次 setlist, follow-up context,
+out-of-scope sentinel), marks each `PASS` / `FAIL` / `BLOCKED`, exits `0` only when all pass,
+and writes `temp/chat-verify.md`. `--wait` polls every 10 minutes until the freeze lifts (measured ~24h from the hour
+the cap was crossed, not 00:00 UTC) and then runs the suite by itself.
 ### Task status / worktree / ship / clean
 
 When: continue skill phases; any worktree lifecycle op.

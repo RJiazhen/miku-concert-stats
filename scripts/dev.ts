@@ -1,5 +1,6 @@
 import { spawn, type ChildProcess } from 'node:child_process'
 import path from 'node:path'
+import { buildApiFiles } from './build-api.ts'
 import { buildCatalog, repoRoot } from './build-catalog.ts'
 import { packageAllPosters } from './package-posters.ts'
 
@@ -20,9 +21,12 @@ const run = (file: string, args: string[]): Promise<number> =>
     child.on('exit', (code, signal) => resolve(code ?? (signal ? 1 : 0)))
   })
 
-/** Packages poster previews from originals, rebuilds the catalog, then runs `nuxt dev`. */
+/** Packages poster previews, rebuilds the catalog and the API assets, then runs `nuxt dev`. */
 await packageAllPosters()
 buildCatalog()
+// `/api/v1/*` routes and the chat tools read these generated assets, so a fresh
+// checkout answers them in dev without a separate `vp run build:api`.
+buildApiFiles()
 
 const nuxt = path.join(repoRoot(), 'node_modules', 'nuxt', 'bin', 'nuxt.mjs')
 process.exitCode = await run(process.execPath, [nuxt, 'dev', ...process.argv.slice(2)])
