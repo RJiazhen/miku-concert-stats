@@ -214,3 +214,22 @@ When: a homepage banner poster crops the wrong vertical region under the default
 open "$DEV_URL/dev/carousel-poster-y"
 # Slider writes optional carouselYPercent into data/tour-posters.json (omit / 0 = top).
 ```
+
+### Diagnose the chat against production
+
+When: a chat question fails on the deployed Worker (`0` sentinel or a `522`) but works locally.
+
+A Worker that `$fetch`es its own hostname reaches the same Worker again and intermittently fails with
+Cloudflare `522`; the tool therefore reads assets through the `ASSETS` binding and calls route
+functions in-process. Watch the real error instead of guessing:
+
+```bash
+pnpm exec wrangler tail miku-concert-stats --format pretty   # leave running in a second terminal
+curl -sS -N -X POST https://miku-concert-stats.rjiazhen.top/api/chat \
+  -H 'content-type: application/json' \
+  --data '{"messages":[{"role":"user","content":"魔法未来2026东京场的歌单是什么？"}]}' -o /tmp/chat.txt -w '%{http_code}\n'
+grep -o '"message":"[^"]\{0,80\}' /tmp/chat.txt
+```
+
+A `0` reply means the final model round came back empty, and `[request error]` lines in the tail log
+name the failing call.

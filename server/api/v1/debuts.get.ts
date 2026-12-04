@@ -1,4 +1,4 @@
-import { createError, defineEventHandler, getQuery, type H3Event } from 'h3'
+import { createError, defineEventHandler, getQuery } from 'h3'
 import { boundedLimit, loadApiSongs, songSummary } from '../../utils/api-songs.ts'
 
 /** Page size when the caller does not pass `limit`. */
@@ -28,8 +28,7 @@ const optionalSeries = (raw: unknown): number | null => {
  * `GET /api/v1/debuts?year=` — songs whose first recorded appearance was that year.
  * With `series=81`, the first appearance inside that series uses its series year (`seriesNumber`).
  */
-const debutSongs = async (event: H3Event) => {
-  const params = getQuery(event)
+export const debutsResponse = async (params: Record<string, unknown>) => {
   const year = requiredYear(params.year)
   const series = optionalSeries(params.series)
   const limit = boundedLimit(params.limit, DEFAULT_LIMIT, MAX_LIMIT)
@@ -53,4 +52,4 @@ const debutSongs = async (event: H3Event) => {
   }
 }
 
-export default defineEventHandler(debutSongs)
+export default defineEventHandler((event) => debutsResponse(getQuery(event)))

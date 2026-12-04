@@ -1,4 +1,4 @@
-import { createError, defineEventHandler, getQuery, type H3Event } from 'h3'
+import { createError, defineEventHandler, getQuery } from 'h3'
 import type { ApiSongRow } from '../../../shared/api-types.ts'
 import { boundedLimit, loadApiSongs, nameList, songSummary } from '../../utils/api-songs.ts'
 
@@ -157,8 +157,7 @@ const compareBy = (key: SortKey, order: 'asc' | 'desc') => {
  * livestream / VR 演出. `includeMedleyComponents` is accepted for parity but changes nothing,
  * because the derived layer already expands every medley into its parts.
  */
-const rankSongs = async (event: H3Event) => {
-  const params = getQuery(event)
+export const rankResponse = async (params: Record<string, unknown>) => {
   const mode = rankingMode(params.mode)
   const series = seriesFilter(params.series)
   const yearFrom = yearBound(params.yearFrom, 'yearFrom')
@@ -211,4 +210,4 @@ const rankSongs = async (event: H3Event) => {
   }
 }
 
-export default defineEventHandler(rankSongs)
+export default defineEventHandler((event) => rankResponse(getQuery(event)))

@@ -1,12 +1,11 @@
-import { createError, defineEventHandler, getQuery, type H3Event } from 'h3'
-import { useStorage } from 'nitropack/runtime'
+import { createError, defineEventHandler, getQuery } from 'h3'
 import {
-  parseSetlistFile,
   trimSetlist,
   type ApiSetlistPerformance,
   type ApiSetlistResponse,
   type SetlistItemFormat,
 } from '../../../shared/setlist-api.ts'
+import { loadSetlistIndex } from '../../utils/api-setlists.ts'
 
 /** Song rows kept per show when the caller does not pass `limit`. */
 const DEFAULT_LIMIT = 100
@@ -74,27 +73,6 @@ const notesParameter = (raw: unknown): boolean => {
   return value !== '0' && value !== 'false'
 }
 
-/** Cached copy of the bundled index, so one request does not re-read the asset per call. */
-let setlistsPromise: Promise<ApiSetlistPerformance[]> | null = null
-
-/** Loads and validates `server/assets/api/setlists.json`. */
-const loadSetlists = async (): Promise<ApiSetlistPerformance[]> => {
-  if (setlistsPromise !== null) return setlistsPromise
-  setlistsPromise = (async () => {
-    const raw = await useStorage('assets:api').getItem<unknown>('setlists.json')
-    if (raw === null || raw === undefined) {
-      throw createError({ statusCode: 503, statusMessage: 'API data unavailable', message: 'API 数据不可用' })
-    }
-    // Nitro may hand back parsed JSON or the raw text depending on the driver.
-    return parseSetlistFile(typeof raw === 'string' ? (JSON.parse(raw) as unknown) : raw)
-  })()
-  setlistsPromise = setlistsPromise.catch((error: unknown) => {
-    setlistsPromise = null
-    throw error
-  })
-  return setlistsPromise
-}
-
 /**
  * `GET /api/v1/setlist?id=&show=&limit=&format=&notes=` — one performance's setlist, trimmed.
  *
@@ -109,10 +87,9 @@ const loadSetlists = async (): Promise<ApiSetlistPerformance[]> => {
  * The static `/api/v1/performances/{id}.json` file still returns everything; this endpoint
  * exists so callers (and the site's own assistant) can ask for just one show.
  */
-const performanceSetlist = async (event: H3Event): Promise<ApiSetlistResponse> => {
-  const params = getQuery(event)
+export const setlistResponse = async (params: Record<string, unknown>): Promise<ApiSetlistResponse> => {
   const id = requiredId(params.id)
-  const performances = await loadSetlists()
+  const performances = await loadSetlistIndex()
   const performance = performances.find((row) => row.id === id)
   if (performance === undefined) {
     throw createError({ statusCode: 404, statusMessage: 'Not found', message: '找不到该演出' })
@@ -125,4 +102,4 @@ const performanceSetlist = async (event: H3Event): Promise<ApiSetlistResponse> =
   })
 }
 
-export default defineEventHandler(performanceSetlist)
+export default defineEventHandler((event) => setlistResponse(getQuery(event)))

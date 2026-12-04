@@ -1,4 +1,4 @@
-import { createError, defineEventHandler, getQuery, type H3Event } from 'h3'
+import { createError, defineEventHandler, getQuery } from 'h3'
 import toursFile from '../../../data/tours.json'
 import { emptySongVariantIndex } from '../../../shared/song-variants.ts'
 import { buildTimeline, type CharacterSongWeight, type NewSongBaseline, type TimelineOptions } from '../../../shared/timeline.ts'
@@ -80,8 +80,7 @@ const characterSongWeight = (raw: unknown): CharacterSongWeight => {
  * `includeBroadcast` defaults to on here; pass `includeBroadcast=0` to count live shows only.
  * Every filter is optional; an omitted filter keeps every row, exactly like the page.
  */
-const timeline = async (event: H3Event) => {
-  const params = getQuery(event)
+export const timelineResponse = async (params: Record<string, unknown>) => {
   const series = seriesFilter(params.series)
   const yearFrom = yearBound(params.yearFrom, 'yearFrom')
   const yearTo = yearBound(params.yearTo, 'yearTo')
@@ -228,4 +227,4 @@ const timeline = async (event: H3Event) => {
   return payload
 }
 
-export default defineEventHandler(timeline)
+export default defineEventHandler((event) => timelineResponse(getQuery(event)))

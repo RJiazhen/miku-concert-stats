@@ -1,5 +1,11 @@
 import { createError, getRequestURL, type H3Event } from 'h3'
+import { debutsResponse } from '../api/v1/debuts.get.ts'
+import { rankResponse } from '../api/v1/rank.get.ts'
+import { searchResponse } from '../api/v1/search.get.ts'
+import { setlistResponse } from '../api/v1/setlist.get.ts'
+import { timelineResponse } from '../api/v1/timeline.get.ts'
 import { loadApiRank } from './api-songs.ts'
+import { loadSetlistIndex } from './api-setlists.ts'
 import { normalizeNavigationPath, type ChatAction, type ChatMessage } from '../../shared/chat.ts'
 import {
   performanceBrief,
@@ -315,13 +321,47 @@ const API_PATH_PATTERNS: RegExp[] = [
 /** Longest string field kept verbatim in one API result. */
 const API_STRING_MAX_CHARS = 400
 
-/** Origin of the current request; tools call the API on the same host. */
+/** Origin of the current request; only the local-dev fallback needs it. */
 const apiOriginOf = (event: H3Event): string => {
   try {
     return getRequestURL(event).origin
   } catch {
     return ''
   }
+}
+
+/** The part of `event.context.cloudflare.env` that serves `public/` without a network hop. */
+type AssetsBinding = { fetch: (request: Request) => Promise<Response> }
+
+/** Reads the Worker's static-asset binding, or `undefined` when this runtime has none. */
+const assetsBindingOf = (event: H3Event): AssetsBinding | undefined => {
+  const context = event.context as unknown as { cloudflare?: { env?: { ASSETS?: AssetsBinding } } }
+  return context.cloudflare?.env?.ASSETS
+}
+
+/** Static `/api/v1` files are plain assets under `public/`, never Worker routes. */
+const STATIC_API_FILE = /^\/api\/v1\/[a-z0-9][a-z0-9/_-]*\.json$/
+
+/**
+ * Reads one static `/api/v1` JSON file.
+ *
+ * On Workers this goes through the `ASSETS` binding: fetching the site's own hostname from
+ * inside a request reaches the same Worker again and fails intermittently (Cloudflare answers
+ * 522), which is what made setlist questions fail in production. The `$fetch` branch only runs
+ * in local `nuxt dev`, where the origin is a separate Node server.
+ */
+const readStaticApiFile = async (event: H3Event, path: string): Promise<unknown> => {
+  const assets = assetsBindingOf(event)
+  if (assets !== undefined) {
+    const response = await assets.fetch(new Request(`https://assets.internal${path}`))
+    if (!response.ok) {
+      throw createError({ statusCode: response.status, statusMessage: 'Asset unavailable' })
+    }
+    return await response.json()
+  }
+  const origin = apiOriginOf(event)
+  if (origin === '') throw createError({ statusCode: 503, statusMessage: 'API origin unavailable' })
+  return await $fetch<unknown>(`${origin}${path}`, { timeout: 8_000 })
 }
 
 /** Caps one string so a single long field cannot dominate the payload. */
@@ -357,13 +397,36 @@ const apiQueryOf = (value: unknown): URLSearchParams => {
   return params
 }
 
-/** Calls the public API with one documented path and returns the JSON payload. */
+/** Dynamic `/api/v1` routes, called in-process so one implementation backs both the API and the tool. */
+const DYNAMIC_ENDPOINTS: Record<string, (params: Record<string, unknown>) => Promise<unknown>> = {
+  '/api/v1/search': searchResponse,
+  '/api/v1/rank': rankResponse,
+  '/api/v1/debuts': debutsResponse,
+  '/api/v1/timeline': timelineResponse,
+  '/api/v1/setlist': setlistResponse,
+}
+
+/**
+ * Resolves one documented API path for the chat tool.
+ *
+ * Dynamic routes call the same function the public route calls, and static files read the
+ * asset binding, so no tool ever fetches the site's own origin.
+ */
 const fetchConcertApi = async (event: H3Event, path: string, query: URLSearchParams): Promise<unknown> => {
-  const origin = apiOriginOf(event)
-  if (origin === '') throw new Error('API origin unavailable')
-  const suffix = query.toString() === '' ? '' : `?${query.toString()}`
-  const payload = await $fetch<unknown>(`${origin}${path}${suffix}`, { timeout: 8_000 })
-  return shrinkApiPayload(payload)
+  const params: Record<string, unknown> = Object.fromEntries(query.entries())
+  const route = DYNAMIC_ENDPOINTS[path]
+  if (route !== undefined) return shrinkApiPayload(await route(params))
+  if (STATIC_API_FILE.test(path)) {
+    if (query.size > 0) {
+      throw createError({
+        statusCode: 400,
+        statusMessage: 'Invalid query',
+        message: `${path} 是静态文件，不接受查询参数；改用 /api/v1/search、/api/v1/rank 或 /api/v1/setlist`,
+      })
+    }
+    return shrinkApiPayload(await readStaticApiFile(event, path))
+  }
+  throw createError({ statusCode: 404, statusMessage: 'Not found', message: `${path} 不是已文档化的接口` })
 }
 
 /** List endpoints that ignore query parameters and return everything. */
@@ -413,18 +476,31 @@ const toolQueryConcertApi = async (event: H3Event, argumentsMap: Record<string, 
   }
 }
 
-/** Cached flat performance index; the tool reads it through the public API. */
+/** Cached flat performance index, derived from the bundled setlist asset. */
 let performancesPromise: Promise<PerformanceIndexRow[]> | null = null
 
-/** Loads `/api/v1/performances.json` once per process for `find_performances`. */
-const loadPerformanceIndex = async (event: H3Event): Promise<PerformanceIndexRow[]> => {
+/**
+ * Loads the performance index for `find_performances` from `server/assets/api/setlists.json`.
+ *
+ * `build-api` writes that file as the same data `/api/v1/performances.json` publishes, so the
+ * tool reads it in-process instead of fetching the site's own hostname (which fails on Workers).
+ */
+const loadPerformanceIndex = async (): Promise<PerformanceIndexRow[]> => {
   if (performancesPromise !== null) return performancesPromise
   performancesPromise = (async () => {
-    const payload = await $fetch<{ performances?: PerformanceIndexRow[] }>(
-      `${apiOriginOf(event)}/api/v1/performances.json`,
-      { timeout: 8_000 },
-    )
-    return Array.isArray(payload.performances) ? payload.performances : []
+    const rows = await loadSetlistIndex()
+    return rows.map((row): PerformanceIndexRow => ({
+      id: row.id,
+      name: row.name,
+      nameEn: row.nameEn,
+      nameZh: row.nameZh,
+      venue: row.venue,
+      startDate: row.startDate,
+      endDate: row.endDate,
+      showCount: row.shows.length,
+      hasSetlist: row.shows.some((show) => show.items.length > 0),
+      url: row.url,
+    }))
   })()
   performancesPromise = performancesPromise.catch((error: unknown) => {
     performancesPromise = null
@@ -478,7 +554,7 @@ export const toolFindPerformances = async (
   const query = typeof argumentsMap.query === 'string' ? argumentsMap.query : ''
   if (query.trim() === '') return { hint: 'Ask the visitor which tour, year, or city the setlist is for.' }
   const limit = positiveInt(argumentsMap.limit, 6, MAX_TOOL_RESULT_ITEMS)
-  const rows = await loadPerformanceIndex(event)
+  const rows = await loadPerformanceIndex()
   // Models retype long titles and corrupt them (`〜` becomes `\u2014`, characters get
   // swapped). A query with tokens that match nothing is such a corruption: ignore it and
   // search the visitor's own message, which is always intact.

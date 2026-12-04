@@ -1,4 +1,4 @@
-import { createError, defineEventHandler, getQuery, type H3Event } from 'h3'
+import { createError, defineEventHandler, getQuery } from 'h3'
 import type { ApiProducerOption, ApiSongRow, ApiSeriesOption } from '../../../shared/api-types.ts'
 import { API_BASE_URL, boundedLimit, loadApiRank, songSummary } from '../../utils/api-songs.ts'
 
@@ -92,8 +92,7 @@ const seriesHit = (row: ApiSeriesOption): ApiSeriesOption & { url: string } => (
  * alternate titles (`data/song-aliases.json`); producers and series match their names as a
  * case-insensitive substring.
  */
-const search = async (event: H3Event) => {
-  const params = getQuery(event)
+export const searchResponse = async (params: Record<string, unknown>) => {
   const rawQuery = typeof params.q === 'string' ? params.q.trim() : ''
   if (rawQuery.length < 1 || rawQuery.length > 80) {
     throw createError({
@@ -161,4 +160,4 @@ const search = async (event: H3Event) => {
   }
 }
 
-export default defineEventHandler(search)
+export default defineEventHandler((event) => searchResponse(getQuery(event)))
