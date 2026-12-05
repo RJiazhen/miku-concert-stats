@@ -136,7 +136,10 @@ npx tsx scripts/verify-chat-live.ts --base http://127.0.0.1:3939 --wait --max-ho
 
 Runs five real conversations (counts, ambiguous city, single-場次 setlist, follow-up context,
 out-of-scope sentinel), marks each `PASS` / `FAIL` / `BLOCKED`, exits `0` only when all pass,
-and writes `temp/chat-verify.md`. `--wait` polls every 10 minutes until the freeze lifts (measured ~24h from the hour
+and writes `temp/chat-verify.md`. Every linked page in an answer is also checked: a link outside the
+site's real page shapes (`/songs/{id}`, `/tours/{id}`, `/shows/{id}`, `/series/{id}`,
+`/producers/{name}`, `/rank`, `/timeline`, `/cities`) or one whose id does not resolve fails the
+scenario, so an invented "相关页面" link cannot ship unnoticed. `--wait` polls every 10 minutes until the freeze lifts (measured ~24h from the hour
 the cap was crossed, not 00:00 UTC) and then runs the suite by itself.
 ### Task status / worktree / ship / clean
 

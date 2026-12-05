@@ -73,6 +73,44 @@ const isBlocked = (result: { answer: string; status: number }): boolean => {
   return result.status >= 500 || /AI 暂时无法回答|AI unavailable|4006|request failed/.test(result.answer)
 }
 
+/** Page shapes the site actually serves; anything else in an answer is an invented link. */
+const PAGE_SHAPES: Array<{ pattern: RegExp; asset?: (id: string) => string }> = [
+  { pattern: /^\/songs\/(\d+)$/, asset: (id) => `/api/v1/songs/${id}.json` },
+  { pattern: /^\/shows\/(\d+)$/, asset: (id) => `/api/v1/performances/${id}.json` },
+  { pattern: /^\/series\/(\d+)$/, asset: (id) => `/api/v1/series/${id}.json` },
+  { pattern: /^\/tours\/[\w-]+$/ },
+  { pattern: /^\/producers\/[^/]+$/ },
+  { pattern: /^\/(?:rank|timeline|cities)$/ },
+]
+
+/** Extracts the site paths an answer links, ignoring any `/api/v1` mention. */
+const linkedPaths = (answer: string): string[] => {
+  const paths = new Set<string>()
+  for (const match of answer.matchAll(/\[(?:[^\]]*)\]\(([^)\s]+)\)/g)) {
+    const href = match[1] ?? ''
+    const path = href.replace(/^https?:\/\/[^/]+/, '').split(/[?#]/)[0]
+    if (path.startsWith('/') && !path.startsWith('/api/v1')) paths.add(path)
+  }
+  for (const match of answer.matchAll(/(?:^|[\s(（:])(\/(?:songs|tours|series|shows|producers|performances|characters|rank|timeline|cities)[^\s、，,)）|]*)/g)) {
+    const path = (match[1] ?? '').split(/[?#]/)[0]
+    if (path !== '/' && !path.startsWith('/api/v1')) paths.add(path)
+  }
+  return [...paths]
+}
+
+/** Returns null when every linked page exists, or a reason naming the first bad link. */
+const checkLinks = async (answer: string): Promise<string | null> => {
+  for (const path of linkedPaths(answer)) {
+    const shape = PAGE_SHAPES.find((entry) => entry.pattern.test(path))
+    if (shape === undefined) return `invented page shape: ${path}`
+    const asset = shape.asset === undefined ? undefined : shape.asset((shape.pattern.exec(path) ?? [])[1] ?? '')
+    if (asset === undefined) continue
+    const response = await fetch(`${base}${asset}`).catch(() => null)
+    if (response === null || !response.ok) return `page does not exist: ${path}`
+  }
+  return null
+}
+
 /** Every scenario that previously failed or was never verified live. */
 const scenarios: Scenario[] = [
   {
@@ -143,7 +181,7 @@ const verify = async (): Promise<{ ok: boolean; report: string }> => {
       status = result.status
       history.push({ role: 'assistant', content: result.answer })
     }
-    const problem = scenario.check(answer)
+    const problem = scenario.check(answer) ?? (isBlocked({ answer, status }) ? null : await checkLinks(answer))
     // Use the transport status of the last turn, never a placeholder: `status: 0` means the
     // server was unreachable, and passing it unconditionally marks every run as blocked.
     const blocked = isBlocked({ answer, status })

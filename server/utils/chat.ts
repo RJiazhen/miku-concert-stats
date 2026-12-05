@@ -128,7 +128,9 @@ const SYSTEM_PROMPT = [
   '',
   '## 7. Navigation and related pages',
   '- Call `navigate_to` only when the visitor asks to open something, with a site-relative path. Never invent a path, and never claim a page was opened before the tool confirms it.',
-  '- End an answer that used tool results with a short related-pages list (相关页面 / 関連ページ / Related pages), linking the pages those results actually returned, such as `/tours/…`, `/songs/…`, `/series/…`, `/rank`, `/timeline`. Use absolute or relative site URLs exactly as a tool returned them, never an `/api/v1` path, and never fabricate a link. Omit the section only when no tool result carried a page.',
+  '- End an answer that used tool results with a short related-pages list (相关页面 / 関連ページ / Related pages): at most three links, copied verbatim from a tool result field such as `page`, `setlistHref`, or `songs[].url`. Never write a path from memory, and never add one link per song.',
+  '- The site has only these page shapes: `/songs/{id}`, `/tours/{id}`, `/shows/{id}`, `/series/{id}`, `/producers/{name}`, `/rank`, `/timeline`, `/cities`. There is no `/performances/…` page and no `/characters/…` page, so never link either.',
+  '- Copy the path exactly as the tool returned it. A page the tool did not return does not exist: if no tool result carried one, omit the section entirely.',
   '',
   '## 8. Response shape',
   '- Statistics: say what is counted and in which mode.',
@@ -332,7 +334,6 @@ const apiOriginOf = (event: H3Event): string => {
 
 /** The part of `event.context.cloudflare.env` that serves `public/` without a network hop. */
 type AssetsBinding = { fetch: (request: Request) => Promise<Response> }
-
 /** Reads the Worker's static-asset binding, or `undefined` when this runtime has none. */
 const assetsBindingOf = (event: H3Event): AssetsBinding | undefined => {
   const context = event.context as unknown as { cloudflare?: { env?: { ASSETS?: AssetsBinding } } }
@@ -369,6 +370,24 @@ const capString = (value: string): string => {
   return value.length <= API_STRING_MAX_CHARS ? value : `${value.slice(0, API_STRING_MAX_CHARS)}…`
 }
 
+/**
+ * Turns a generated page URL into the site-relative path the model may link verbatim.
+ *
+ * Tool results have to carry the real page for every fact they return: without one the model
+ * invents a plausible path (`/performances/8711`, `/characters/初音ミク`) that 404s. A path also
+ * lets the widget navigate in-app instead of opening a new tab.
+ */
+const sitePathOf = (url: string | null | undefined): string | undefined => {
+  if (typeof url !== 'string' || url.trim() === '') return undefined
+  try {
+    const parsed = new URL(url)
+    return `${parsed.pathname}${parsed.search}${parsed.hash}`
+  } catch {
+    // Already a path (or not a URL): keep it as long as it starts at the site root.
+    return url.startsWith('/') ? url : undefined
+  }
+}
+
 /** Shrinks one API payload: long strings capped, arrays bounded, so the JSON stays valid. */
 const shrinkApiPayload = (value: unknown, depth = 0): unknown => {
   if (typeof value === 'string') return capString(value)
@@ -380,6 +399,12 @@ const shrinkApiPayload = (value: unknown, depth = 0): unknown => {
   }
   const out: Record<string, unknown> = {}
   for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
+    // The public API publishes absolute URLs; the assistant should link the site-relative
+    // path so the widget navigates in-app instead of opening a second tab.
+    if (key === 'url' && typeof entry === 'string') {
+      out[key] = sitePathOf(entry) ?? capString(entry)
+      continue
+    }
     out[key] = shrinkApiPayload(entry, depth + 1)
   }
   return out
@@ -517,7 +542,7 @@ const fetchSetlist = async (
   event: H3Event,
   performanceId: number,
   show: string | undefined,
-): Promise<{ showsTotal: number; shows: SetlistShowSummary[]; songs: unknown } | null> => {
+): Promise<{ showsTotal: number; shows: SetlistShowSummary[]; songs: unknown; page?: string } | null> => {
   const params = new URLSearchParams({ id: String(performanceId), limit: String(SETLIST_SONGS_PER_SHOW) })
   if (show !== undefined) params.set('show', show)
   try {
@@ -525,11 +550,14 @@ const fetchSetlist = async (
     if (payload === null || typeof payload !== 'object') return null
     const body = payload as {
       showsTotal?: unknown
+      performance?: { url?: unknown }
       shows?: Array<{ key?: unknown; label?: unknown; date?: unknown; itemCount?: unknown; items?: unknown }>
     }
     const shows = Array.isArray(body.shows) ? body.shows : []
+    const page = sitePathOf(typeof body.performance?.url === 'string' ? body.performance.url : undefined)
     return {
       showsTotal: typeof body.showsTotal === 'number' ? body.showsTotal : shows.length,
+      page,
       shows: shows.map((row, index) => ({
         show: index + 1,
         label: typeof row.label === 'string' ? row.label : '',
@@ -588,18 +616,20 @@ export const toolFindPerformances = async (
       matchedOn: matchedOnVisitor ? 'visitor wording' : undefined,
       performanceId: only.id,
       performance: label,
+      // The real page for this performance, so the answer links it instead of inventing one.
+      page: trimmed?.page ?? sitePathOf(only.url),
     }
     if (plan.kind === 'none' || trimmed === null) {
       return {
         ...base,
         hasSetlist: false,
-        hint: 'The catalogue has no recorded setlist for this performance. Say so in one sentence.',
+        hint: 'The catalogue has no recorded setlist for this performance. Say so in one sentence, linking `page`.',
       }
     }
     // A single 場次 can be answered right away: fetch its songs here and save a model round.
     if (plan.kind === 'all-in-one') {
       const single = await fetchSetlist(event, only.id, '1')
-      return { ...base, hasSetlist: true, showsTotal: 1, shows: trimmed.shows, songs: single?.songs }
+      return { ...base, hasSetlist: true, showsTotal: 1, shows: trimmed.shows, songs: single?.songs, page: single?.page ?? base.page }
     }
     return {
       ...base,
@@ -614,6 +644,7 @@ export const toolFindPerformances = async (
     query,
     matches: matches.length,
     matchedOn: matchedOnVisitor ? 'visitor wording' : undefined,
+    // No page per candidate: a clarification answer names the options, it does not link them.
     candidates: matches.map((row) => ({ performance: performanceBrief(row), hasSetlist: row.hasSetlist === true })),
     mustClarify: true,
     hint: 'Several performances match. If earlier turns established a tour or series, retry once combining it with this value before asking; otherwise ask the visitor which performance they mean, then call find_performances again with their answer.',
@@ -664,7 +695,7 @@ const mentionedSongsContext = async (text: string): Promise<string | null> => {
     if (!titles.some((title) => haystack.includes(normalizeText(title)))) continue
     const aliases = [song.nameZh, song.nameEn].filter((title): title is string => typeof title === 'string' && title !== song.name)
     const label = aliases.length === 0 ? song.name : `${song.name} (${aliases.join(' / ')})`
-    lines.push(`- ${label}: showCount (场次) ${song.show}, eventCount (演出) ${song.event}`)
+    lines.push(`- ${label}: showCount (场次) ${song.show}, eventCount (演出) ${song.event}, page /songs/${song.id}`)
     if (lines.length >= 5) break
   }
   if (lines.length === 0) return null
