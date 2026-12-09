@@ -55,7 +55,7 @@
 - SNOW MIKU LIVE!
 - 初音ミク×鼓童
 - 初音ミク JAPAN TOUR 2023 〜THUNDERBOLT〜
-- 初音ミク JAPAN TOUR 2025 〜BLOOMING〜
+- 初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～
 - デコミク LIVE starring 初音ミク
 - ミクFES
 - 夏の終わりの39祭り
@@ -63,6 +63,7 @@
 - 初音ミク GALAXY LIVE
 - 初音ミク LAWSON 50th Anniversary Special LIVE
 - ポケモン feat. 初音ミク VOLTAGE Live！
+- 初音ミク×TOUCH！WOWOW2014 スペシャルライブ
 
 ## 貢献する
 

@@ -55,7 +55,7 @@
 - SNOW MIKU LIVE!
 - Hatsune Miku × Kodo
 - Hatsune Miku JAPAN TOUR 2023 〜THUNDERBOLT〜
-- Hatsune Miku JAPAN TOUR 2025 〜BLOOMING〜
+- Hatsune Miku JAPAN LIVE TOUR 2025 ～BLOOMING～
 - Dekomiku LIVE starring Hatsune Miku
 - MikuFES
 - Natsu no Owari no 39 Matsuri
@@ -63,6 +63,7 @@
 - Hatsune Miku GALAXY LIVE
 - Hatsune Miku LAWSON 50th Anniversary Special LIVE
 - Pokémon feat. Hatsune Miku VOLTAGE Live!
+- Hatsune Miku × TOUCH! WOWOW 2014 Special Live
 
 ## Contribute
 

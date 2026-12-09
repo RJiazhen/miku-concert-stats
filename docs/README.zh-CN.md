@@ -55,7 +55,7 @@
 - 雪初音演唱会
 - 初音未来×鼓童
 - 初音未来 JAPAN TOUR 2023 ～THUNDERBOLT～
-- 初音未来 JAPAN TOUR 2025 ～BLOOMING～
+- 初音未来 JAPAN LIVE TOUR 2025 ～BLOOMING～
 - 初音未来·DECOMIKU LIVE
 - 初音未来FES
 - 夏末的39祭
@@ -63,6 +63,7 @@
 - 初音未来 GALAXY LIVE
 - 初音未来 LAWSON 50周年特别演唱会
 - 宝可梦 feat. 初音未来 VOLTAGE Live！
+- 初音未来×TOUCH！WOWOW2014 特别演唱会
 
 ## 参与贡献
 
