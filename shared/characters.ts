@@ -1,8 +1,12 @@
+import type { SongVocalistCredit, SongVocalistRole } from './types.ts'
+
 /** One vocalist credit from a VocaDB song `artists` array. */
 export type ArtistCredit = {
   name?: string
   categories?: string
   roles?: string
+  /** VocaDB support / guest credit; stored as `harmony` and shown specially in the UI. */
+  isSupport?: boolean
   artist?: { name?: string }
 }
 
@@ -20,9 +24,15 @@ export type CharacterAssignment = {
   unmatched: string[]
 }
 
+/** Base character with its lead / 和声 role for chip display. */
+export type SongCharacterItem = {
+  name: string
+  role: SongVocalistRole
+}
+
 /** Credits used to name the characters on one song. Collected credits win in the order they are available. */
 export type CharacterSource = {
-  /** Already-resolved vocalist names, e.g. `SongRow.vocalists`. */
+  /** Already-resolved vocalist names (usually lead-only for stats), e.g. lead names from `SongRow.vocalists`. */
   vocalists?: readonly string[] | null
   artistString?: string | null
   artists?: readonly ArtistCredit[] | null
@@ -79,13 +89,15 @@ export const parseCharacterConfig = (value: unknown): CharacterRule[] => {
 }
 
 /**
- * Names whose categories or roles include Vocalist.
- * Returns null when the array is missing or contains no vocalist, so the caller can use `artist_string`.
+ * Names whose categories or roles include Vocalist, excluding VocaDB support credits.
+ * Used when assigning 演出角色 for stats/filters; support singers stay out of the lead cast.
+ * Returns null when the array is missing or contains no lead vocalist, so the caller can use `artist_string`.
  */
 export const vocalistNames = (artists: readonly ArtistCredit[] | null | undefined): string[] | null => {
   if (!artists || artists.length === 0) return null
   const names: string[] = []
   for (const credit of artists) {
+    if (credit.isSupport) continue
     const label = `${credit.categories ?? ''} ${credit.roles ?? ''}`
     if (!/\bVocalist\b/i.test(label)) continue
     const name = (credit.name || credit.artist?.name || '').trim()
@@ -93,6 +105,34 @@ export const vocalistNames = (artists: readonly ArtistCredit[] | null | undefine
   }
   return names.length === 0 ? null : names
 }
+
+/**
+ * Structured vocalist credits from a VocaDB artists payload.
+ * Support credits (`isSupport`) become `harmony`; everyone else with a Vocalist role is `lead`.
+ * Returns null when nothing qualifies, so the caller can fall back to `artist_string`.
+ */
+export const vocalistCredits = (artists: readonly ArtistCredit[] | null | undefined): SongVocalistCredit[] | null => {
+  if (!artists || artists.length === 0) return null
+  const rows: SongVocalistCredit[] = []
+  const seen = new Set<string>()
+  for (const credit of artists) {
+    const label = `${credit.categories ?? ''} ${credit.roles ?? ''}`
+    if (!/\bVocalist\b/i.test(label)) continue
+    const name = (credit.name || credit.artist?.name || '').trim()
+    if (!name || seen.has(name)) continue
+    seen.add(name)
+    rows.push({ name, role: credit.isSupport ? 'harmony' : 'lead' })
+  }
+  return rows.length === 0 ? null : rows
+}
+
+/** Lead vocalist names from collected credits, for stats and character filters. */
+export const leadVocalistNames = (vocalists: readonly SongVocalistCredit[] | null | undefined): string[] =>
+  (vocalists ?? []).filter((credit) => credit.role === 'lead').map((credit) => credit.name)
+
+/** Harmony (和声) vocalist names from collected credits. */
+export const harmonyVocalistNames = (vocalists: readonly SongVocalistCredit[] | null | undefined): string[] =>
+  (vocalists ?? []).filter((credit) => credit.role === 'harmony').map((credit) => credit.name)
 
 /**
  * Vocalist tokens after the first `feat.` in an artist string.
@@ -131,4 +171,37 @@ export const assignCharacters = (rules: readonly CharacterRule[], source: Charac
     characters: rules.map((rule) => rule.name).filter((name) => matched.has(name)),
     unmatched,
   }
+}
+
+/**
+ * Base characters for display chips, with lead / 和声 roles preserved.
+ * Lead names come first in config order; harmony names follow, skipping anyone already listed as lead.
+ * Falls back to `artist_string` as all-lead when the song has no structured vocalist rows.
+ */
+export const assignCharacterItems = (
+  rules: readonly CharacterRule[],
+  source: {
+    vocalists?: readonly SongVocalistCredit[] | null
+    artistString?: string | null
+  },
+): SongCharacterItem[] => {
+  const vocalists = source.vocalists?.filter((credit) => credit.name.trim() !== '') ?? []
+  if (vocalists.length === 0) {
+    return assignCharacters(rules, { artistString: source.artistString }).characters.map((name) => ({
+      name,
+      role: 'lead' as const,
+    }))
+  }
+  const leadNames = leadVocalistNames(vocalists)
+  const harmonyNames = harmonyVocalistNames(vocalists)
+  const leadSet = new Set(assignCharacters(rules, { vocalists: leadNames }).characters)
+  const harmonySet = new Set(assignCharacters(rules, { vocalists: harmonyNames }).characters)
+  const items: SongCharacterItem[] = []
+  for (const rule of rules) {
+    if (leadSet.has(rule.name)) items.push({ name: rule.name, role: 'lead' })
+  }
+  for (const rule of rules) {
+    if (harmonySet.has(rule.name) && !leadSet.has(rule.name)) items.push({ name: rule.name, role: 'harmony' })
+  }
+  return items
 }

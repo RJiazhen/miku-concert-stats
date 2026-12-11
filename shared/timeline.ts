@@ -1,4 +1,4 @@
-import { assignCharacters, type CharacterRule } from './characters.ts'
+import { assignCharacters, leadVocalistNames, type CharacterRule } from './characters.ts'
 import { matchCity, type CityIndex, type CityMatch } from './cities.ts'
 import { performanceSchedules, showsForNotes } from './event-schedule.ts'
 import { derivedItemSongIds, showCountsByPerformance } from './performance-setlists.ts'
@@ -385,7 +385,10 @@ export const buildTimeline = (catalog: Catalog, options: TimelineOptions = {}): 
     const song = songsById.get(songId)
     const names = song === undefined
       ? []
-      : assignCharacters(characterRules, { vocalists: song.vocalists ?? null, artistString: song.artist_string }).characters
+      : assignCharacters(characterRules, {
+        vocalists: leadVocalistNames(song.vocalists),
+        artistString: song.vocalists && song.vocalists.length > 0 ? null : song.artist_string,
+      }).characters
     characterCache.set(songId, names)
     return names
   }

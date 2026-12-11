@@ -1,5 +1,13 @@
 import raw from '~~/data/characters.json'
-import { assignCharacters, parseCharacterConfig, type CharacterRule } from '~~/shared/characters.ts'
+import {
+  assignCharacterItems,
+  assignCharacters,
+  leadVocalistNames,
+  parseCharacterConfig,
+  type CharacterRule,
+  type SongCharacterItem,
+} from '~~/shared/characters.ts'
+import type { SongVocalistCredit } from '~~/shared/types.ts'
 
 const rules = parseCharacterConfig(raw)
 
@@ -22,18 +30,36 @@ export const characterColor = (name: string): string | null => colors.get(name) 
 export type SongCredits = {
   artist_string: string | null
   /** Vocalists collected from VocaDB's artists list; empty when the song has no structured credit. */
-  vocalists?: readonly string[]
+  vocalists?: readonly SongVocalistCredit[]
 }
 
 /**
- * Base character names for one song.
- * The collected vocalist list wins because `artist_string` collapses a large cast into `feat. various`;
- * without it the `feat.` segment of the artist string is used.
+ * Base character chips for one song, with lead / 和声 roles for display.
+ * Structured vocalists win over `artist_string`; harmony credits stay listed after the lead cast.
  */
-export const songCharacters = (credits: SongCredits | null): string[] => {
-  return assignCharacters(rules, {
+export const songCharacterItems = (credits: SongCredits | null): SongCharacterItem[] => {
+  return assignCharacterItems(rules, {
     vocalists: credits?.vocalists ?? null,
     artistString: credits?.artist_string ?? null,
+  })
+}
+
+/**
+ * Base character names for one song (lead + 和声), for filters and sort keys.
+ * Prefer `songCharacterItems` when rendering chips so 和声 can be styled.
+ */
+export const songCharacters = (credits: SongCredits | null): string[] => {
+  return songCharacterItems(credits).map((item) => item.name)
+}
+
+/**
+ * Lead-only base character names for stats that should ignore 和声 guests
+ * (timeline character share, appearance character rolls).
+ */
+export const songLeadCharacters = (credits: SongCredits | null): string[] => {
+  return assignCharacters(rules, {
+    vocalists: leadVocalistNames(credits?.vocalists ?? null),
+    artistString: credits?.vocalists && credits.vocalists.length > 0 ? null : credits?.artist_string ?? null,
   }).characters
 }
 

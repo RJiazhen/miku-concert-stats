@@ -139,6 +139,13 @@ export default {
     ko: '공연 캐스트',
     en: 'Performed by',
   },
+  'characters.harmonyLabel': {
+    zh: '和声：',
+    'zh-Hant': '和聲：',
+    ja: 'コーラス：',
+    ko: '화음: ',
+    en: 'harmony: ',
+  },
   'song.playVersion': {
     zh: '演唱会演奏的版本',
     'zh-Hant': '演唱會演奏的版本',

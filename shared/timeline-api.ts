@@ -15,6 +15,7 @@ import type {
   PerformanceShowSetlistRow,
   SongProducerCredit,
   SongRow,
+  SongVocalistCredit,
 } from './types.ts'
 
 /** One 场次 of a 演出 in the timeline asset: its key, calendar position, and songs. */
@@ -51,7 +52,7 @@ export type TimelineAssetSong = {
   nameEn: string | null
   nameZh: string | null
   artistString: string | null
-  vocalists: string[]
+  vocalists: SongVocalistCredit[]
   producers: SongProducerCredit[]
 }
 

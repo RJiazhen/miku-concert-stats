@@ -18,6 +18,8 @@ export type ApiArtist = {
   name?: string
   categories?: string
   roles?: string
+  /** True for support / guest credits (parentheses on VocaDB). */
+  isSupport?: boolean
   artist?: { id?: number; name?: string }
 }
 

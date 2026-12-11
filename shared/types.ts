@@ -115,6 +115,15 @@ export type SongProducerRow = {
   roles: string
 }
 
+/** Whether a credited vocalist is the primary singer or a VocaDB support / 和声 credit. */
+export type SongVocalistRole = 'lead' | 'harmony'
+
+/** One vocalist credit attached to a song for display and character assignment. */
+export type SongVocalistCredit = {
+  name: string
+  role: SongVocalistRole
+}
+
 /** Song entry used for counting and lookup. */
 export type SongRow = {
   id: number
@@ -131,8 +140,11 @@ export type SongRow = {
   category: SongCategory
   publish_date: string | null
   length_seconds: number | null
-  /** Credited vocalists from VocaDB's artists list; empty when the song has no structured credit. */
-  vocalists?: string[]
+  /**
+   * Credited vocalists from VocaDB's artists list; empty when the song has no structured credit.
+   * `harmony` marks VocaDB support / guest singers (parentheses upstream).
+   */
+  vocalists?: SongVocalistCredit[]
   /** Producer-side credits from `song_producers`; empty when VocaDB names none. */
   producers?: SongProducerCredit[]
   source_url: string

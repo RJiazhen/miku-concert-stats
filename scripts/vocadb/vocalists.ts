@@ -2,9 +2,9 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Database from 'better-sqlite3'
-import { vocalistNames } from '../../shared/characters.ts'
+import { vocalistCredits } from '../../shared/characters.ts'
 import { LOCAL_SONG_ID_BASE } from '../../shared/repertoire.ts'
-import type { SqlRow } from '../../shared/types.ts'
+import type { SongVocalistRole, SqlRow } from '../../shared/types.ts'
 import { applyCatalogSql, repoRoot } from '../build-catalog.ts'
 import { chunkInserts } from '../sql/emit.ts'
 import type { ApiSong } from './api-types.ts'
@@ -12,10 +12,11 @@ import { createVocadbClient } from './client.ts'
 
 const API = 'https://vocadb.net/api'
 
-/** One collected vocalist credit. */
+/** One collected vocalist credit, including lead vs 和声. */
 export type SongVocalistRow = {
   song_id: number
   name: string
+  role: SongVocalistRole
 }
 
 /** Song API URL that returns the structured artist list. */
@@ -39,13 +40,17 @@ export const catalogSongIds = (root = repoRoot()): number[] => {
 }
 
 /**
- * Reads the vocalists off one song payload.
- * Only credits whose categories or roles name a Vocalist count; producers, illustrators,
- * and VocaDB's `Unknown producer(s)` placeholder are ignored.
+ * Reads vocalist credits off one song payload.
+ * Only credits whose categories or roles name a Vocalist count; producers and illustrators are ignored.
+ * VocaDB support credits (`isSupport`) are kept as `harmony` (和声); others are `lead`.
  */
-export const vocalistsOfSong = (song: ApiSong): string[] => {
-  const names = vocalistNames(song.artists) ?? []
-  return [...new Set(names.map((name) => name.trim()).filter((name) => name !== ''))]
+export const vocalistsOfSong = (song: ApiSong): SongVocalistRow[] => {
+  const credits = vocalistCredits(song.artists) ?? []
+  return credits.map((credit) => ({
+    song_id: song.id,
+    name: credit.name,
+    role: credit.role,
+  }))
 }
 
 /** Fetches every catalog song's artists and returns one row per vocalist. */
@@ -57,7 +62,9 @@ export const collectSongVocalists = async (
   for (const songId of songIds) {
     const payload = (await getJson(songArtistsUrl(songId))) as ApiSong
     if (payload.id !== songId) throw new Error(`Song ${songId} returned id ${payload.id}`)
-    for (const name of vocalistsOfSong(payload)) rows.push({ song_id: songId, name })
+    for (const credit of vocalistsOfSong(payload)) {
+      rows.push({ song_id: songId, name: credit.name, role: credit.role })
+    }
   }
   return rows
 }
@@ -70,9 +77,14 @@ export const songVocalistSql = (rows: readonly SongVocalistRow[], retrievedAt: s
     `-- Retrieved: ${retrievedAt}`,
     '-- License: https://wiki.vocadb.net/docs/license (link back when reusing database contents)',
     '-- artist_string folds a large cast into `feat. various`; these rows keep the named vocalists.',
+    '-- role=harmony marks VocaDB support credits (parentheses upstream); role=lead is the primary cast.',
     'BEGIN;',
     'DELETE FROM song_vocalists;',
-    chunkInserts('song_vocalists', ['song_id', 'name'], rows.map((row) => [row.song_id, row.name])),
+    chunkInserts(
+      'song_vocalists',
+      ['song_id', 'name', 'role'],
+      rows.map((row) => [row.song_id, row.name, row.role]),
+    ),
     'COMMIT;',
     '',
   ].filter((part) => part !== '').join('\n')

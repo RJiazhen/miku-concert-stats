@@ -26,6 +26,7 @@ import type {
   SongCategory,
   SongProducerCredit,
   SongRow,
+  SongVocalistCredit,
   SourceRow,
   SqlRow,
   TourSetlistAltRow,
@@ -231,11 +232,13 @@ export const loadCatalog = (db: Queryable): Catalog => {
     album_id: intOrNull(row, 'album_id'),
     medium: releaseMedium(row),
   }))
-  const vocalistsBySong = new Map<number, string[]>()
-  for (const row of db.all('SELECT song_id, name FROM song_vocalists ORDER BY song_id, name')) {
+  const vocalistsBySong = new Map<number, SongVocalistCredit[]>()
+  for (const row of db.all('SELECT song_id, name, role FROM song_vocalists ORDER BY song_id, CASE role WHEN \'lead\' THEN 0 ELSE 1 END, name')) {
     const songId = int(row, 'song_id')
+    const roleText = text(row, 'role')
+    if (roleText !== 'lead' && roleText !== 'harmony') throw new Error(`song_vocalists.role must be lead or harmony, got ${roleText}`)
     const list = vocalistsBySong.get(songId) ?? []
-    list.push(text(row, 'name'))
+    list.push({ name: text(row, 'name'), role: roleText })
     vocalistsBySong.set(songId, list)
   }
   const producersBySong = new Map<number, SongProducerCredit[]>()

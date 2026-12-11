@@ -8,7 +8,7 @@ import { useSongVariants } from '~/composables/useSongVariants.ts'
 import { useProducerFlags } from '~/composables/useProducerFlags.ts'
 import { useSongNotes } from '~/composables/useSongNotes.ts'
 import { useSongLookup } from '~/composables/useSongLookup.ts'
-import { songCharacters } from '~/composables/useCharacters.ts'
+import { songCharacterItems, songCharacters } from '~/composables/useCharacters.ts'
 import { useSortableHeader } from '~/composables/useSortableHeader.ts'
 import { displayArtistString } from '~~/shared/credit.ts'
 import { showPath } from '~~/shared/homepage.ts'
@@ -97,8 +97,8 @@ const songNote = computed(() => noteFor(canonicalId.value))
 /** Every song id in the group, canonical first. */
 const groupIds = computed(() => variants.groupSongIds(canonicalId.value))
 
-/** 演出角色 of a credit line, as the chips the header and the variant card print. */
-const characterNamesOf = (credits: Parameters<typeof songCharacters>[0]): string[] => songCharacters(credits)
+/** 演出角色 chips of a credit line, including 和声 roles for the header and variant cards. */
+const characterItemsOf = (credits: Parameters<typeof songCharacterItems>[0]) => songCharacterItems(credits)
 
 /** One producer credit line: the linked name plus its checked flag, if any. */
 type CreditView = {
@@ -127,14 +127,14 @@ const creditViewsOf = (creditSong: SongRow): CreditView[] =>
  * linking it would point at the page the reader is on and the click would do nothing.
  */
 const variantRows = computed(() => {
-  const canonicalCharacters = songCharacters(song.value ?? null)
+  const canonicalCharacters = characterItemsOf(song.value ?? null)
   return variantIds.value
     .filter((id) => id !== songId.value)
     .map((id) => {
       const entry = variants.entries.get(id)
       const variantSong = songById(id)
       // A variant without its own cast is sung by the same characters as the original.
-      const ownCharacters = songCharacters(variantSong ?? null)
+      const ownCharacters = characterItemsOf(variantSong ?? null)
       const characters = ownCharacters.length > 0 ? ownCharacters : canonicalCharacters
       // The song entry's structured roster wins; `artist_string` is only the fallback.
       const producerCredits = variantSong ? creditViewsOf(variantSong) : []
@@ -330,7 +330,7 @@ const videoRows = computed<VideoRow[]>(() =>
 )
 
 /** 演出角色 for the canonical song, printed as chips in the header. */
-const characters = computed(() => characterNamesOf(song.value ?? null))
+const characters = computed(() => characterItemsOf(song.value ?? null))
 
 /** 制作人 credits of the canonical song, full roster with label / collaborator badges. */
 const producerCredits = computed<CreditView[]>(() => (song.value === null ? [] : creditViewsOf(song.value)))
@@ -409,7 +409,7 @@ useHead({ title: computed(() => title.value?.primary ?? t('song.breadcrumb')) })
         </p>
         <div v-if="showsCharacterLine" class="flex flex-wrap items-center gap-2 text-sm text-muted">
           <span>{{ t('song.performedBy') }}</span>
-          <CharacterChips :names="characters" size="sm" fold="never" />
+          <CharacterChips :items="characters" size="sm" fold="never" />
         </div>
       </header>
 
@@ -451,7 +451,7 @@ useHead({ title: computed(() => title.value?.primary ?? t('song.breadcrumb')) })
             </p>
             <div v-if="row.characters.length > 0" class="flex flex-wrap items-center gap-2 text-xs text-muted">
               <span>{{ t('song.performedBy') }}</span>
-              <CharacterChips :names="row.characters" fold="never" />
+              <CharacterChips :items="row.characters" fold="never" />
             </div>
           </li>
         </ul>

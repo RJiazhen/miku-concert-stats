@@ -2,7 +2,13 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import Database from 'better-sqlite3'
 import { applyCatalogSql } from '../scripts/build-catalog.ts'
-import { assignCharacters, parseCharacterConfig, vocalistNames } from '../shared/characters.ts'
+import {
+  assignCharacterItems,
+  assignCharacters,
+  parseCharacterConfig,
+  vocalistCredits,
+  vocalistNames,
+} from '../shared/characters.ts'
 import { loadCatalog } from '../shared/catalog.ts'
 import type { SqlRow } from '../shared/types.ts'
 
@@ -29,6 +35,28 @@ describe('character names', () => {
     ]
     expect(vocalistNames(artists)).toEqual(['初音ミク V4X (Dark)'])
     expect(vocalistNames([{ name: 'ryo', categories: 'Producer' }])).toBeNull()
+    expect(vocalistNames([
+      { name: '神威がくぽ', categories: 'Vocalist', isSupport: false },
+      { name: 'GUMI', categories: 'Vocalist', isSupport: true },
+    ])).toEqual(['神威がくぽ'])
+    expect(vocalistCredits([
+      { name: '神威がくぽ', categories: 'Vocalist', isSupport: false },
+      { name: 'GUMI', categories: 'Vocalist', isSupport: true },
+    ])).toEqual([
+      { name: '神威がくぽ', role: 'lead' },
+      { name: 'GUMI', role: 'harmony' },
+    ])
+    expect(assignCharacterItems(rules, {
+      vocalists: [
+        { name: '初音ミク', role: 'lead' },
+        { name: 'GUMI', role: 'harmony' },
+        { name: '鏡音リン', role: 'harmony' },
+      ],
+    })).toEqual([
+      { name: '初音ミク', role: 'lead' },
+      { name: '鏡音リン', role: 'harmony' },
+      { name: 'GUMI', role: 'harmony' },
+    ])
     expect(assignCharacters(rules, {
       artistString: 'ryo feat. KAITO',
       artists,

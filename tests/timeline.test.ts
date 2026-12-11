@@ -97,7 +97,7 @@ const song = (id: number, name: string, vocalists: string[] = []): SongRow => ({
   category: 'vocaloid',
   publish_date: null,
   length_seconds: null,
-  vocalists,
+  vocalists: vocalists.map((name) => ({ name, role: 'lead' as const })),
   producers: [],
   source_url: `https://vocadb.net/S/${id}`,
   retrieved_at: '2026-10-12T00:00:00.000Z',

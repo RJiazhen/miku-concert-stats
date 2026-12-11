@@ -3,7 +3,8 @@ import { computed } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
 import { performanceCellOf, type PerformanceCell, type SetlistDisplay, type SetlistDisplayRow } from '~~/shared/edition-setlists.ts'
 import { shortPerformanceName } from '~~/shared/performance-name.ts'
-import { songCharacters } from '~/composables/useCharacters.ts'
+import { songCharacterItems } from '~/composables/useCharacters.ts'
+import type { SongCharacterItem } from '~~/shared/characters.ts'
 import { usePlaceNames } from '~/composables/usePlaceNames.ts'
 import { useSongLookup } from '~/composables/useSongLookup.ts'
 import { useLocale } from '~/composables/useLocale.ts'
@@ -58,15 +59,18 @@ const data = computed<SetlistTableRow[]>(() =>
 /** Distinct song ids on a row, in printed order. */
 const songIdsOf = (row: SetlistDisplayRow): number[] => [...new Set(row.items.flatMap((item) => item.songIds))]
 
-/** 演出角色 for every song on a row, merged without duplicates. */
-const charactersOf = (row: SetlistDisplayRow): string[] => {
-  const names = new Set<string>()
+/** 演出角色 for every song on a row, merged without duplicates; lead wins over 和声. */
+const charactersOf = (row: SetlistDisplayRow): SongCharacterItem[] => {
+  const byName = new Map<string, SongCharacterItem>()
   for (const songId of songIdsOf(row)) {
     const song = songById(songId)
     if (song === null) continue
-    for (const name of songCharacters(song)) names.add(name)
+    for (const chip of songCharacterItems(song)) {
+      const previous = byName.get(chip.name)
+      if (!previous || (previous.role === 'harmony' && chip.role === 'lead')) byName.set(chip.name, chip)
+    }
   }
-  return [...names]
+  return [...byName.values()]
 }
 
 /** 备注 cell: the repertoire category for a non-VOCALOID row, `—` for an ordinary song. */
@@ -144,7 +148,7 @@ const columns = computed<TableColumn<SetlistTableRow>[]>(() => [
       </div>
     </template>
     <template #characters-cell="{ row }">
-      <CharacterChips :names="charactersOf(row.original)" />
+      <CharacterChips :items="charactersOf(row.original)" />
     </template>
     <template #shows-cell="{ row }">
       <UTooltip

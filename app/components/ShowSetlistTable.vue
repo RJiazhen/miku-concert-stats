@@ -4,7 +4,8 @@ import type { TableColumn } from '@nuxt/ui'
 import { derivedItemSongIds, type ShowSetlistPrintItem, type ShowSetlistPrintRow } from '~~/shared/performance-setlists.ts'
 import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance-date-label.ts'
 import type { Catalog, PerformanceShowSetlistItemRow, PerformanceShowSetlistRow } from '~~/shared/types.ts'
-import { songCharacters } from '~/composables/useCharacters.ts'
+import { songCharacterItems } from '~/composables/useCharacters.ts'
+import type { SongCharacterItem } from '~~/shared/characters.ts'
 import { useSongLookup } from '~/composables/useSongLookup.ts'
 import { useLocale } from '~/composables/useLocale.ts'
 import { isVocaloidSong, songCategoryLabel } from '~~/shared/repertoire.ts'
@@ -116,15 +117,18 @@ const medleyName = (item: PerformanceShowSetlistItemRow): string | null => {
   return props.catalog.medleys.find((row) => row.id === item.medley_id)?.name ?? t('setlist.medley', { id: item.medley_id })
 }
 
-/** 演出角色 for one printed item, merged without duplicates. */
-const charactersOf = (item: PerformanceShowSetlistItemRow): string[] => {
-  const names = new Set<string>()
+/** 演出角色 for one printed item, merged without duplicates; lead wins over 和声. */
+const charactersOf = (item: PerformanceShowSetlistItemRow): SongCharacterItem[] => {
+  const byName = new Map<string, SongCharacterItem>()
   for (const songId of songIdsOf(item)) {
     const song = songById(songId)
     if (song === null) continue
-    for (const name of songCharacters(song)) names.add(name)
+    for (const chip of songCharacterItems(song)) {
+      const previous = byName.get(chip.name)
+      if (!previous || (previous.role === 'harmony' && chip.role === 'lead')) byName.set(chip.name, chip)
+    }
   }
-  return [...names]
+  return [...byName.values()]
 }
 
 /** 备注 cell of one printed item: the repertoire category for a non-VOCALOID row, `—` otherwise. */
@@ -249,7 +253,7 @@ const remarkOf = (item: ShowSetlistPrintItem): string => {
       </span>
     </template>
     <template #characters-cell="{ row }">
-      <CharacterChips :names="charactersOf(row.original.entry.item)" />
+      <CharacterChips :items="charactersOf(row.original.entry.item)" />
     </template>
     <template #note-cell="{ row }">
       <span class="block text-xs break-words">{{ remarkOf(row.original.entry) }}</span>

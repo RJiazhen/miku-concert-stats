@@ -875,11 +875,11 @@ export default {
     en: 'Structured producer credits (regenerable via collect:producers).',
   },
   'raw.desc.song_vocalists': {
-    zh: '歌曲演唱者名单（可由 collect:vocalists 重生）。',
-    'zh-Hant': '歌曲演唱者名單（可由 collect:vocalists 重生）。',
-    ja: '楽曲ボーカリスト（collect:vocalists で再生成可）。',
-    ko: '곡의 보컬리스트 크레딧입니다(collect:vocalists로 다시 생성할 수 있음).',
-    en: 'Song vocalist credits (regenerable via collect:vocalists).',
+    zh: '歌曲演唱者名单（lead / 和声；可由 collect:vocalists 重生）。',
+    'zh-Hant': '歌曲演唱者名單（lead / 和聲；可由 collect:vocalists 重生）。',
+    ja: '楽曲ボーカリスト（lead / コーラス；collect:vocalists で再生成可）。',
+    ko: '곡의 보컬리스트 크레딧입니다(lead / 화음; collect:vocalists로 다시 생성할 수 있음).',
+    en: 'Song vocalist credits with lead/harmony roles (regenerable via collect:vocalists).',
   },
   'raw.desc.songs': {
     zh: '目录 songs 表，并拼接简繁中文歌名、日文显示名与别名（来自 song-titles / song-aliases，不必再单独打开那些 JSON）。',

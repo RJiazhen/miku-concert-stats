@@ -91,9 +91,12 @@ CREATE TABLE songs (
 
 -- Vocalists credited on a song, from VocaDB's structured artists list.
 -- artist_string collapses a large cast into `feat. various`, so the cast is stored per name.
+-- `role` is `lead` for the primary singer(s) and `harmony` for VocaDB support credits
+-- (shown in parentheses upstream); harmony rows stay in the catalog and render specially in the UI.
 CREATE TABLE song_vocalists (
   song_id INTEGER NOT NULL,
   name TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'lead' CHECK (role IN ('lead', 'harmony')),
   PRIMARY KEY (song_id, name)
 );
 

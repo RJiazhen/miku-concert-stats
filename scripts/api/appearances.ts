@@ -264,7 +264,10 @@ export const validateTotals = (
 export const charactersOf = (songs: readonly SongRow[], rules: readonly CharacterRule[]): string[] => {
   const matched = new Set<string>()
   for (const song of songs) {
-    const assigned = assignCharacters(rules, { vocalists: song.vocalists, artistString: song.artist_string })
+    const assigned = assignCharacters(rules, {
+      vocalists: song.vocalists?.filter((credit) => credit.role === 'lead').map((credit) => credit.name) ?? null,
+      artistString: song.vocalists && song.vocalists.length > 0 ? null : song.artist_string,
+    })
     for (const name of assigned.characters) matched.add(name)
   }
   return rules.map((rule) => rule.name).filter((name) => matched.has(name))

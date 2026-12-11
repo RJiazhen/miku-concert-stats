@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
 import { useCatalog } from '~/composables/useCatalog.ts'
-import { songCharacters } from '~/composables/useCharacters.ts'
+import { songCharacterItems } from '~/composables/useCharacters.ts'
 import { useSeriesTitles } from '~/composables/useSeriesTitles.ts'
 import { usePlaceNames } from '~/composables/usePlaceNames.ts'
 import { useSongVariants } from '~/composables/useSongVariants.ts'
@@ -139,9 +139,16 @@ const ranked = computed<RankedSong[]>(() => {
   }).map((row, index) => {
     const groupIds = [row.songId, ...row.variantSongIds]
     const groupSongs = groupIds.map((id) => byId.get(id)).filter((song) => song !== undefined)
-    const characters = new Set<string>()
-    for (const song of groupSongs) for (const name of songCharacters(song)) characters.add(name)
-    const characterList = [...characters]
+    const characterItems = new Map<string, ReturnType<typeof songCharacterItems>[number]>()
+    for (const song of groupSongs) {
+      for (const item of songCharacterItems(song)) {
+        const previous = characterItems.get(item.name)
+        // Lead wins when a variant marks the same base character as 和声.
+        if (!previous || (previous.role === 'harmony' && item.role === 'lead')) characterItems.set(item.name, item)
+      }
+    }
+    const characterItemList = [...characterItems.values()]
+    const characterList = characterItemList.map((item) => item.name)
     const producerList = producerNamesForSongs(groupSongs)
     const variantNames = row.variantSongIds
       .map((id) => byId.get(id)?.name ?? String(id))
@@ -152,6 +159,7 @@ const ranked = computed<RankedSong[]>(() => {
       name: row.name,
       artists: producerList.join(', ') || '—',
       producerList,
+      characterItemList,
       characterList,
       count: row.count,
       performanceCount: row.performanceCount,
@@ -612,7 +620,7 @@ useHead({ title: computed(() => t('rank.title')) })
           <span v-else class="text-muted">—</span>
         </template>
         <template #characters-cell="{ row }">
-          <CharacterChips :names="row.original.characterList" />
+          <CharacterChips :items="row.original.characterItemList" />
         </template>
         <template #count-cell="{ row }">
           <UBadge v-if="!row.original.approximate" color="primary" variant="subtle">

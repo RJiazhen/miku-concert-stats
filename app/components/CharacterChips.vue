@@ -1,11 +1,17 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { splitCharacterChips } from '~~/shared/character-chips.ts'
+import type { SongCharacterItem } from '~~/shared/characters.ts'
 import { useCharacterNames } from '~/composables/useCharacterNames.ts'
 
 const props = withDefaults(defineProps<{
-  /** Base character names, in display order. */
-  names: readonly string[]
+  /**
+   * Character chips with optional lead / 和声 roles. Prefer this over `names` when harmony
+   * credits should render specially.
+   */
+  items?: readonly SongCharacterItem[]
+  /** Base character names treated as lead when `items` is omitted. */
+  names?: readonly string[]
   /** Chips kept inline while folded, i.e. on tablet widths. */
   limit?: number
   /**
@@ -18,33 +24,46 @@ const props = withDefaults(defineProps<{
   size?: 'xs' | 'sm'
   /** Text shown when no character matched, e.g. an em dash. */
   empty?: string
-}>(), { limit: 3, fold: 'tablet', size: 'xs', empty: '—' })
+}>(), { limit: 3, fold: 'tablet', size: 'xs', empty: '—', items: undefined, names: undefined })
 
+const { t } = useI18n()
 const { localizeCharacter } = useCharacterNames()
 
-/** Chips shown inline plus the names the counter would hold back while folded. */
-const split = computed(() => splitCharacterChips(props.names, props.limit))
+/** Resolved chip list: structured items win; bare names become lead chips. */
+const chips = computed<SongCharacterItem[]>(() => {
+  if (props.items !== undefined) return [...props.items]
+  return (props.names ?? []).map((name) => ({ name, role: 'lead' as const }))
+})
 
-/** Names hidden on tablet only; phone and desktop print every chip and drop the counter. */
+/** Lead singers shown as ordinary chips. */
+const leadChips = computed(() => chips.value.filter((item) => item.role === 'lead'))
+
+/** Harmony singers after a vertical rule as `和声： …`. */
+const harmonyChips = computed(() => chips.value.filter((item) => item.role === 'harmony'))
+
+/** Lead names used for tablet fold; the 和声 group stays intact beside them. */
+const split = computed(() => splitCharacterChips(leadChips.value.map((item) => item.name), props.limit))
+
+/** Lead names hidden on tablet only. */
 const folded = computed(() => new Set(props.fold === 'never' ? [] : split.value.hidden))
 
-/** `+N` count, zero when this surface never folds. */
+/** `+N` count for folded lead chips only. */
 const hiddenCount = computed(() => props.fold === 'never' ? 0 : split.value.hidden.length)
 </script>
 
 <template>
-  <span v-if="names.length === 0" class="text-muted">{{ empty }}</span>
+  <span v-if="chips.length === 0" class="text-muted">{{ empty }}</span>
   <div
     v-else
     class="flex flex-wrap items-center gap-1"
   >
     <CharacterChip
-      v-for="name in names"
-      :key="name"
-      :name="name"
-      :label="localizeCharacter(name)"
+      v-for="item in leadChips"
+      :key="`lead:${item.name}`"
+      :name="item.name"
+      :label="localizeCharacter(item.name)"
       :size="size"
-      :class="folded.has(name) ? 'md:hidden lg:inline' : ''"
+      :class="folded.has(item.name) ? 'md:hidden lg:inline' : ''"
     />
     <UTooltip
       v-if="hiddenCount > 0"
@@ -69,5 +88,25 @@ const hiddenCount = computed(() => props.fold === 'never' ? 0 : split.value.hidd
         </div>
       </template>
     </UTooltip>
+    <template v-if="harmonyChips.length > 0">
+      <span
+        aria-hidden="true"
+        class="mx-0.5 inline-block w-px shrink-0 self-stretch bg-default opacity-50"
+        :class="size === 'sm' ? 'min-h-4' : 'min-h-3.5'"
+      />
+      <span
+        class="inline-flex flex-wrap items-center gap-1 text-muted"
+        :class="size === 'sm' ? 'text-xs' : 'text-[11px]'"
+      >
+        <span>{{ t('characters.harmonyLabel') }}</span>
+        <CharacterChip
+          v-for="item in harmonyChips"
+          :key="`harmony:${item.name}`"
+          :name="item.name"
+          :label="localizeCharacter(item.name)"
+          :size="size"
+        />
+      </span>
+    </template>
   </div>
 </template>

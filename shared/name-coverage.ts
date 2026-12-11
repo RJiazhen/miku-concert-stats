@@ -98,8 +98,8 @@ export const buildNameCoverage = (input: NameCoverageInput): NameCoverage => {
       untranslated.push({ id: song.id, title, category: song.category, appearances: appearances.get(song.id) ?? 0 })
     }
     const assignment = assignCharacters(input.characterRules, {
-      vocalists: song.vocalists ?? null,
-      artistString: song.artist_string,
+      vocalists: song.vocalists?.filter((credit) => credit.role === 'lead').map((credit) => credit.name) ?? null,
+      artistString: song.vocalists && song.vocalists.length > 0 ? null : song.artist_string,
     })
     for (const token of assignment.unmatched) {
       if (!tokens.has(token)) tokens.set(token, [])

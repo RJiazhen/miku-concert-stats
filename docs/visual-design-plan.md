@@ -20,7 +20,7 @@ Living visible design plan for this project’s web GUI. Agents update this file
 - Design tokens: Nuxt UI `primary: miku`, `secondary: magenta` in `app/app.config.ts`; scales in `@theme` in `app/assets/css/main.css`.
 - Accents: teal `#39C5BB`, magenta `#E12885` (radial glow on a fixed `-z-10` layer, not inside content, for contrast).
 - Background: near-black dark canvas with subtle radial glow; light theme uses neutral page surfaces (e.g. banner stage `--home-banner-stage-bg` tracks theme).
-- Character chips: optional cheer colors from `data/characters.json`.
+- Character chips: optional cheer colors from `data/characters.json`; VocaDB support / 和声 credits stay ordinary chips after a thin vertical rule and a localized `和声：` label.
 - Avoid generic AI palettes (purple-on-white defaults, cream+terracotta broadsheet, etc.) unless product art direction explicitly calls for them.
 
 ## Layout principles
