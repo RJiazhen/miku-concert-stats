@@ -7,7 +7,7 @@
 ## 0. Status at a glance
 
 - The catalog expands **215** 演出 (performances) into **456** 场次 (shows) and **11001** setlist rows.
-- **215** performances have source records: **66** official pages, **269** wiki entries—all adopted as-is.
+- **215** performances have source records: **66** official pages, **273** wiki entries—all adopted as-is.
 - Pending attribution review: **0**; conflicts: **0**; shows marked uncertain: **0**.
 - **17** non-VOCALOID tracks (classical arrangements, Kodo instrumentals, folk) are registered as ordinary songs with wiki sources and no vocalist; performance pages tag them as non-VocaDB.
 - **2** multi-day 演出 still have only a date range on wiki and official pages (no per-day show times)—see section 2.
@@ -154,10 +154,10 @@ Where we found show counts on official ticketing pages, Moegirl, or VocaDB Fando
 | MIKU WITH YOU 2018 in Beijing (2085) | MIKU WITH YOU | 2018-10-13 | 2 × 25 | external | medium | [初音ミク Wiki：MIKU WITH YOU 2018 in Beijing（北京）<br>萌娘百科：未来有你·初音未来2018中国巡回演唱会](https://w.atwiki.jp/hmiku/pages/67175.html) (2026-11-05) |
 | MIKU WITH YOU 2018 in Chengdu (2086) | MIKU WITH YOU | 2018-10-20 | 2 × 25 | external | medium | [初音ミク Wiki：MIKU WITH YOU 2018 in Chengdu（成都）<br>萌娘百科：未来有你·初音未来2018中国巡回演唱会](https://w.atwiki.jp/hmiku/pages/67175.html) (2026-11-05) |
 | MIKU WITH YOU 2018 in Shanghai (2087) | MIKU WITH YOU | 2018-10-27 | 4 × 25 | external | medium | [初音ミク Wiki：MIKU WITH YOU 2018 in Shanghai（上海）<br>萌娘百科：未来有你·初音未来2018中国巡回演唱会](https://w.atwiki.jp/hmiku/pages/67175.html) (2026-11-05) |
-| MIKU WITH YOU 2019 in Shanghai (3752) | MIKU WITH YOU | 2019-11-02 | 4 × 25 | external | medium | [初音ミク Wiki：MIKU WITH YOU 2019 in Shanghai（上海）<br>萌娘百科：未来有你·初音未来2019中国巡回演唱会](https://w.atwiki.jp/hmiku/pages/67177.html) (2026-11-05) |
-| MIKU WITH YOU 2019 in Chengdu (3753) | MIKU WITH YOU | 2019-11-09 | 1 × 25 | external | medium | [初音ミク Wiki：MIKU WITH YOU 2019 in Chengdu（成都）<br>萌娘百科：未来有你·初音未来2019中国巡回演唱会](https://w.atwiki.jp/hmiku/pages/67177.html) (2026-11-05) |
-| MIKU WITH YOU 2019 in Beijing (3754) | MIKU WITH YOU | 2019-11-16 | 2 × 25 | external | medium | [初音ミク Wiki：MIKU WITH YOU 2019 in Beijing（北京）<br>萌娘百科：未来有你·初音未来2019中国巡回演唱会](https://w.atwiki.jp/hmiku/pages/67177.html) (2026-11-05) |
-| MIKU WITH YOU 2019 in Guangzhou (3755) | MIKU WITH YOU | 2019-11-23 | 3 × 25 | external | medium | [初音ミク Wiki：MIKU WITH YOU 2019 in Guangzhou（广州）<br>萌娘百科：未来有你·初音未来2019中国巡回演唱会](https://w.atwiki.jp/hmiku/pages/67177.html) (2026-11-05) |
+| MIKU WITH YOU 2019 in Shanghai (3752) | MIKU WITH YOU | 2019-11-02 | 4 × 25 | external | medium | [VocaDB Fandom：MIKU WITH YOU 2019<br>初音ミク Wiki：MIKU WITH YOU 2019 in Shanghai（上海）<br>萌娘百科：未来有你·初音未来2019中国巡回演唱会](https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019) (2026-11-05) |
+| MIKU WITH YOU 2019 in Chengdu (3753) | MIKU WITH YOU | 2019-11-09 | 1 × 25 | external | medium | [VocaDB Fandom：MIKU WITH YOU 2019<br>初音ミク Wiki：MIKU WITH YOU 2019 in Chengdu（成都）<br>萌娘百科：未来有你·初音未来2019中国巡回演唱会](https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019) (2026-11-05) |
+| MIKU WITH YOU 2019 in Beijing (3754) | MIKU WITH YOU | 2019-11-16 | 2 × 25 | external | medium | [VocaDB Fandom：MIKU WITH YOU 2019<br>初音ミク Wiki：MIKU WITH YOU 2019 in Beijing（北京）<br>萌娘百科：未来有你·初音未来2019中国巡回演唱会](https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019) (2026-11-05) |
+| MIKU WITH YOU 2019 in Guangzhou (3755) | MIKU WITH YOU | 2019-11-23 | 3 × 25 | external | medium | [VocaDB Fandom：MIKU WITH YOU 2019<br>初音ミク Wiki：MIKU WITH YOU 2019 in Guangzhou（广州）<br>萌娘百科：未来有你·初音未来2019中国巡回演唱会](https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019) (2026-11-05) |
 | MIKU WITH YOU 2020 (3250) | MIKU WITH YOU | 2020-12-25 | 1 × 18 | external | medium | [初音ミク Wiki：MIKU WITH YOU 2020（线上）](https://w.atwiki.jp/hmiku/pages/67178.html) (2026-11-06) |
 | MIKU WITH YOU 2021 (4058) | MIKU WITH YOU | 2021-12-25 | 1 × 17 | external | medium | [初音ミク Wiki：MIKU WITH YOU 2021（线上）](https://w.atwiki.jp/hmiku/pages/67180.html) (2026-11-06) |
 | MIKU WITH YOU 2024 in Shanghai (7673) | MIKU WITH YOU | 2024-07-13 | 4 × 23 | external | medium | [初音ミク Wiki：MIKU WITH YOU 2024 in Shanghai（上海）<br>萌娘百科：初音未来·未来有你2024演唱会](https://w.atwiki.jp/hmiku/pages/67183.html) (2026-11-05) |
@@ -236,7 +236,7 @@ Where we found show counts on official ticketing pages, Moegirl, or VocaDB Fando
 | ポケモン feat. 初音ミク VOLTAGE Live！ (3000000009) | 900000006 | 2026-03-20 | 6 × 27 | external | high | [ポケモン feat. 初音ミク VOLTAGE Live！ 公式サイト<br>VOLTAGE Live！官方：ポケモン feat. 初音ミク VOLTAGE Live！（千叶）](https://www.project-voltage.jp/live2026/) (2026-11-06) |
 | 初音ミク×TOUCH！WOWOW2014 スペシャルライブ (3000000012) | 900000007 | 2014-11-01 | 1 × 8 | external | high | [初音ミク公式ブログ：初音ミク×TOUCH！WOWOW2014 スペシャルライブ レポ<br>mikudoc：行ってきた 初音ミク WOWOW スペシャルライブ<br>日替わり NAT’s Champloo：初音ミク×TOUCH！WOWOW2014 スペシャルライブ](https://blog.piapro.net/2014/11/z1411081-1.html) (2026-11-05) |
 
-Total: 215 performances, 335 source rows.
+Total: 215 performances, 339 source rows.
 
 ---
 
@@ -366,7 +366,7 @@ These source lists note cities only (e.g. `Osaka`, `Shanghai, Beijing`). Wiki gi
 | [17933](https://vocadb.net/L/17933) | Fandom：大阪分「Day 1 & 3」与「Day 2」两套；VocaDB 少了 Day 3；福冈 / 东京 / 大阪各自的场次共用一套；大阪 Day 1 & 3 相同 | [source](https://vocaloid.fandom.com/wiki/Hatsune_Miku_Magical_Mirai_2024) |
 | [7852](https://vocadb.net/L/7852) | 大阪与东京各一套 27 首歌单，各城市所有场次相同 | [source](https://vocaloid.fandom.com/wiki/Hatsune_Miku_Magical_Mirai_2018) |
 | [7986](https://vocadb.net/L/7986) | 北京 / 成都 / 上海各一套歌单，同城各场相同 | [source](https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2018) |
-| [9359](https://vocadb.net/L/9359) | A 版（上海、北京）与 B 版（成都、广州），同城各场相同 | [source](https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019) |
+| [9359](https://vocadb.net/L/9359) | 上海、北京与成都、广州各有场替曲，同城各场相同；备注写城市名 | [source](https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019) |
 | [20912](https://vocadb.net/L/20912) | 仙台 / 大阪 / 东京各自的场次共用一套 | [source](https://vocaloid.fandom.com/wiki/Hatsune_Miku_Magical_Mirai_2025) |
 | [27886](https://vocadb.net/L/27886) | 滨松 / 大阪 / 东京各自的场次共用一套 | [source](https://vocaloid.fandom.com/wiki/Hatsune_Miku_Magical_Mirai_2026) |
 
@@ -503,10 +503,10 @@ These 演出 use the 初音ミク Wiki per-performance track tables: VocaDB song
 | MIKU WITH YOU 2018 in Beijing (2085) | MIKU WITH YOU | 2 × 50 | 歌单来自初音ミク Wiki 的逐曲表（北京），25 行 | [初音ミク Wiki：MIKU WITH YOU 2018 in Beijing（北京）,萌娘百科：未来有你·初音未来2018中国巡回演唱会](https://w.atwiki.jp/hmiku/pages/67175.html) |
 | MIKU WITH YOU 2018 in Chengdu (2086) | MIKU WITH YOU | 2 × 50 | 歌单来自初音ミク Wiki 的逐曲表（成都），25 行 | [初音ミク Wiki：MIKU WITH YOU 2018 in Chengdu（成都）,萌娘百科：未来有你·初音未来2018中国巡回演唱会](https://w.atwiki.jp/hmiku/pages/67175.html) |
 | MIKU WITH YOU 2018 in Shanghai (2087) | MIKU WITH YOU | 4 × 100 | 歌单来自初音ミク Wiki 的逐曲表（上海），25 行 | [初音ミク Wiki：MIKU WITH YOU 2018 in Shanghai（上海）,萌娘百科：未来有你·初音未来2018中国巡回演唱会](https://w.atwiki.jp/hmiku/pages/67175.html) |
-| MIKU WITH YOU 2019 in Shanghai (3752) | MIKU WITH YOU | 4 × 100 | 歌单来自初音ミク Wiki 的逐曲表（上海），25 行 | [初音ミク Wiki：MIKU WITH YOU 2019 in Shanghai（上海）,萌娘百科：未来有你·初音未来2019中国巡回演唱会](https://w.atwiki.jp/hmiku/pages/67177.html) |
-| MIKU WITH YOU 2019 in Chengdu (3753) | MIKU WITH YOU | 1 × 25 | 歌单来自初音ミク Wiki 的逐曲表（成都），25 行 | [初音ミク Wiki：MIKU WITH YOU 2019 in Chengdu（成都）,萌娘百科：未来有你·初音未来2019中国巡回演唱会](https://w.atwiki.jp/hmiku/pages/67177.html) |
-| MIKU WITH YOU 2019 in Beijing (3754) | MIKU WITH YOU | 2 × 50 | 歌单来自初音ミク Wiki 的逐曲表（北京），25 行 | [初音ミク Wiki：MIKU WITH YOU 2019 in Beijing（北京）,萌娘百科：未来有你·初音未来2019中国巡回演唱会](https://w.atwiki.jp/hmiku/pages/67177.html) |
-| MIKU WITH YOU 2019 in Guangzhou (3755) | MIKU WITH YOU | 3 × 75 | 歌单来自初音ミク Wiki 的逐曲表（广州），25 行 | [初音ミク Wiki：MIKU WITH YOU 2019 in Guangzhou（广州）,萌娘百科：未来有你·初音未来2019中国巡回演唱会](https://w.atwiki.jp/hmiku/pages/67177.html) |
+| MIKU WITH YOU 2019 in Shanghai (3752) | MIKU WITH YOU | 4 × 100 | 歌单来自初音ミク Wiki 的逐曲表（上海），25 行 | [VocaDB Fandom：MIKU WITH YOU 2019,初音ミク Wiki：MIKU WITH YOU 2019 in Shanghai（上海）,萌娘百科：未来有你·初音未来2019中国巡回演唱会](https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019) |
+| MIKU WITH YOU 2019 in Chengdu (3753) | MIKU WITH YOU | 1 × 25 | 歌单来自初音ミク Wiki 的逐曲表（成都），25 行 | [VocaDB Fandom：MIKU WITH YOU 2019,初音ミク Wiki：MIKU WITH YOU 2019 in Chengdu（成都）,萌娘百科：未来有你·初音未来2019中国巡回演唱会](https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019) |
+| MIKU WITH YOU 2019 in Beijing (3754) | MIKU WITH YOU | 2 × 50 | 歌单来自初音ミク Wiki 的逐曲表（北京），25 行 | [VocaDB Fandom：MIKU WITH YOU 2019,初音ミク Wiki：MIKU WITH YOU 2019 in Beijing（北京）,萌娘百科：未来有你·初音未来2019中国巡回演唱会](https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019) |
+| MIKU WITH YOU 2019 in Guangzhou (3755) | MIKU WITH YOU | 3 × 75 | 歌单来自初音ミク Wiki 的逐曲表（广州），25 行 | [VocaDB Fandom：MIKU WITH YOU 2019,初音ミク Wiki：MIKU WITH YOU 2019 in Guangzhou（广州）,萌娘百科：未来有你·初音未来2019中国巡回演唱会](https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019) |
 | MIKU WITH YOU 2020 (3250) | MIKU WITH YOU | 1 × 18 | 歌单来自初音ミク Wiki 的逐曲表（线上），18 行 | [初音ミク Wiki：MIKU WITH YOU 2020（线上）](https://w.atwiki.jp/hmiku/pages/67178.html) |
 | MIKU WITH YOU 2021 (4058) | MIKU WITH YOU | 1 × 17 | 歌单来自初音ミク Wiki 的逐曲表（线上），17 行 | [初音ミク Wiki：MIKU WITH YOU 2021（线上）](https://w.atwiki.jp/hmiku/pages/67180.html) |
 | MIKU WITH YOU 2024 in Shanghai (7673) | MIKU WITH YOU | 4 × 92 | 歌单来自初音ミク Wiki 的逐曲表（上海），按场次分 4 份 | [初音ミク Wiki：MIKU WITH YOU 2024 in Shanghai（上海）,萌娘百科：初音未来·未来有你2024演唱会](https://w.atwiki.jp/hmiku/pages/67183.html) |

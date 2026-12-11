@@ -1012,6 +1012,433 @@
           ]
         }
       ]
+    },
+    "miku-with-you-2019": {
+      "sourceUrl": "https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019",
+      "accessedAt": "2026-12-11",
+      "confidence": "medium",
+      "note": "Merged Shanghai/Beijing and Chengdu/Guangzhou replacements; whenDisplay names cities. Slot 5 Chengdu/Guangzhou is アンハッピーリフレイン (Moegirl + Fandom; Bilibili BV1tc411L73w corroborates), not アンノウン・マザーグース. Moegirl: https://zh.moegirl.org.cn/未来有你·初音未来2019中国巡回演唱会",
+      "shows": [
+        {
+          "showKey": "3752:2019-11-02:day",
+          "performanceId": 3752,
+          "date": "2019-11-02",
+          "half": "day",
+          "shortName": "上海 11/2 昼"
+        },
+        {
+          "showKey": "3752:2019-11-02:night",
+          "performanceId": 3752,
+          "date": "2019-11-02",
+          "half": "night",
+          "shortName": "上海 11/2 夜"
+        },
+        {
+          "showKey": "3752:2019-11-03:day",
+          "performanceId": 3752,
+          "date": "2019-11-03",
+          "half": "day",
+          "shortName": "上海 11/3 昼"
+        },
+        {
+          "showKey": "3752:2019-11-03:night",
+          "performanceId": 3752,
+          "date": "2019-11-03",
+          "half": "night",
+          "shortName": "上海 11/3 夜"
+        },
+        {
+          "showKey": "3753:2019-11-09",
+          "performanceId": 3753,
+          "date": "2019-11-09",
+          "half": null,
+          "shortName": "成都"
+        },
+        {
+          "showKey": "3754:2019-11-16:day",
+          "performanceId": 3754,
+          "date": "2019-11-16",
+          "half": "day",
+          "shortName": "北京 昼"
+        },
+        {
+          "showKey": "3754:2019-11-16:night",
+          "performanceId": 3754,
+          "date": "2019-11-16",
+          "half": "night",
+          "shortName": "北京 夜"
+        },
+        {
+          "showKey": "3755:2019-11-23:day",
+          "performanceId": 3755,
+          "date": "2019-11-23",
+          "half": "day",
+          "shortName": "广州 11/23 昼"
+        },
+        {
+          "showKey": "3755:2019-11-23:night",
+          "performanceId": 3755,
+          "date": "2019-11-23",
+          "half": "night",
+          "shortName": "广州 11/23 夜"
+        },
+        {
+          "showKey": "3755:2019-11-24",
+          "performanceId": 3755,
+          "date": "2019-11-24",
+          "half": null,
+          "shortName": "广州 11/24"
+        }
+      ],
+      "slots": [
+        {
+          "position": 1,
+          "alts": [
+            {
+              "songId": 164074,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "alts": [
+            {
+              "songId": 66265,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "alts": [
+            {
+              "songId": 1326,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "alts": [
+            {
+              "songId": 143259,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "alts": [
+            {
+              "songId": 1501,
+              "whenDisplay": "上海、北京",
+              "whenShowKeys": [
+                "3752:2019-11-02:day",
+                "3752:2019-11-02:night",
+                "3752:2019-11-03:day",
+                "3752:2019-11-03:night",
+                "3754:2019-11-16:day",
+                "3754:2019-11-16:night"
+              ],
+              "notes": null
+            },
+            {
+              "songId": 1500,
+              "whenDisplay": "成都、广州",
+              "whenShowKeys": [
+                "3753:2019-11-09",
+                "3755:2019-11-23:day",
+                "3755:2019-11-23:night",
+                "3755:2019-11-24"
+              ],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "alts": [
+            {
+              "songId": 8735,
+              "whenDisplay": "上海、北京",
+              "whenShowKeys": [
+                "3752:2019-11-02:day",
+                "3752:2019-11-02:night",
+                "3752:2019-11-03:day",
+                "3752:2019-11-03:night",
+                "3754:2019-11-16:day",
+                "3754:2019-11-16:night"
+              ],
+              "notes": null
+            },
+            {
+              "songId": 58632,
+              "whenDisplay": "成都、广州",
+              "whenShowKeys": [
+                "3753:2019-11-09",
+                "3755:2019-11-23:day",
+                "3755:2019-11-23:night",
+                "3755:2019-11-24"
+              ],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 7,
+          "alts": [
+            {
+              "songId": 228773,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "初披露"
+            }
+          ]
+        },
+        {
+          "position": 8,
+          "alts": [
+            {
+              "songId": 11073,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 9,
+          "alts": [
+            {
+              "songId": 252707,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 10,
+          "alts": [
+            {
+              "songId": 169614,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 11,
+          "alts": [
+            {
+              "songId": 220959,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 12,
+          "alts": [
+            {
+              "songId": 1047,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 13,
+          "alts": [
+            {
+              "songId": 3129,
+              "whenDisplay": "上海、北京",
+              "whenShowKeys": [
+                "3752:2019-11-02:day",
+                "3752:2019-11-02:night",
+                "3752:2019-11-03:day",
+                "3752:2019-11-03:night",
+                "3754:2019-11-16:day",
+                "3754:2019-11-16:night"
+              ],
+              "notes": null
+            },
+            {
+              "songId": 1360,
+              "whenDisplay": "成都、广州",
+              "whenShowKeys": [
+                "3753:2019-11-09",
+                "3755:2019-11-23:day",
+                "3755:2019-11-23:night",
+                "3755:2019-11-24"
+              ],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 14,
+          "alts": [
+            {
+              "songId": 26010,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 15,
+          "alts": [
+            {
+              "songId": 234902,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 16,
+          "alts": [
+            {
+              "songId": 206326,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 17,
+          "alts": [
+            {
+              "songId": 166780,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 18,
+          "alts": [
+            {
+              "songId": 259351,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "楽曲コンテ'19 GP・初披露"
+            }
+          ]
+        },
+        {
+          "position": 19,
+          "alts": [
+            {
+              "songId": 157860,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 20,
+          "alts": [
+            {
+              "songId": 164109,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 21,
+          "alts": [
+            {
+              "songId": 192291,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 22,
+          "alts": [
+            {
+              "songId": 8395,
+              "whenDisplay": "上海、北京",
+              "whenShowKeys": [
+                "3752:2019-11-02:day",
+                "3752:2019-11-02:night",
+                "3752:2019-11-03:day",
+                "3752:2019-11-03:night",
+                "3754:2019-11-16:day",
+                "3754:2019-11-16:night"
+              ],
+              "notes": null
+            },
+            {
+              "songId": 1322,
+              "whenDisplay": "成都、广州",
+              "whenShowKeys": [
+                "3753:2019-11-09",
+                "3755:2019-11-23:day",
+                "3755:2019-11-23:night",
+                "3755:2019-11-24"
+              ],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 23,
+          "alts": [
+            {
+              "songId": 161199,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 24,
+          "alts": [
+            {
+              "songId": 42733,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 25,
+          "alts": [
+            {
+              "songId": 212572,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "楽曲コンテ'18 GP"
+            }
+          ]
+        }
+      ]
     }
   }
 }

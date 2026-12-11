@@ -211,16 +211,21 @@ describe('committed catalog', () => {
       const osaka = catalog.performanceShowSetlists.filter((row) => row.performance_id === 6045)
       expect(osaka).toHaveLength(6)
       expect(osaka.every((row) => row.item_count === 24)).toBe(true)
-      // The 2019 Shanghai stop is 25 songs per show; the four Chengdu/Guangzhou lines are dropped,
-      // and the official schedule splits each of the two days into a day and a night show.
+      // The 2019 Shanghai stop is 25 songs per show; city replacements live on the tour
+      // programme (omitted_count 0 after overlay), and the schedule splits each day into day/night.
       const shanghai = catalog.performanceShowSetlists.filter((row) => row.performance_id === 3752)
       expect(shanghai).toHaveLength(4)
-      expect(shanghai.every((row) => row.item_count === 25 && row.omitted_count === 4)).toBe(true)
+      expect(shanghai.every((row) => row.item_count === 25 && row.omitted_count === 0)).toBe(true)
       const shanghaiSongs = catalog.performanceShowSetlistItems
         .filter((row) => row.show_key === '3752:2019-11-02:day')
         .map((row) => row.song_id)
       expect(shanghaiSongs).toContain(1501)
       expect(shanghaiSongs).not.toContain(1500)
+      const chengduSongs = catalog.performanceShowSetlistItems
+        .filter((row) => row.show_key === '3753:2019-11-09')
+        .map((row) => row.song_id)
+      expect(chengduSongs).toContain(1500)
+      expect(chengduSongs).not.toContain(164107)
       // 2019 Osaka had an exhibition-only day; the curated schedule must drop it.
       const osaka2019 = catalog.performanceShowSetlists.filter((row) => row.performance_id === 2515)
       expect(osaka2019).toHaveLength(4)

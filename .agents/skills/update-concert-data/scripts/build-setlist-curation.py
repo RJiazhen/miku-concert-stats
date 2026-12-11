@@ -23,6 +23,7 @@ DB = ROOT / "public" / "data" / "catalog.sqlite"
 MM = "https://magicalmirai.com"
 MOE_2018 = "https://zh.moegirl.org.cn/未来有你·初音未来2018中国巡回演唱会"
 MOE_2019 = "https://zh.moegirl.org.cn/未来有你·初音未来2019中国巡回演唱会"
+FANDOM_MWY_2019 = "https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019"
 FANDOM_2014_ID = "https://vocaloid.fandom.com/wiki/HATSUNE_MIKU_EXPO_2014_in_INDONESIA"
 FANDOM_2014_US = "https://vocaloid.fandom.com/wiki/HATSUNE_MIKU_EXPO_2014_in_LOS_ANGELES_and_NEW_YORK"
 FANDOM_2015_SH = "https://vocaloid.fandom.com/wiki/HATSUNE_MIKU_EXPO_2015_in_SHANGHAI"
@@ -373,25 +374,37 @@ add(
 add(
     3752,
     day_night=["2019-11-02", "2019-11-03"],
-    sources=[wiki(MOE_2019, "萌娘百科：未来有你·初音未来2019中国巡回演唱会", "上海站 11/2、11/3 各 14:00 昼场 + 19:00 夜场；歌单 A 版由上海、北京使用")],
-    note="萌娘百科：上海站 11/2、11/3 各昼 + 夜，共 4 场；A 版歌单",
+    sources=[
+        wiki(MOE_2019, "萌娘百科：未来有你·初音未来2019中国巡回演唱会", "上海站 11/2、11/3 各 14:00 昼场 + 19:00 夜场"),
+        wiki(FANDOM_MWY_2019, "VocaDB Fandom：MIKU WITH YOU 2019", "Shanghai/Beijing song list；场替曲按城市备注合并"),
+    ],
+    note="萌娘百科 / Fandom：上海站 11/2、11/3 各昼 + 夜，共 4 场",
 )
 add(
     3753,
-    sources=[wiki(MOE_2019, "萌娘百科：未来有你·初音未来2019中国巡回演唱会", "成都站 11/9 仅 19:00 夜场；歌单 B 版由成都、广州使用")],
-    note="萌娘百科：成都站 11/9 仅夜场 1 场；B 版歌单",
+    sources=[
+        wiki(MOE_2019, "萌娘百科：未来有你·初音未来2019中国巡回演唱会", "成都站 11/9 仅 19:00 夜场；第 5 首场替为アンハッピーリフレイン"),
+        wiki(FANDOM_MWY_2019, "VocaDB Fandom：MIKU WITH YOU 2019", "Chengdu/Guangzhou song list；第 5 首アンハッピーリフレイン"),
+    ],
+    note="萌娘百科 / Fandom：成都站 11/9 仅夜场 1 场",
 )
 add(
     3754,
     day_night=["2019-11-16"],
-    sources=[wiki(MOE_2019, "萌娘百科：未来有你·初音未来2019中国巡回演唱会", "北京站 11/16 14:00 昼场 + 19:00 夜场；A 版歌单")],
-    note="萌娘百科：北京站 11/16 昼 + 夜共 2 场；A 版歌单",
+    sources=[
+        wiki(MOE_2019, "萌娘百科：未来有你·初音未来2019中国巡回演唱会", "北京站 11/16 14:00 昼场 + 19:00 夜场"),
+        wiki(FANDOM_MWY_2019, "VocaDB Fandom：MIKU WITH YOU 2019", "Shanghai/Beijing song list；场替曲按城市备注合并"),
+    ],
+    note="萌娘百科 / Fandom：北京站 11/16 昼 + 夜共 2 场",
 )
 add(
     3755,
     day_night=["2019-11-23"],
-    sources=[wiki(MOE_2019, "萌娘百科：未来有你·初音未来2019中国巡回演唱会", "广州站 11/23 昼+夜、11/24 仅夜场，共 3 场；B 版歌单")],
-    note="萌娘百科：广州站 11/23 昼+夜、11/24 仅夜，共 3 场（与 docs/data-issues.md §2.3 记为 2 场不一致，按萌娘展开）",
+    sources=[
+        wiki(MOE_2019, "萌娘百科：未来有你·初音未来2019中国巡回演唱会", "广州站 11/23 昼+夜、11/24 仅夜场，共 3 场；第 5 首场替为アンハッピーリフレイン"),
+        wiki(FANDOM_MWY_2019, "VocaDB Fandom：MIKU WITH YOU 2019", "Chengdu/Guangzhou song list；第 5 首アンハッピーリフレイン"),
+    ],
+    note="萌娘百科 / Fandom：广州站 11/23 昼+夜、11/24 仅夜，共 3 场（与 docs/data-issues.md §2.3 记为 2 场不一致，按萌娘展开）",
 )
 
 add(
@@ -732,7 +745,7 @@ lists["31"] = {
 CITY_WIDE = {
     7852: ("Hatsune Miku Magical Mirai 2018", "大阪与东京各一套 27 首歌单，各城市所有场次相同"),
     7986: ("MIKU WITH YOU 2018", "北京 / 成都 / 上海各一套歌单，同城各场相同"),
-    9359: ("MIKU WITH YOU 2019", "A 版（上海、北京）与 B 版（成都、广州），同城各场相同"),
+    9359: ("MIKU WITH YOU 2019", "上海、北京与成都、广州各有场替曲，同城各场相同；备注写城市名"),
     17933: ("Hatsune Miku Magical Mirai 2024", "福冈 / 东京 / 大阪各自的场次共用一套；大阪 Day 1 & 3 相同"),
     20912: ("Hatsune Miku Magical Mirai 2025", "仙台 / 大阪 / 东京各自的场次共用一套"),
     27886: ("Hatsune Miku Magical Mirai 2026", "滨松 / 大阪 / 东京各自的场次共用一套"),

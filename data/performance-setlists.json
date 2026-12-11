@@ -14847,7 +14847,14 @@
           "title": "萌娘百科：未来有你·初音未来2019中国巡回演唱会",
           "accessedAt": "2026-11-05",
           "confidence": "medium",
-          "note": "上海站 11/2、11/3 各 14:00 昼场 + 19:00 夜场；歌单 A 版由上海、北京使用"
+          "note": "上海站 11/2、11/3 各 14:00 昼场 + 19:00 夜场"
+        },
+        {
+          "url": "https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019",
+          "title": "VocaDB Fandom：MIKU WITH YOU 2019",
+          "accessedAt": "2026-11-05",
+          "confidence": "medium",
+          "note": "Shanghai/Beijing song list；场替曲按城市备注合并"
         }
       ],
       "setlist": {
@@ -14978,7 +14985,14 @@
           "title": "萌娘百科：未来有你·初音未来2019中国巡回演唱会",
           "accessedAt": "2026-11-05",
           "confidence": "medium",
-          "note": "成都站 11/9 仅 19:00 夜场；歌单 B 版由成都、广州使用"
+          "note": "成都站 11/9 仅 19:00 夜场；第 5 首场替为アンハッピーリフレイン"
+        },
+        {
+          "url": "https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019",
+          "title": "VocaDB Fandom：MIKU WITH YOU 2019",
+          "accessedAt": "2026-11-05",
+          "confidence": "medium",
+          "note": "Chengdu/Guangzhou song list；第 5 首アンハッピーリフレイン"
         }
       ],
       "setlist": {
@@ -15005,8 +15019,8 @@
             "title": "キレキャリオン"
           },
           {
-            "id": 164107,
-            "title": "アンノウン・マザーグース"
+            "id": 1500,
+            "title": "アンハッピーリフレイン"
           },
           {
             "id": 58632,
@@ -15112,7 +15126,14 @@
           "title": "萌娘百科：未来有你·初音未来2019中国巡回演唱会",
           "accessedAt": "2026-11-05",
           "confidence": "medium",
-          "note": "北京站 11/16 14:00 昼场 + 19:00 夜场；A 版歌单"
+          "note": "北京站 11/16 14:00 昼场 + 19:00 夜场"
+        },
+        {
+          "url": "https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019",
+          "title": "VocaDB Fandom：MIKU WITH YOU 2019",
+          "accessedAt": "2026-11-05",
+          "confidence": "medium",
+          "note": "Shanghai/Beijing song list；场替曲按城市备注合并"
         }
       ],
       "setlist": {
@@ -15246,7 +15267,14 @@
           "title": "萌娘百科：未来有你·初音未来2019中国巡回演唱会",
           "accessedAt": "2026-11-05",
           "confidence": "medium",
-          "note": "广州站 11/23 昼+夜、11/24 仅夜场，共 3 场；B 版歌单"
+          "note": "广州站 11/23 昼+夜、11/24 仅夜场，共 3 场；第 5 首场替为アンハッピーリフレイン"
+        },
+        {
+          "url": "https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019",
+          "title": "VocaDB Fandom：MIKU WITH YOU 2019",
+          "accessedAt": "2026-11-05",
+          "confidence": "medium",
+          "note": "Chengdu/Guangzhou song list；第 5 首アンハッピーリフレイン"
         }
       ],
       "setlist": {
@@ -15273,8 +15301,8 @@
             "title": "キレキャリオン"
           },
           {
-            "id": 164107,
-            "title": "アンノウン・マザーグース"
+            "id": 1500,
+            "title": "アンハッピーリフレイン"
           },
           {
             "id": 58632,
@@ -45581,7 +45609,7 @@
       "source": "https://vocaloid.fandom.com/wiki/MIKU_WITH_YOU_2019",
       "accessedAt": "2026-11-05",
       "confidence": "medium",
-      "note": "A 版（上海、北京）与 B 版（成都、广州），同城各场相同",
+      "note": "上海、北京与成都、广州各有场替曲，同城各场相同；备注写城市名",
       "citiesPlayOneSetlist": true
     },
     "20912": {
