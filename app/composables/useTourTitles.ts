@@ -15,6 +15,34 @@ const seriesYearOf = (name: string): number | null => {
   return Number.isFinite(year) ? year : null
 }
 
+/** EXPO regions and editions outside the shared city list, in Simplified and Traditional Chinese. */
+const expoLabels: Record<string, [string, string]> = {
+  Indonesia: ['印度尼西亚', '印尼'],
+  Japan: ['日本', '日本'],
+  'North America': ['北美', '北美'],
+  China: ['中国', '中國'],
+  Malaysia: ['马来西亚', '馬來西亞'],
+  USA: ['美国', '美國'],
+  Mexico: ['墨西哥', '墨西哥'],
+  EUROPE: ['欧洲', '歐洲'],
+  Canada: ['加拿大', '加拿大'],
+  Online: ['线上', '線上'],
+  'New Zealand': ['新西兰', '紐西蘭'],
+  Australia: ['澳大利亚', '澳洲'],
+  ASIA: ['亚洲', '亞洲'],
+}
+
+/** Keeps edition names distinct and formats multiple destinations as a Chinese list. */
+const chineseExpoTitle = (name: string, locale: 'zh' | 'zh-Hant'): string => {
+  const title = name.replace(/^HATSUNE /, '').replace(/^MIKU EXPO Rewind/, 'MIKU EXPO 2022 Rewind')
+  return title.replace(/^(MIKU EXPO \d{4}) (?:in )?(.+?)(?: Tour)?$/, (_, prefix, suffix: string) => {
+    const labels = suffix.split(' & ').map((part) =>
+      expoLabels[part]?.[locale === 'zh' ? 0 : 1] ?? localizePlaceNames(part, placeNames, locale),
+    )
+    return prefix + ' ' + labels.join('、')
+  })
+}
+
 /**
  * Localizes tour names for the wall and the series pages.
  *
@@ -29,6 +57,9 @@ export const useTourTitles = () => {
   /** Registry tour name in the active language; the caller supplies the series name for it. */
   const localizeTourName = (name: string, seriesName: string): string => {
     if (locale.value === 'ja' || locale.value === 'ko') return name
+    if ((locale.value === 'zh' || locale.value === 'zh-Hant') && name.startsWith('HATSUNE MIKU EXPO ')) {
+      return chineseExpoTitle(name, locale.value)
+    }
     const withSeries = localizeSeriesInName(
       name,
       seriesName,
