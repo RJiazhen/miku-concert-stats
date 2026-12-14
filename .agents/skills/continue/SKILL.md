@@ -49,6 +49,7 @@ No Start / PR / OpenPR / Finalize / Wait phases. Creating the branch is part of 
 - Branch: `<current-branch>`
 - Done this step: `<…>`
 - Next step: `<…>`
+- Pages to review (after successful deployment only): <direct production links to affected pages>
 ```
 
 ## Develop and push
@@ -91,6 +92,8 @@ vp run task -- ship <branch> --message "<imperative summary of landed work>"
 
 `ship` squash-merges onto `main`, pushes, waits for Cloudflare Workers Builds, then cleans worktree / local branch / remote branch / workspace. Read stdout: require `ok=true` and successful deploy/cleanup fields before treating Merge as done.
 
+For both automated and manual releases, the user reviews production pages. After deployment succeeds, give them clickable URLs built from `production_url` and the affected routes, including relevant IDs or anchors. Omit the links for changes with no page to review. Do not open, fetch, or smoke-test production pages. Limit any live data checks to relevant API responses. Cleanup does not wait for the user's review.
+
 If `ship` already landed and deployed but cleanup interrupted:
 
 ```bash
@@ -119,13 +122,13 @@ If squash-merge is empty or conflicts, resolve or stop and report — do not for
 
 #### 2. Shipping check (frontend)
 
-This repo has a Nuxt frontend on Cloudflare Workers. Prefer `vp run task -- ship` (above). If landing manually, wait for the Workers Builds check on the new `main` HEAD (same naming as `task ship` / `task status` output) and smoke the production URL before cleanup.
+If landing manually, wait for the Workers Builds check on the new `main` HEAD to succeed before cleanup.
 
 #### First Merge that needs a standalone script
 
 If ops move off `vp run task` and `.agents/scripts/check-shipping` does not exist:
 
-1. Create `.agents/scripts/check-shipping.sh` (or `.py` via `uv run`) that exits `0` only when the production deploy for the just-pushed commit is healthy.
+1. Create `.agents/scripts/check-shipping.sh` (or `.py` via `uv run`) that exits `0` only when Workers Builds reports success for the just-pushed commit.
 2. Document it in `.agents/common-scripts.md` under **Shipping check**.
 3. Update this skill’s Subsequent Merges pointer to that path.
 
