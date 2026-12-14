@@ -565,6 +565,13 @@ add(
 )
 
 # ---------------------------------------------------------------- ミクパ 2012 Tokyo / Hong Kong / Taiwan
+MIKU_DAY_2012_MOE = {
+    "url": "https://mzh.moegirl.org.cn/未来之日大感谢祭",
+    "title": "萌娘百科：未来之日大感谢祭",
+    "accessedAt": "2026-12-14",
+    "confidence": "medium",
+    "note": "3/8 初音未来演唱会派对与 3/9 初音未来演唱会 最后的未来之日感谢祭分列歌单（CC BY-SA）",
+}
 # Official sources list two concerts on a single calendar date that had been stored unsplit.
 add(
     4056,
@@ -575,6 +582,7 @@ add(
             "SEGA：ミクの日大感謝祭 開催概要",
             "2012-03-08 ミクパ 昼 START 14:00 + 夜 START 19:00。3/9 感謝祭已单独登记为 3000000011",
         ),
+        MIKU_DAY_2012_MOE,
     ],
     note="官方：2012-03-08 TOKYO DOME CITY HALL ミクパ昼 14:00 + 夜 19:00，共 2 场；与 3/9 感謝祭（3000000011）分开",
 )
@@ -641,6 +649,7 @@ add(
     sources=[
         official_page("https://miku.sega.jp/39/", "ミクの日大感謝祭 公式サイト", "2012-03-09 TOKYO DOME CITY HALL 昼 + 夜两场"),
         wiki(MIKUDay2012Wiki, "初音ミク Wiki：初音ミクコンサート 最後のミクの日感謝祭", "2012-03-09 昼 + 夜两场，29 首；昼场音响故障后追加「ワールドイズマイン」再演"),
+        MIKU_DAY_2012_MOE,
     ],
     note="2012-03-09 TOKYO DOME CITY HALL 昼 + 夜两场，29 首；昼场第 3 首音响故障后追加「ワールドイズマイン」再演，不计入曲数",
 )

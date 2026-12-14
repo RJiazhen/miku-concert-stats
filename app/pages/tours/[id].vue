@@ -30,12 +30,14 @@ import { placeNames, usePlaceNames } from '~/composables/usePlaceNames.ts'
 import { useCatalog } from '~/composables/useCatalog.ts'
 import { useLocale } from '~/composables/useLocale.ts'
 import { useSeriesTitles } from '~/composables/useSeriesTitles.ts'
+import { useTourTitles } from '~/composables/useTourTitles.ts'
 import { useVenueNames } from '~/composables/useVenueNames.ts'
 
 const route = useRoute()
 const { catalog, error, pending, load } = useCatalog()
 const { localizePlace } = usePlaceNames()
 const { locale, t } = useLocale()
+const { localizeTourName } = useTourTitles()
 const { localizeVenue } = useVenueNames()
 const { localizePerformanceSeries, seriesTitle } = useSeriesTitles()
 
@@ -334,6 +336,21 @@ watch(activeStopId, (value, previous) => {
   replaceStopHash(value)
 })
 
+/** Use the same localized title as the series page and poster wall. */
+const tourTitle = computed(() => localizeTourName(tour.value?.name ?? '', series.value?.name ?? ''))
+
+/** Show the active stop's encyclopedia references alongside the official tour page. */
+const wikiSources = computed(() => {
+  const id = activeEntry.value?.performance.id
+  if (!catalog.value || id === undefined) return []
+  return catalog.value.performanceSetlistSources.filter(
+    (source) =>
+      source.performance_id === id &&
+      source.url !== tour.value?.sourceUrl &&
+      /^https:\/\/(?:w\.atwiki\.jp\/hmiku|(?:mzh|zh)\.moegirl\.org\.cn)\//.test(source.url),
+  )
+})
+
 /** Breadcrumb: series → tour. */
 const breadcrumb = computed(() => {
   const current = tour.value
@@ -342,7 +359,7 @@ const breadcrumb = computed(() => {
   if (seriesView.value !== null && series.value) {
     items.push({ label: seriesView.value.primary, to: `/series/${series.value.id}` })
   }
-  items.push({ label: current.name, to: tourPath(current.id) })
+  items.push({ label: tourTitle.value, to: tourPath(current.id) })
   return items
 })
 
@@ -362,7 +379,7 @@ const adjacentTours = computed(() => {
   return resolveAdjacentTours(tours, current.id, catalog.value.performances, adjacentScope.value)
 })
 
-useHead({ title: computed(() => tour.value?.name || t('tour.notFound')) })
+useHead({ title: computed(() => tourTitle.value || t('tour.notFound')) })
 </script>
 
 <template>
@@ -387,7 +404,7 @@ useHead({ title: computed(() => tour.value?.name || t('tour.notFound')) })
         class="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(14rem,22rem)] md:items-start md:gap-x-10 md:gap-y-4"
       >
         <div class="min-w-0 space-y-3 md:col-start-1 md:row-start-1">
-          <h1 class="text-2xl font-semibold tracking-tight text-highlighted sm:text-3xl">{{ tour.name }}</h1>
+          <h1 class="text-2xl font-semibold tracking-tight text-highlighted sm:text-3xl">{{ tourTitle }}</h1>
           <p v-if="summaryLine" class="text-sm text-muted">{{ summaryLine }}</p>
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
             <NuxtLink
@@ -408,6 +425,19 @@ useHead({ title: computed(() => tour.value?.name || t('tour.notFound')) })
               class="-ms-1.5"
             >
               {{ t('tour.officialSource') }}
+            </UButton>
+            <UButton
+              v-for="source in wikiSources"
+              :key="source.url"
+              :to="source.url"
+              :title="source.title"
+              target="_blank"
+              color="neutral"
+              variant="ghost"
+              size="xs"
+              icon="i-lucide-external-link"
+            >
+              {{ source.url.startsWith('https://w.atwiki.jp/') ? t('song.wiki') : '萌娘百科' }}
             </UButton>
           </div>
         </div>

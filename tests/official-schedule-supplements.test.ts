@@ -92,7 +92,16 @@ describe('Official schedule corrections and WOWOW 2014 metadata (issue #66)', ()
         ],
         2517: ['https://magicalmirai.com/2014/ticket_osaka.html', 'https://w.atwiki.jp/hmiku/pages/67113.html'],
         2518: ['https://magicalmirai.com/2014/ticket_tokyo.html', 'https://w.atwiki.jp/hmiku/pages/67113.html'],
-        4056: ['https://info.miku.sega.jp/489', 'https://w.atwiki.jp/hmiku/pages/67152.html'],
+        4056: [
+          'https://info.miku.sega.jp/489',
+          'https://w.atwiki.jp/hmiku/pages/67152.html',
+          'https://mzh.moegirl.org.cn/未来之日大感谢祭',
+        ],
+        3000000011: [
+          'https://miku.sega.jp/39/',
+          'https://w.atwiki.jp/hmiku/pages/67148.html',
+          'https://mzh.moegirl.org.cn/未来之日大感谢祭',
+        ],
         2524: ['https://blog.piapro.net/2012/10/post-576.html', 'https://w.atwiki.jp/hmiku/pages/67153.html'],
         2525: [
           'https://sonymusic.com.tw/news/%e5%ae%87%e5%ae%99%e6%9c%80%e5%bc%b7%e8%99%9b%e6%93%ac%e5%81%b6%e5%83%8f%e5%88%9d%e9%9f%b3%e6%9c%aa%e4%be%8610%e6%9c%886%e6%97%a5%e4%be%86%e5%8f%b0%e9%96%8b%e5%94%b1/',

@@ -1,3 +1,4 @@
+import performanceTitles from '../data/performance-titles.json'
 import type { Locale } from './i18n/index.ts'
 import { formatLocalizedName, nameIn, parseNameMaps, type NameMapInput, type NameMaps, type NameView } from './name-map.ts'
 import { seriesLabels } from './performance-name.ts'
@@ -42,6 +43,9 @@ export const localizeSeriesName = (file: SeriesTitleFile, name: string, locale: 
   return formatSeriesTitle(name, seriesTitleFor(file, name, locale), locale).primary
 }
 
+/** Standalone titles that do not carry their parent series label. */
+const fullTitles = parseNameMaps(performanceTitles, 'Performance title')
+
 /** Closes the bracket that may hold a series year inside a series name. */
 const CLOSING_BRACKET = /[」』】）)]$/
 
@@ -80,6 +84,8 @@ export const localizeSeriesInName = (
   locale: Locale,
 ): string => {
   if (locale === 'ja' || locale === 'ko' || text === '') return text
+  const fullTitle = nameIn(fullTitles, text.replace(/\u3000/g, ' '), locale)
+  if (fullTitle !== null) return fullTitle
   const translation = seriesTitleFor(file, seriesName, locale)
   if (translation === null) return text
   for (const label of seriesLabels(seriesName, seriesNumber)) {

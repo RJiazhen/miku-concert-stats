@@ -7,7 +7,7 @@
 ## 0. Status at a glance
 
 - The catalog expands **215** 演出 (performances) into **456** 场次 (shows) and **11001** setlist rows.
-- **215** performances have source records: **66** official pages, **273** wiki entries—all adopted as-is.
+- **215** performances have source records: **66** official pages, **275** wiki entries—all adopted as-is.
 - Pending attribution review: **0**; conflicts: **0**; shows marked uncertain: **0**.
 - **17** non-VOCALOID tracks (classical arrangements, Kodo instrumentals, folk) are registered as ordinary songs with wiki sources and no vocalist; performance pages tag them as non-VocaDB.
 - **2** multi-day 演出 still have only a date range on wiki and official pages (no per-day show times)—see section 2.
@@ -173,8 +173,8 @@ Where we found show counts on official ticketing pages, Moegirl, or VocaDB Fando
 | MIKUNOPOLIS in LOS ANGELES “はじめまして、初音ミクです” (2521) | Live Party | 2011-07-02 | 1 × 24 | external | high | [MIKUNOPOLIS in Los Angeles 公式サイト<br>初音ミク Wiki：MIKUNOPOLIS in LOS ANGELES “はじめまして、初音ミクです”（洛杉矶）](http://miku.sega.jp/39/mikula_20111014.html) (2026-11-05) |
 | 初音ミクライブパーティー 2011 Sapporo (2526) | Live Party | 2011-08-16 | 2 × 26 | external | high | [初音ミク Wiki：初音ミクライブパーティー 2011 Sapporo（札幌）<br>5pb. 官方页（2012-05-12 存档）：ミクパ♪ 札幌](https://w.atwiki.jp/hmiku/pages/67150.html) (2026-11-05) |
 | 初音ミクライブパーティー 2011 Singapore (2527) | Live Party | 2011-11-11 | 1 × 27 | external | medium | [VocaDB：Hatsune Miku Live Party 2011 Mikupa♪ Singapore<br>初音ミク Wiki：初音ミクライブパーティー 2011 Singapore（新加坡）](https://vocadb.net/L/1) (2026-11-06) |
-| 初音ミクライブパーティー 2012 Tokyo (4056) | Live Party | 2012-03-08 | 2 × 33 | external | high | [SEGA：ミクの日大感謝祭 開催概要<br>初音ミク Wiki：初音ミクライブパーティー 2012 Tokyo（东京）](https://info.miku.sega.jp/489) (2026-11-05) |
-| 初音ミクコンサート 最後のミクの日感謝祭 (3000000011) | Live Party | 2012-03-09 | 2 × 29 | external | high | [ミクの日大感謝祭 公式サイト<br>初音ミク Wiki：初音ミクコンサート 最後のミクの日感謝祭（东京）](https://miku.sega.jp/39/) (2026-11-05) |
+| 初音ミクライブパーティー 2012 Tokyo (4056) | Live Party | 2012-03-08 | 2 × 33 | external | high | [SEGA：ミクの日大感謝祭 開催概要<br>萌娘百科：未来之日大感谢祭<br>初音ミク Wiki：初音ミクライブパーティー 2012 Tokyo（东京）](https://info.miku.sega.jp/489) (2026-11-05) |
+| 初音ミクコンサート 最後のミクの日感謝祭 (3000000011) | Live Party | 2012-03-09 | 2 × 29 | external | high | [ミクの日大感謝祭 公式サイト<br>萌娘百科：未来之日大感谢祭<br>初音ミク Wiki：初音ミクコンサート 最後のミクの日感謝祭（东京）](https://miku.sega.jp/39/) (2026-11-05) |
 | 初音ミクライブパーティー 2012 Hong Kong (2524) | Live Party | 2012-10-02 | 2 × 25 | external | high | [初音ミク公式ブログ：ミクパ香港公演レポート<br>初音ミク Wiki：初音ミクライブパーティー 2012 Hong Kong（香港）](https://blog.piapro.net/2012/10/post-576.html) (2026-11-05) |
 | 初音ミクライブパーティー 2012 Taiwan (2525) | Live Party | 2012-10-06 | 2 × 25 | external | high | [Sony Music Taiwan：初音未來台灣演唱會公告<br>初音ミク Wiki：初音ミクライブパーティー 2012 Taiwan（台北）](https://sonymusic.com.tw/news/%e5%ae%87%e5%ae%99%e6%9c%80%e5%bc%b7%e8%99%9b%e6%93%ac%e5%81%b6%e5%83%8f%e5%88%9d%e9%9f%b3%e6%9c%aa%e4%be%8610%e6%9c%886%e6%97%a5%e4%be%86%e5%8f%b0%e9%96%8b%e5%94%b1/) (2026-11-05) |
 | 初音ミクライブパーティー 2013 Sapporo (2510) | Live Party | 2013-02-09 | 4 × 26 | external | medium | [VocaDB Fandom: Hatsune Miku Live Party 2013 (MikuPa)/Sapporo<br>初音ミク Wiki：初音ミクライブパーティー 2013 Sapporo（札幌）](https://vocaloid.fandom.com/wiki/Hatsune_Miku_Live_Party_2013_(MikuPa)/Sapporo) (2026-11-05) |
@@ -236,7 +236,7 @@ Where we found show counts on official ticketing pages, Moegirl, or VocaDB Fando
 | ポケモン feat. 初音ミク VOLTAGE Live！ (3000000009) | 900000006 | 2026-03-20 | 6 × 27 | external | high | [ポケモン feat. 初音ミク VOLTAGE Live！ 公式サイト<br>VOLTAGE Live！官方：ポケモン feat. 初音ミク VOLTAGE Live！（千叶）](https://www.project-voltage.jp/live2026/) (2026-11-06) |
 | 初音ミク×TOUCH！WOWOW2014 スペシャルライブ (3000000012) | 900000007 | 2014-11-01 | 1 × 8 | external | high | [初音ミク公式ブログ：初音ミク×TOUCH！WOWOW2014 スペシャルライブ レポ<br>mikudoc：行ってきた 初音ミク WOWOW スペシャルライブ<br>日替わり NAT’s Champloo：初音ミク×TOUCH！WOWOW2014 スペシャルライブ](https://blog.piapro.net/2014/11/z1411081-1.html) (2026-11-05) |
 
-Total: 215 performances, 339 source rows.
+Total: 215 performances, 341 source rows.
 
 ---
 
@@ -519,8 +519,8 @@ These 演出 use the 初音ミク Wiki per-performance track tables: VocaDB song
 | MIKUNOPOLIS in LOS ANGELES “はじめまして、初音ミクです” (2521) | Live Party | 1 × 24 | 歌单来自初音ミク Wiki 的逐曲表（洛杉矶），24 行；日程来源：2011-07-02 洛杉矶 Nokia Theatre 单场，24 首；沿用 2010 感謝祭节目并加入英语版 | [MIKUNOPOLIS in Los Angeles 公式サイト,初音ミク Wiki：MIKUNOPOLIS in LOS ANGELES “はじめまして、初音ミクです”（洛杉矶）](http://miku.sega.jp/39/mikula_20111014.html) |
 | 初音ミクライブパーティー 2011 Sapporo (2526) | Live Party | 2 × 52 | 歌单来自初音ミク Wiki 的逐曲表（札幌），26 行 | [初音ミク Wiki：初音ミクライブパーティー 2011 Sapporo（札幌）,5pb. 官方页（2012-05-12 存档）：ミクパ♪ 札幌](https://w.atwiki.jp/hmiku/pages/67150.html) |
 | 初音ミクライブパーティー 2011 Singapore (2527) | Live Party | 1 × 27 | 歌单来自初音ミク Wiki 的逐曲表（新加坡），27 行；第 21 首按 VocaDB 歌单 1 登记为「Fire◎Flower 2011」（S/3383，2011 版），百科逐曲表只写曲名 | [VocaDB：Hatsune Miku Live Party 2011 Mikupa♪ Singapore,初音ミク Wiki：初音ミクライブパーティー 2011 Singapore（新加坡）](https://vocadb.net/L/1) |
-| 初音ミクライブパーティー 2012 Tokyo (4056) | Live Party | 2 × 66 | 歌单来自初音ミク Wiki 的逐曲表（东京），33 行 | Official SEGA announcement lists separately scheduled MikuPa daytime and evening concerts on 2012-03-08 (START 14:00 / 19:00). This is distinct from the 2012-03-09 Thanksgiving finale already catalogued as 3000000011. Existing programme and song IDs are preserved. | [SEGA：ミクの日大感謝祭 開催概要,初音ミク Wiki：初音ミクライブパーティー 2012 Tokyo（东京）](https://info.miku.sega.jp/489) |
-| 初音ミクコンサート 最後のミクの日感謝祭 (3000000011) | Live Party | 2 × 58 | 歌单来自初音ミク Wiki 的逐曲表（东京），29 行；另有 1 首未登记（同曲再演或检索未命中），未计入：「ワールドイズマイン（ダブルアンコール）」；日程来源：2012-03-09 TOKYO DOME CITY HALL 昼 + 夜 2 场，每场 29 首；昼场音响故障后「ワールドイズマイン」再演不计入曲数 | [ミクの日大感謝祭 公式サイト,初音ミク Wiki：初音ミクコンサート 最後のミクの日感謝祭（东京）](https://miku.sega.jp/39/) |
+| 初音ミクライブパーティー 2012 Tokyo (4056) | Live Party | 2 × 66 | 歌单来自初音ミク Wiki 的逐曲表（东京），33 行 | Official SEGA announcement lists separately scheduled MikuPa daytime and evening concerts on 2012-03-08 (START 14:00 / 19:00). This is distinct from the 2012-03-09 Thanksgiving finale already catalogued as 3000000011. Existing programme and song IDs are preserved. | [SEGA：ミクの日大感謝祭 開催概要,萌娘百科：未来之日大感谢祭,初音ミク Wiki：初音ミクライブパーティー 2012 Tokyo（东京）](https://info.miku.sega.jp/489) |
+| 初音ミクコンサート 最後のミクの日感謝祭 (3000000011) | Live Party | 2 × 58 | 歌单来自初音ミク Wiki 的逐曲表（东京），29 行；另有 1 首未登记（同曲再演或检索未命中），未计入：「ワールドイズマイン（ダブルアンコール）」；日程来源：2012-03-09 TOKYO DOME CITY HALL 昼 + 夜 2 场，每场 29 首；昼场音响故障后「ワールドイズマイン」再演不计入曲数 | [ミクの日大感謝祭 公式サイト,萌娘百科：未来之日大感谢祭,初音ミク Wiki：初音ミクコンサート 最後のミクの日感謝祭（东京）](https://miku.sega.jp/39/) |
 | 初音ミクライブパーティー 2012 Hong Kong (2524) | Live Party | 2 × 50 | 歌单来自初音ミク Wiki 的逐曲表（香港），25 行 | Official retrospective confirms two shows on 2012-10-02 at KITEC Star Hall (15:00 and 20:00). Existing programme and song IDs are preserved. | [初音ミク公式ブログ：ミクパ香港公演レポート,初音ミク Wiki：初音ミクライブパーティー 2012 Hong Kong（香港）](https://blog.piapro.net/2012/10/post-576.html) |
 | 初音ミクライブパーティー 2012 Taiwan (2525) | Live Party | 2 × 50 | 歌单来自初音ミク Wiki 的逐曲表（台北），25 行 | Sony Music Taiwan announcement lists two shows on 2012-10-06 at Taipei Show (台北展演二館), 14:00 and 19:00. Existing programme and song IDs are preserved. | [Sony Music Taiwan：初音未來台灣演唱會公告,初音ミク Wiki：初音ミクライブパーティー 2012 Taiwan（台北）](https://sonymusic.com.tw/news/%e5%ae%87%e5%ae%99%e6%9c%80%e5%bc%b7%e8%99%9b%e6%93%ac%e5%81%b6%e5%83%8f%e5%88%9d%e9%9f%b3%e6%9c%aa%e4%be%8610%e6%9c%886%e6%97%a5%e4%be%86%e5%8f%b0%e9%96%8b%e5%94%b1/) |
 | 初音ミクライブパーティー 2013 Sapporo (2510) | Live Party | 4 × 104 | 歌单来自初音ミク Wiki 的逐曲表（札幌），26 行 | [VocaDB Fandom: Hatsune Miku Live Party 2013 (MikuPa)/Sapporo,初音ミク Wiki：初音ミクライブパーティー 2013 Sapporo（札幌）](https://vocaloid.fandom.com/wiki/Hatsune_Miku_Live_Party_2013_(MikuPa)/Sapporo) |
