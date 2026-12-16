@@ -35,7 +35,7 @@ Read and follow these when relevant (plain Markdown under `.agents/rules/`):
 | `.agents/skills/continue/` | Develop and push → Merge (personal) |
 | `.agents/skills/update-concert-data/` | Wiki setlist curation |
 | `.agents/skills/ingest-setlist-from-page/` | Ingest a setlist from a page URL |
-| `.agents/common-scripts.md` | Recurring command snippets |
+| `.agents/common-scripts.md` | Recurring command index (pointers to runnable commands/scripts) |
 | `scripts/task.ts` | Worktree / status / ship / clean CLI (`vp run task`) |
 | `scripts/` | Catalog build, collect, derive, reports |
 | `data/` | Schema, increments, curated JSON |
@@ -60,9 +60,13 @@ Phases: **Develop and push → Merge**. Creating the feature worktree is part of
 
 ## Common scripts catalog
 
-Before inventing a non-trivial script, read [`.agents/common-scripts.md`](.agents/common-scripts.md).
+[`.agents/common-scripts.md`](.agents/common-scripts.md) is an **index only**: it lists each reusable command's title, when to use it, and the command or script path to run. Do not paste inline bash bodies there.
 
-When you repeatedly need the same command sequence, **append it there** (title + when to use + snippet) and reuse it next time. Goal: stop regenerating the same scripts in chat.
+When you repeatedly need the same command sequence:
+
+1. Make it runnable: add a `package.json` script (preferred when the repo has `package.json`, run via `vp run <name>`) or add a standalone script file (e.g. `.agents/scripts/<name>.sh` or `.py` run with `uv run`).
+2. Add one index entry in `.agents/common-scripts.md` pointing at that script or command.
+3. Reuse it from the catalog instead of regenerating commands in chat.
 
 ## Commands
 
@@ -88,7 +92,7 @@ Wiki curation helpers under `.agents/skills/update-concert-data/` may need `uv` 
 
 Agents must regularly summarize the development process into this repo so the next session reuses it instead of reinventing it.
 
-- When the same shell steps, one-off scripts, or ops recipes appear more than once, write them into the repo: prefer `scripts/` (or `package.json` scripts) for runnable commands, `.agents/common-scripts.md` for snippets, and `.agents/skills/<name>/SKILL.md` for workflows that call them.
+- When the same shell steps, one-off scripts, or ops recipes appear more than once, write them into the repo: prefer `scripts/` (or `package.json` scripts) for runnable commands, add one index entry in `.agents/common-scripts.md` pointing at it (no inline bash bodies), and use `.agents/skills/<name>/SKILL.md` for workflows that call them.
 - When a helper fails, fix the script and update the skill/docs in the same change — do not keep a parallel prose cookbook.
 - Prefer extending `vp run task` / existing skill scripts over inventing a new one-shot shell recipe in chat.
 

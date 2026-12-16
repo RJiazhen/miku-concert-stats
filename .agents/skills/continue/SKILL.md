@@ -1,10 +1,11 @@
 ---
 name: continue
 description: >-
-  Advance exactly one phase on this personal repository: Develop and push /
-  Merge (no PR; Cloudflare Workers Builds check via vp run task, then always
-  clean the development branch). Use when the user says /continue, 继续, ship,
-  or asks to progress work.
+  miku-concert-stats: Advance exactly one phase on this personal repository:
+  Develop and push / Merge (no PR; Cloudflare Workers Builds check via vp run
+  task, then always clean the development branch). Use only when the user says
+  /continue or 1; a standalone 1 applies only after /continue has been
+  explicitly run in this session.
 disable-model-invocation: true
 ---
 

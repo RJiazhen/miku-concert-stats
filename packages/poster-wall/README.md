@@ -486,7 +486,36 @@ has to get out of the way, so leaving the portrait simply fades the wall back in
 Frames are rendered on `@napi-rs/canvas` in Node and encoded by `sharp` from a vertical strip of raw
 frames (`raw.pageHeight` plus `webp({ delay, loop: 1 })`), so no system binary and no screen
 recording is involved. The whole set takes ~40 s to build once, then a fingerprint-keyed cache
-reuses it across dev-server restarts (`temp/portrait-module.cache.ts`).
+reuses it across dev-server restarts and production builds
+(`node_modules/.cache/nuxt/poster-wall/portrait-module.cache.ts`).
+
+### Build cache
+
+The expensive build derivatives are keyed by a content fingerprint of the artwork, poster registry,
+mosaic target and the modules that compute them:
+
+| Artifact | Cache |
+| --- | --- |
+| Portrait plan (`generateMosaic`) | `mosaic-plan.json` |
+| Wall-frame flight binary (`bakeWallFrames`) | `wall-frames/wall-frames-<key>.bin` |
+| Serialised slot module (`virtual:portrait-slots`) | `portrait-slots.cache.ts` |
+| Portrait image, tiles and intro animation | marker `portrait-assets.json` plus `src/generated/portrait-*` |
+| Mosaic module text (`virtual:mosaic`) | `portrait-module.cache.ts` |
+
+A cache hit skips the 8–9 s plan, 3–4 s wall-frame bake and 25–30 s portrait render whenever the
+inputs and source modules are unchanged. All virtual modules share one plan promise, so a build no
+longer regenerates the plan separately for `virtual:mosaic`, `virtual:portrait-meta`,
+`virtual:portrait-slots` and `virtual:wall-frames`. Cached module text stores the package root as a
+placeholder, so a cache restored on another machine (such as Cloudflare's CI) imports the files from
+the current checkout.
+
+The cache always lives under `node_modules/.cache/nuxt/poster-wall/`. Cloudflare's Workers Builds
+build cache automatically preserves `node_modules/.cache/nuxt` for Nuxt projects (project-wide,
+10 GB limit, purged 7 days after last read), so enabling **Settings > Build > Build cache** in the
+Workers project restores the plan, wall frames, slots and portrait files across CI builds. The
+first CI build after enabling the cache still computes everything; later builds with unchanged
+inputs skip the generation. Note that `pnpm install` must leave `node_modules/.cache/nuxt` in
+place, which Workers Builds handles after restoring its cache.
 
 ### The entrance itself — `scripts/portrait-flight.ts`
 
