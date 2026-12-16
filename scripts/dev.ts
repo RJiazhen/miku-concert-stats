@@ -29,4 +29,6 @@ buildCatalog()
 buildApiFiles()
 
 const nuxt = path.join(repoRoot(), 'node_modules', 'nuxt', 'bin', 'nuxt.mjs')
-process.exitCode = await run(process.execPath, [nuxt, 'dev', ...process.argv.slice(2)])
+// Keep the LAN code from the listen hook visible, without Nuxt's duplicate terminal overlay.
+const args = process.argv.slice(2).filter(arg => arg !== '--')
+process.exitCode = await run(process.execPath, [nuxt, 'dev', '--no-tui', '--no-qr', ...args])

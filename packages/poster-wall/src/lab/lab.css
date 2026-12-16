@@ -1,0 +1,37 @@
+/**
+ * lab 的全局样式：只有设计令牌与重置。
+ *
+ * 组件自己的样式写在各自的 `<style scoped>` 里，所以看一个组件不必翻一大张样式表；
+ * 换主题只改这里的变量。
+ */
+
+:root {
+  color-scheme: dark;
+  --bg: #090a10;
+  --panel: #11131b;
+  --line: #ffffff1f;
+  /* 比 `--line` 亮一档：给"这是画布边界"这种需要读得出来的线用（画布边框、分隔线）。 */
+  --line-strong: #ffffff38;
+  --text: #e9e7e4;
+  --dim: #9a9aa8;
+  --mint: #8bffd3;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --sans: ui-sans-serif, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 12px/1.5 var(--sans);
+  /* 面板自己在内部滚动，整页不滚——否则拖动进度条会把布局晃一下。 */
+  overflow: hidden;
+}
+
+button, input { font: inherit; }

@@ -12,13 +12,14 @@
 import tourPostersFile from '../data/tour-posters.json'
 import toursFile from '../data/tours.json'
 import { postersForTourEntry, type TourPostersFile } from './homepage-carousel.ts'
-import { aspectOfPoster } from './poster-artworks.ts'
+import { artworkKeyOf, aspectOfPoster } from './poster-artworks.ts'
 import { parseTours } from './tours.ts'
 
 /** One skeleton slot: an aspect ratio plus a stable key for the renderer. */
 export type PosterWallPlaceholder = {
   /** Tour id the slot belongs to. */
   id: string
+  posterKey: string
   /** Width ÷ height the real poster will use. */
   aspect: number
 }
@@ -30,15 +31,15 @@ const tourIndex = parseTours(toursFile)
 const posters = (tourPostersFile as TourPostersFile).tours
 
 /**
- * Width ÷ height for one tour's poster, or `null` when the registry has none.
+ * Primary source for one tour, or `null` when the registry has none.
  * Reads the precomputed index, so no image has to load first.
  */
-export const tourPosterAspect = (tourId: string): number | null => {
+const primarySource = (tourId: string) => {
   const entry = posters[tourId]
-  if (entry === undefined) return null
-  const primary = postersForTourEntry(entry)[0]
-  return aspectOfPoster(primary?.src ?? null)
+  return entry === undefined ? null : postersForTourEntry(entry)[0]?.src ?? null
 }
+
+export const tourPosterAspect = (tourId: string): number | null => aspectOfPoster(primarySource(tourId))
 
 /**
  * One placeholder per tour (optionally scoped to one series), in registry order.
@@ -48,4 +49,7 @@ export const tourPosterAspect = (tourId: string): number | null => {
 export const posterWallPlaceholders = (seriesId: number | null = null): PosterWallPlaceholder[] =>
   tourIndex.tours
     .filter((tour) => seriesId === null || tour.seriesId === seriesId)
-    .map((tour) => ({ id: tour.id, aspect: tourPosterAspect(tour.id) ?? 0 }))
+    .flatMap(({ id }) => {
+      const src = primarySource(id)
+      return src === null ? [] : [{ id, posterKey: artworkKeyOf(src), aspect: aspectOfPoster(src) ?? 0 }]
+    })

@@ -459,6 +459,18 @@ export type RotationReview = {
  * Selective or already uncertain lines on a mismatched list inherit `setlist length mismatch: X vs expected Y`.
  */
 export const reviewRotations = (catalog: Catalog): RotationReview => {
+  const steps = reviewRotationsSteps(catalog)
+  let next = steps.next()
+  while (!next.done) next = steps.next()
+  return next.value
+}
+
+/**
+ * Reviews setlist rotations, yielding after each song list so a caller can pause.
+ *
+ * @param catalog Loaded catalog
+ */
+function* reviewRotationsSteps(catalog: Catalog): Generator<void, RotationReview, void> {
   const performancesByList = new Map<number, PerformanceRow[]>()
   for (const performance of catalog.performances) {
     if (performance.song_list_id === null) continue
@@ -467,17 +479,21 @@ export const reviewRotations = (catalog: Catalog): RotationReview => {
     performancesByList.set(performance.song_list_id, rows)
   }
   const songsByPosition = new Map<string, number[]>()
+  let indexed = 0
   for (const link of catalog.setlistItemSongs) {
     const key = `${link.song_list_id}:${link.position}`
     const songs = songsByPosition.get(key) ?? []
     songs.push(link.song_id)
     songsByPosition.set(key, songs)
+    indexed += 1
+    if (indexed % 400 === 0) yield
   }
 
   const lines: ResolvedRotationLine[] = []
   const shows: MismatchedShow[] = []
   const lists = new Set<number>([...performancesByList.keys(), ...catalog.setlistItems.map((item) => item.song_list_id)])
   for (const songListId of lists) {
+    yield
     const performances = performancesByList.get(songListId) ?? []
     const items = catalog.setlistItems.filter((item) => item.song_list_id === songListId)
     const parsed: ResolvedRotationLine[] = items.map((item) => {
@@ -507,6 +523,27 @@ export const reviewRotations = (catalog: Catalog): RotationReview => {
     shows.push(...mismatched)
   }
   return { lines, shows }
+}
+
+/**
+ * Reviews setlist rotations in short slices so poster-wall scrolling can continue.
+ *
+ * @param catalog Loaded catalog
+ */
+export const reviewRotationsAsync = async (catalog: Catalog): Promise<RotationReview> => {
+  const steps = reviewRotationsSteps(catalog)
+  let sliceStarted = performance.now()
+  let next = steps.next()
+  while (!next.done) {
+    if (performance.now() - sliceStarted >= 6) {
+      await new Promise<void>((resolve) => {
+        requestAnimationFrame(() => resolve())
+      })
+      sliceStarted = performance.now()
+    }
+    next = steps.next()
+  }
+  return next.value
 }
 
 /** Shows whose parsed line count is not the most common length on that song list. */

@@ -9,7 +9,7 @@ import { useLocale } from '~/composables/useLocale.ts'
 import { buildCityIndex, cityLabel, matchCity } from '~~/shared/cities.ts'
 import { performanceDateLabel } from '~~/shared/performance-date-label.ts'
 import { setlistPerformanceIds, showCountsByPerformance } from '~~/shared/performance-setlists.ts'
-import { reviewRotations } from '~~/shared/rotation.ts'
+import { reviewRotationsAsync } from '~~/shared/rotation.ts'
 import { buildSeriesPosterRows, seriesPosterCards } from '~~/shared/series-poster-rows.ts'
 import { SERIES_INDEX_PATH } from '~~/shared/homepage.ts'
 import { parseTours } from '~~/shared/tours.ts'
@@ -47,16 +47,12 @@ const scopedPlace = computed(() => {
   return typeof value === 'string' && value !== '' ? value : null
 })
 
-const review = computed(() => (catalog.value ? reviewRotations(catalog.value) : null))
-
-/** 场次 count per 演出: the derived layer first, then the note-derived schedule. */
-const showCounts = computed(() => {
-  if (!catalog.value || !review.value) return new Map<number, number>()
-  return showCountsByPerformance(catalog.value, review.value)
-})
-
-/** 演出 ids with a setlist (VocaDB or a derived wiki / curated one). */
-const setlistIds = computed(() => (catalog.value ? setlistPerformanceIds(catalog.value) : new Set<number>()))
+/** Wall cards, filled after the catalog review yields between slices. */
+const cards = ref<ReturnType<typeof seriesPosterCards>>([])
+/** True after the current catalog has produced its wall cards. */
+const cardsReady = ref(false)
+/** Ignores a card build that finished after the catalog or filters changed. */
+let cardsGeneration = 0
 
 /** Localized series name for a series id; falls back to the id marker. */
 const seriesLabelOf = (id: number): string => {
@@ -84,15 +80,26 @@ const cityNameOf = (performance: PerformanceRow): string => {
 const dateLabelOf = (status: PerformanceStatusValue | null): string =>
   performanceDateLabel(null, t, { status })
 
-/** Wall cards for every tour (or one series / one venue when the URL scopes it). */
-const cards = computed(() => {
-  if (!catalog.value) return []
+/**
+ * Builds wall cards after the catalog arrives, pausing between review slices
+ * so the scrolling rows keep painting while poster images start loading.
+ */
+const rebuildCards = async (): Promise<void> => {
+  const current = catalog.value
+  const generation = ++cardsGeneration
+  cardsReady.value = false
+  if (current === null) {
+    cards.value = []
+    return
+  }
+  const reviewed = await reviewRotationsAsync(current)
+  if (generation !== cardsGeneration || catalog.value !== current) return
   const rows = buildSeriesPosterRows({
     tours: tours.tours,
-    performances: catalog.value.performances,
-    showCounts: showCounts.value,
-    setlistIds: setlistIds.value,
-    statuses: catalog.value.performanceStatus,
+    performances: current.performances,
+    showCounts: showCountsByPerformance(current, reviewed),
+    setlistIds: setlistPerformanceIds(current),
+    statuses: current.performanceStatus,
     seriesLabel: seriesLabelOf,
     cityLabel: cityNameOf,
     dateLabel: dateLabelOf,
@@ -103,8 +110,9 @@ const cards = computed(() => {
     scopedPlace.value === null
       ? rows
       : rows.filter((row) => row.venues.some((venue) => venue === scopedPlace.value))
-  return seriesPosterCards(scoped)
-})
+  cards.value = seriesPosterCards(scoped)
+  cardsReady.value = true
+}
 
 /** Heading shown in the floating control strip. */
 const wallTitle = computed(() =>
@@ -135,10 +143,20 @@ const modalTour = computed(
   () => cards.value.find((card) => card.id === selection.value?.tourId) ?? null,
 )
 
+watch(
+  [catalog, locale, scopedSeriesId, scopedPlace],
+  () => {
+    void rebuildCards()
+  },
+  { immediate: true },
+)
+
 /** Opens the dialog for one clicked poster, remembering its slot for the morph. */
 const openModal = (pick: PosterWallPick): void => {
+  if (selection.value) return
   selection.value = pick
-  slotReleased.value = false
+  // Freeze the row immediately, but keep painting the slot until the dialog image is ready.
+  slotReleased.value = true
   modalOpen.value = true
 }
 
@@ -167,14 +185,51 @@ const liftedKey = computed(() => (slotReleased.value ? null : selection.value?.k
  */
 const pausedRow = computed(() => selection.value?.rowIndex ?? null)
 
+/** Canvas wall, used to control assembly and the portrait camera. */
+const wallView = ref<{ playAssembly: () => Promise<boolean>; exitAssembly: () => void; resetCamera: () => void } | null>(null)
+/** True while the wall is assembling or showing the portrait. */
+const assemblyActive = ref(false)
+const assemblyReady = ref(false)
+/** True while the assembly plan is being prepared after the play press. */
+const assemblyBusy = ref(false)
+
+/** Starts the assembly animation, or returns from it to the scrolling wall. */
+const toggleAssembly = async (): Promise<void> => {
+  const wall = wallView.value
+  if (selection.value || wall === null || assemblyBusy.value) return
+  if (assemblyActive.value) {
+    wall.exitAssembly()
+    assemblyActive.value = false
+    return
+  }
+  if (!assemblyReady.value) return
+  assemblyBusy.value = true
+  try {
+    assemblyActive.value = await wall.playAssembly()
+  } finally {
+    assemblyBusy.value = false
+  }
+}
+
 /** Page zoom for the whole wall, clamped into the configured bounds. */
 const zoom = ref(1)
+/** The whole portrait can fit below the normal wall's minimum scale. */
+const portraitFit = ref<number | null>(null)
+const playing = computed(() => assemblyBusy.value || (assemblyActive.value && portraitFit.value === null))
+const minZoom = computed(() => portraitFit.value ?? POSTER_WALL_CONFIG.zoomMin)
+
+/** Keep the exact fit scale so the page never zooms the camera back in after reset. */
+const setZoom = (value: number): void => {
+  zoom.value = portraitFit.value === null
+    ? clampPosterWallZoom(value)
+    : Math.max(portraitFit.value, Math.min(POSTER_WALL_CONFIG.zoomMax, value))
+}
 
 /** Applies one zoom step (from the buttons, the keyboard, or a pinch). */
 const applyZoom = (delta: number): void => {
   // Four decimals instead of whole percent: a pinch emits small, continuous
   // deltas, and rounding each step to 0.01 would stall a slow pinch.
-  zoom.value = clampPosterWallZoom(Number((zoom.value + delta).toFixed(4)))
+  setZoom(Number((zoom.value + delta).toFixed(4)))
 }
 
 /** Restores the wall to 100% (icon-only control, no text label). */
@@ -185,7 +240,7 @@ const resetZoom = (): void => {
 /** Follows the visitor's theme choice, defaulting to the system preference. */
 const colorMode = useColorMode()
 
-/** Whether the dark theme is painted right now; drives the switch's thumb icon. */
+/** Whether the dark theme is painted right now; drives the appearance switch. */
 const isDark = computed(() => colorMode.value === 'dark')
 
 /** Switches between light and dark; an explicit choice replaces the system preference. */
@@ -197,12 +252,6 @@ const setDark = (next: boolean): void => {
 const collapseBar = (): void => {
   if (!barExpanded.value) return
   barExpanded.value = false
-}
-
-/** Collapses the menu from its own close button, leaving activity tracking alone. */
-const closeBar = (): void => {
-  barExpanded.value = false
-  noteActivity()
 }
 
 /** Control bar state: collapsed to a hamburger by default, and hidden after idle time. */
@@ -232,9 +281,20 @@ const restartIdleTimer = (): void => {
 
 /** Reveals the bar again on any activity, then restarts the countdown. */
 const noteActivity = (): void => {
+  if (selection.value) return
   barVisible.value = true
   restartIdleTimer()
 }
+
+// Give the newly available play action a full idle interval, even after a slow load.
+watch(assemblyReady, (ready) => {
+  if (ready && !playing.value && !assemblyActive.value) noteActivity()
+})
+
+watch(playing, (active) => {
+  if (active) collapseBar()
+  else noteActivity()
+})
 
 /** Expands or collapses the bar on click (hamburger → back button, zoom, theme). */
 const toggleBar = (): void => {
@@ -264,8 +324,8 @@ const syncReducedMotion = (): void => {
 
 /** Keyboard: +/- zoom the wall while no dialog is open. */
 const onKeyDown = (event: KeyboardEvent): void => {
+  if (selection.value) return
   noteActivity()
-  if (modalOpen.value) return
   if (event.key === '+' || event.key === '=') {
     event.preventDefault()
     applyZoom(POSTER_WALL_CONFIG.zoomStep)
@@ -278,9 +338,12 @@ const onKeyDown = (event: KeyboardEvent): void => {
   }
   if (event.key === '0') {
     event.preventDefault()
-    zoom.value = 1
+    if (portraitFit.value !== null) wallView.value?.resetCamera()
+    else resetZoom()
   }
 }
+
+if (import.meta.client) void load()
 
 onMounted(() => {
   void load()
@@ -289,6 +352,7 @@ onMounted(() => {
   syncReducedMotion()
   reducedMotionMql.addEventListener('change', syncReducedMotion)
   window.addEventListener('pointermove', noteActivity, { passive: true })
+  window.addEventListener('wheel', noteActivity, { passive: true })
   window.addEventListener('pointerdown', noteActivity, { passive: true })
   window.addEventListener('pointerdown', onDocumentPointerDown, { passive: true })
   window.addEventListener('keydown', onKeyDown)
@@ -301,14 +365,18 @@ onBeforeUnmount(() => {
   window.clearTimeout(collapseTimer)
   window.clearTimeout(idleTimer)
   window.removeEventListener('pointermove', noteActivity)
+  window.removeEventListener('wheel', noteActivity)
   window.removeEventListener('pointerdown', noteActivity)
   window.removeEventListener('pointerdown', onDocumentPointerDown)
   window.removeEventListener('keydown', onKeyDown)
 })
 
-watch(modalOpen, (open) => {
-  if (open) barVisible.value = false
-  else restartIdleTimer()
+// The dialog teleports to body. Keep the wall inert through its return animation.
+watch(selection, (pick) => {
+  if (pick) {
+    collapseBar()
+    barVisible.value = false
+  } else noteActivity()
 })
 
 useHead({
@@ -318,8 +386,9 @@ useHead({
 </script>
 
 <template>
-  <div class="wall-page">
+  <div class="wall-page" :inert="selection !== null">
     <SeriesPosterWall
+      ref="wallView"
       class="wall-page__wall"
       fullscreen
       :tours="cards"
@@ -329,110 +398,104 @@ useHead({
       :lifted-key="liftedKey"
       :paused-row="pausedRow"
       @select="openModal"
-      @zoom="applyZoom"
+      @zoom="setZoom"
+      @assembly-ready="assemblyReady = $event"
+      @portrait-fit="portraitFit = $event"
     />
 
-    <!--
-      Control bar: a hamburger by default; clicking it reveals the close button,
-      the series link, the icon-only zoom controls, and the language menu. Every
-      button is icon-only, so each one carries a hover tooltip naming its action
-      (the same text as its accessible label). It hides after `barIdleMs` of
-      inactivity.
-    -->
     <div
+      v-if="!playing"
       ref="barRef"
-      class="wall-page__bar"
-      :class="{
-        'wall-page__bar--expanded': barExpanded,
-        'wall-page__bar--hidden': !barVisible,
-      }"
+      class="wall-page__controls"
+      :class="{ 'wall-page__controls--hidden': !barVisible || selection !== null }"
       @focusin="noteActivity"
     >
-      <UTooltip v-if="!barExpanded" :text="t('series.wallMenu')">
+      <div class="wall-page__bar">
         <UButton
           color="neutral"
           variant="ghost"
           size="sm"
-          icon="i-lucide-menu"
-          :aria-label="t('series.wallMenu')"
+          :icon="barExpanded ? 'i-lucide-x' : 'i-lucide-menu'"
+          :aria-label="barExpanded ? t('series.wallMenuClose') : t('series.wallMenu')"
+          :aria-expanded="barExpanded"
           @click="toggleBar"
         />
-      </UTooltip>
-      <template v-else>
-        <!-- Leftmost: collapses the menu, so it can never be confused with navigation. -->
-        <UTooltip :text="t('series.wallMenuClose')">
-          <UButton
-            color="neutral"
-            variant="ghost"
-            size="sm"
-            icon="i-lucide-x"
-            :aria-label="t('series.wallMenuClose')"
-            @click="closeBar"
-          />
-        </UTooltip>
-        <!-- Leaves the wall for its series page; the list icon reads as a destination. -->
-        <UTooltip :text="t('series.wallBack')">
+        <div v-if="barExpanded" class="wall-page__menu">
           <UButton
             :to="backHref"
             color="neutral"
             variant="ghost"
             size="sm"
-            icon="i-lucide-layout-list"
-            :aria-label="t('series.wallBack')"
+            icon="i-lucide-arrow-left"
+            :label="t('series.wallBack')"
             @click="noteActivity"
           />
-        </UTooltip>
-        <span class="wall-page__divider" aria-hidden="true" />
-        <UTooltip :text="t('series.wallZoomOut')">
+          <span class="wall-page__divider" aria-hidden="true" />
           <UButton
             color="neutral"
             variant="ghost"
-            size="xs"
+            size="sm"
             icon="i-lucide-minus"
-            :aria-label="t('series.wallZoomOut')"
-            :disabled="zoom <= POSTER_WALL_CONFIG.zoomMin"
+            :label="t('series.wallZoomOut')"
+            :disabled="zoom <= minZoom"
             @click="applyZoom(-POSTER_WALL_CONFIG.zoomStep)"
           />
-        </UTooltip>
-        <UTooltip :text="t('series.wallZoomReset')">
           <UButton
             color="neutral"
             variant="ghost"
-            size="xs"
+            size="sm"
             icon="i-lucide-focus"
-            :aria-label="t('series.wallZoomReset')"
+            :label="t('series.wallZoomReset')"
             @click="resetZoom"
           />
-        </UTooltip>
-        <UTooltip :text="t('series.wallZoomIn')">
           <UButton
             color="neutral"
             variant="ghost"
-            size="xs"
+            size="sm"
             icon="i-lucide-plus"
-            :aria-label="t('series.wallZoomIn')"
+            :label="t('series.wallZoomIn')"
             :disabled="zoom >= POSTER_WALL_CONFIG.zoomMax"
             @click="applyZoom(POSTER_WALL_CONFIG.zoomStep)"
           />
-        </UTooltip>
-        <span class="wall-page__divider" aria-hidden="true" />
-        <!-- Light / dark: an explicit choice replaces the system preference. -->
-        <UTooltip :text="t('nav.appearance')">
+          <span class="wall-page__divider" aria-hidden="true" />
           <USwitch
             :model-value="isDark"
             checked-icon="i-tabler:moon-filled"
             unchecked-icon="i-tabler:sun-filled"
             :aria-label="t('nav.appearance')"
             size="sm"
-            class="mx-0.5"
+            class="px-2.5 py-2"
             @update:model-value="setDark"
           />
-        </UTooltip>
-      </template>
+        </div>
+      </div>
+      <UButton
+        v-if="assemblyActive || assemblyReady"
+        color="neutral"
+        variant="ghost"
+        size="sm"
+        class="wall-page__assembly"
+        :icon="assemblyActive ? 'i-lucide-undo-2' : undefined"
+        :label="assemblyActive ? undefined : 'MIKU!'"
+        :aria-label="assemblyActive ? t('series.wallAssemblyBack') : t('series.wallAssemblyPlay')"
+        :loading="assemblyBusy"
+        @click="toggleAssembly"
+      />
+      <UTooltip v-if="portraitFit !== null" :text="t('series.wallCameraReset')">
+        <UButton
+          color="neutral"
+          variant="ghost"
+          size="sm"
+          class="wall-page__reset-camera"
+          icon="i-lucide-scan"
+          :aria-label="t('series.wallCameraReset')"
+          @click="wallView?.resetCamera()"
+        />
+      </UTooltip>
     </div>
 
     <p v-if="error" class="wall-page__status">{{ error }}</p>
-    <p v-else-if="catalog && cards.length === 0" class="wall-page__status">
+    <p v-else-if="catalog && cardsReady && cards.length === 0" class="wall-page__status">
       {{ t('series.emptyTours') }}
     </p>
 
@@ -443,6 +506,7 @@ useHead({
       :source-radius="selection?.radius ?? null"
       :reduced-motion="reducedMotion"
       @close="closeModal"
+      @lift="slotReleased = false"
       @returned="onModalReturned"
       @closed="onModalClosed"
     />
@@ -459,53 +523,83 @@ useHead({
   min-height: 100dvh;
 }
 
-/* Floating control bar: one compact button that expands on demand. */
-.wall-page__bar {
+.wall-page__controls {
   position: fixed;
-  top: max(0.75rem, env(safe-area-inset-top));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
   left: max(0.75rem, env(safe-area-inset-left));
   z-index: 20;
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem;
+  gap: 0.5rem;
+  max-width: calc(100vw - 1.5rem);
+  opacity: 1;
+  transition: opacity 260ms var(--ease-out, ease-out);
+}
+
+.wall-page__assembly {
+  animation: wall-bar-item 260ms var(--ease-out, ease-out);
+}
+
+.wall-page__assembly,
+.wall-page__reset-camera {
+  flex: none;
+  min-height: calc(2rem + 0.4rem);
+  padding-inline: 0.75rem;
+}
+
+.wall-page__bar,
+.wall-page__assembly,
+.wall-page__reset-camera {
   border-radius: 999px;
   background: color-mix(in oklab, var(--ui-bg) 82%, transparent);
   backdrop-filter: blur(10px);
   box-shadow: 0 6px 20px color-mix(in oklab, black 35%, transparent);
-  opacity: 1;
-  transition:
-    opacity 260ms var(--ease-out),
-    transform 260ms var(--ease-out);
 }
 
-.wall-page__bar--expanded {
-  padding-right: 0.6rem;
+.wall-page__bar {
+  position: relative;
+  display: flex;
+  padding: 0.2rem;
+}
+
+.wall-page__menu {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  width: max-content;
+  max-width: calc(100vw - 1.5rem);
+  max-height: calc(100dvh - 5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  padding: 0.375rem;
+  border-radius: 1rem;
+  background: var(--ui-bg);
+  box-shadow: 0 6px 20px color-mix(in oklab, black 24%, transparent);
+  animation: wall-bar-item 180ms var(--ease-out) both;
+}
+
+.wall-page__menu > * {
+  flex-shrink: 0;
+  justify-content: flex-start;
 }
 
 /* Fully hidden after the idle timeout; any activity brings it back. */
-.wall-page__bar--hidden {
+.wall-page__controls--hidden {
   opacity: 0;
-  transform: translateY(-6px);
   pointer-events: none;
-}
-
-/* Expanded controls appear with a short fade so the click reads as an expansion. */
-.wall-page__bar--expanded > * {
-  animation: wall-bar-item 180ms var(--ease-out) both;
 }
 
 @keyframes wall-bar-item {
   from {
     opacity: 0;
-    transform: translateY(-2px);
   }
 }
 
 .wall-page__divider {
-  width: 1px;
-  height: 1rem;
-  margin-inline: 0.15rem;
+  height: 1px;
+  margin: 0.25rem 0.5rem;
   background: var(--ui-border);
 }
 
@@ -522,11 +616,12 @@ useHead({
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wall-page__bar {
+  .wall-page__controls {
     transition: none;
   }
 
-  .wall-page__bar--expanded > * {
+  .wall-page__assembly,
+  .wall-page__menu {
     animation: none;
   }
 }

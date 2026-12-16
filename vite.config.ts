@@ -1,3 +1,4 @@
+import { devHost } from './scripts/dev-network.ts'
 import { spawn, type ChildProcess } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { defineConfig, type Plugin, type ViteDevServer } from 'vite-plus'
@@ -71,6 +72,6 @@ export default defineConfig({
   logLevel: 'warn',
   // Bind the same interface as `devServer.host` in nuxt.config.ts, so a busy
   // port is detected the same way here and by Nuxt.
-  server: { host: '127.0.0.1' },
+  server: { host: devHost(), port: 3939 },
   plugins: [nuxtDevHandoff()],
 })

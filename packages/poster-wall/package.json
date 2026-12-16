@@ -1,0 +1,66 @@
+{
+  "name": "@miku/poster-wall",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./vite-plugin": "./scripts/vite-plugin.ts",
+    "./wall": "./src/wall/wall.ts",
+    "./types": "./src/wall/types.ts",
+    "./renderer": "./src/wall/renderer.ts",
+    "./layout": "./src/wall/layout.ts",
+    "./images": "./src/wall/images.ts",
+    "./assembly-bridge": "./src/wall/assembly-bridge.ts",
+    "./geometry": "./src/wall/geometry.ts"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vue-tsc --noEmit",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:lab": "vitest run tests/lab-plan.test.ts tests/lab-framing.test.ts tests/lab-rect.test.ts",
+    "test:lab:flight": "FLIGHT_TESTS=1 vitest run tests/lab-plan.test.ts",
+    "test:lab:page": "vitest run tests/lab-page.browser.test.ts",
+    "test:browser": "vitest run --project browser",
+    "test:perf:headed": "PERF_HEADED=1 vitest run --project browser",
+    "dev:lab": "vite --open /lab.html",
+    "export:lab-webp": "tsx scripts/export-lab-webp.ts",
+    "bench:webp-paths": "tsx scripts/bench-webp-paths.ts",
+    "bench:frame-budget": "tsx scripts/bench-assembly-frame-budget.ts",
+    "bench:lookahead": "tsx scripts/bench-lookahead-cache.ts",
+    "bench:lookahead:browser": "PERF_HEADED=1 vitest run --project browser tests/lookahead-cache.browser.test.ts",
+    "bench:lookahead:browser:constrained": "bash scripts/bench-lookahead-browser-constrained.sh"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.85.0",
+    "@vueuse/core": "^15.1.0",
+    "bezier-easing": "^3.2.0",
+    "reka-ui": "^2.12.0",
+    "twgl.js": "^7.0.5",
+    "vue": "3.5.45",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@jsquash/webp": "^1.5.0",
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/bezier-easing": "^2.1.6",
+    "@types/node": "^22.20.7",
+    "@vitejs/plugin-vue": "6.0.11",
+    "@vitest/browser": "5.1.2",
+    "@vitest/browser-playwright": "5.1.2",
+    "colorjs.io": "^0.7.1",
+    "playwright": "1.64.0",
+    "sharp": "0.35.5",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vitest": "5.1.2",
+    "vue-tsc": "3.3.13"
+  }
+}

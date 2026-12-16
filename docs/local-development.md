@@ -11,14 +11,23 @@ vp install
 vp test
 vp dev                 # rebuilds catalog + API assets, then nuxt dev with a streamed local chat reply
 vp run dev:ai          # same dev server, answering with the real Workers AI model via wrangler
+vp run dev:poster-wall # single-page poster-wall debug lab (assembly parameters) at http://<lan-ip>:3940/
 ```
 
 
+All dev commands (`vp run dev`, `vp dev`, `vp run dev:ai`, `vp run dev:poster-wall`, and the lab package’s `dev` and `dev:lab`) print a `LAN:` URL and QR code for the actual port. Scan it from a phone on the same trusted network. When a private IPv4 interface is available the servers bind to all interfaces and prefer en0 for the QR code. Otherwise they stay on loopback. Restart after switching networks. Use `vp exec tsx scripts/dev.ts --host 127.0.0.1` or pass `--host 127.0.0.1` to Vite for local-only access. Development APIs include filesystem writes, so use local-only mode on untrusted networks.
+
 `vp` comes from the `vite-plus` devDependency. The first bootstrap on a clean machine can use `pnpm install` once so `vp` is on `PATH` via `pnpm exec vp` / `node_modules/.bin`.
 
-If the Nuxt lock file conflicts in parallel worktrees, `NUXT_IGNORE_LOCK=1 vp run dev` is fine for local use. Nuxt starts at port `3939` and takes the next free port when needed — read the printed `Local:` URL (or `vp run task -- dev-url <branch>`).
+If the Nuxt lock file conflicts in parallel worktrees, `NUXT_IGNORE_LOCK=1 vp run dev` is fine for local use. Nuxt starts at port `3939` and takes the next free port when needed — read the printed `LAN:` URL (or `vp run task -- dev-url <branch>`).
 
 Maintainer parallel-task helpers: `vp run task -- status|start|dev-url|dev-stop|ship|clean` (see `.agents/skills/continue/SKILL.md`). Prefer these over hand-written worktree/branch/workspace cleanup. If a helper fails, fix `scripts/task/` (and the skill/docs) instead of inventing a one-off shell workaround; after a successful deploy whose cleanup was interrupted, run `vp run task -- clean <branch>`.
+
+## Poster wall mobile performance
+
+Use only the physical OnePlus PKX110 in stable Chrome with Android USB debugging. Open the Nuxt LAN URL ending in `/series/wall` and keep it foregrounded at native viewport and pixel ratio. Observe the MIKU! button changing from disabled to enabled and start playback immediately on that change. Record both navigation-to-enabled and first-poster-to-enabled times. Do not insert a fixed delay.
+
+Record OS, browser, viewport, pixel ratio and renderer. Report time to first poster and button readiness, transferred bytes, click to first frame, texture uploads during playback, frame intervals and the slowest frames against the configured playback rate. Keep CPU submission times separate from GPU timings. Separate page reloads from same-tab replays and exclude runs interrupted by backgrounding.
 
 ## Catalog build
 

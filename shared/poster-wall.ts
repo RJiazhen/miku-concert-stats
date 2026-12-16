@@ -21,14 +21,17 @@
  * copy lives in `i18n/modules/series.ts`.
  */
 
+import { DEFAULT_WALL_ROWS, MIN_ZOOM, WALL_DRIFT } from '../packages/poster-wall/src/wall/config.ts'
+
 /** User-tunable wall configuration. Change these to retune the wall. */
 export const POSTER_WALL_CONFIG = {
+  rowCount: DEFAULT_WALL_ROWS,
   /** Horizontal gap between two posters in a row, in pixels. */
   gapX: 14,
   /** Vertical gap between two rows, in pixels. */
   gapY: 18,
   /** Drift speed of a row, in pixels per second, at normal zoom. */
-  speed: 16,
+  speed: WALL_DRIFT,
   /** Per-row speed variation as a share of `speed`, so rows do not lockstep. */
   speedJitter: 0.2,
   /**
@@ -64,7 +67,7 @@ export const POSTER_WALL_CONFIG = {
   /** Pause a row while the pointer is over one of its posters. */
   hoverPausesRow: true,
   /** Page zoom limits and the step used by the − / + buttons. */
-  zoomMin: 0.6,
+  zoomMin: MIN_ZOOM,
   zoomMax: 2.2,
   zoomStep: 0.15,
   /** Time constant (ms) for the zoom glide after a button / key / pinch step. */

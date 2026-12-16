@@ -1,4 +1,5 @@
 import { useRuntimeConfig, useState } from 'nuxt/app'
+import { markRaw } from 'vue'
 import initSqlJs from 'sql.js'
 import { loadCatalog } from '~~/shared/catalog.ts'
 import { useLocale } from './useLocale.ts'
@@ -96,6 +97,12 @@ export const loadCatalogFromNetwork = async (
 ): Promise<Catalog> => {
   const SQL = await initSqlJs({ locateFile: () => '/sql-wasm.wasm' })
   const bytes = await readCatalogBytes(gzipUrl, plainUrl, t)
+  // Let the poster wall paint a frame before the synchronous catalog parse.
+  if (typeof requestAnimationFrame === 'function') {
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => resolve())
+    })
+  }
   const db = new SQL.Database(bytes)
   try {
     return loadCatalog({
@@ -138,7 +145,10 @@ export const useCatalog = () => {
     pending.value = true
     error.value = null
     try {
-      catalog.value = await loadCatalogFromNetwork(gzipUrl(), '/data/catalog.sqlite', t)
+      const loaded = await loadCatalogFromNetwork(gzipUrl(), '/data/catalog.sqlite', t)
+      // The catalog is replaced as a whole. Keeping it raw avoids a deep reactive walk
+      // that otherwise stalls the poster wall while the first posters are still empty.
+      catalog.value = markRaw(loaded)
     } catch (caught) {
       error.value = caught instanceof Error ? caught.message : String(caught)
     } finally {

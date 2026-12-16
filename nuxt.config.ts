@@ -1,4 +1,6 @@
+import { devHost, printDevAccess } from './scripts/dev-network.ts'
 import { createHash } from 'node:crypto'
+import { posterWall } from './packages/poster-wall/scripts/vite-plugin.ts'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { I18N_MODULE_NAMES } from './shared/i18n/module-names.ts'
@@ -29,8 +31,14 @@ export default defineNuxtConfig({
   // `@nuxt/cli` 4.0.1 crashes in `#syncAllowedHosts` when `devServer.host`
   // resolves to the schema's fallback object instead of a string, so name it.
   devServer: {
-    host: '127.0.0.1',
+    host: devHost(),
     port: 3939,
+  },
+  hooks: {
+    /** Print a scannable address even when a task runner pipes the CLI output. */
+    listen: (server, listener) => {
+      printDevAccess(server.address(), Boolean(listener.https))
+    },
   },
   // Dev-only tools: omitted from production so `/raw`, `/dev/*`, and `/api/dev/*` 404 with no middleware.
   ignore: isProdBuild
@@ -71,6 +79,14 @@ export default defineNuxtConfig({
     },
   },
   css: ['~/assets/css/main.css'],
+  vite: {
+    // Share the portrait slot map and compiled flight frames with the animation lab.
+    plugins: [posterWall()],
+    optimizeDeps: {
+      include: ['bezier-easing', 'sql.js'],
+      exclude: ['@napi-rs/canvas'],
+    },
+  },
   // Cloudflare does not compress the sqlite content type, so ship a gzip copy
   // and cache both files by their own content hash or default validators.
   routeRules: {

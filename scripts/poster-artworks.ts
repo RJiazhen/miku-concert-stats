@@ -77,15 +77,16 @@ export const writePosterArtworkIndex = async (): Promise<number> => {
     Object.entries(artworks).sort(([a], [b]) => a.localeCompare(b)),
   )
   const sortedSizes = Object.fromEntries(Object.entries(sizes).sort(([a], [b]) => a.localeCompare(b)))
-  writeFileSync(
-    path.join(process.cwd(), INDEX_PATH),
-    `${JSON.stringify({ version: INDEX_VERSION, artworks: sortedArtworks, sizes: sortedSizes }, null, 2)}\n`,
-  )
+  // Avoid restarting the running lab when Nuxt packages an unchanged catalog.
+  const file = path.join(process.cwd(), INDEX_PATH)
+  const content = `${JSON.stringify({ version: INDEX_VERSION, artworks: sortedArtworks, sizes: sortedSizes }, null, 2)}\n`
+  const changed = !existsSync(file) || readFileSync(file, 'utf8') !== content
+  if (changed) writeFileSync(file, content)
   const groups = new Map<string, number>()
   for (const id of Object.values(sortedArtworks)) groups.set(id, (groups.get(id) ?? 0) + 1)
   const shared = [...groups.values()].filter((size) => size > 1)
   console.log(
-    `Wrote ${Object.keys(sortedArtworks).length} poster(s) to ${INDEX_PATH}; ` +
+    `${changed ? 'Wrote' : 'Reused'} ${Object.keys(sortedArtworks).length} poster(s) in ${INDEX_PATH}; ` +
       `${Object.keys(sortedSizes).length} sized; ${shared.length} shared artwork group(s).`,
   )
   return Object.keys(sortedArtworks).length

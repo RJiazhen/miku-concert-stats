@@ -1,0 +1,1621 @@
+{
+  "source": "miku-concert-stats public/api/v1",
+  "tours": {
+    "end-of-summer-39-2012": {
+      "tourId": "end-of-summer-39-2012",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/end-of-summer-39-2012",
+      "shows": 1,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2012-08-29",
+      "label": {
+        "zh": "夏末的39祭",
+        "zh-Hant": "夏末的39祭",
+        "ja": "夏の終わりの39祭り",
+        "ko": "夏の終わりの39祭り",
+        "en": "Natsu no Owari no 39 Matsuri"
+      },
+      "series": {
+        "zh": "夏末的39祭",
+        "zh-Hant": "夏末的39祭",
+        "ja": "夏の終わりの39祭り",
+        "ko": "夏の終わりの39祭り",
+        "en": "Natsu no Owari no 39 Matsuri"
+      },
+      "cities": {
+        "zh": [
+          "横滨"
+        ],
+        "zh-Hant": [
+          "橫濱"
+        ],
+        "ja": [
+          "横浜"
+        ],
+        "ko": [
+          "横浜"
+        ],
+        "en": [
+          "Yokohama"
+        ]
+      }
+    },
+    "galaxy-live-2020": {
+      "tourId": "galaxy-live-2020",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/galaxy-live-2020",
+      "shows": 2,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2020-09-26",
+      "label": {
+        "zh": "初音未来 GALAXY LIVE 2020",
+        "zh-Hant": "初音未來 GALAXY LIVE 2020",
+        "ja": "初音ミク GALAXY LIVE 2020",
+        "ko": "初音ミク GALAXY LIVE 2020",
+        "en": "Hatsune Miku GALAXY LIVE 2020"
+      },
+      "series": {
+        "zh": "初音未来 GALAXY LIVE",
+        "zh-Hant": "初音未來 GALAXY LIVE",
+        "ja": "初音ミク GALAXY LIVE",
+        "ko": "初音ミク GALAXY LIVE",
+        "en": "Hatsune Miku GALAXY LIVE"
+      },
+      "cities": {
+        "zh": [
+          "オンライン"
+        ],
+        "zh-Hant": [
+          "オンライン"
+        ],
+        "ja": [
+          "オンライン"
+        ],
+        "ko": [
+          "オンライン"
+        ],
+        "en": [
+          "Online"
+        ]
+      }
+    },
+    "galaxy-live-2021": {
+      "tourId": "galaxy-live-2021",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/galaxy-live-2021",
+      "shows": 2,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2021-12-18",
+      "label": {
+        "zh": "初音未来 GALAXY LIVE 2021",
+        "zh-Hant": "初音未來 GALAXY LIVE 2021",
+        "ja": "初音ミク GALAXY LIVE 2021",
+        "ko": "初音ミク GALAXY LIVE 2021",
+        "en": "Hatsune Miku GALAXY LIVE 2021"
+      },
+      "series": {
+        "zh": "初音未来 GALAXY LIVE",
+        "zh-Hant": "初音未來 GALAXY LIVE",
+        "ja": "初音ミク GALAXY LIVE",
+        "ko": "初音ミク GALAXY LIVE",
+        "en": "Hatsune Miku GALAXY LIVE"
+      },
+      "cities": {
+        "zh": [
+          "オンライン"
+        ],
+        "zh-Hant": [
+          "オンライン"
+        ],
+        "ja": [
+          "オンライン"
+        ],
+        "ko": [
+          "オンライン"
+        ],
+        "en": [
+          "Online"
+        ]
+      }
+    },
+    "hatsune-miku-symphony-2016": {
+      "tourId": "hatsune-miku-symphony-2016",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/hatsune-miku-symphony-2016",
+      "shows": 1,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2016-08-26",
+      "label": {
+        "zh": "初音未来交响乐 2016",
+        "zh-Hant": "初音未來交響樂 2016",
+        "ja": "初音ミクシンフォニー 2016",
+        "ko": "初音ミクシンフォニー 2016",
+        "en": "Hatsune Miku Symphony 2016"
+      },
+      "series": {
+        "zh": "初音未来交响乐",
+        "zh-Hant": "初音未來交響樂",
+        "ja": "初音ミクシンフォニー",
+        "ko": "初音ミクシンフォニー",
+        "en": "Hatsune Miku Symphony"
+      },
+      "cities": {
+        "zh": [
+          "东京"
+        ],
+        "zh-Hant": [
+          "東京"
+        ],
+        "ja": [
+          "東京"
+        ],
+        "ko": [
+          "東京"
+        ],
+        "en": [
+          "Tokyo"
+        ]
+      }
+    },
+    "hatsune-miku-symphony-2021": {
+      "tourId": "hatsune-miku-symphony-2021",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/hatsune-miku-symphony-2021",
+      "shows": 2,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2021-09-20/2021-11-20",
+      "label": {
+        "zh": "初音未来交响乐 2021",
+        "zh-Hant": "初音未來交響樂 2021",
+        "ja": "初音ミクシンフォニー 2021",
+        "ko": "初音ミクシンフォニー 2021",
+        "en": "Hatsune Miku Symphony 2021"
+      },
+      "series": {
+        "zh": "初音未来交响乐",
+        "zh-Hant": "初音未來交響樂",
+        "ja": "初音ミクシンフォニー",
+        "ko": "初音ミクシンフォニー",
+        "en": "Hatsune Miku Symphony"
+      },
+      "cities": {
+        "zh": [
+          "横滨",
+          "神户"
+        ],
+        "zh-Hant": [
+          "橫濱",
+          "神户"
+        ],
+        "ja": [
+          "横浜",
+          "神戸"
+        ],
+        "ko": [
+          "横浜",
+          "神戸"
+        ],
+        "en": [
+          "Yokohama",
+          "Kobe"
+        ]
+      }
+    },
+    "hatsune-miku-symphony-2022": {
+      "tourId": "hatsune-miku-symphony-2022",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/hatsune-miku-symphony-2022",
+      "shows": 3,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2022-07-02/2022-11-23",
+      "label": {
+        "zh": "初音未来交响乐 2022",
+        "zh-Hant": "初音未來交響樂 2022",
+        "ja": "初音ミクシンフォニー 2022",
+        "ko": "初音ミクシンフォニー 2022",
+        "en": "Hatsune Miku Symphony 2022"
+      },
+      "series": {
+        "zh": "初音未来交响乐",
+        "zh-Hant": "初音未來交響樂",
+        "ja": "初音ミクシンフォニー",
+        "ko": "初音ミクシンフォニー",
+        "en": "Hatsune Miku Symphony"
+      },
+      "cities": {
+        "zh": [
+          "东京",
+          "横滨",
+          "大阪"
+        ],
+        "zh-Hant": [
+          "東京",
+          "橫濱",
+          "大阪"
+        ],
+        "ja": [
+          "東京",
+          "横浜",
+          "大阪"
+        ],
+        "ko": [
+          "東京",
+          "横浜",
+          "大阪"
+        ],
+        "en": [
+          "Tokyo",
+          "Yokohama",
+          "Osaka"
+        ]
+      }
+    },
+    "hatsune-miku-symphony-2024": {
+      "tourId": "hatsune-miku-symphony-2024",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/hatsune-miku-symphony-2024",
+      "shows": 3,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2024-04-27/2024-12-29",
+      "label": {
+        "zh": "初音未来交响乐 2024",
+        "zh-Hant": "初音未來交響樂 2024",
+        "ja": "初音ミクシンフォニー 2024",
+        "ko": "初音ミクシンフォニー 2024",
+        "en": "Hatsune Miku Symphony 2024"
+      },
+      "series": {
+        "zh": "初音未来交响乐",
+        "zh-Hant": "初音未來交響樂",
+        "ja": "初音ミクシンフォニー",
+        "ko": "初音ミクシンフォニー",
+        "en": "Hatsune Miku Symphony"
+      },
+      "cities": {
+        "zh": [
+          "东京",
+          "横滨",
+          "神户"
+        ],
+        "zh-Hant": [
+          "東京",
+          "橫濱",
+          "神户"
+        ],
+        "ja": [
+          "東京",
+          "横浜",
+          "神戸"
+        ],
+        "ko": [
+          "東京",
+          "横浜",
+          "神戸"
+        ],
+        "en": [
+          "Tokyo",
+          "Yokohama",
+          "Kobe"
+        ]
+      }
+    },
+    "hatsune-miku-symphony-2025": {
+      "tourId": "hatsune-miku-symphony-2025",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/hatsune-miku-symphony-2025",
+      "shows": 5,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2025-02-11/2025-12-27",
+      "label": {
+        "zh": "初音未来交响乐 2025",
+        "zh-Hant": "初音未來交響樂 2025",
+        "ja": "初音ミクシンフォニー 2025",
+        "ko": "初音ミクシンフォニー 2025",
+        "en": "Hatsune Miku Symphony 2025"
+      },
+      "series": {
+        "zh": "初音未来交响乐",
+        "zh-Hant": "初音未來交響樂",
+        "ja": "初音ミクシンフォニー",
+        "ko": "初音ミクシンフォニー",
+        "en": "Hatsune Miku Symphony"
+      },
+      "cities": {
+        "zh": [
+          "札幌",
+          "大阪",
+          "东京",
+          "横滨",
+          "神户"
+        ],
+        "zh-Hant": [
+          "札幌",
+          "大阪",
+          "東京",
+          "橫濱",
+          "神户"
+        ],
+        "ja": [
+          "札幌",
+          "大阪",
+          "東京",
+          "横浜",
+          "神戸"
+        ],
+        "ko": [
+          "札幌",
+          "大阪",
+          "東京",
+          "横浜",
+          "神戸"
+        ],
+        "en": [
+          "Sapporo",
+          "Osaka",
+          "Tokyo",
+          "Yokohama",
+          "Kobe"
+        ]
+      }
+    },
+    "hatsune-miku-symphony-2026": {
+      "tourId": "hatsune-miku-symphony-2026",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/hatsune-miku-symphony-2026",
+      "shows": 2,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2026-06-20/2026-07-05",
+      "label": {
+        "zh": "初音未来交响乐 2026",
+        "zh-Hant": "初音未來交響樂 2026",
+        "ja": "初音ミクシンフォニー 2026",
+        "ko": "初音ミクシンフォニー 2026",
+        "en": "Hatsune Miku Symphony 2026"
+      },
+      "series": {
+        "zh": "初音未来交响乐",
+        "zh-Hant": "初音未來交響樂",
+        "ja": "初音ミクシンフォニー",
+        "ko": "初音ミクシンフォニー",
+        "en": "Hatsune Miku Symphony"
+      },
+      "cities": {
+        "zh": [
+          "札幌",
+          "东京"
+        ],
+        "zh-Hant": [
+          "札幌",
+          "東京"
+        ],
+        "ja": [
+          "札幌",
+          "東京"
+        ],
+        "ko": [
+          "札幌",
+          "東京"
+        ],
+        "en": [
+          "Sapporo",
+          "Tokyo"
+        ]
+      }
+    },
+    "hatsune-miku-symphony-2026-2027": {
+      "tourId": "hatsune-miku-symphony-2026-2027",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/hatsune-miku-symphony-2026-2027",
+      "shows": 2,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2026-10-10/2027-01-10",
+      "label": {
+        "zh": "初音未来交响乐 2026-2027 Melodies on the Keys",
+        "zh-Hant": "初音未來交響樂 2026-2027 Melodies on the Keys",
+        "ja": "初音ミクシンフォニー 2026-2027 Melodies on the Keys",
+        "ko": "初音ミクシンフォニー 2026-2027 Melodies on the Keys",
+        "en": "Hatsune Miku Symphony 2026-2027 Melodies on the Keys"
+      },
+      "series": {
+        "zh": "初音未来交响乐",
+        "zh-Hant": "初音未來交響樂",
+        "ja": "初音ミクシンフォニー",
+        "ko": "初音ミクシンフォニー",
+        "en": "Hatsune Miku Symphony"
+      },
+      "cities": {
+        "zh": [
+          "横滨",
+          "大阪"
+        ],
+        "zh-Hant": [
+          "橫濱",
+          "大阪"
+        ],
+        "ja": [
+          "横浜",
+          "大阪"
+        ],
+        "ko": [
+          "横浜",
+          "大阪"
+        ],
+        "en": [
+          "Yokohama",
+          "Osaka"
+        ]
+      }
+    },
+    "magical-mirai-10th-anniversary": {
+      "tourId": "magical-mirai-10th-anniversary",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/magical-mirai-10th-anniversary",
+      "shows": 15,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2022-08-12/2023-02-04",
+      "label": {
+        "zh": "魔法未来 10th Anniversary",
+        "zh-Hant": "魔法未來 10th Anniversary",
+        "ja": "初音ミク「マジカルミライ」10th Anniversary",
+        "ko": "初音ミク「マジカルミライ」10th Anniversary",
+        "en": "Magical Mirai 10th Anniversary"
+      },
+      "series": {
+        "zh": "魔法未来",
+        "zh-Hant": "魔法未來",
+        "ja": "初音ミク「マジカルミライ」",
+        "ko": "初音ミク「マジカルミライ」",
+        "en": "Magical Mirai"
+      },
+      "cities": {
+        "zh": [
+          "大阪",
+          "东京",
+          "札幌"
+        ],
+        "zh-Hant": [
+          "大阪",
+          "東京",
+          "札幌"
+        ],
+        "ja": [
+          "大阪",
+          "東京",
+          "札幌"
+        ],
+        "ko": [
+          "大阪",
+          "東京",
+          "札幌"
+        ],
+        "en": [
+          "Osaka",
+          "Tokyo",
+          "Sapporo"
+        ]
+      }
+    },
+    "magical-mirai-2015": {
+      "tourId": "magical-mirai-2015",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/magical-mirai-2015",
+      "shows": 3,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2015-09-04",
+      "label": {
+        "zh": "魔法未来 2015",
+        "zh-Hant": "魔法未來 2015",
+        "ja": "初音ミク「マジカルミライ 2015」",
+        "ko": "初音ミク「マジカルミライ 2015」",
+        "en": "Magical Mirai 2015"
+      },
+      "series": {
+        "zh": "魔法未来",
+        "zh-Hant": "魔法未來",
+        "ja": "初音ミク「マジカルミライ」",
+        "ko": "初音ミク「マジカルミライ」",
+        "en": "Magical Mirai"
+      },
+      "cities": {
+        "zh": [
+          "东京"
+        ],
+        "zh-Hant": [
+          "東京"
+        ],
+        "ja": [
+          "東京"
+        ],
+        "ko": [
+          "東京"
+        ],
+        "en": [
+          "Tokyo"
+        ]
+      }
+    },
+    "magical-mirai-2016": {
+      "tourId": "magical-mirai-2016",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/magical-mirai-2016",
+      "shows": 4,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2016-09-09",
+      "label": {
+        "zh": "魔法未来 2016",
+        "zh-Hant": "魔法未來 2016",
+        "ja": "初音ミク「マジカルミライ 2016」",
+        "ko": "初音ミク「マジカルミライ 2016」",
+        "en": "Magical Mirai 2016"
+      },
+      "series": {
+        "zh": "魔法未来",
+        "zh-Hant": "魔法未來",
+        "ja": "初音ミク「マジカルミライ」",
+        "ko": "初音ミク「マジカルミライ」",
+        "en": "Magical Mirai"
+      },
+      "cities": {
+        "zh": [
+          "东京"
+        ],
+        "zh-Hant": [
+          "東京"
+        ],
+        "ja": [
+          "東京"
+        ],
+        "ko": [
+          "東京"
+        ],
+        "en": [
+          "Tokyo"
+        ]
+      }
+    },
+    "magical-mirai-2019": {
+      "tourId": "magical-mirai-2019",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/magical-mirai-2019",
+      "shows": 9,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2019-08-09/2019-08-30",
+      "label": {
+        "zh": "魔法未来 2019",
+        "zh-Hant": "魔法未來 2019",
+        "ja": "初音ミク「マジカルミライ 2019」",
+        "ko": "初音ミク「マジカルミライ 2019」",
+        "en": "Magical Mirai 2019"
+      },
+      "series": {
+        "zh": "魔法未来",
+        "zh-Hant": "魔法未來",
+        "ja": "初音ミク「マジカルミライ」",
+        "ko": "初音ミク「マジカルミライ」",
+        "en": "Magical Mirai"
+      },
+      "cities": {
+        "zh": [
+          "大阪",
+          "东京"
+        ],
+        "zh-Hant": [
+          "大阪",
+          "東京"
+        ],
+        "ja": [
+          "大阪",
+          "東京"
+        ],
+        "ko": [
+          "大阪",
+          "東京"
+        ],
+        "en": [
+          "Osaka",
+          "Tokyo"
+        ]
+      }
+    },
+    "magical-mirai-2024": {
+      "tourId": "magical-mirai-2024",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/magical-mirai-2024",
+      "shows": 16,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2024-08-17/2024-10-12",
+      "label": {
+        "zh": "魔法未来 2024",
+        "zh-Hant": "魔法未來 2024",
+        "ja": "初音ミク「マジカルミライ 2024」",
+        "ko": "初音ミク「マジカルミライ 2024」",
+        "en": "Magical Mirai 2024"
+      },
+      "series": {
+        "zh": "魔法未来",
+        "zh-Hant": "魔法未來",
+        "ja": "初音ミク「マジカルミライ」",
+        "ko": "初音ミク「マジカルミライ」",
+        "en": "Magical Mirai"
+      },
+      "cities": {
+        "zh": [
+          "福冈",
+          "东京",
+          "大阪"
+        ],
+        "zh-Hant": [
+          "福岡",
+          "東京",
+          "大阪"
+        ],
+        "ja": [
+          "福岡",
+          "東京",
+          "大阪"
+        ],
+        "ko": [
+          "福岡",
+          "東京",
+          "大阪"
+        ],
+        "en": [
+          "Fukuoka",
+          "Tokyo",
+          "Osaka"
+        ]
+      }
+    },
+    "miku-expo-2014-los-angeles": {
+      "tourId": "miku-expo-2014-los-angeles",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-expo-2014-los-angeles",
+      "shows": 2,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2014-10-11",
+      "label": {
+        "zh": "HATSUNE MIKU EXPO 2014 洛杉矶",
+        "zh-Hant": "HATSUNE MIKU EXPO 2014 洛杉磯",
+        "ja": "HATSUNE MIKU EXPO 2014 in Los Angeles",
+        "ko": "HATSUNE MIKU EXPO 2014 in Los Angeles",
+        "en": "HATSUNE MIKU EXPO 2014 in Los Angeles"
+      },
+      "series": {
+        "zh": "MIKU EXPO",
+        "zh-Hant": "MIKU EXPO",
+        "ja": "MIKU EXPO",
+        "ko": "MIKU EXPO",
+        "en": "MIKU EXPO"
+      },
+      "cities": {
+        "zh": [
+          "洛杉矶"
+        ],
+        "zh-Hant": [
+          "洛杉磯"
+        ],
+        "ja": [
+          "Los Angeles"
+        ],
+        "ko": [
+          "Los Angeles"
+        ],
+        "en": [
+          "Los Angeles"
+        ]
+      }
+    },
+    "miku-expo-2016-china": {
+      "tourId": "miku-expo-2016-china",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-expo-2016-china",
+      "shows": 8,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2016-12-03/2016-12-10",
+      "label": {
+        "zh": "HATSUNE MIKU EXPO 2016 China Tour",
+        "zh-Hant": "HATSUNE MIKU EXPO 2016 China Tour",
+        "ja": "HATSUNE MIKU EXPO 2016 China Tour",
+        "ko": "HATSUNE MIKU EXPO 2016 China Tour",
+        "en": "HATSUNE MIKU EXPO 2016 China Tour"
+      },
+      "series": {
+        "zh": "MIKU EXPO",
+        "zh-Hant": "MIKU EXPO",
+        "ja": "MIKU EXPO",
+        "ko": "MIKU EXPO",
+        "en": "MIKU EXPO"
+      },
+      "cities": {
+        "zh": [
+          "上海",
+          "北京"
+        ],
+        "zh-Hant": [
+          "上海",
+          "北京"
+        ],
+        "ja": [
+          "Shanghai",
+          "Beijing"
+        ],
+        "ko": [
+          "Shanghai",
+          "Beijing"
+        ],
+        "en": [
+          "Shanghai",
+          "Beijing"
+        ]
+      }
+    },
+    "miku-expo-2020-europe": {
+      "tourId": "miku-expo-2020-europe",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-expo-2020-europe",
+      "shows": 5,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2020-01-11/2020-01-28",
+      "label": {
+        "zh": "HATSUNE MIKU EXPO 2020 EUROPE",
+        "zh-Hant": "HATSUNE MIKU EXPO 2020 EUROPE",
+        "ja": "HATSUNE MIKU EXPO 2020 EUROPE",
+        "ko": "HATSUNE MIKU EXPO 2020 EUROPE",
+        "en": "HATSUNE MIKU EXPO 2020 EUROPE"
+      },
+      "series": {
+        "zh": "MIKU EXPO",
+        "zh-Hant": "MIKU EXPO",
+        "ja": "MIKU EXPO",
+        "ko": "MIKU EXPO",
+        "en": "MIKU EXPO"
+      },
+      "cities": {
+        "zh": [
+          "伦敦",
+          "巴黎",
+          "柏林",
+          "阿姆斯特丹",
+          "巴塞罗那"
+        ],
+        "zh-Hant": [
+          "倫敦",
+          "巴黎",
+          "柏林",
+          "阿姆斯特丹",
+          "巴塞隆納"
+        ],
+        "ja": [
+          "London",
+          "Paris",
+          "Berlin",
+          "Amsterdam",
+          "Barcelona"
+        ],
+        "ko": [
+          "London",
+          "Paris",
+          "Berlin",
+          "Amsterdam",
+          "Barcelona"
+        ],
+        "en": [
+          "London",
+          "Paris",
+          "Berlin",
+          "Amsterdam",
+          "Barcelona"
+        ]
+      }
+    },
+    "miku-expo-2022-rewind": {
+      "tourId": "miku-expo-2022-rewind",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-expo-2022-rewind",
+      "shows": 1,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2022-06-05",
+      "label": {
+        "zh": "HATSUNE MIKU EXPO Rewind",
+        "zh-Hant": "HATSUNE MIKU EXPO Rewind",
+        "ja": "HATSUNE MIKU EXPO Rewind",
+        "ko": "HATSUNE MIKU EXPO Rewind",
+        "en": "HATSUNE MIKU EXPO Rewind"
+      },
+      "series": {
+        "zh": "MIKU EXPO",
+        "zh-Hant": "MIKU EXPO",
+        "ja": "MIKU EXPO",
+        "ko": "MIKU EXPO",
+        "en": "MIKU EXPO"
+      },
+      "cities": {
+        "zh": [
+          "Twitch"
+        ],
+        "zh-Hant": [
+          "Twitch"
+        ],
+        "ja": [
+          "Twitch"
+        ],
+        "ko": [
+          "Twitch"
+        ],
+        "en": [
+          "Twitch"
+        ]
+      }
+    },
+    "miku-expo-2024-europe": {
+      "tourId": "miku-expo-2024-europe",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-expo-2024-europe",
+      "shows": 6,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2024-10-26/2024-11-02",
+      "label": {
+        "zh": "HATSUNE MIKU EXPO 2024 EUROPE",
+        "zh-Hant": "HATSUNE MIKU EXPO 2024 EUROPE",
+        "ja": "HATSUNE MIKU EXPO 2024 EUROPE",
+        "ko": "HATSUNE MIKU EXPO 2024 EUROPE",
+        "en": "HATSUNE MIKU EXPO 2024 EUROPE"
+      },
+      "series": {
+        "zh": "MIKU EXPO",
+        "zh-Hant": "MIKU EXPO",
+        "ja": "MIKU EXPO",
+        "ko": "MIKU EXPO",
+        "en": "MIKU EXPO"
+      },
+      "cities": {
+        "zh": [
+          "伦敦",
+          "布鲁塞尔",
+          "巴黎",
+          "阿姆斯特丹",
+          "杜塞尔多夫",
+          "柏林"
+        ],
+        "zh-Hant": [
+          "倫敦",
+          "布魯塞爾",
+          "巴黎",
+          "阿姆斯特丹",
+          "杜塞爾多夫",
+          "柏林"
+        ],
+        "ja": [
+          "London",
+          "Brussels",
+          "Paris",
+          "Amsterdam",
+          "Düsseldorf",
+          "Berlin"
+        ],
+        "ko": [
+          "London",
+          "Brussels",
+          "Paris",
+          "Amsterdam",
+          "Düsseldorf",
+          "Berlin"
+        ],
+        "en": [
+          "London",
+          "Brussels",
+          "Paris",
+          "Amsterdam",
+          "Düsseldorf",
+          "Berlin"
+        ]
+      }
+    },
+    "miku-expo-2024-new-zealand-australia": {
+      "tourId": "miku-expo-2024-new-zealand-australia",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-expo-2024-new-zealand-australia",
+      "shows": 5,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2024-11-15/2024-11-26",
+      "label": {
+        "zh": "HATSUNE MIKU EXPO 2024 New Zealand & Australia",
+        "zh-Hant": "HATSUNE MIKU EXPO 2024 New Zealand & Australia",
+        "ja": "HATSUNE MIKU EXPO 2024 New Zealand & Australia",
+        "ko": "HATSUNE MIKU EXPO 2024 New Zealand & Australia",
+        "en": "HATSUNE MIKU EXPO 2024 New Zealand & Australia"
+      },
+      "series": {
+        "zh": "MIKU EXPO",
+        "zh-Hant": "MIKU EXPO",
+        "ja": "MIKU EXPO",
+        "ko": "MIKU EXPO",
+        "en": "MIKU EXPO"
+      },
+      "cities": {
+        "zh": [
+          "奥克兰",
+          "布里斯班",
+          "悉尼",
+          "墨尔本",
+          "珀斯"
+        ],
+        "zh-Hant": [
+          "奧克蘭",
+          "布里斯本",
+          "雪梨",
+          "墨爾本",
+          "伯斯"
+        ],
+        "ja": [
+          "Auckland",
+          "Brisbane",
+          "Sydney",
+          "Melbourne",
+          "Perth"
+        ],
+        "ko": [
+          "Auckland",
+          "Brisbane",
+          "Sydney",
+          "Melbourne",
+          "Perth"
+        ],
+        "en": [
+          "Auckland",
+          "Brisbane",
+          "Sydney",
+          "Melbourne",
+          "Perth"
+        ]
+      }
+    },
+    "miku-expo-2025-asia": {
+      "tourId": "miku-expo-2025-asia",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-expo-2025-asia",
+      "shows": 9,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2025-11-05/2025-11-29",
+      "label": {
+        "zh": "HATSUNE MIKU EXPO 2025 ASIA",
+        "zh-Hant": "HATSUNE MIKU EXPO 2025 ASIA",
+        "ja": "HATSUNE MIKU EXPO 2025 ASIA",
+        "ko": "HATSUNE MIKU EXPO 2025 ASIA",
+        "en": "HATSUNE MIKU EXPO 2025 ASIA"
+      },
+      "series": {
+        "zh": "MIKU EXPO",
+        "zh-Hant": "MIKU EXPO",
+        "ja": "MIKU EXPO",
+        "ko": "MIKU EXPO",
+        "en": "MIKU EXPO"
+      },
+      "cities": {
+        "zh": [
+          "曼谷",
+          "香港",
+          "雅加达",
+          "马尼拉",
+          "新加坡",
+          "吉隆坡",
+          "台北",
+          "首尔"
+        ],
+        "zh-Hant": [
+          "曼谷",
+          "香港",
+          "雅加達",
+          "馬尼拉",
+          "新加坡",
+          "吉隆坡",
+          "臺北",
+          "首爾"
+        ],
+        "ja": [
+          "Bangkok",
+          "Hong Kong",
+          "Jakarta",
+          "Manila",
+          "Singapore",
+          "Kuala Lumpur",
+          "Taipei",
+          "Seoul"
+        ],
+        "ko": [
+          "Bangkok",
+          "Hong Kong",
+          "Jakarta",
+          "Manila",
+          "Singapore",
+          "Kuala Lumpur",
+          "Taipei",
+          "Seoul"
+        ],
+        "en": [
+          "Bangkok",
+          "Hong Kong",
+          "Jakarta",
+          "Manila",
+          "Singapore",
+          "Kuala Lumpur",
+          "Taipei",
+          "Seoul"
+        ]
+      }
+    },
+    "miku-expo-2026-north-america": {
+      "tourId": "miku-expo-2026-north-america",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-expo-2026-north-america",
+      "shows": 19,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2026-04-12/2026-05-19",
+      "label": {
+        "zh": "HATSUNE MIKU EXPO 2026 North America",
+        "zh-Hant": "HATSUNE MIKU EXPO 2026 North America",
+        "ja": "HATSUNE MIKU EXPO 2026 North America",
+        "ko": "HATSUNE MIKU EXPO 2026 North America",
+        "en": "HATSUNE MIKU EXPO 2026 North America"
+      },
+      "series": {
+        "zh": "MIKU EXPO",
+        "zh-Hant": "MIKU EXPO",
+        "ja": "MIKU EXPO",
+        "ko": "MIKU EXPO",
+        "en": "MIKU EXPO"
+      },
+      "cities": {
+        "zh": [
+          "芝加哥",
+          "丹佛",
+          "温哥华",
+          "西雅图",
+          "圣何塞",
+          "洛杉矶",
+          "格伦代尔",
+          "大草原城",
+          "锡达帕克",
+          "杜卢斯",
+          "华盛顿",
+          "纽瓦克",
+          "波士顿",
+          "哈密尔顿",
+          "墨西哥城"
+        ],
+        "zh-Hant": [
+          "芝加哥",
+          "丹佛",
+          "溫哥華",
+          "西雅圖",
+          "聖荷西",
+          "洛杉磯",
+          "格倫代爾",
+          "大草原城",
+          "錫達帕克",
+          "杜盧斯",
+          "華盛頓",
+          "紐瓦克",
+          "波士頓",
+          "哈密爾頓",
+          "墨西哥城"
+        ],
+        "ja": [
+          "Chicago",
+          "Denver",
+          "Vancouver",
+          "Seattle",
+          "San Jose",
+          "Los Angeles",
+          "Glendale",
+          "Grand Prairie",
+          "Cedar Park",
+          "Duluth",
+          "Washington",
+          "Newark",
+          "Boston",
+          "Hamilton",
+          "Mexico City"
+        ],
+        "ko": [
+          "Chicago",
+          "Denver",
+          "Vancouver",
+          "Seattle",
+          "San Jose",
+          "Los Angeles",
+          "Glendale",
+          "Grand Prairie",
+          "Cedar Park",
+          "Duluth",
+          "Washington",
+          "Newark",
+          "Boston",
+          "Hamilton",
+          "Mexico City"
+        ],
+        "en": [
+          "Chicago",
+          "Denver",
+          "Vancouver",
+          "Seattle",
+          "San Jose",
+          "Los Angeles",
+          "Glendale",
+          "Grand Prairie",
+          "Cedar Park",
+          "Duluth",
+          "Washington",
+          "Newark",
+          "Boston",
+          "Hamilton",
+          "Mexico City"
+        ]
+      }
+    },
+    "miku-with-you-2017": {
+      "tourId": "miku-with-you-2017",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-with-you-2017",
+      "shows": 2,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2017-11-25",
+      "label": {
+        "zh": "未来有你 2017",
+        "zh-Hant": "未來有你 2017",
+        "ja": "MIKU WITH YOU 2017",
+        "ko": "MIKU WITH YOU 2017",
+        "en": "MIKU WITH YOU 2017"
+      },
+      "series": {
+        "zh": "未来有你",
+        "zh-Hant": "未來有你",
+        "ja": "MIKU WITH YOU",
+        "ko": "MIKU WITH YOU",
+        "en": "MIKU WITH YOU"
+      },
+      "cities": {
+        "zh": [
+          "上海"
+        ],
+        "zh-Hant": [
+          "上海"
+        ],
+        "ja": [
+          "Shanghai"
+        ],
+        "ko": [
+          "Shanghai"
+        ],
+        "en": [
+          "Shanghai"
+        ]
+      }
+    },
+    "miku-with-you-2019-2": {
+      "tourId": "miku-with-you-2019",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-with-you-2019",
+      "shows": 10,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2019-11-02/2019-11-23",
+      "label": {
+        "zh": "未来有你 2019",
+        "zh-Hant": "未來有你 2019",
+        "ja": "MIKU WITH YOU 2019",
+        "ko": "MIKU WITH YOU 2019",
+        "en": "MIKU WITH YOU 2019"
+      },
+      "series": {
+        "zh": "未来有你",
+        "zh-Hant": "未來有你",
+        "ja": "MIKU WITH YOU",
+        "ko": "MIKU WITH YOU",
+        "en": "MIKU WITH YOU"
+      },
+      "cities": {
+        "zh": [
+          "上海",
+          "成都",
+          "北京",
+          "广州"
+        ],
+        "zh-Hant": [
+          "上海",
+          "成都",
+          "北京",
+          "廣州"
+        ],
+        "ja": [
+          "Shanghai",
+          "Chengdu",
+          "Beijing",
+          "Guangzhou"
+        ],
+        "ko": [
+          "Shanghai",
+          "Chengdu",
+          "Beijing",
+          "Guangzhou"
+        ],
+        "en": [
+          "Shanghai",
+          "Chengdu",
+          "Beijing",
+          "Guangzhou"
+        ]
+      }
+    },
+    "miku-with-you-2019-4": {
+      "tourId": "miku-with-you-2019",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-with-you-2019",
+      "shows": 10,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2019-11-02/2019-11-23",
+      "label": {
+        "zh": "未来有你 2019",
+        "zh-Hant": "未來有你 2019",
+        "ja": "MIKU WITH YOU 2019",
+        "ko": "MIKU WITH YOU 2019",
+        "en": "MIKU WITH YOU 2019"
+      },
+      "series": {
+        "zh": "未来有你",
+        "zh-Hant": "未來有你",
+        "ja": "MIKU WITH YOU",
+        "ko": "MIKU WITH YOU",
+        "en": "MIKU WITH YOU"
+      },
+      "cities": {
+        "zh": [
+          "上海",
+          "成都",
+          "北京",
+          "广州"
+        ],
+        "zh-Hant": [
+          "上海",
+          "成都",
+          "北京",
+          "廣州"
+        ],
+        "ja": [
+          "Shanghai",
+          "Chengdu",
+          "Beijing",
+          "Guangzhou"
+        ],
+        "ko": [
+          "Shanghai",
+          "Chengdu",
+          "Beijing",
+          "Guangzhou"
+        ],
+        "en": [
+          "Shanghai",
+          "Chengdu",
+          "Beijing",
+          "Guangzhou"
+        ]
+      }
+    },
+    "miku-with-you-2020": {
+      "tourId": "miku-with-you-2020",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-with-you-2020",
+      "shows": 1,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2020-12-25",
+      "label": {
+        "zh": "未来有你 2020",
+        "zh-Hant": "未來有你 2020",
+        "ja": "MIKU WITH YOU 2020",
+        "ko": "MIKU WITH YOU 2020",
+        "en": "MIKU WITH YOU 2020"
+      },
+      "series": {
+        "zh": "未来有你",
+        "zh-Hant": "未來有你",
+        "ja": "MIKU WITH YOU",
+        "ko": "MIKU WITH YOU",
+        "en": "MIKU WITH YOU"
+      },
+      "cities": {
+        "zh": [
+          "bilibili"
+        ],
+        "zh-Hant": [
+          "bilibili"
+        ],
+        "ja": [
+          "bilibili"
+        ],
+        "ko": [
+          "bilibili"
+        ],
+        "en": [
+          "bilibili"
+        ]
+      }
+    },
+    "miku-with-you-2026": {
+      "tourId": "miku-with-you-2026",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-with-you-2026",
+      "shows": 5,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2026-10-31/2026-12-26",
+      "label": {
+        "zh": "未来有你 2026",
+        "zh-Hant": "未來有你 2026",
+        "ja": "MIKU WITH YOU 2026",
+        "ko": "MIKU WITH YOU 2026",
+        "en": "MIKU WITH YOU 2026"
+      },
+      "series": {
+        "zh": "未来有你",
+        "zh-Hant": "未來有你",
+        "ja": "MIKU WITH YOU",
+        "ko": "MIKU WITH YOU",
+        "en": "MIKU WITH YOU"
+      },
+      "cities": {
+        "zh": [
+          "上海",
+          "成都"
+        ],
+        "zh-Hant": [
+          "上海",
+          "成都"
+        ],
+        "ja": [
+          "Shanghai",
+          "Chengdu"
+        ],
+        "ko": [
+          "Shanghai",
+          "Chengdu"
+        ],
+        "en": [
+          "Shanghai",
+          "Chengdu"
+        ]
+      }
+    },
+    "mikupa-2010-giving-day": {
+      "tourId": "mikupa-2010-giving-day",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/mikupa-2010-giving-day",
+      "shows": 2,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2010-03-09",
+      "label": {
+        "zh": "ミクの日感謝祭39's Giving Day",
+        "zh-Hant": "ミクの日感謝祭39's Giving Day",
+        "ja": "ミクの日感謝祭39's Giving Day",
+        "ko": "ミクの日感謝祭39's Giving Day",
+        "en": "ミクの日感謝祭39's Giving Day"
+      },
+      "series": {
+        "zh": "初音未来演唱会派对",
+        "zh-Hant": "初音未來演唱會派對",
+        "ja": "初音ミクライブパーティー",
+        "ko": "初音ミクライブパーティー",
+        "en": "Hatsune Miku Live Party"
+      },
+      "cities": {
+        "zh": [
+          "东京"
+        ],
+        "zh-Hant": [
+          "東京"
+        ],
+        "ja": [
+          "東京"
+        ],
+        "ko": [
+          "東京"
+        ],
+        "en": [
+          "Tokyo"
+        ]
+      }
+    },
+    "mikupa-2011-tokyo": {
+      "tourId": "mikupa-2011-tokyo",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/mikupa-2011-tokyo",
+      "shows": 1,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2011-03-09",
+      "label": {
+        "zh": "初音未来演唱会派对 2011 东京",
+        "zh-Hant": "初音未來演唱會派對 2011 東京",
+        "ja": "初音ミクライブパーティー 2011 Tokyo",
+        "ko": "初音ミクライブパーティー 2011 Tokyo",
+        "en": "Hatsune Miku Live Party 2011 Tokyo"
+      },
+      "series": {
+        "zh": "初音未来演唱会派对",
+        "zh-Hant": "初音未來演唱會派對",
+        "ja": "初音ミクライブパーティー",
+        "ko": "初音ミクライブパーティー",
+        "en": "Hatsune Miku Live Party"
+      },
+      "cities": {
+        "zh": [
+          "东京"
+        ],
+        "zh-Hant": [
+          "東京"
+        ],
+        "ja": [
+          "東京"
+        ],
+        "ko": [
+          "東京"
+        ],
+        "en": [
+          "Tokyo"
+        ]
+      }
+    },
+    "mikupa-2012-tokyo": {
+      "tourId": "mikupa-2012-tokyo",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/mikupa-2012-tokyo",
+      "shows": 2,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2012-03-08",
+      "label": {
+        "zh": "初音未来演唱会派对 2012 东京",
+        "zh-Hant": "初音未來演唱會派對 2012 東京",
+        "ja": "初音ミクライブパーティー 2012 Tokyo",
+        "ko": "初音ミクライブパーティー 2012 Tokyo",
+        "en": "Hatsune Miku Live Party 2012 Tokyo"
+      },
+      "series": {
+        "zh": "初音未来演唱会派对",
+        "zh-Hant": "初音未來演唱會派對",
+        "ja": "初音ミクライブパーティー",
+        "ko": "初音ミクライブパーティー",
+        "en": "Hatsune Miku Live Party"
+      },
+      "cities": {
+        "zh": [
+          "东京"
+        ],
+        "zh-Hant": [
+          "東京"
+        ],
+        "ja": [
+          "東京"
+        ],
+        "ko": [
+          "東京"
+        ],
+        "en": [
+          "Tokyo"
+        ]
+      }
+    },
+    "snow-miku-live-2015": {
+      "tourId": "snow-miku-live-2015",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/snow-miku-live-2015",
+      "shows": 4,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2015-02-07",
+      "label": {
+        "zh": "雪初音演唱会 2015",
+        "zh-Hant": "雪初音演唱會 2015",
+        "ja": "SNOW MIKU LIVE! 2015",
+        "ko": "SNOW MIKU LIVE! 2015",
+        "en": "SNOW MIKU LIVE! 2015"
+      },
+      "series": {
+        "zh": "雪初音演唱会",
+        "zh-Hant": "雪初音演唱會",
+        "ja": "SNOW MIKU LIVE!",
+        "ko": "SNOW MIKU LIVE!",
+        "en": "SNOW MIKU LIVE!"
+      },
+      "cities": {
+        "zh": [
+          "札幌"
+        ],
+        "zh-Hant": [
+          "札幌"
+        ],
+        "ja": [
+          "札幌"
+        ],
+        "ko": [
+          "札幌"
+        ],
+        "en": [
+          "Sapporo"
+        ]
+      }
+    },
+    "snow-miku-live-2018-2": {
+      "tourId": "snow-miku-live-2018",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/snow-miku-live-2018",
+      "shows": 4,
+      "hasSetlist": true,
+      "cancelled": false,
+      "dates": "2018-02-09",
+      "label": {
+        "zh": "雪初音演唱会 2018",
+        "zh-Hant": "雪初音演唱會 2018",
+        "ja": "SNOW MIKU LIVE! 2018",
+        "ko": "SNOW MIKU LIVE! 2018",
+        "en": "SNOW MIKU LIVE! 2018"
+      },
+      "series": {
+        "zh": "雪初音演唱会",
+        "zh-Hant": "雪初音演唱會",
+        "ja": "SNOW MIKU LIVE!",
+        "ko": "SNOW MIKU LIVE!",
+        "en": "SNOW MIKU LIVE!"
+      },
+      "cities": {
+        "zh": [
+          "札幌"
+        ],
+        "zh-Hant": [
+          "札幌"
+        ],
+        "ja": [
+          "札幌"
+        ],
+        "ko": [
+          "札幌"
+        ],
+        "en": [
+          "Sapporo"
+        ]
+      }
+    },
+    "snow-miku-live-2027": {
+      "tourId": "snow-miku-live-2027",
+      "href": "https://miku-concert-stats.rjiazhen.top/tours/snow-miku-live-2027",
+      "shows": 3,
+      "hasSetlist": false,
+      "cancelled": false,
+      "dates": "2027-02-05",
+      "label": {
+        "zh": "雪初音演唱会 2027",
+        "zh-Hant": "雪初音演唱會 2027",
+        "ja": "SNOW MIKU LIVE! 2027",
+        "ko": "SNOW MIKU LIVE! 2027",
+        "en": "SNOW MIKU LIVE! 2027"
+      },
+      "series": {
+        "zh": "雪初音演唱会",
+        "zh-Hant": "雪初音演唱會",
+        "ja": "SNOW MIKU LIVE!",
+        "ko": "SNOW MIKU LIVE!",
+        "en": "SNOW MIKU LIVE!"
+      },
+      "cities": {
+        "zh": [
+          "札幌"
+        ],
+        "zh-Hant": [
+          "札幌"
+        ],
+        "ja": [
+          "札幌"
+        ],
+        "ko": [
+          "札幌"
+        ],
+        "en": [
+          "Sapporo"
+        ]
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { Camera } from '../packages/poster-wall/src/wall/camera.ts'
 import { describe, expect, it } from 'vitest'
 import {
   advancePosterWallOffset,
@@ -322,6 +323,16 @@ describe('poster wall marquee', () => {
     expect(clampPosterWallZoom(99)).toBe(POSTER_WALL_CONFIG.zoomMax)
     expect(clampPosterWallZoom(0)).toBe(POSTER_WALL_CONFIG.zoomMin)
     expect(clampPosterWallZoom(Number.NaN)).toBe(1)
+  })
+
+  it('stops wall controls and camera gestures at 60% while allowing a smaller portrait fit', () => {
+    const camera = new Camera()
+    camera.zoomTo(0.1)
+    expect(camera.targetZoom).toBe(0.6)
+    expect(clampPosterWallZoom(0.1)).toBe(camera.targetZoom)
+    camera.minZoom = 0.08
+    camera.zoomTo(0.01)
+    expect(camera.targetZoom).toBe(0.08)
   })
 
   it('zooms a two-finger pinch by how far the fingers spread', () => {

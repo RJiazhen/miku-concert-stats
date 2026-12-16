@@ -111,19 +111,16 @@ describe('poster wall placeholders', () => {
     const tours = JSON.parse(readRepoFile('data/tours.json')) as { tours: { id: string; seriesId: number }[] }
     expect(all).toHaveLength(tours.tours.length)
 
+    const data = JSON.parse(readRepoFile('data/tour-posters.json')) as TourPostersFile
     // One slot per tour, in registry order, with the precomputed aspect so the
     // skeleton and the image that replaces it share one box.
     all.forEach((slot, position) => {
       expect(slot.id).toBe(tours.tours[position]?.id)
+      const src = postersForTourEntry(data.tours[slot.id]!)[0]?.src ?? null
+      expect(slot.posterKey).toBe(artworkKeyOf(src, index))
+      expect(slot.aspect).toBeCloseTo(aspectOfPoster(src, index) ?? 0, 6)
       expect(slot.aspect).toBeGreaterThan(0)
     })
-    const data = JSON.parse(readRepoFile('data/tour-posters.json')) as TourPostersFile
-    const first = all[0]
-    if (first === undefined) return
-    const entry = data.tours[first.id]
-    const poster = entry === undefined ? undefined : postersForTourEntry(entry)[0]
-    expect(first.aspect).toBeCloseTo(aspectOfPoster(poster?.src ?? null, index) ?? 0, 6)
-
     // Series scoping keeps the same shapes, only fewer of them.
     const seriesId = tours.tours[0]?.seriesId ?? 0
     const scoped = posterWallPlaceholders(seriesId)

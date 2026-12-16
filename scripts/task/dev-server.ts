@@ -1,12 +1,13 @@
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
+import { lanAddress } from '../dev-network.ts'
 import { screenName } from './paths.ts'
 import { out, run } from './run.ts'
 
-const LOCAL_URL_RE = /https?:\/\/127\.0\.0\.1:(\d+)/g
+const LOCAL_URL_RE = /https?:\/\/(?:127\.0\.0\.1|localhost):(\d+)/g
 
 /**
- * Parses the last `127.0.0.1:<port>` URL from Nuxt / Vite startup logs.
+ * Parses the last loopback URL from Nuxt / Vite startup logs.
  */
 export const portFromLogText = (text: string): number | null => {
   let last: number | null = null
@@ -53,8 +54,9 @@ export const listenPortsForWorktree = (worktree: string): number[] => {
 /**
  * Probes a local HTTP port and returns true for 200 / 302 / 304 responses.
  */
-export const httpOk = (port: number, timeoutMs = 2000): boolean => {
+export const httpOk = (port: number, timeoutMs = 2000, host = '127.0.0.1'): boolean => {
   const result = run('curl', [
+    '--noproxy', '*',
     '-s',
     '-o',
     '/dev/null',
@@ -62,21 +64,21 @@ export const httpOk = (port: number, timeoutMs = 2000): boolean => {
     '%{http_code}',
     '--max-time',
     String(Math.max(1, Math.ceil(timeoutMs / 1000))),
-    `http://127.0.0.1:${port}/`,
+    `http://${host}:${port}/`,
   ])
   return ['200', '302', '304'].includes(result.stdout.trim())
 }
 
-/**
- * Resolves this worktree's HTTP URL: prefer Nuxt log, else first LISTEN port that answers.
- */
+/** Prefer a reachable LAN URL, retaining loopback for local-only launches. */
 export const resolveDevUrl = (worktree: string): string | null => {
   const fromLog = portFromDevLog(worktree)
-  if (fromLog != null && httpOk(fromLog)) return `http://127.0.0.1:${fromLog}/`
-  for (const port of listenPortsForWorktree(worktree)) {
+  const ports = listenPortsForWorktree(worktree)
+  if (fromLog) ports.sort((a, b) => Number(b === fromLog) - Number(a === fromLog))
+  const host = lanAddress()
+  for (const port of ports) {
+    if (host && httpOk(port, 5000, host)) return `http://${host}:${port}/`
     if (httpOk(port)) return `http://127.0.0.1:${port}/`
   }
-  if (fromLog != null) return `http://127.0.0.1:${fromLog}/`
   return null
 }
 
@@ -87,7 +89,7 @@ export const waitForDevUrl = async (worktree: string, timeoutMs = 60_000): Promi
   const started = Date.now()
   while (Date.now() - started < timeoutMs) {
     const url = resolveDevUrl(worktree)
-    if (url && httpOk(Number(new URL(url).port))) return url
+    if (url) return url
     await new Promise((resolve) => setTimeout(resolve, 1000))
   }
   return resolveDevUrl(worktree)

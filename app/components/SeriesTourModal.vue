@@ -26,6 +26,8 @@ const props = withDefaults(
 const emit = defineEmits<{
   /** Requests the dialog close (scrim, or Escape). */
   close: []
+  /** The decoded poster is ready to take over from the canvas. */
+  lift: []
   /** The poster landed back in its wall slot; the wall may reveal it. */
   returned: []
   /** The overlay is fully gone (element removed). */
@@ -145,7 +147,13 @@ const syncOpenState = (open: boolean): void => {
   }
   languageOpen.value = false
   document.removeEventListener('keydown', onKeyDown)
+}
+
+/** Keep native page scrolling locked until the last overlay frame has gone. */
+const afterLeave = (): void => {
+  if (props.open) return
   document.documentElement.style.overflow = ''
+  emit('closed')
 }
 
 watch(() => props.open, syncOpenState, { immediate: true })
@@ -214,8 +222,15 @@ const settle = (element: HTMLElement | null): void => {
  * card surface) fades in around it, and only then does the basic info fade and
  * expand in.
  */
-const onEnter = (el: Element, done: () => void): void => {
+const onEnter = async (el: Element, done: () => void): Promise<void> => {
   const { scrim, surface, wrap, poster, copy } = partsOf(el)
+  // The canvas uses ImageBitmap, so the dialog's separate image may still need decoding.
+  // Vue cancels this enter hook on close. A late decode must not lift a new selection.
+  if (poster instanceof HTMLImageElement) {
+    await poster.decode().catch(() => undefined)
+    if (!props.open || !el.isConnected) return
+  }
+  emit('lift')
   const reduced = props.reducedMotion
   const running: Animation[] = []
 
@@ -270,7 +285,7 @@ const onEnter = (el: Element, done: () => void): void => {
           {
             duration: reduced ? 1 : MOTION.flightIn,
             easing: MOTION.flightEasing,
-            fill: 'forwards',
+            fill: 'both',
           },
         ),
       )
@@ -307,6 +322,12 @@ const onEnter = (el: Element, done: () => void): void => {
  */
 const onLeave = (el: Element, done: () => void): void => {
   const { scrim, surface, wrap, copy, poster } = partsOf(el)
+  // Closing during decode leaves the poster in its original slot, with no flight to reverse.
+  if (poster?.style.opacity === '0') {
+    emit('returned')
+    done()
+    return
+  }
   settle(scrim)
   settle(surface)
   settle(copy)
@@ -407,12 +428,15 @@ onBeforeUnmount(() => {
       @before-enter="onBeforeEnter"
       @enter="onEnter"
       @leave="onLeave"
-      @after-leave="emit('closed')"
+      @after-leave="afterLeave"
     >
       <div
         v-if="open && tour"
         class="tour-modal"
         role="dialog"
+        @wheel.prevent
+        @gesturestart.prevent
+        @gesturechange.prevent
         aria-modal="true"
         :aria-label="tour.label"
       >
@@ -425,7 +449,16 @@ onBeforeUnmount(() => {
 
         <div class="tour-modal__panel" :style="panelStyle">
           <!-- Card background + shadow live on their own layer, so the poster never fades with them. -->
-          <div class="tour-modal__surface" aria-hidden="true" />
+          <div class="tour-modal__surface">
+            <button
+              type="button"
+              class="tour-modal__close"
+              :aria-label="t('series.overlayClose')"
+              @click="emit('close')"
+            >
+              <UIcon name="i-lucide-x" class="size-4" aria-hidden="true" />
+            </button>
+          </div>
 
           <div class="tour-modal__poster-wrap">
             <img
@@ -541,6 +574,8 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .tour-modal {
+  touch-action: none;
+  overscroll-behavior: contain;
   position: fixed;
   inset: 0;
   z-index: 80;
@@ -560,9 +595,7 @@ onBeforeUnmount(() => {
 }
 
 /*
- * The panel deliberately has no scrollbar and no close button: the basic info
- * fits, and the scrim / Escape dismiss the dialog. No `overflow` here either —
- * the poster flies in from outside the panel and must not be clipped.
+ * Keep the panel unclipped so the poster can fly in from the wall.
  *
  * Poster box sizing knobs (see `.tour-modal__poster-wrap`):
  * `--poster-max-height` caps how tall the image may get, so a tall portrait
@@ -571,7 +604,7 @@ onBeforeUnmount(() => {
  */
 .tour-modal__panel {
   --poster-max-height: min(34dvh, 18rem);
-  --poster-max-width: 100%;
+  --poster-max-width: calc(100% - 5rem);
   position: relative;
   z-index: 1;
   display: grid;
@@ -593,6 +626,26 @@ onBeforeUnmount(() => {
     0 28px 70px color-mix(in oklab, black 65%, transparent);
 }
 
+.tour-modal__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ui-text-muted);
+  cursor: pointer;
+}
+
+.tour-modal__close:hover,
+.tour-modal__close:focus-visible {
+  color: var(--ui-text-highlighted);
+}
+
 .tour-modal__poster-wrap,
 .tour-modal__copy {
   position: relative;
@@ -600,6 +653,10 @@ onBeforeUnmount(() => {
 }
 
 @media (min-width: 640px) {
+  .tour-modal__copy {
+    margin-inline-end: 2.5rem;
+  }
+
   .tour-modal__panel {
     --poster-max-height: min(38dvh, 21rem);
     --poster-max-width: 19rem;

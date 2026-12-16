@@ -1,0 +1,10 @@
+node_modules/
+dist/
+src/generated/
+test-results/
+playwright-report/
+.last-performance.json
+.DS_Store
+temp/
+
+.vitest/
