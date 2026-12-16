@@ -56,7 +56,7 @@
 - 初音未来×鼓童
 - 初音未来 JAPAN TOUR 2023 ～THUNDERBOLT～
 - 初音未来 JAPAN LIVE TOUR 2025 ～BLOOMING～
-- 初音未来·DECOMIKU LIVE
+- DECOMIKU LIVE starring 初音未来
 - 初音未来FES
 - 夏末的39祭
 - 夏祭初音鉴
