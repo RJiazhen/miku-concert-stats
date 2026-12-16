@@ -213,9 +213,10 @@ export type HomepageSetlistSlide = {
   /** Tour registry id (slug). */
   id: string
   href: string
-  /** Registry tour name, shown as-is (matches the tour detail page). */
+  /** Registry tour name; the carousel localizes it with `seriesName` for the active language. */
   name: string
   seriesId: number
+  /** Catalog series name, used as the label to translate inside `name`. */
   seriesName: string
   /** Tour calendar span across catalog stops; null when undated. */
   dates: string | null

@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useLocale } from '~/composables/useLocale.ts'
 import { usePlaceNames } from '~/composables/usePlaceNames.ts'
+import { useTourTitles } from '~/composables/useTourTitles.ts'
 import {
   SETLIST_BANNER_AUTOPLAY_MS,
   bannerAutoplayEnabled,
@@ -20,6 +21,7 @@ const props = defineProps<{
 
 const { t } = useLocale()
 const { localizePlace } = usePlaceNames()
+const { localizeTourName } = useTourTitles()
 
 const current = ref(0)
 const previous = ref<number | null>(null)
@@ -49,8 +51,8 @@ let havePointerSample = false
 
 const slideCount = computed(() => props.slides.length)
 
-/** Tour registry name as shown on the tour detail page. */
-const slideLabel = (slide: HomepageSetlistSlide): string => slide.name
+/** Tour name in the active language, matching the tour detail and series pages. */
+const slideLabel = (slide: HomepageSetlistSlide): string => localizeTourName(slide.name, slide.seriesName)
 
 const venueLabel = (slide: HomepageSetlistSlide): string | null =>
   slide.venue ? localizePlace(slide.venue) : null

@@ -11,11 +11,14 @@ import { parseTours } from '../shared/tours.ts'
 import HomeSetlistCarousel from '../app/components/HomeSetlistCarousel.vue'
 import { translateFromCatalog } from '../shared/i18n/index.ts'
 import { catalogForLocale } from '../shared/i18n/split-modules.ts'
-import type { Catalog, PerformanceRow, PerformanceSetlistRow, PerformanceShowSetlistItemRow, SongRow } from '../shared/types.ts'
+import type { Catalog, PerformanceRow, PerformanceSetlistRow, PerformanceShowSetlistItemRow, SeriesRow, SongRow } from '../shared/types.ts'
+
+/** Mutable active locale shared by the mocked `useLocale` calls. */
+const localeState = vi.hoisted(() => ({ value: 'en' as 'en' | 'zh' }))
 
 vi.mock('~/composables/useLocale.ts', () => ({
   useLocale: () => ({
-    locale: { value: 'en' },
+    locale: localeState,
     t: translateFromCatalog(catalogForLocale('en')),
   }),
 }))
@@ -24,6 +27,7 @@ vi.mock('~/composables/usePlaceNames.ts', () => ({
   usePlaceNames: () => ({
     localizePlace: (name: string) => name,
   }),
+  placeNames: { names: { zh: {}, 'zh-Hant': {}, en: {}, ko: {} }, entries: [] },
 }))
 
 const emptyCatalog = (overrides: Partial<Catalog> = {}): Catalog => ({
@@ -87,6 +91,16 @@ const setlistRow = (performanceId: number, sourceRowCount: number): PerformanceS
   pending_review: 0,
   note: null,
   page_note: null,
+})
+
+/** One series row used by localization fixtures. */
+const seriesRow = (id: number, name: string): SeriesRow => ({
+  id,
+  name,
+  name_ja: null,
+  description: null,
+  source_url: `https://vocadb.net/Es/${id}`,
+  retrieved_at: '2026-01-01T00:00:00.000Z',
 })
 
 const song = (id: number, lengthSeconds: number | null): SongRow => ({
@@ -232,6 +246,41 @@ describe('HomeSetlistCarousel', () => {
         },
       },
     })
+
+  it('localizes tour names for the active language', () => {
+    const localizedSlides = buildRecentSetlistBannerSlides(
+      emptyCatalog({
+        series: [seriesRow(173, 'MIKU WITH YOU')],
+        performances: [
+          performance({
+            id: 1,
+            series_id: 173,
+            name: 'MIKU WITH YOU 2026 in Shanghai',
+            start_date: '2026-11-20',
+            venue_name: '上海静安体育中心',
+          }),
+        ],
+        performanceSetlists: [setlistRow(1, 18)],
+      }),
+      {
+        now: new Date('2026-11-23T12:00:00.000Z'),
+        tours: parseTours({
+          version: 1,
+          checkedAt: '2026-11-24',
+          tours: [
+            { id: 'miku-with-you-2026', name: 'MIKU WITH YOU 2026', seriesId: 173, sourceUrl: null, performanceIds: [1] },
+          ],
+        }),
+        posters: posters({}),
+      },
+    )
+    localeState.value = 'zh'
+    const wrapper = render(localizedSlides)
+    expect(wrapper.text()).toContain('未来有你 2026')
+    expect(wrapper.text()).not.toContain('MIKU WITH YOU 2026')
+    localeState.value = 'en'
+    wrapper.unmount()
+  })
 
   it('renders poster alt text, fact-chip icons, song counts, estimated song duration, and skips missing event duration', () => {
     const wrapper = render()

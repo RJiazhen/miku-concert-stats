@@ -4,6 +4,7 @@ import { useCatalog } from './useCatalog.ts'
 import { usePlaceNames } from './usePlaceNames.ts'
 import { useProducerFlags } from './useProducerFlags.ts'
 import { useSeriesTitles } from './useSeriesTitles.ts'
+import { useTourTitles } from './useTourTitles.ts'
 import { useVenueNames } from './useVenueNames.ts'
 import { useSongTitle } from './useSongTitle.ts'
 import { useLocale } from './useLocale.ts'
@@ -111,6 +112,7 @@ export const useSearchHits = (query: Ref<string>, limits: SearchLimits = {}) => 
   const { localizePlace } = usePlaceNames()
   const { localizeVenue } = useVenueNames()
   const { localizeSeries } = useSeriesTitles()
+  const { localizeTourName } = useTourTitles()
   const { spellings } = useSongTitle()
   const { t } = useLocale()
   const flags = useProducerFlags()
@@ -138,7 +140,7 @@ export const useSearchHits = (query: Ref<string>, limits: SearchLimits = {}) => 
   /** Tour names also match their localized series label, so 魔法未来 finds its tours. */
   const tourSpellings = (row: TourOverviewRow): string[] => {
     const seriesName = seriesNames.value.get(row.seriesId)
-    return seriesName === undefined ? [] : [localizeSeries(seriesName)]
+    return seriesName === undefined ? [] : [localizeSeries(seriesName), localizeTourName(row.name, seriesName)]
   }
 
   /** Venue names also match the localized venue and place spelling. */
@@ -177,14 +179,14 @@ export const useSearchHits = (query: Ref<string>, limits: SearchLimits = {}) => 
       trailing: t('common.performances', { n: hit.performanceCount }),
     }))
 
-  /** Tour hits as rows: the registry name, its date span, the stop count, and its poster. */
+  /** Tour hits as rows: the localized registry name, its date span, the stop count, and its poster. */
   const tourRows = (result: LookupResult<TourLookupHit>): SearchRow[] =>
     result.items.map((hit) => ({
       key: `tour:${hit.tourId}`,
       to: tourPath(hit.tourId),
       icon: 'i-lucide-route',
       poster: posterForTour(hit.tourId)?.src,
-      title: hit.name,
+      title: localizeTourName(hit.name, seriesNames.value.get(hit.seriesId) ?? ''),
       meta: hit.dates ?? undefined,
       trailing: t('common.performances', { n: hit.stopCount }),
     }))

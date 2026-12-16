@@ -23,6 +23,7 @@ import {
   performanceIdFromTourHash,
   tourAdjacentScopeFromQuery,
   tourPath,
+  type TourNeighbor,
 } from '~~/shared/tours.ts'
 import type { PerformanceRow } from '~~/shared/types.ts'
 import type { TourTimelineStop } from '~/components/TourStopsTimeline.vue'
@@ -369,6 +370,14 @@ const breadcrumb = computed(() => {
  */
 const adjacentScope = computed(() => tourAdjacentScopeFromQuery(route.query))
 
+/** Localized neighbor label, using the series name of the neighbor tour. */
+const localizeNeighbor = (neighbor: TourNeighbor | null): TourNeighbor | null => {
+  if (neighbor === null) return null
+  const seriesId = tours.byId.get(neighbor.id)?.seriesId
+  const seriesName = catalog.value?.series.find((row) => row.id === seriesId)?.name ?? ''
+  return { ...neighbor, name: localizeTourName(neighbor.name, seriesName) }
+}
+
 /**
  * Previous/next tours (oldest → newest by first stop date).
  * Empty while the catalog is loading or when the tour sits alone in the active pool.
@@ -376,7 +385,11 @@ const adjacentScope = computed(() => tourAdjacentScopeFromQuery(route.query))
 const adjacentTours = computed(() => {
   const current = tour.value
   if (!catalog.value || !current) return { previous: null, next: null }
-  return resolveAdjacentTours(tours, current.id, catalog.value.performances, adjacentScope.value)
+  const neighbors = resolveAdjacentTours(tours, current.id, catalog.value.performances, adjacentScope.value)
+  return {
+    previous: localizeNeighbor(neighbors.previous),
+    next: localizeNeighbor(neighbors.next),
+  }
 })
 
 useHead({ title: computed(() => tourTitle.value || t('tour.notFound')) })
