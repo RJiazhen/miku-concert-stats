@@ -75,5 +75,8 @@ describe('series poster rows', () => {
     expect(card?.posterKey).toMatch(/^art-[0-9a-f]{12}$/)
     expect(card?.posterAspect).toBeGreaterThan(0)
     expect(card?.href).toBe('/tours/magical-mirai-2024?nav=series')
+    expect(seriesPosterCards(rows, { adjacentScope: 'all' })[0]?.href).toBe(
+      '/tours/magical-mirai-2024',
+    )
   })
 })

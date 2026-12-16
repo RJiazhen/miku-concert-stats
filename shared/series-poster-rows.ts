@@ -10,7 +10,7 @@ import { posterForTour } from './homepage-carousel.ts'
 import { buildTourOverview, type ShowCounts } from './overview.ts'
 import { performanceStatusOf } from './performance-date-label.ts'
 import { artworkKeyOf, aspectOfPoster } from './poster-artworks.ts'
-import { tourPath, type Tour } from './tours.ts'
+import { tourPath, type Tour, type TourAdjacentScope } from './tours.ts'
 import type { PerformanceRow, PerformanceStatusRow, PerformanceStatusValue } from './types.ts'
 
 /** One tour with the facts the series pages print. */
@@ -160,14 +160,28 @@ export type SeriesPosterCard = SeriesPosterRow & {
    * wall can size (and skeleton) the slot before the image downloads.
    */
   posterAspect: number | null
-  /** Detail href (`/tours/{id}?nav=series`). */
+  /** Detail href (`/tours/{id}`, with `?nav=series` only for series-scoped cards). */
   href: string
 }
 
-/** Attaches the primary poster (if any) and the series-scoped detail href to each row. */
-export const seriesPosterCards = (rows: readonly SeriesPosterRow[]): SeriesPosterCard[] =>
+/** Options for `seriesPosterCards`. */
+export type SeriesPosterCardsOptions = {
+  /**
+   * Prev/next pool walked on the tour detail page: `series` (default) keeps
+   * same-series neighbors for a series page, while `all` follows every tour in
+   * the `/series` list order for the unfiltered `/series` tours list.
+   */
+  adjacentScope?: TourAdjacentScope
+}
+
+/** Attaches the primary poster (if any) and the detail href to each row. */
+export const seriesPosterCards = (
+  rows: readonly SeriesPosterRow[],
+  options?: SeriesPosterCardsOptions,
+): SeriesPosterCard[] =>
   rows.map((row) => {
     const poster = posterForTour(row.id)
+    const nav = options?.adjacentScope === 'all' ? undefined : { nav: 'series' as const }
     return {
       ...row,
       posterSrc: poster?.src ?? null,
@@ -175,6 +189,6 @@ export const seriesPosterCards = (rows: readonly SeriesPosterRow[]): SeriesPoste
       posterAlt: poster?.sourceLabel || row.label,
       posterKey: artworkKeyOf(poster?.src ?? null),
       posterAspect: aspectOfPoster(poster?.src ?? null),
-      href: tourPath(row.id, { nav: 'series' }),
+      href: tourPath(row.id, nav),
     }
   })

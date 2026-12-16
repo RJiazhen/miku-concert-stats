@@ -379,8 +379,9 @@ const localizeNeighbor = (neighbor: TourNeighbor | null): TourNeighbor | null =>
 }
 
 /**
- * Previous/next tours (oldest → newest by first stop date).
- * Empty while the catalog is loading or when the tour sits alone in the active pool.
+ * Previous/next tours matching the `/series` list order (newest last stop first,
+ * previous = older, next = newer). Empty while loading or when the tour sits
+ * alone in the active pool.
  */
 const adjacentTours = computed(() => {
   const current = tour.value

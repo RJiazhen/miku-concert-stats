@@ -228,28 +228,40 @@ export type TourDatePerformance = {
 export type TourNeighbor = {
   id: string
   name: string
+  /** Tour date span (`YYYY-MM-DD` or `first – last`); null when undated. */
+  dates: string | null
 }
 
-/**
- * Earliest catalog start date among a tour's stops, or empty when none are dated.
- * Undated tours sort after dated ones when the empty string is used as the key.
- */
-const earliestTourStartDate = (
+/** Earliest and latest start dates of a tour, or nulls when it has no date. */
+const tourDateBounds = (
   tour: Tour,
   byPerformanceId: ReadonlyMap<number, TourDatePerformance>,
-): string => {
-  let earliest = ''
+): { first: string | null; last: string | null } => {
+  let first: string | null = null
+  let last: string | null = null
   for (const performanceId of tour.performanceIds) {
     const date = byPerformanceId.get(performanceId)?.start_date
     if (date === null || date === undefined || date === '') continue
-    if (earliest === '' || date.localeCompare(earliest) < 0) earliest = date
+    if (first === null || date.localeCompare(first) < 0) first = date
+    if (last === null || date.localeCompare(last) > 0) last = date
   }
-  return earliest
+  if (first !== null) return { first, last }
+  if (tour.originalFirstDate === undefined) return { first: null, last: null }
+  return { first: tour.originalFirstDate, last: tour.originalLastDate ?? tour.originalFirstDate }
+}
+
+/** Formats a tour date span like the `/series` list (`first – last`), or single date. */
+const formatTourDates = (bounds: { first: string | null; last: string | null }): string | null => {
+  if (bounds.first === null) return null
+  if (bounds.last === null || bounds.last === bounds.first) return bounds.first
+  return `${bounds.first} – ${bounds.last}`
 }
 
 /**
- * Previous and next tours ordered oldest → newest by first stop date.
- * `scope: 'series'` limits the walk to the current tour’s series (series-page entry);
+ * Previous and next tours in the same newest-first order as `buildTourOverview`
+ * (the `/series` tours list): latest stop date first, undated tours last, then
+ * registry name. `previous` walks to the older neighbor, `next` to the newer.
+ * `scope: 'series'` limits the walk to the current tour’s series;
  * `scope: 'all'` walks the full registry (default).
  */
 export const adjacentTours = (
@@ -267,25 +279,32 @@ export const adjacentTours = (
       ? index.tours.filter((tour) => tour.seriesId === current.seriesId)
       : index.tours
   const ordered = pool
-    .map((tour) => ({
-      id: tour.id,
-      name: tour.name,
-      start: earliestTourStartDate(tour, byPerformanceId),
-    }))
-    .sort(
-      (left, right) =>
-        (left.start === '' ? 1 : 0) - (right.start === '' ? 1 : 0) ||
-        left.start.localeCompare(right.start) ||
-        left.id.localeCompare(right.id),
-    )
+    .map((tour) => {
+      const bounds = tourDateBounds(tour, byPerformanceId)
+      return {
+        id: tour.id,
+        name: tour.name,
+        last: bounds.last,
+        dates: formatTourDates(bounds),
+      }
+    })
+    .sort((left, right) => {
+      if (left.last !== right.last) {
+        if (left.last === null) return 1
+        if (right.last === null) return -1
+        return right.last.localeCompare(left.last)
+      }
+      return left.name.localeCompare(right.name, 'ja')
+    })
 
   const position = ordered.findIndex((tour) => tour.id === tourId)
   if (position < 0) return { previous: null, next: null }
 
-  const previous = position > 0 ? ordered[position - 1]! : null
-  const next = position < ordered.length - 1 ? ordered[position + 1]! : null
+  const previous = position < ordered.length - 1 ? ordered[position + 1]! : null
+  const next = position > 0 ? ordered[position - 1]! : null
   return {
-    previous: previous === null ? null : { id: previous.id, name: previous.name },
-    next: next === null ? null : { id: next.id, name: next.name },
+    previous:
+      previous === null ? null : { id: previous.id, name: previous.name, dates: previous.dates },
+    next: next === null ? null : { id: next.id, name: next.name, dates: next.dates },
   }
 }

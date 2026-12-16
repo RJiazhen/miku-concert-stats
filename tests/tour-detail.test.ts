@@ -82,15 +82,54 @@ describe('tour paths', () => {
     ]
     expect(adjacentTours(mini, 'alpha-2013', performances, 'series')).toEqual({
       previous: null,
-      next: { id: 'alpha-2015', name: 'Alpha 2015' },
+      next: { id: 'alpha-2015', name: 'Alpha 2015', dates: '2015-01-01' },
     })
     expect(adjacentTours(mini, 'alpha-2013', performances, 'all')).toEqual({
       previous: null,
-      next: { id: 'other-2014', name: 'Other 2014' },
+      next: { id: 'other-2014', name: 'Other 2014', dates: '2014-01-01' },
     })
     expect(adjacentTours(mini, 'other-2014', performances, 'all').next).toEqual({
       id: 'alpha-2015',
       name: 'Alpha 2015',
+      dates: '2015-01-01',
+    })
+  })
+
+  it('matches the series list order by latest stop date, including original dates', () => {
+    const mini = parseTours({
+      version: 1,
+      checkedAt: '2026-12-16',
+      tours: [
+        { id: 'long-2025', name: 'Long 2025', seriesId: 1, sourceUrl: null, performanceIds: [10, 11] },
+        { id: 'short-2025', name: 'Short 2025', seriesId: 2, sourceUrl: null, performanceIds: [12] },
+        {
+          id: 'cancelled-2024',
+          name: 'Cancelled 2024',
+          seriesId: 1,
+          sourceUrl: null,
+          performanceIds: [13],
+          originalFirstDate: '2024-09-01',
+          originalLastDate: '2024-10-24',
+        },
+      ],
+    })
+    const performances = [
+      { id: 10, start_date: '2025-02-11' },
+      { id: 11, start_date: '2025-12-27' },
+      { id: 12, start_date: '2025-05-31' },
+      { id: 13, start_date: null },
+    ]
+    expect(adjacentTours(mini, 'short-2025', performances, 'all')).toEqual({
+      previous: {
+        id: 'cancelled-2024',
+        name: 'Cancelled 2024',
+        dates: '2024-09-01 – 2024-10-24',
+      },
+      next: { id: 'long-2025', name: 'Long 2025', dates: '2025-02-11 – 2025-12-27' },
+    })
+    expect(adjacentTours(mini, 'long-2025', performances, 'all')).toEqual({
+      previous: { id: 'short-2025', name: 'Short 2025', dates: '2025-05-31' },
+      next: null,
     })
   })
 })

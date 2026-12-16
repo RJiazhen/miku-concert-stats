@@ -25,15 +25,26 @@ const neighborTo = (id: string): string =>
     <NuxtLink
       v-if="props.previous"
       :to="neighborTo(props.previous.id)"
-      class="tour-adjacent-nav__link group flex min-w-0 items-start gap-3 rounded-md border border-default bg-elevated/40 px-3 py-3 transition-colors hover:border-muted hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-4"
+      class="tour-adjacent-nav__link group flex min-w-0 items-center gap-3 rounded-xl border border-default/70 bg-elevated/30 px-4 py-3.5 transition-all hover:border-primary/50 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-4"
     >
-      <UIcon
-        name="i-lucide-chevron-left"
-        class="mt-0.5 size-5 shrink-0 text-muted transition-transform group-hover:-translate-x-0.5"
-      />
-      <span class="min-w-0 space-y-1">
-        <span class="block text-xs text-muted">{{ t('tour.previous') }}</span>
-        <span class="block text-sm font-medium text-highlighted break-words">{{ props.previous.name }}</span>
+      <span
+        class="flex size-9 shrink-0 items-center justify-center rounded-full bg-default/60 text-muted transition-colors group-hover:bg-primary/10 group-hover:text-primary"
+      >
+        <UIcon
+          name="i-lucide-chevron-left"
+          class="size-4 transition-transform group-hover:-translate-x-0.5"
+        />
+      </span>
+      <span class="min-w-0 flex-1">
+        <span
+          v-if="props.previous.dates"
+          class="block text-xs font-medium tracking-wide text-primary tabular-nums"
+        >
+          {{ props.previous.dates }}
+        </span>
+        <span class="mt-0.5 block text-sm font-medium text-highlighted break-words">
+          {{ props.previous.name }}
+        </span>
       </span>
     </NuxtLink>
     <div v-else class="hidden sm:block" aria-hidden="true" />
@@ -41,16 +52,27 @@ const neighborTo = (id: string): string =>
     <NuxtLink
       v-if="props.next"
       :to="neighborTo(props.next.id)"
-      class="tour-adjacent-nav__link group flex min-w-0 items-start justify-end gap-3 rounded-md border border-default bg-elevated/40 px-3 py-3 text-end transition-colors hover:border-muted hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-4"
+      class="tour-adjacent-nav__link group flex min-w-0 items-center justify-end gap-3 rounded-xl border border-default/70 bg-elevated/30 px-4 py-3.5 text-end transition-all hover:border-primary/50 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-4"
     >
-      <span class="min-w-0 space-y-1">
-        <span class="block text-xs text-muted">{{ t('tour.next') }}</span>
-        <span class="block text-sm font-medium text-highlighted break-words">{{ props.next.name }}</span>
+      <span class="min-w-0 flex-1">
+        <span
+          v-if="props.next.dates"
+          class="block text-xs font-medium tracking-wide text-primary tabular-nums"
+        >
+          {{ props.next.dates }}
+        </span>
+        <span class="mt-0.5 block text-sm font-medium text-highlighted break-words">
+          {{ props.next.name }}
+        </span>
       </span>
-      <UIcon
-        name="i-lucide-chevron-right"
-        class="mt-0.5 size-5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5"
-      />
+      <span
+        class="flex size-9 shrink-0 items-center justify-center rounded-full bg-default/60 text-muted transition-colors group-hover:bg-primary/10 group-hover:text-primary"
+      >
+        <UIcon
+          name="i-lucide-chevron-right"
+          class="size-4 transition-transform group-hover:translate-x-0.5"
+        />
+      </span>
     </NuxtLink>
   </nav>
 </template>

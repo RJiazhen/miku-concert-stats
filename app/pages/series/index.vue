@@ -128,7 +128,11 @@ const tourRows = computed(() => {
 })
 
 /** Poster cards (with art + href) for the filtered tour set. */
-const posterCards = computed(() => seriesPosterCards(filteredTours.value))
+const posterCards = computed(() =>
+  seriesPosterCards(filteredTours.value, {
+    adjacentScope: selectedSeries.value.length === 0 ? 'all' : 'series',
+  }),
+)
 
 /** List mode: navigate straight to the tour detail page. */
 const openTourPage = (tourId: string): void => {
