@@ -415,6 +415,7 @@ useHead({
           color="neutral"
           variant="ghost"
           size="sm"
+          class="wall-page__toggle"
           :icon="barExpanded ? 'i-lucide-x' : 'i-lucide-menu'"
           :aria-label="barExpanded ? t('series.wallMenuClose') : t('series.wallMenu')"
           :aria-expanded="barExpanded"
@@ -475,9 +476,10 @@ useHead({
         variant="ghost"
         size="sm"
         class="wall-page__assembly"
-        :icon="assemblyActive ? 'i-lucide-undo-2' : undefined"
+        :class="{ 'wall-page__assembly--play': !assemblyActive }"
+        :icon="assemblyActive ? 'i-lucide-undo-2' : 'i-tabler:player-play-filled'"
         :label="assemblyActive ? undefined : 'MIKU!'"
-        :aria-label="assemblyActive ? t('series.wallAssemblyBack') : t('series.wallAssemblyPlay')"
+        :aria-label="assemblyActive ? t('series.wallAssemblyBack') : `MIKU! ${t('series.wallAssemblyPlay')}`"
         :loading="assemblyBusy"
         @click="toggleAssembly"
       />
@@ -540,26 +542,51 @@ useHead({
   animation: wall-bar-item 260ms var(--ease-out, ease-out);
 }
 
+.wall-page__bar {
+  position: relative;
+}
+
+.wall-page__toggle,
 .wall-page__assembly,
 .wall-page__reset-camera {
   flex: none;
-  min-height: calc(2rem + 0.4rem);
-  padding-inline: 0.75rem;
-}
-
-.wall-page__bar,
-.wall-page__assembly,
-.wall-page__reset-camera {
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
   border-radius: 999px;
-  background: color-mix(in oklab, var(--ui-bg) 82%, transparent);
+  color: var(--ui-text-highlighted);
+  background: color-mix(in oklab, var(--ui-bg) 90%, transparent);
   backdrop-filter: blur(10px);
-  box-shadow: 0 6px 20px color-mix(in oklab, black 35%, transparent);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 22%);
 }
 
-.wall-page__bar {
-  position: relative;
-  display: flex;
-  padding: 0.2rem;
+.wall-page__assembly--play {
+  width: auto;
+  padding-inline: 1.125rem;
+  gap: 0.375rem;
+  background: var(--color-miku-400);
+  color: var(--color-miku-950);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--color-miku-100);
+}
+
+@media (hover: hover) {
+  .wall-page__toggle:hover,
+  .wall-page__assembly:hover,
+  .wall-page__reset-camera:hover {
+    background: var(--ui-bg);
+  }
+
+  .wall-page__assembly--play:hover {
+    background: var(--color-miku-300);
+  }
+}
+
+.wall-page__assembly--play:active {
+  background: var(--color-miku-500);
 }
 
 .wall-page__menu {
