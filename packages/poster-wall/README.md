@@ -177,6 +177,8 @@ Two layers, deliberately kept apart:
 | `src/mosaic.d.ts` | Hand-written type contract for `virtual:mosaic`, for the same reason. |
 | `src/portrait-meta.d.ts` | Type contract for `virtual:portrait-meta`, the plan's geometry without its rendered assets. |
 | `scripts/vite-plugin.ts` | The `poster-wall` plugin: serves the virtual module, re-encodes on a source change. Shared by `vite.config.ts` and `vitest.config.ts`. |
+| `scripts/cache-keys.ts` | Granular content keys for the plan, portrait assets, wall frames, slots, module text and assembly cache. |
+| `scripts/assembly-queue.ts` | Measures the site poster queue's colours/aspects for slot matching, kept separate so its code hash is part of only the slot key. |
 | `vite.config.ts` | Two plugins: `posterWall()` and Vue. |
 | `tests/` | `unit` tests (`*.test.ts`) and `browser` tests (`*.browser.test.ts`), plus the harness and the Node-side measurement sessions. |
 | `vitest.config.ts` | The two projects, the custom browser commands, and the shared browser options. |
@@ -491,31 +493,35 @@ reuses it across dev-server restarts and production builds
 
 ### Build cache
 
-The expensive build derivatives are keyed by a content fingerprint of the artwork, poster registry,
-mosaic target and the modules that compute them:
+Each expensive build derivative has its own content key built from only the inputs that shape it
+(`scripts/cache-keys.ts`):
 
-| Artifact | Cache |
-| --- | --- |
-| Portrait plan (`generateMosaic`) | `mosaic-plan.json` |
-| Wall-frame flight binary (`bakeWallFrames`) | `wall-frames/wall-frames-<key>.bin` |
-| Serialised slot module (`virtual:portrait-slots`) | `portrait-slots.cache.ts` |
-| Portrait image, tiles and intro animation | marker `portrait-assets.json` plus `src/generated/portrait-*` |
-| Mosaic module text (`virtual:mosaic`) | `portrait-module.cache.ts` |
+| Artifact | Cache | Key inputs |
+| --- | --- | --- |
+| Poster and mosaic encodes | `poster-encodes.json`, `mosaic-encodes.json` | Source artwork bytes and encode settings |
+| Portrait plan (`generateMosaic`) | `mosaic-plan.json` | Active poster kinds/bytes, mosaic target, plan code |
+| Wall-frame flight binary (`bakeWallFrames`) | `wall-frames/wall-frames-<key>.bin` | Plan digest, geometry, semantic placeholder output, bake/lab code |
+| Serialised slot module (`virtual:portrait-slots`) | `portrait-slots.cache.ts` | Plan digest, queue inputs, slot/queue code |
+| Portrait image, tiles and intro animation | marker `portrait-assets.json` plus `src/generated/portrait-*` | Plan digest, poster bytes, render/flight code and config |
+| Mosaic module text (`virtual:mosaic`) | `portrait-module.cache.ts` | Plan digest, module builder code, portrait geometry/timing |
+| Browser assembly stream (`virtual:assembly-cache-key`) | IDB key derived from the above | Assembly schema, animation constants, plan/slots/frames |
 
 A cache hit skips the 8–9 s plan, 3–4 s wall-frame bake and 25–30 s portrait render whenever the
-inputs and source modules are unchanged. All virtual modules share one plan promise, so a build no
-longer regenerates the plan separately for `virtual:mosaic`, `virtual:portrait-meta`,
-`virtual:portrait-slots` and `virtual:wall-frames`. Cached module text stores the package root as a
-placeholder, so a cache restored on another machine (such as Cloudflare's CI) imports the files from
-the current checkout.
+inputs and source modules are unchanged. Registry files are hashed through their semantic outputs
+(`listWallPosterKinds`, `posterWallPlaceholders`), so unrelated catalog rows, tour titles or helper
+edits no longer invalidate expensive derivatives. All virtual modules share one plan promise, and
+cached module text stores the package root as a placeholder, so a cache restored on another machine
+(such as Cloudflare's CI) imports the files from the current checkout.
 
-The cache always lives under `node_modules/.cache/nuxt/poster-wall/`. Cloudflare's Workers Builds
-build cache automatically preserves `node_modules/.cache/nuxt` for Nuxt projects (project-wide,
-10 GB limit, purged 7 days after last read), so enabling **Settings > Build > Build cache** in the
-Workers project restores the plan, wall frames, slots and portrait files across CI builds. The
-first CI build after enabling the cache still computes everything; later builds with unchanged
-inputs skip the generation. Note that `pnpm install` must leave `node_modules/.cache/nuxt` in
-place, which Workers Builds handles after restoring its cache.
+The cache always lives under `node_modules/.cache/nuxt/poster-wall/`. `src/generated/` WebP outputs
+are mirrored into `generated/` there and restored when missing on a clean checkout, so content keys
+can skip encoding and rendering on CI. Cloudflare's Workers Builds build cache automatically
+preserves `node_modules/.cache/nuxt` for Nuxt projects (project-wide, 10 GB limit, purged 7 days
+after last read), so enabling **Settings > Build > Build cache** in the Workers project restores the
+encodes, plan, wall frames, slots and portrait files across CI builds. The first CI build after
+enabling the cache still computes everything; later builds with unchanged inputs skip generation.
+Note that `pnpm install` must leave `node_modules/.cache/nuxt` in place, which Workers Builds
+handles after restoring its cache.
 
 ### The entrance itself — `scripts/portrait-flight.ts`
 

@@ -1,12 +1,10 @@
-import { readFile, readdir, stat, mkdir, unlink } from 'node:fs/promises'
-import sharp from 'sharp'
+import { copyFile, readFile, readdir, stat, mkdir, unlink } from 'node:fs/promises'
 import { createHash, randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Plugin, ViteDevServer } from 'vite'
 import {
-  listFilesDeep,
   pruneCacheDirectory,
   readBinaryCacheMeta,
   readCacheJson,
@@ -25,14 +23,9 @@ import {
   type PortraitAssets,
 } from './portrait-assets.ts'
 import { FLIGHT_OPTIONS } from './portrait-flight.ts'
-import {
-  MOSAIC_MOTION,
-  PORTRAIT_IMAGE_WIDTH,
-  PORTRAIT_TILE_GRID,
-  PORTRAIT_TILE_LEVEL_WIDTH,
-} from '../src/wall/config.ts'
-import { LAB_ANIMATION_FPS } from '../src/lab/shared/timeline.ts'
-import { WHOLE_BANDS } from './mosaic'
+import { analyseAssemblyQueue } from './assembly-queue.ts'
+import { ASSEMBLY_CACHE_SCHEMA, createPosterWallCacheKeys, planDigest } from './cache-keys.ts'
+import { PORTRAIT_TILE_GRID, PORTRAIT_TILE_LEVEL_WIDTH } from '../src/wall/config.ts'
 
 /** Package root, so generation does not depend on the host process cwd. */
 const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -81,15 +74,11 @@ const SLOTS_RESOLVED = `\0${SLOTS_ID}`
  */
 const ASSEMBLY_CACHE_ID = 'virtual:assembly-cache-key'
 const ASSEMBLY_CACHE_RESOLVED = `\0${ASSEMBLY_CACHE_ID}`
-/** Bump when IDB blob layout / bake contract changes. */
-const ASSEMBLY_CACHE_SCHEMA = 1
 
 /** Directory the portrait lives in, watched so a new target rebuilds the plan. */
 const MOSAIC_SOURCE_DIR = path.dirname(MOSAIC_TARGET)
 /** Site poster queue, when the plugin runs inside the catalog app. */
 const SITE_POSTER_DIR = path.resolve(PACKAGE_ROOT, '../../public/posters')
-/** Tour id to packaged poster path, used to key queue traits by wall poster id. */
-const TOUR_POSTERS_FILE = path.resolve(PACKAGE_ROOT, '../../data/tour-posters.json')
 
 /**
  * Directory holding content-addressed build derivatives.
@@ -108,52 +97,14 @@ const MOSAIC_PLAN_CACHE = path.join(BUILD_CACHE_DIR, 'mosaic-plan.json')
 const SLOTS_CACHE = path.join(BUILD_CACHE_DIR, 'portrait-slots.cache.ts')
 /** Marker recording which fingerprint produced the portrait files in src/generated/. */
 const PORTRAIT_ASSETS_CACHE = path.join(BUILD_CACHE_DIR, 'portrait-assets.json')
-
-/** Registry files whose change alters the poster list or queue traits. */
-const REGISTRY_FILES = [
-  'data/tours.json',
-  'data/tour-posters.json',
-  'data/poster-artworks.json',
-  'public/data/catalog.sqlite',
-] as const
-
-/** Shared modules that participate in poster placeholders and queue traits. */
-const SHARED_MODULES = [
-  'shared/poster-wall-placeholders.ts',
-  'shared/homepage-carousel.ts',
-  'shared/poster-artworks.ts',
-  'shared/tours.ts',
-] as const
-
-/** Matches the image extensions the assembly queue analyser accepts. */
-const QUEUE_IMAGE = /\.(jpe?g|png|webp)$/i
-
 /**
- * Hashes the source modules that compute cached poster-wall outputs.
+ * Mirror of `src/generated/` inside the cached directory.
  *
- * Content hashes make a cache entry invalid the moment the maths that produced it changes, even
- * when no artwork or registry file was touched.
+ * Workers Builds only restores `node_modules/.cache/nuxt`, so the poster encodes and rendered
+ * portrait files are copied here after generation and restored into `src/generated/` before a
+ * build, letting content keys skip work even on a fresh checkout.
  */
-let codeVersionPromise: Promise<string> | null = null
-const codeVersion = (): Promise<string> => (codeVersionPromise ??= (async () => {
-  const hash = createHash('sha256')
-  /** Appends one labelled part so file boundaries cannot collide. */
-  const add = (value: string | Uint8Array): void => {
-    hash.update(value)
-    hash.update('\0')
-  }
-  const files = [
-    ...await listFilesDeep(path.join(PACKAGE_ROOT, 'scripts')),
-    ...await listFilesDeep(path.join(PACKAGE_ROOT, 'src', 'lab')),
-    ...await listFilesDeep(path.join(PACKAGE_ROOT, 'src', 'wall')),
-    ...SHARED_MODULES.map((file) => path.join(REPO_ROOT, file)),
-  ].filter((file) => /\.(ts|mjs|json)$/.test(file)).sort()
-  for (const file of files) {
-    add(path.relative(REPO_ROOT, file))
-    add(await readFile(file))
-  }
-  return hash.digest('hex')
-})())
+const GENERATED_CACHE_DIR = path.join(BUILD_CACHE_DIR, 'generated')
 
 /**
  * Creates one short hex key from a namespace and its parts.
@@ -164,96 +115,45 @@ const cacheKeyOf = (...parts: (string | number)[]): string =>
   createHash('sha256').update(parts.join('\0')).digest('hex')
 
 /**
- * Stable digest of the plan fields the animation and slot modules derive from.
+ * Restores cached generated artwork into `src/generated/` when a file is absent.
  *
- * @param plan Generated portrait plan
+ * Existing local files are left alone so a dev server keeps its newer outputs; on CI the
+ * checkout has no generated directory and receives the previous cache snapshot.
  */
-const planDigest = (plan: MosaicPlan): string =>
-  createHash('sha256').update(JSON.stringify(plan.data)).update(JSON.stringify(plan.size)).digest('hex')
-
-/** Average colour and aspect of one queue image. */
-type QueueTrait = { aspect: number; fill: [number, number, number] }
-
-/**
- * Measures aspect and average colour of one poster file.
- *
- * @param file Absolute image path
- */
-const analyseQueueFile = async (file: string): Promise<QueueTrait | null> => {
-  try {
-    const image = sharp(file, { failOn: 'none' }).rotate()
-    const meta = await image.metadata()
-    const sideways = (meta.orientation ?? 1) >= 5
-    const width = sideways ? meta.height ?? 1 : meta.width ?? 1
-    const height = sideways ? meta.width ?? 1 : meta.height ?? 1
-    const sample = await sharp(file, { failOn: 'none' })
-      .rotate()
-      .resize({ width: 24, height: 24, fit: 'inside' })
-      .removeAlpha()
-      .raw()
-      .toBuffer({ resolveWithObject: true })
-    let r = 0
-    let g = 0
-    let b = 0
-    const channels = sample.info.channels
-    const pixels = Math.max(1, sample.info.width * sample.info.height)
-    for (let index = 0; index < sample.data.length; index += channels) {
-      r += sample.data[index]!
-      g += sample.data[index + 1] ?? sample.data[index]!
-      b += sample.data[index + 2] ?? sample.data[index]!
-    }
-    return {
-      aspect: width / Math.max(1, height),
-      fill: [Math.round(r / pixels), Math.round(g / pixels), Math.round(b / pixels)],
-    }
-  } catch {
-    return null
+const restoreGeneratedCache = async (): Promise<void> => {
+  const entries = await readdir(GENERATED_CACHE_DIR).catch(() => [] as string[])
+  if (entries.length === 0) return
+  const outputDir = path.join(PACKAGE_ROOT, OUTPUT_DIR)
+  await mkdir(outputDir, { recursive: true })
+  for (const file of entries) {
+    if (!file.endsWith('.webp')) continue
+    const target = path.join(outputDir, file)
+    const current = await stat(target).catch(() => null)
+    if (current !== null && current.size > 0) continue
+    await copyFile(path.join(GENERATED_CACHE_DIR, file), target)
   }
 }
 
 /**
- * Analyses the current poster queue for assembly matching.
+ * Copies generated artwork into the cache mirror when the output is newer or missing.
  *
- * Site builds read packaged tour posters and key them by tour id. The lab falls
- * back to `posters-source`, keyed by file name.
+ * Comparing size and mtime avoids rewriting unchanged files on every dev-server start while still
+ * refreshing anything a build or watcher just regenerated.
  */
-const analyseAssemblyQueue = async (): Promise<Record<string, QueueTrait>> => {
-  const queue: Record<string, QueueTrait> = {}
-  const sourceDir = path.join(PACKAGE_ROOT, SOURCE_DIR)
-  const sourceFiles = await readdir(sourceDir).catch(() => [] as string[])
-  for (const file of sourceFiles) {
-    if (!/\.(jpe?g|png|webp)$/i.test(file)) continue
-    const trait = await analyseQueueFile(path.join(sourceDir, file))
-    if (trait !== null) queue[path.parse(file).name] = trait
+const snapshotGeneratedCache = async (): Promise<void> => {
+  const outputDir = path.join(PACKAGE_ROOT, OUTPUT_DIR)
+  const files = (await readdir(outputDir).catch(() => [] as string[])).filter((file) => file.endsWith('.webp'))
+  if (files.length === 0) return
+  await mkdir(GENERATED_CACHE_DIR, { recursive: true })
+  for (const file of files) {
+    const source = path.join(outputDir, file)
+    const target = path.join(GENERATED_CACHE_DIR, file)
+    const info = await stat(source).catch(() => null)
+    if (info === null || info.size === 0) continue
+    const cached = await stat(target).catch(() => null)
+    if (cached !== null && cached.size === info.size && cached.mtimeMs >= info.mtimeMs) continue
+    await copyFile(source, target)
   }
-
-  const siteFiles = await readdir(SITE_POSTER_DIR).catch(() => null)
-  if (siteFiles === null) return queue
-  const byFile = new Map<string, QueueTrait>()
-  for (const file of siteFiles) {
-    if (!/\.(jpe?g|png|webp)$/i.test(file)) continue
-    const trait = await analyseQueueFile(path.join(SITE_POSTER_DIR, file))
-    if (trait === null) continue
-    byFile.set(file, trait)
-    queue[path.parse(file).name] = trait
-  }
-
-  const raw = await readFile(TOUR_POSTERS_FILE, 'utf8').catch(() => null)
-  if (raw === null) return queue
-  try {
-    const parsed = JSON.parse(raw) as {
-      tours?: Record<string, { posters?: { src?: string }[] }>
-    }
-    for (const [tourId, tour] of Object.entries(parsed.tours ?? {})) {
-      const src = tour.posters?.[0]?.src
-      if (typeof src !== 'string') continue
-      const trait = byFile.get(path.basename(src))
-      if (trait !== undefined) queue[tourId] = trait
-    }
-  } catch {
-    return queue
-  }
-  return queue
 }
 
 /** Lab animated-WebP 导出 job 目录（gitignored）。 */
@@ -532,12 +432,17 @@ export const posterWall = (): Plugin => {
   let slotsText: Promise<string> | null = null
   /** In-flight or finished assembly IDB cache key module text. */
   let assemblyCacheText: Promise<string> | null = null
-  /** In-flight or finished content fingerprint for the current asset set. */
-  let fingerprintPromise: Promise<string> | null = null
+  /** Per-artifact cache key builders for the current asset set. */
+  let cacheKeys: ReturnType<typeof createPosterWallCacheKeys> | null = null
+
+  /** Returns the current cache key builders, recreating them after an input reset. */
+  const keys = (): ReturnType<typeof createPosterWallCacheKeys> =>
+    (cacheKeys ??= createPosterWallCacheKeys(PACKAGE_ROOT, REPO_ROOT))
 
   /** Encodes the artwork once per asset set; concurrent callers share the same promise. */
   const ensurePosters = (): Promise<PosterEntry[]> => (posters ??= generatePosters(PACKAGE_ROOT).then(async (entries) => {
     await generateMosaicPosters(PACKAGE_ROOT)
+    await snapshotGeneratedCache()
     return entries
   }))
 
@@ -588,7 +493,7 @@ export const posterWall = (): Plugin => {
    * build and the repeat work across builds.
    */
   const ensurePlan = (): Promise<MosaicPlan> => (planPromise ??= ensurePosters().then(async () => {
-    const key = cacheKeyOf('mosaic-plan-v1', await fingerprint())
+    const key = cacheKeyOf('mosaic-plan-v2', await keys().plan())
     const cached = await readCacheJson<MosaicPlan>(MOSAIC_PLAN_CACHE, key)
     if (cached !== null) return cached
     const plan = await generateMosaic(PACKAGE_ROOT)
@@ -604,91 +509,44 @@ export const posterWall = (): Plugin => {
    *
    * Awaits the encodes first: the plan samples `posters-source/` and the renderer reads
    * `src/generated/`, so neither may run before the encodes exist.
+   *
+   * @param givenPlan Plan already awaited by the caller; shared when omitted
    */
-  const ensureMosaic = (): Promise<MosaicBundle> => (mosaic ??= ensurePlan().then(async (plan) => {
-    const key = await fingerprint()
-    if (await readCacheJson<{ generated: boolean }>(PORTRAIT_ASSETS_CACHE, key) !== null
-      && await portraitFilesExist()) {
-      if (process.env.PORTRAIT_ASSETS_VERBOSE === '1') {
-        console.log('portrait assets: reused files already in src/generated/')
+  const ensureMosaic = (givenPlan?: MosaicPlan): Promise<MosaicBundle> =>
+    (mosaic ??= (givenPlan === undefined ? ensurePlan() : Promise.resolve(givenPlan)).then(async (plan) => {
+      const key = cacheKeyOf('portrait-assets-v2', await keys().portraitAssets(planDigest(plan)))
+      if (await readCacheJson<{ generated: boolean }>(PORTRAIT_ASSETS_CACHE, key) !== null
+        && await portraitFilesExist()) {
+        if (process.env.PORTRAIT_ASSETS_VERBOSE === '1') {
+          console.log('portrait assets: reused the cached render in src/generated/')
+        }
+        await snapshotGeneratedCache()
+        return { plan, assets: reusePortraitAssets(plan) }
       }
-      return { plan, assets: reusePortraitAssets(plan) }
-    }
-    const assets = await generatePortraitAssets(PACKAGE_ROOT, {
-      posters: plan.data.posters.map((poster) => poster.id),
-      blocks: plan.blocks,
-      size: plan.size,
-      source: plan.data,
-    })
-    await writeCacheJson(PORTRAIT_ASSETS_CACHE, key, { generated: true })
-    return { plan, assets }
-  }))
+      const assets = await generatePortraitAssets(PACKAGE_ROOT, {
+        posters: plan.data.posters.map((poster) => poster.id),
+        blocks: plan.blocks,
+        size: plan.size,
+        source: plan.data,
+      })
+      await writeCacheJson(PORTRAIT_ASSETS_CACHE, key, { generated: true })
+      await snapshotGeneratedCache()
+      return { plan, assets }
+    }))
 
   /**
-   * Content fingerprint of everything the poster-wall derivatives depend on.
+   * Content key for stream prebake IDB: animation inputs and bake schema.
    *
-   * The source modules, both artwork directories, the site poster queue, the registry files and
-   * the constants that shape the output all participate, so a cache hit can only come from
-   * identical inputs — regardless of file mtimes or the machine that built it.
-   */
-  const fingerprint = (): Promise<string> => (fingerprintPromise ??= (async () => {
-    const hash = createHash('sha256')
-    /** Appends one labelled part so part boundaries cannot collide. */
-    const add = (value: string | Uint8Array): void => {
-      hash.update(value)
-      hash.update('\0')
-    }
-    add('poster-wall-build-v1')
-    add(await codeVersion())
-    add(String(PORTRAIT_IMAGE_WIDTH))
-    add(String(PORTRAIT_TILE_LEVEL_WIDTH))
-    add(`${PORTRAIT_TILE_GRID.columns}x${PORTRAIT_TILE_GRID.rows}`)
-    add(String(WHOLE_BANDS))
-    add(JSON.stringify(FLIGHT_OPTIONS))
-    add(JSON.stringify(MOSAIC_MOTION))
-    for (const directory of [MOSAIC_SOURCE_DIR, SOURCE_DIR]) {
-      const absolute = path.join(PACKAGE_ROOT, directory)
-      for (const file of await listFilesDeep(absolute)) {
-        add(path.relative(PACKAGE_ROOT, file))
-        add(await readFile(file))
-      }
-    }
-    const siteFiles = await readdir(SITE_POSTER_DIR).catch(() => [] as string[])
-    for (const file of siteFiles.filter((name) => QUEUE_IMAGE.test(name)).sort()) {
-      add(`site/${file}`)
-      add(await readFile(path.join(SITE_POSTER_DIR, file)))
-    }
-    for (const kind of listWallPosterKinds(REPO_ROOT)) {
-      add(`${kind.id}:${kind.src}:${kind.posterKey}:${kind.aspect}`)
-      add(await readFile(kind.file).catch(() => Buffer.alloc(0)))
-    }
-    for (const file of REGISTRY_FILES) {
-      add(file)
-      add(await readFile(path.join(REPO_ROOT, file)).catch(() => Buffer.alloc(0)))
-    }
-    return hash.digest('hex')
-  })())
-
-  /**
-   * Content key for stream prebake IDB: portrait inputs + bake timeline/schema.
+   * Travel/pan are excluded (canonical bake); the plan, slots, wall frames and poster kinds drive
+   * the hash together with the timeline constants.
    *
-   * Travel/pan are excluded (canonical bake). Poster + mosaic-target files drive the hash.
+   * @param plan Generated portrait plan
    */
-  const assemblyCacheFingerprint = async (): Promise<string> => {
-    const base = await fingerprint()
-    const kinds = listWallPosterKinds(REPO_ROOT)
-      .map((kind) => `${kind.id}:${kind.src}:${kind.aspect}`)
-      .join(',')
-    const parts = [
-      'assembly-stream',
-      `schema:${ASSEMBLY_CACHE_SCHEMA}`,
-      `fps:${LAB_ANIMATION_FPS}`,
-      `fill:${MOSAIC_MOTION.fillSeconds}`,
-      `density:${MOSAIC_MOTION.flightEdgeDensity}`,
-      base,
-      kinds,
-    ]
-    return createHash('sha1').update(parts.join('|')).digest('hex')
+  const assemblyCacheFingerprint = async (plan: MosaicPlan): Promise<string> => {
+    const { rows, aspect } = planGeometry(plan)
+    return createHash('sha1')
+      .update(await keys().assembly(planDigest(plan), rows, aspect))
+      .digest('hex')
   }
 
   /**
@@ -726,7 +584,7 @@ export const posterWall = (): Plugin => {
 
   /** Whether every rendered portrait file the module imports is on disk and non-empty. */
   const portraitFilesExist = async (): Promise<boolean> => {
-    const required = [PORTRAIT_FILES.image, PORTRAIT_FILES.intro]
+    const required: string[] = [PORTRAIT_FILES.image, PORTRAIT_FILES.intro]
     for (let row = 0; row < PORTRAIT_TILE_GRID.rows; row += 1) {
       for (let column = 0; column < PORTRAIT_TILE_GRID.columns; column += 1) {
         required.push(portraitTileFile(column, row))
@@ -738,9 +596,13 @@ export const posterWall = (): Plugin => {
     return present.every(Boolean)
   }
 
-  /** Builds the module text, importing the assets so Vite resolves and hashes them. */
-  const buildModuleSource = async (): Promise<string> => {
-    const { plan, assets } = await ensureMosaic()
+  /**
+   * Builds the module text, importing the assets so Vite resolves and hashes them.
+   *
+   * @param plan Plan already awaited by the cache-key lookup
+   */
+  const buildModuleSource = async (plan: MosaicPlan): Promise<string> => {
+    const { assets } = await ensureMosaic(plan)
     // The assets are real imports for the same reason the posters are: a missing file then fails
     // the build instead of shipping a 404, and production gets a content hash. Tiles are imported
     // the same way but only fetched when the runtime asks for one, which is what keeps a zoomed-in
@@ -776,8 +638,8 @@ export const posterWall = (): Plugin => {
    */
   const moduleSource = (): Promise<string> => (moduleText ??= (async () => {
     try {
-      // Module format v3 includes code and content fingerprints in its cache key.
-      const key = 'v3-' + await fingerprint()
+      const plan = await ensurePlan()
+      const key = cacheKeyOf('portrait-module-v4', await keys().moduleText(planDigest(plan)))
       const cached = await readCacheText(CACHE_FILE, key)
       // The cache holds the module *text*, which imports the rendered files by path. The poster step
       // rebuilds `src/generated/` on every start, so a matching fingerprint is not enough: the files
@@ -786,7 +648,7 @@ export const posterWall = (): Plugin => {
         if (process.env.PORTRAIT_ASSETS_VERBOSE === '1') console.log('portrait assets: reused the cached render')
         return fromPortableText(cached)
       }
-      const text = await buildModuleSource()
+      const text = await buildModuleSource(plan)
       await writeCacheText(CACHE_FILE, key, toPortableText(text))
       return text
     } catch (error) {
@@ -829,7 +691,8 @@ export const posterWall = (): Plugin => {
       framesText = null
       planPromise = null
       assemblyCacheText = null
-      fingerprintPromise = null
+      cacheKeys = null
+      await restoreGeneratedCache()
       await ensurePosters()
     },
     resolveId: (id) => {
@@ -857,7 +720,7 @@ export const posterWall = (): Plugin => {
       if (id === FRAMES_RESOLVED) {
         framesText ??= ensurePlan().then(async (plan) => {
           const { rows, aspect } = planGeometry(plan)
-          const key = cacheKeyOf('wall-frames-v1', await fingerprint(), planDigest(plan), rows, aspect)
+          const key = cacheKeyOf('wall-frames-v2', await keys().wallFrames(planDigest(plan), rows, aspect))
           const file = path.join(WALL_FRAMES_CACHE_DIR, `wall-frames-${key}.bin`)
           const cached = await readBinaryCacheMeta<{ bytes: number }>(file, key)
           if (cached !== null) {
@@ -878,14 +741,14 @@ export const posterWall = (): Plugin => {
       }
       if (id === SLOTS_RESOLVED) {
         slotsText ??= ensurePlan().then(async (plan) => {
-          const key = cacheKeyOf('portrait-slots-v1', await fingerprint(), planDigest(plan))
+          const key = cacheKeyOf('portrait-slots-v2', await keys().slots(planDigest(plan)))
           const cached = await readCacheText(SLOTS_CACHE, key)
           if (cached !== null) {
             if (process.env.PORTRAIT_ASSETS_VERBOSE === '1') console.log('portrait slots: reused the cached module')
             return fromPortableText(cached)
           }
           const slots = planSlots(plan)
-          slots.queue = await analyseAssemblyQueue()
+          slots.queue = await analyseAssemblyQueue(PACKAGE_ROOT, REPO_ROOT)
           const text = [
             '// Generated by scripts/vite-plugin.ts from mosaic-source/ and the poster queue — do not edit.',
             `export const slots = ${JSON.stringify(slots)}`,
@@ -900,12 +763,18 @@ export const posterWall = (): Plugin => {
         return slotsText
       }
       if (id === ASSEMBLY_CACHE_RESOLVED) {
-        assemblyCacheText ??= assemblyCacheFingerprint().then((key) => [
-          '// Generated by scripts/vite-plugin.ts — do not edit.',
-          `export const assemblyCacheSchema = ${ASSEMBLY_CACHE_SCHEMA}`,
-          `export const assemblyContentFingerprint = ${JSON.stringify(key)}`,
-          '',
-        ].join('\n'))
+        assemblyCacheText ??= ensurePlan().then(async (plan) => {
+          const key = await assemblyCacheFingerprint(plan)
+          return [
+            '// Generated by scripts/vite-plugin.ts — do not edit.',
+            `export const assemblyCacheSchema = ${ASSEMBLY_CACHE_SCHEMA}`,
+            `export const assemblyContentFingerprint = ${JSON.stringify(key)}`,
+            '',
+          ].join('\n')
+        }).catch((error) => {
+          assemblyCacheText = null
+          throw error
+        })
         return assemblyCacheText
       }
       return null
@@ -931,7 +800,7 @@ export const posterWall = (): Plugin => {
         assemblyCacheText = null
         framesText = null
         planPromise = null
-        fingerprintPromise = null
+        cacheKeys = null
         invalidate(server, FRAMES_RESOLVED)
         invalidate(server, SLOTS_RESOLVED)
         invalidate(server, META_RESOLVED)
@@ -948,7 +817,7 @@ export const posterWall = (): Plugin => {
         assemblyCacheText = null
         framesText = null
         planPromise = null
-        fingerprintPromise = null
+        cacheKeys = null
         invalidate(server, FRAMES_RESOLVED)
         invalidate(server, SLOTS_RESOLVED)
         invalidate(server, META_RESOLVED)

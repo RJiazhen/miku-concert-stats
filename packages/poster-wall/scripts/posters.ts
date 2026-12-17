@@ -11,9 +11,11 @@
  * mode: the dev server has no bundle step, so the browser must be able to `GET` the bytes.
  */
 import sharp, { type Sharp } from 'sharp'
-import { access, mkdir, readdir, stat, unlink, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
+import { access, mkdir, readdir, readFile, stat, unlink, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { DETAIL_SOURCE_WIDTH, STANDARD_SOURCE_WIDTH } from '../src/wall/config.ts'
+import { readCacheJson, writeCacheJson } from './build-cache.ts'
 import { listWallPosterKinds } from './wall-poster-kinds.ts'
 
 /** One artwork, as the app consumes it. */
@@ -62,6 +64,22 @@ export const canonicalSize = (sourceWidth: number, sourceHeight: number, targetW
 const encode = async (image: Sharp, width: number, height: number) =>
   image.clone().rotate().resize({ width, height, fit: 'cover', position: 'centre' }).webp({ quality: 80 }).toBuffer()
 
+/** Cache directory shared with the Vite plugin, under Cloudflare's Nuxt build cache. */
+const cacheDirectory = (root: string): string =>
+  path.join(path.resolve(root, '../..'), 'node_modules', '.cache', 'nuxt', 'poster-wall')
+
+/** Returns a content signature for one source file, including encode settings. */
+const encodeSignature = async (file: string, label: string): Promise<string> => {
+  const hash = createHash('sha256').update(label)
+  hash.update(`${STANDARD_SOURCE_WIDTH}:${DETAIL_SOURCE_WIDTH}:q80\0`)
+  hash.update(await readFile(file))
+  return hash.digest('hex')
+}
+
+/** Whether an encoded output file exists and is non-empty. */
+const outputExists = (file: string): Promise<boolean> =>
+  stat(file).then((info) => info.isFile() && info.size > 0, () => false)
+
 /** Reads one source file's pixel size, accounting for the EXIF orientations `.rotate()` applies. */
 const sourceSize = async (file: string): Promise<{ width: number; height: number } | null> => {
   const meta = await sharp(file, { failOn: 'none' }).metadata()
@@ -90,28 +108,42 @@ export const generatePosters = async (root = process.cwd()): Promise<PosterEntry
   const files = (await readdir(sourceDir)).filter((file) => /\.(jpe?g|png|webp)$/i.test(file)).sort()
   const entries: PosterEntry[] = []
   const keep = new Set<string>()
+  const manifestFile = path.join(cacheDirectory(root), 'poster-encodes.json')
+  const cached = await readCacheJson<Record<string, string>>(manifestFile, 'poster-encodes-v2') ?? {}
+  const nextManifest: Record<string, string> = {}
 
   for (const file of files) {
     const input = path.join(sourceDir, file)
-    const image = sharp(input, { failOn: 'none' })
     const size = await sourceSize(input)
     if (size === null) continue
     const id = path.parse(file).name
     const wall = canonicalSize(size.width, size.height, STANDARD_SOURCE_WIDTH)
     const wallName = wallFile(id)
     keep.add(wallName)
-    await writeFile(path.join(outputDir, wallName), await encode(image, wall.width, wall.height))
 
     // The detail encode's height comes from the wall ratio, not from the source again, so the
     // two files stay commensurate: at 1800 px wide it is exactly twice the wall file, and a
     // tier switch cannot change the scale by even a fraction.
     const detail = canonicalSize(size.width, size.height, DETAIL_SOURCE_WIDTH)
     const hasDetail = detail.width > wall.width
+    const detailName = detailFile(id)
+    if (hasDetail) keep.add(detailName)
+
+    const signature = await encodeSignature(input, 'posters-source-v2')
+    nextManifest[id] = signature
+    const current = cached[id] === signature
+      && await outputExists(path.join(outputDir, wallName))
+      && (!hasDetail || await outputExists(path.join(outputDir, detailName)))
+    if (current) {
+      entries.push({ id, title: id.replaceAll('-', ' '), aspect: wall.aspect, hasDetail })
+      continue
+    }
+
+    const image = sharp(input, { failOn: 'none' })
+    await writeFile(path.join(outputDir, wallName), await encode(image, wall.width, wall.height))
     if (hasDetail) {
       const width = detail.width
       const height = Math.max(1, Math.round(width / wall.aspect))
-      const detailName = detailFile(id)
-      keep.add(detailName)
       await writeFile(path.join(outputDir, detailName), await encode(image, width, height))
       const drift = Math.abs((width / height) / wall.aspect - 1)
       // Two integer pixel grids can only be exactly commensurate when one is a multiple of the
@@ -130,22 +162,8 @@ export const generatePosters = async (root = process.cwd()): Promise<PosterEntry
     if (mosaicIds.has(id)) continue
     await unlink(path.join(outputDir, file))
   }
+  await writeCacheJson(manifestFile, 'poster-encodes-v2', nextManifest)
   return entries
-}
-
-/**
- * Whether an existing encode is still current for its source file.
- *
- * Rewriting a current file changes its mtime, and the dev server then reloads the
- * module that imports it. That reload asks for the encodes again, so a rewrite of
- * an unchanged file keeps the page loading.
- *
- * @param output Encoded file path
- * @param sourceMtimeMs Modification time of the source artwork
- */
-const encodeIsCurrent = async (output: string, sourceMtimeMs: number): Promise<boolean> => {
-  const info = await stat(output).catch(() => null)
-  return info !== null && info.size > 0 && info.mtimeMs >= sourceMtimeMs
 }
 
 /** In-flight mosaic encode, shared so overlapping callers do not rewrite the same files. */
@@ -166,6 +184,9 @@ const encodeMosaicPosters = async (root: string): Promise<PosterEntry[]> => {
   await mkdir(outputDir, { recursive: true })
   const kinds = listWallPosterKinds(path.resolve(root, '../..'))
   if (kinds.length === 0) throw new Error('mosaic: no usable posters to analyse')
+  const manifestFile = path.join(cacheDirectory(root), 'mosaic-encodes.json')
+  const cached = await readCacheJson<Record<string, string>>(manifestFile, 'mosaic-encodes-v2') ?? {}
+  const nextManifest: Record<string, string> = {}
   const entries: PosterEntry[] = []
   for (const kind of kinds) {
     const size = await sourceSize(kind.file)
@@ -173,12 +194,14 @@ const encodeMosaicPosters = async (root: string): Promise<PosterEntry[]> => {
     const wall = canonicalSize(size.width, size.height, STANDARD_SOURCE_WIDTH)
     const detail = canonicalSize(size.width, size.height, DETAIL_SOURCE_WIDTH)
     const hasDetail = detail.width > wall.width
-    const sourceMtimeMs = (await stat(kind.file)).mtimeMs
     const wallPath = path.join(outputDir, wallFile(kind.id))
     const detailPath = path.join(outputDir, detailFile(kind.id))
-    const wallCurrent = await encodeIsCurrent(wallPath, sourceMtimeMs)
-    const detailCurrent = !hasDetail || await encodeIsCurrent(detailPath, sourceMtimeMs)
-    if (wallCurrent && detailCurrent) {
+    const signature = await encodeSignature(kind.file, 'mosaic-encode-v2')
+    nextManifest[kind.id] = signature
+    const current = cached[kind.id] === signature
+      && await outputExists(wallPath)
+      && (!hasDetail || await outputExists(detailPath))
+    if (current) {
       const meta = await sharp(wallPath).metadata()
       const aspect = meta.width && meta.height ? meta.width / meta.height : wall.aspect
       entries.push({ id: kind.id, title: kind.title, aspect, hasDetail })
@@ -195,6 +218,7 @@ const encodeMosaicPosters = async (root: string): Promise<PosterEntry[]> => {
     }
     entries.push({ id: kind.id, title: kind.title, aspect: wall.aspect, hasDetail })
   }
+  await writeCacheJson(manifestFile, 'mosaic-encodes-v2', nextManifest)
   return entries
 }
 
