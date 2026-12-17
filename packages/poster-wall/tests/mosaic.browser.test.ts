@@ -1,11 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { commands, page } from 'vitest/browser'
 import { buildMosaic, mosaicFitFor } from '../src/wall/mosaic'
-import {
-  PORTRAIT_IMAGE_MAX_ZOOM,
-  PORTRAIT_IMAGE_WIDTH,
-  PORTRAIT_TILE_MAX_ZOOM,
-} from '../src/wall/config'
+import { PORTRAIT_IMAGE_WIDTH } from '../src/wall/config'
 import { mosaic } from 'virtual:mosaic'
 import { posters } from 'virtual:posters'
 import {
@@ -200,7 +196,7 @@ describe('portrait', () => {
       for (let step = 0; step < 20; step += 1) {
         const before = document.querySelector('.mosaic-zoom')!.textContent
         await page.getByRole('button', { name: direction }).click()
-        // The painter switches only after the camera reaches its target.
+        // Read the settled row height after the eased zoom.
         await waitForIdle()
         if (mode() !== start) return step + 1
         if (document.querySelector('.mosaic-zoom')!.textContent === before) return step + 1
@@ -213,14 +209,14 @@ describe('portrait', () => {
     await zoomUntil('Zoom in')
     expect(mode()).toBe('tiles')
     expect(Number(document.querySelector('.mosaic-zoom')!.textContent!.replace('%', '')))
-      .toBeGreaterThan(Math.round(PORTRAIT_IMAGE_MAX_ZOOM * 100) - 8)
+      .toBeGreaterThan(Math.round(12 / layout.blocks[0]!.height * 100) - 1)
 
-    // Past ~1.6 the tiles are upscaled too, and the blocks paint — which is what stays sharp at
+    // Past ~1.5 the tiles are upscaled too, and the blocks paint — which is what stays sharp at
     // the maximum zoom now that it has been raised.
     await zoomUntil('Zoom in')
     expect(mode()).toBe('blocks')
     expect(Number(document.querySelector('.mosaic-zoom')!.textContent!.replace('%', '')))
-      .toBeGreaterThan(Math.round(PORTRAIT_TILE_MAX_ZOOM * 100) - 10)
+      .toBeGreaterThan(Math.round(24 / layout.blocks[0]!.height * 100) - 1)
     // Blocks are painted for real, so the readout counts them.
     expect(drawnCount()).toBeGreaterThan(0)
     expect(drawnCount()).toBeLessThan(layout.blocks.length)

@@ -11,6 +11,7 @@ declare module 'virtual:mosaic' {
   export const mosaic: MosaicSource
   /** The low-resolution portrait, transparent where the target is transparent. */
   export const portraitImage: string
+  export const portraitSolid: string
   /** The recorded flight into the portrait, played once. */
   export const portraitIntro: string
   /** Detail tiles covering the portrait at high resolution, fetched on demand. */

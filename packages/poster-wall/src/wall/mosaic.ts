@@ -21,16 +21,11 @@
  */
 
 import {
-  MAX_ZOOM,
-  MAX_CANVAS_PIXEL_RATIO,
   MOSAIC_FIT,
   MOSAIC_WORLD_HEIGHT,
-  PORTRAIT_IMAGE_EXIT_ZOOM,
-  PORTRAIT_IMAGE_MAX_ZOOM,
-  PORTRAIT_TILE_EXIT_ZOOM,
-  PORTRAIT_TILE_MAX_ZOOM,
   POSTER_FILL,
 } from './config'
+import { lodLevelOf, lodPaintPlanOf, type LodConfig } from './lod'
 import type { PosterImages } from './images'
 import { resizeImage } from './resize'
 import type {
@@ -54,15 +49,14 @@ export type PortraitScene = {
   pan: Point
   /** The decoded portrait image, or null while it downloads. */
   image: CanvasImageSource | null
+  /** Average-color portrait and the same artwork weight as the live frame. */
+  solid?: CanvasImageSource | null
+  imageAlpha?: number
   /** Block to leave as a hole because it is flying into the dialog, or null. */
   lifted: MosaicBlock | null
   /** Opacity of this pass, used by the crossfade from the entrance animation. */
   alpha: number
 }
-
-/** Maximum backing-store height of a poster in the fixed-height portrait bands. */
-export const blockTextureHeight = (mosaic: Mosaic): number =>
-  Math.ceil((mosaic.blocks[0]?.height ?? 0) * MAX_ZOOM * MAX_CANVAS_PIXEL_RATIO)
 
 /** A frame that paints blocks individually (the zoomed-in mode). */
 export type MosaicBlockScene = {
@@ -153,42 +147,14 @@ export const mosaicFitFor = (viewport: ViewportSize, mosaic: Mosaic): { zoom: nu
 export type PortraitTier = 'image' | 'tiles' | 'blocks'
 
 /**
- * Chooses the portrait's painter for this zoom.
- *
- * Three sources, each cheaper than the one above it at the zoom where it takes over:
- *
- * - **image**: the whole portrait in one blit. Sharp while it is downscaled, so it serves the wide
- *   framing where a settled frame costs a tenth of a millisecond.
- * - **tiles**: the same portrait at higher resolution, cut into a grid. Only the tiles under the
- *   viewport are drawn *and downloaded*, so a zoomed view stays sharp at the cost of a couple of
- *   `drawImage` calls.
- * - **blocks**: the artwork itself, painted block by block. Its cost grows with the number of
- *   visible blocks, which is why it is only worth it at high zoom — where a couple of thousand
- *   blocks cover the screen — and why it is the tier that stays sharp at the maximum zoom.
- *
- * @param zoom Eased zoom.
- * @param current The tier in use, so each boundary can have its own hysteresis.
+ * Match the animation's logical row height on every zoom frame, independent of DPR.
+ * The two far levels share a blit, and the two nearest levels share the visible-block pass.
  */
-export const portraitTierFor = (zoom: number, current: PortraitTier): PortraitTier => {
-  if (current === 'image') {
-    // Leaving the image: switch as soon as it stops being comfortably downscaled.
-    return zoom > PORTRAIT_IMAGE_MAX_ZOOM ? 'tiles' : 'image'
-  }
-  if (current === 'tiles') {
-    // Both neighbours are reachable from here, so both boundaries use their own threshold.
-    if (zoom > PORTRAIT_TILE_MAX_ZOOM) return 'blocks'
-    return zoom < PORTRAIT_IMAGE_EXIT_ZOOM ? 'image' : 'tiles'
-  }
-  return zoom < PORTRAIT_TILE_EXIT_ZOOM ? 'tiles' : 'blocks'
+export const portraitPaintPlan = (rowPx: number, lod: LodConfig) => {
+  const level = lodLevelOf(rowPx, lod)
+  const tier: PortraitTier = level >= 3 ? 'image' : level === 2 ? 'tiles' : 'blocks'
+  return { tier, level, ...lodPaintPlanOf(rowPx, lod) }
 }
-
-/**
- * Whether the whole-portrait image is the right source at this zoom.
- *
- * Kept for the tests and for the export path, which always uses the image.
- */
-export const portraitImageSuits = (zoom: number, currentlyImage: boolean): boolean =>
-  currentlyImage ? zoom <= PORTRAIT_IMAGE_MAX_ZOOM : zoom < PORTRAIT_IMAGE_EXIT_ZOOM
 
 /** World rectangle of the whole portrait. */
 const portraitBox = (mosaic: Mosaic): { x: number; y: number; width: number; height: number } => ({
@@ -221,7 +187,15 @@ export const paintPortrait = (scene: PortraitScene): void => {
   context.imageSmoothingEnabled = true
   // Upscaling only happens near the switch to blocks, where a slightly softer filter is fine.
   context.imageSmoothingQuality = 'high'
-  context.drawImage(image, box.x, box.y, box.width, box.height)
+  const weight = scene.solid ? scene.imageAlpha ?? 1 : 1
+  if (scene.solid && weight < 1) {
+    // Add weighted premultiplied pixels so transparent edges keep their original coverage.
+    context.globalAlpha = alpha * (1 - weight)
+    context.drawImage(scene.solid, box.x, box.y, box.width, box.height)
+    context.globalCompositeOperation = 'lighter'
+    context.globalAlpha = alpha * weight
+  }
+  if (weight > 0) context.drawImage(image, box.x, box.y, box.width, box.height)
 
   if (lifted !== null) {
     context.globalAlpha = 1

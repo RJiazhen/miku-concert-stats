@@ -175,6 +175,8 @@ export type PortraitTileSource = {
 
 /** The prerendered portrait, its recorded flights, and the detail tiles. */
 export type PortraitAssets = {
+  /** Average-fill layer for the far end of the assembly. */
+  solid: string
   /** The whole portrait at low resolution, transparent where the target is transparent. */
   image: string
   /** The recorded flight into the portrait, played once. */

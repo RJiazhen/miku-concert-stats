@@ -13,6 +13,8 @@
  * portrait painters. Reduced-motion skips the assembly and jumps to the fit framing.
  */
 
+import { normalizeOptions } from '../lab/shared/normalize'
+import { lodConfigFromOptions } from './lod'
 import { resizeImage } from './resize'
 import { hidePosterRenderer, preparePosterRenderer, releasePosterRenderer } from '../lab/render/webgl-posters'
 import { loadWallFrames } from './load-wall-frames'
@@ -33,7 +35,6 @@ import { PosterImages } from './images'
 import { WallInput } from './input'
 import {
   blockToDrawn,
-  blockTextureHeight,
   buildMosaic,
   hitTestBlock,
   mosaicBlockKey,
@@ -41,7 +42,7 @@ import {
   paintMosaicBlocks,
   paintPortrait,
   paintPortraitTiles,
-  portraitTierFor,
+  portraitPaintPlan,
   PortraitDetail,
   type PortraitTier,
 } from './mosaic'
@@ -135,6 +136,8 @@ export class PosterWall {
   private portrait: PortraitAssets | null = null
   /** The decoded portrait image, used for the settled view and the export. */
   private portraitImage: HTMLImageElement | null = null
+  private solidPortrait: HTMLImageElement | null = null
+  private portraitLod = lodConfigFromOptions(normalizeOptions())
   private portraitPreview: ImageBitmap | null = null
   /** Last whole-image source actually displayed before a zoom gesture. */
   private displayedPortrait: CanvasImageSource | null = null
@@ -149,12 +152,7 @@ export class PosterWall {
    * underneath it.
    */
   private portraitImagePromise: Promise<HTMLImageElement | null> | null = null
-  /**
-   * Which source paints the settled portrait: the whole image, the detail tiles, or the blocks.
-   *
-   * Each boundary has its own hysteresis (see `portraitTierFor`), so a slow zoom does not flip
-   * between two painters repeatedly.
-   */
+  /** Current painter for the development readout. */
   private tier: PortraitTier = 'image'
   /** Live assembly setup while `phase === 'entering'`. */
   private assemblySetup: FrameSetup | null = null
@@ -176,7 +174,7 @@ export class PosterWall {
   private planPrewarmPendingKey: string | null = null
   /** Idle callback id when `requestIdleCallback` is used. */
   private planPrewarmIdleId = 0
-  /** Poster sources scaled for maximum portrait zoom, prepared in small batches. */
+  /** Second-level thumbnails, prepared in small batches. */
   private readonly blockArtwork = new Map<string, CanvasImageSource>()
   private blockWarmFrame = 0
   private blockWarmIndex = 0
@@ -419,7 +417,11 @@ export class PosterWall {
     }
     if (this.portraitImagePromise === null) {
       // Started, not awaited: the caller needs the plan, not the pixels.
-      this.portraitImagePromise = this.loadPortraitImage(this.portrait!.image).then((image) => {
+      this.portraitImagePromise = Promise.all([
+        this.loadPortraitImage(this.portrait!.image),
+        this.loadPortraitImage(this.portrait!.solid),
+      ]).then(([image, solid]) => {
+        this.solidPortrait = solid
         this.portraitImage = image
         // Repaint so the still view (or the crossfade onto it) picks the image up immediately.
         this.schedule()
@@ -923,7 +925,7 @@ export class PosterWall {
   private warmBlocks = (): void => {
     this.blockWarmFrame = 0
     if (this.phase !== 'holding' || !this.mosaicLayout || this.camera.zoom < 0.5) return
-    const height = blockTextureHeight(this.mosaicLayout)
+    const height = this.portraitLod.bakeHeights[1]
     const posters = this.options.posters
     const end = Math.min(posters.length, this.blockWarmIndex + 3)
     while (this.blockWarmIndex < end) {
@@ -934,17 +936,14 @@ export class PosterWall {
     if (this.blockWarmIndex < posters.length) this.blockWarmFrame = requestAnimationFrame(this.warmBlocks)
   }
 
-  /** Keep pinch frames inexpensive and resolve the final tier once all pointers are up. */
+  /** Resolve the same detail and blend as the assembly, including during pinch gestures. */
   private paintHolding(layout: Mosaic): number {
     if (this.camera.zoom >= 0.5 && !this.blockWarmFrame && this.blockWarmIndex < this.options.posters.length) {
       this.blockWarmFrame = requestAnimationFrame(this.warmBlocks)
     }
     const zooming = this.qualityDirty || this.camera.zoom !== this.camera.targetZoom
-    if (!zooming) {
-      // A pinch can cross both thresholds without ever painting the intermediate tier.
-      const next = portraitTierFor(this.camera.zoom, this.tier)
-      this.tier = this.portraitImage ? portraitTierFor(this.camera.zoom, next) : 'blocks'
-    }
+    const plan = portraitPaintPlan((layout.blocks[0]?.height ?? 0) * this.camera.zoom, this.portraitLod)
+    this.tier = this.portraitImage ? plan.tier : 'blocks'
     // Nothing on the portrait is clickable through draw records, so the hover must be cleared here
     // rather than left over from the wall. Clicks and hovers are resolved geometrically instead.
     this.hovered = null
@@ -971,6 +970,8 @@ export class PosterWall {
         zoom: this.camera.zoom,
         pan: this.camera.pan,
         image: this.displayedPortrait,
+        solid: this.solidPortrait,
+        imageAlpha: plan.imageAlpha,
         lifted: this.liftedBlock,
         alpha: 1,
       })
@@ -1002,7 +1003,7 @@ export class PosterWall {
       zoom: this.camera.zoom,
       pan: this.camera.pan,
       images: this.images,
-      artwork: this.blockArtwork,
+      artwork: plan.level === 1 ? this.blockArtwork : undefined,
       liftedKey: this.liftedKey,
     })
   }
@@ -1355,6 +1356,7 @@ export class PosterWall {
     this.phase = entering ? 'holding' : 'idle'
     this.transitionElapsed = this.transitionDuration()
     if (entering) {
+      if (this.assemblySetup) this.portraitLod = lodConfigFromOptions(this.assemblySetup.options)
       hidePosterRenderer(this.options.canvas)
       const layout = this.mosaicLayout
       if (layout !== null) {

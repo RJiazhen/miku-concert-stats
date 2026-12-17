@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'vitest'
+import { buildMosaic, mosaicFitFor, portraitPaintPlan } from '../src/wall/mosaic'
 import { MOSAIC_FIT, rowHeightFor } from '../src/wall/config'
 import { bridgeWallToAssembly } from '../src/wall/assembly-bridge'
+import { lodConfigFromOptions, lodPaintPlanOf } from '../src/wall/lod'
 import type { Poster } from '../src/wall/types'
 import {
   LAB_DEFAULTS,
@@ -82,7 +84,7 @@ describe('assembly bridge / injected framing', () => {
     expect(settled.pan.y).toBeCloseTo(endPan.y, 5)
   })
 
-  test('bridge freezes travel and locks viewAt(0) to wall snapshot', () => {
+  test('bridge keeps the wall start and matches the fitted portrait blend at handoff', () => {
     const travel = new Map<number, number>([[0, 40], [1, -12]])
     const zoom = 1.85
     const pan = { x: 55, y: 220 }
@@ -119,6 +121,20 @@ describe('assembly bridge / injected framing', () => {
     expect(view0.pan.x).toBeCloseTo(bridge.startPan.x, 8)
     expect(view0.pan.y).toBeCloseTo(bridge.startPan.y, 8)
     expect(setup.scene.rowHeight).toBeCloseTo(rowHeightFor(viewport), 6)
+
+    const endHeight = setup.scene.rowHeight * cameraForView(setup).viewAt(1).zoom
+    const lod = lodConfigFromOptions(setup.options)
+    const live = lodPaintPlanOf(endHeight, lod)
+    const layout = buildMosaic({
+      ...stubSlotPlan(),
+      bands: [{ top: 0, height: 4, blocks: [[0, 0], [1, 2.8]] }],
+    }, posters)
+    const fittedHeight = layout.blocks[0]!.height * mosaicFitFor(viewport, layout).zoom
+    const held = portraitPaintPlan(fittedHeight, lod)
+    expect(held.solidUnderlay).toBe(true)
+    expect(held.imageAlpha).toBeGreaterThan(0)
+    expect(held.imageAlpha).toBeLessThan(1)
+    expect(held.imageAlpha).toBeCloseTo(live.imageAlpha, 8)
   })
 
   test('bridge keeps a far wall pan as start (does not pull toward origin / end)', () => {

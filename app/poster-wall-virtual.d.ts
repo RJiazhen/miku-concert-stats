@@ -8,6 +8,7 @@ declare module 'virtual:mosaic' {
   import type { MosaicSource, PortraitTileSource } from '../packages/poster-wall/src/wall/types'
   export const mosaic: MosaicSource
   export const portraitImage: string
+  export const portraitSolid: string
   export const portraitIntro: string
   export const portraitTiles: PortraitTileSource[]
   export const portraitIntroMs: number

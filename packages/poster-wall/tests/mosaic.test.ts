@@ -2,7 +2,8 @@ import { describe, expect, test } from 'vitest'
 import { WHOLE_BANDS, generateMosaic, planMosaic, readMosaicInputs } from '../scripts/mosaic'
 import { Camera } from '../src/wall/camera'
 import { MAX_ZOOM, MOSAIC_FIT, MOSAIC_WORLD_HEIGHT, MIN_ZOOM } from '../src/wall/config'
-import { buildMosaic, mosaicFitFor, portraitImageSuits, portraitTierFor } from '../src/wall/mosaic'
+import { DEFAULT_LOD_CONFIG } from '../src/wall/lod'
+import { buildMosaic, mosaicFitFor, portraitPaintPlan } from '../src/wall/mosaic'
 import type { MosaicSource } from '../src/wall/types'
 
 /**
@@ -139,34 +140,15 @@ describe('mosaic layout', () => {
     expect(Math.max(shownWidth / (viewport.width * MOSAIC_FIT.width), shownHeight / (viewport.height * MOSAIC_FIT.height))).toBeCloseTo(1, 5)
   })
 
-  test('uses the still image until it would be upscaled, with hysteresis', () => {
-    // Well inside the framing the image is downscaled, which is what it is for — and that holds
-    // whichever mode is active, so moving to a low zoom always switches back to it.
-    expect(portraitImageSuits(0.1, false)).toBe(true)
-    expect(portraitImageSuits(0.1, true)).toBe(true)
-    // Past the threshold the image would be upscaled, so the detail tiles take over.
-    expect(portraitImageSuits(0.9, false)).toBe(false)
-    expect(portraitImageSuits(0.9, true)).toBe(false)
-    // In between, the active mode decides: that gap is what stops a slow zoom flipping twice.
-    expect(portraitImageSuits(0.7, true)).toBe(true)
-    expect(portraitImageSuits(0.7, false)).toBe(false)
-  })
-
-  test('moves through the three painters as the zoom rises, with hysteresis', () => {
-    // Wide: one blit of the whole portrait.
-    expect(portraitTierFor(0.11, 'image')).toBe('image')
-    // Past the point where that image is more than ~1.5x upscaled, the detail tiles take over.
-    expect(portraitTierFor(0.9, 'image')).toBe('tiles')
-    // They hold until they in turn are upscaled too much, then the blocks paint.
-    expect(portraitTierFor(1.9, 'tiles')).toBe('blocks')
-    // Coming back down, each boundary sits lower, so a slow zoom cannot flip twice.
-    expect(portraitTierFor(1.3, 'blocks')).toBe('tiles')
-    expect(portraitTierFor(1.5, 'blocks')).toBe('blocks')
-    expect(portraitTierFor(0.9, 'tiles')).toBe('tiles')
-    expect(portraitTierFor(0.6, 'tiles')).toBe('image')
-    // Blocks never fall straight to the image: tiles are cheaper than blocks at low zoom but the
-    // image is cheaper than both, and the stepwise fall is what keeps each switch justified.
-    expect(portraitTierFor(3.6, 'blocks')).toBe('blocks')
+  test('blends the distant portrait and selects progressively finer artwork by CSS row height', () => {
+    const half = portraitPaintPlan(3, DEFAULT_LOD_CONFIG)
+    expect(half.imageAlpha).toBeCloseTo(0.5)
+    expect(half.tier).toBe('image')
+    for (const height of [6, 12, 24, 32, 24, 12, 6]) {
+      const plan = portraitPaintPlan(height, DEFAULT_LOD_CONFIG)
+      expect(plan.imageAlpha).toBe(1)
+      expect(plan.tier).toBe(height >= 24 ? 'blocks' : height >= 12 ? 'tiles' : 'image')
+    }
   })
 
   test('allows free travel at fit zoom until the camera is reset', () => {

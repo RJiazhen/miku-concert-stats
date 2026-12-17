@@ -38,10 +38,13 @@ describe('portrait assets', () => {
     targetPath = path.resolve(MOSAIC_TARGET)
   }, 240_000)
 
-  test('writes one full-width portrait and two animations', async () => {
+  test('writes aligned solid and textured portraits and the entrance animation', async () => {
     const image = await sharp(path.join(OUTPUT_DIR, PORTRAIT_FILES.image)).metadata()
     expect(image.width).toBe(PORTRAIT_IMAGE_WIDTH)
     expect(image.hasAlpha).toBe(true)
+    const solid = await sharp(path.join(OUTPUT_DIR, assets.solid)).metadata()
+    expect(solid.hasAlpha).toBe(true)
+    expect(solid.width! / solid.height!).toBeCloseTo(image.width! / image.height!, 3)
 
     // The portrait's height follows the target's own ratio, so nothing is stretched.
     const target = await sharp(targetPath).metadata()

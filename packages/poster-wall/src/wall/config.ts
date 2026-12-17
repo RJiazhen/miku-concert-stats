@@ -140,27 +140,6 @@ export const PORTRAIT_IMAGE_WIDTH = 4096
 export const PORTRAIT_TILE_LEVEL_WIDTH = 8192
 /** Grid the high-resolution level is cut into: columns, then rows. */
 export const PORTRAIT_TILE_GRID = { columns: 2, rows: 3 } as const
-/**
- * Zoom at which the low-resolution portrait hands over to the tiled one.
- *
- * At 4096 px the whole-portrait image is 1:1 around zoom 0.50; the tiles are 3 px per world unit,
- * so they stay sharp (downscaled, in fact) far past that. Switching at 0.75 keeps the single image
- * inside ~1.5× upscale and means the first tiles fetched are only the few under the viewport.
- */
-export const PORTRAIT_IMAGE_MAX_ZOOM = 0.75
-/** Zoom below which the single image is used again; the gap is hysteresis. */
-export const PORTRAIT_IMAGE_EXIT_ZOOM = 0.62
-/**
- * Zoom at which tiles hand over to painting blocks.
- *
- * Tiles are 2 px per world unit, so past ~1.6 they start to show. By then about three thousand
- * blocks are on screen, which is what makes the per-block path affordable again: its cost grows with
- * visible area over block area, so it is expensive at moderate zoom (thousands of small tiles) and
- * cheap here. This is the tier that stays sharp at the new maximum zoom.
- */
-export const PORTRAIT_TILE_MAX_ZOOM = 1.6
-/** Zoom below which tiles are used again; the gap is hysteresis. */
-export const PORTRAIT_TILE_EXIT_ZOOM = 1.35
 /** Portrait playback rate and transition timings (milliseconds). */
 export const MOSAIC_MOTION = {
   /** Shared playback and compiled flight rate. Export sampling stays independent. */

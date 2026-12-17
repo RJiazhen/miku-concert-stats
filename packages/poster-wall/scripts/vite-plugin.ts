@@ -478,6 +478,7 @@ export const posterWall = (): Plugin => {
       }
     }
     return {
+      solid: PORTRAIT_FILES.solid,
       image: PORTRAIT_FILES.image,
       intro: PORTRAIT_FILES.intro,
       tiles,
@@ -584,7 +585,7 @@ export const posterWall = (): Plugin => {
 
   /** Whether every rendered portrait file the module imports is on disk and non-empty. */
   const portraitFilesExist = async (): Promise<boolean> => {
-    const required: string[] = [PORTRAIT_FILES.image, PORTRAIT_FILES.intro]
+    const required: string[] = Object.values(PORTRAIT_FILES)
     for (let row = 0; row < PORTRAIT_TILE_GRID.rows; row += 1) {
       for (let column = 0; column < PORTRAIT_TILE_GRID.columns; column += 1) {
         required.push(portraitTileFile(column, row))
@@ -608,6 +609,7 @@ export const posterWall = (): Plugin => {
     // the same way but only fetched when the runtime asks for one, which is what keeps a zoomed-in
     // view from downloading the whole high-resolution portrait.
     const lines = [
+      `import solidUrl from ${generatedImport(assets.solid)}`,
       `import imageUrl from ${generatedImport(assets.image)}`,
       `import introUrl from ${generatedImport(assets.intro)}`,
     ]
@@ -616,6 +618,7 @@ export const posterWall = (): Plugin => {
     })
     return mosaicModuleSource(plan.data, {
       imports: lines.join('\n'),
+      solid: 'solidUrl',
       image: 'imageUrl',
       intro: 'introUrl',
       tiles: assets.tiles.map((tile, index) => ({

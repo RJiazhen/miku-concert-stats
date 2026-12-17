@@ -5,6 +5,7 @@
  * still frame is the expensive part of the feature, and a raw `drawImage` is a cache hit. So the
  * build renders the same plan three times:
  *
+ * - **`portrait-solid.webp`** — the same slots painted with the flight materials’ average colors.
  * - **`portrait-image.webp`** — the finished portrait at full width, transparent where the target
  *   is transparent. The runtime blits it, so a settled frame costs one `drawImage`.
  * - **`portrait-intro.webp`** — the entrance as an animated WebP: a few dozen posters fly in from
@@ -53,6 +54,7 @@ export type PortraitTile = {
 
 /** The low-resolution portrait, its two animations, and the detail tiles. */
 export type PortraitAssets = {
+  solid: string
   image: string
   intro: string
   tiles: PortraitTile[]
@@ -72,6 +74,7 @@ export type PortraitRenderInput = {
 
 /** File names written into `src/generated/`. */
 export const PORTRAIT_FILES = {
+  solid: 'portrait-solid.webp',
   image: 'portrait-image.webp',
   intro: 'portrait-intro.webp',
 } as const
@@ -172,6 +175,23 @@ export const generatePortraitAssets = async (
   const bandHeight = input.blocks[0]?.height ?? 1
   const posters = await decodePosters(root, input.posters, bandHeight)
   const region = { left: 0, top: 0, width: input.size.width, height: input.size.height }
+
+  // Snap shared edges once to avoid translucent seams between adjacent flat fills.
+  if (parts.has('image') || !(await exists(PORTRAIT_FILES.solid))) {
+    const width = PORTRAIT_IMAGE_WIDTH / 2
+    const scale = width / input.size.width
+    const solid = createCanvas(width, Math.round(input.size.height * scale))
+    const brush = solid.getContext('2d')
+    for (const block of input.blocks) {
+      const x = Math.round(block.left * scale)
+      const y = Math.round(block.top * scale)
+      const right = Math.round((block.left + block.width) * scale)
+      const bottom = Math.round((block.top + block.height) * scale)
+      brush.fillStyle = `rgb(${input.source.posters[block.poster]!.fill.join(',')})`
+      brush.fillRect(x, y, right - x, bottom - y)
+    }
+    await sharp(solid.toBuffer('image/png')).webp({ lossless: true }).toFile(path.join(outputDir, PORTRAIT_FILES.solid))
+  }
 
   // ---- the finished portrait, at the resolution used for the wide view ----
   if (parts.has('image')) {

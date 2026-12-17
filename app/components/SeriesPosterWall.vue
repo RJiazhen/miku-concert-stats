@@ -151,6 +151,7 @@ onMounted(() => {
     loadPortrait: () => import('virtual:mosaic').then((module) => ({
       mosaic: module.mosaic,
       portrait: {
+        solid: module.portraitSolid,
         image: module.portraitImage,
         intro: module.portraitIntro,
         tiles: module.portraitTiles,
