@@ -81,20 +81,25 @@ body {
 
 /* Radial glows are painted on a fixed layer so page content keeps full contrast. */
 .stage-glow {
+  --stage-mint: color-mix(in oklab, var(--color-miku-300) 28%, transparent);
+  --stage-rose: color-mix(in oklab, var(--color-magenta-300) 20%, transparent);
+  --stage-sky: rgb(105 185 255 / 20%);
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(70rem 40rem at 12% -10%, color-mix(in oklab, var(--color-miku-400) 22%, transparent), transparent 70%),
-    radial-gradient(55rem 34rem at 92% 4%, color-mix(in oklab, var(--color-magenta-500) 18%, transparent), transparent 68%),
-    radial-gradient(60rem 40rem at 50% 110%, color-mix(in oklab, var(--color-miku-500) 12%, transparent), transparent 70%);
+    radial-gradient(ellipse 75% 85% at 6% 5%, var(--stage-mint), transparent 85%),
+    radial-gradient(ellipse 65% 72% at 98% 12%, var(--stage-rose), transparent 85%),
+    radial-gradient(ellipse 85% 72% at 55% 108%, var(--stage-sky), transparent 90%),
+    var(--stage-base, #eff7fc);
 }
 
-:root:not(.dark) .stage-glow {
-  background:
-    radial-gradient(70rem 40rem at 12% -10%, color-mix(in oklab, var(--color-miku-300) 32%, transparent), transparent 70%),
-    radial-gradient(55rem 34rem at 92% 4%, color-mix(in oklab, var(--color-magenta-300) 24%, transparent), transparent 68%);
+.dark .stage-glow {
+  --stage-mint: color-mix(in oklab, var(--color-miku-400) 22%, transparent);
+  --stage-rose: color-mix(in oklab, var(--color-magenta-500) 15%, transparent);
+  --stage-sky: rgb(65 145 240 / 22%);
+  --stage-base: #101d30;
 }
 
 /* Hairline grid that hints at a stage floor without competing with data. */
@@ -103,7 +108,7 @@ body {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.35;
+  opacity: 0.22;
   background-image:
     linear-gradient(to right, color-mix(in oklab, currentColor 8%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in oklab, currentColor 8%, transparent) 1px, transparent 1px);

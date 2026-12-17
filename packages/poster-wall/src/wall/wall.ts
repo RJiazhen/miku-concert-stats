@@ -67,6 +67,8 @@ import { currentPlan } from '../lab/data/posters'
 export type WallHost = {
   /** Localized tour label for the hover overlay. */
   labelFor: (poster: Poster) => string
+  /** Use dark text on a light fade, matching the site's light theme. */
+  lightTitle?: boolean
   /**
    * Called when a poster is clicked or opened from the keyboard.
    *
@@ -839,6 +841,7 @@ export class PosterWall {
         hover: this.hover,
         liftedKey: this.liftedKey,
         labelFor: this.options.wallHost.labelFor,
+        lightTitle: this.options.wallHost.lightTitle ?? false,
       })
       // Keep the first visible wall paint ahead of motion data and texture uploads.
       if (!this.preparation && this.images.version && this.options.prewarmAssembly === false && this.mosaicLayout?.blocks.length && this.options.posters.some(poster => poster.src)) {

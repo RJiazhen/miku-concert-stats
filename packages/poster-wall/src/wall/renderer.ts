@@ -27,7 +27,7 @@ import {
   type LodConfig,
   type LodPaintPlan,
 } from './lod'
-import { blitCachedRowCopy, preparePosterCache } from './poster-cache'
+import { blitCachedRowCopy, paintWallSlot, preparePosterCache } from './poster-cache'
 import { cornersVisibleAt, paintTitle, smoothingQualityFor } from './paint'
 import type { DrawnPoster, Point, Poster, Row, ViewportSize } from './types'
 
@@ -62,6 +62,8 @@ type Scene = {
   alpha?: number
   /** Localized tour label painted into the hover overlay. */
   labelFor: (poster: Poster) => string
+  /** Use dark text on a light fade, matching the site's light theme. */
+  lightTitle?: boolean
 }
 
 /** What one frame produced. */
@@ -185,7 +187,11 @@ export const paintWall = (scene: Scene): PaintResult => {
           if (!overlapsViewport(centerXScreen, centerYScreen, halfX, halfY, viewport)) continue
 
           const key = `${tile}:${row.index}:${copyIndex}:${poster.id}`
-          if (liftedKey === key || hiddenKeys?.has(key) === true) continue
+          if (hiddenKeys?.has(key)) continue
+          if (liftedKey === key) {
+            paintWallSlot(context, copyStart + poster.x, -rowHeight / 2, poster.width, rowHeight)
+            continue
+          }
           const record: DrawnPoster = recorded[drawnCount] ?? {
             poster,
             row: row.index,
@@ -218,7 +224,7 @@ export const paintWall = (scene: Scene): PaintResult => {
   const hovered = hover === null || alpha < 1 ? null : hitTest(hover, recorded, drawnCount)
   if (hovered !== null) {
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
-    paintTitle(context, hovered, labelFor(hovered.poster))
+    paintTitle(context, hovered, labelFor(hovered.poster), scene.lightTitle)
   }
 
   return { drawn: recorded, drawnCount, hovered }

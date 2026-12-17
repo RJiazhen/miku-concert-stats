@@ -8,10 +8,25 @@
  * The bake density does not follow zoom, so a gesture only changes the blit scale.
  */
 
-import { POSTER_FILL, POSTER_RADIUS } from './config'
+import { POSTER_RADIUS } from './config'
 import type { PosterImages } from './images'
 import { createOffscreenCanvas, type OffscreenSurface } from './offscreen'
 import type { Row, RowPoster } from './types'
+
+/** Let the moving backdrop tint both loading slots and the space under a lifted poster. */
+export const paintWallSlot = (
+  context: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  radius = POSTER_RADIUS,
+): void => {
+  context.beginPath()
+  context.roundRect(x, y, width, height, radius)
+  context.fillStyle = '#dcfaff26'
+  context.fill()
+}
 
 /** Pixel height of one baked cell. High enough that max zoom still downsamples. */
 const CELL_BAKE_HEIGHT = 640
@@ -195,11 +210,7 @@ export const cachedRowStrip = (
       drawn.add(poster.id)
       continue
     }
-    const radius = POSTER_RADIUS * scale
-    context.beginPath()
-    context.roundRect(x, 0, width, stripHeight, radius)
-    context.fillStyle = POSTER_FILL
-    context.fill()
+    paintWallSlot(context, x, 0, width, stripHeight, POSTER_RADIUS * scale)
   }
   strips.set(row.index, { surface, complete, key, drawn })
   return surface
@@ -229,10 +240,7 @@ export const blitCachedPoster = (
 ): void => {
   const cell = cachedPosterCell(poster, rowHeight, images)
   if (cell === null) {
-    context.beginPath()
-    context.roundRect(x, y, width, height, POSTER_RADIUS)
-    context.fillStyle = POSTER_FILL
-    context.fill()
+    paintWallSlot(context, x, y, width, height)
     return
   }
   context.drawImage(cell as CanvasImageSource, x, y, width, height)

@@ -62,6 +62,8 @@ Public page content fades in over 400 ms on first load and route entry. Shared n
 
 ## Poster wall tuning
 
+The main site and wall share soft mint, rose and sky gradients with a faint 72 px grid. The wall uses a stronger blue base (`#c5e4f6` / `#1c3854`) than the main site (`#eff7fc` / `#101d30`). Only the glow layer drifts (24 seconds each way, stationary with reduced motion). Loading slots and lifted slots use ice blue at 15% opacity (`#dcfaff26`). Hover titles preserve the tour name’s casing and use 12 px semibold sans-serif type over the home banner’s theme-aware fade, reaching 70% opacity behind the first line and 90% at the bottom.
+
 Opening a tour from the wall dialog carries its poster into the detail slot over 600 ms. The moving poster stays opaque during the page fade. The destination poster stays hidden until landing. Reduced motion skips both animations.
 
 All wall knobs live in one object: [`shared/poster-wall.ts`](../shared/poster-wall.ts) → `POSTER_WALL_CONFIG`. Edit it there and the wall picks the change up on reload.

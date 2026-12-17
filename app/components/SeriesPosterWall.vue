@@ -137,6 +137,11 @@ const resetCamera = (): void => wall?.resetPortraitCamera()
 
 defineExpose({ playAssembly, exitAssembly, resetCamera })
 
+const colorMode = useColorMode()
+
+/** Refresh a stationary hover label when the visitor switches themes. */
+watch(() => colorMode.value, () => wall?.repaint())
+
 onMounted(() => {
   const canvas = canvasRef.value
   const host = wallRef.value
@@ -165,6 +170,8 @@ onMounted(() => {
     // Flight placement can block row drift for hundreds of milliseconds after each zoom.
     prewarmAssembly: false,
     wallHost: {
+      /** Match the home banner's light or dark title treatment. */
+      get lightTitle() { return colorMode.value === 'light' },
       /** Hover title for one poster. */
       labelFor: (poster) => labels.get(poster.id) ?? poster.title,
       /** Opens the existing tour dialog for the clicked copy. */
@@ -231,9 +238,6 @@ watch(
   min-height: 22rem;
   overflow: hidden;
   border-radius: 0.75rem;
-  background:
-    radial-gradient(60% 50% at 50% 45%, color-mix(in oklab, var(--color-miku-400) 10%, transparent), transparent 70%),
-    color-mix(in oklab, var(--ui-bg) 88%, black);
   cursor: var(--site-grab-cursor, grab);
   touch-action: pan-y;
   user-select: none;
@@ -244,10 +248,6 @@ watch(
   min-height: 100dvh;
   border-radius: 0;
   touch-action: none;
-  background:
-    radial-gradient(55% 45% at 50% 42%, color-mix(in oklab, var(--color-miku-400) 12%, transparent), transparent 72%),
-    radial-gradient(45% 40% at 85% 8%, color-mix(in oklab, var(--color-magenta-500) 10%, transparent), transparent 70%),
-    color-mix(in oklab, var(--ui-bg) 92%, black);
 }
 
 .poster-wall__canvas {

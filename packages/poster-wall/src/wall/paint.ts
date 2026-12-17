@@ -28,7 +28,7 @@ export const smoothingQualityFor = (
 
 const titleWords = new Intl.Segmenter(undefined, { granularity: 'word' })
 const titleCharacters = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
-const titleLineHeight = 13
+const titleLineHeight = 16
 /** Row drift changes the title position every frame but usually leaves the line breaks intact. */
 let lastTitle: { label: string; width: number; limit: number; lines: string[] } | undefined
 
@@ -41,7 +41,7 @@ const titleLines = (context: CanvasRenderingContext2D, label: string, width: num
   const fits = (text: string): boolean => context.measureText(text).width <= width
   const lines: string[] = []
   let line = ''
-  for (const { segment } of titleWords.segment(label.toUpperCase())) {
+  for (const { segment } of titleWords.segment(label)) {
     if (fits(line + segment)) {
       line += segment
       continue
@@ -76,7 +76,7 @@ const titleLines = (context: CanvasRenderingContext2D, label: string, width: num
  * Doing it in the canvas (instead of a DOM tooltip) is what lets each surface stay one element:
  * the overlay follows the poster's rotation and never allocates a node per artwork.
  */
-export const paintTitle = (context: CanvasRenderingContext2D, item: DrawnPoster, label: string): void => {
+export const paintTitle = (context: CanvasRenderingContext2D, item: DrawnPoster, label: string, light = false): void => {
   context.save()
   context.translate(item.centerX, item.centerY)
   context.rotate(item.angle)
@@ -85,7 +85,7 @@ export const paintTitle = (context: CanvasRenderingContext2D, item: DrawnPoster,
   const inset = Math.min(10, width * 0.12)
   const bottom = height / 2 - 9
   const limit = Math.max(1, Math.floor((height - 18) / titleLineHeight))
-  context.font = '10px ui-monospace, monospace'
+  context.font = '600 12px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif'
   const lines = titleLines(context, label, width - inset * 2, limit)
   const firstLineTop = bottom - lines.length * titleLineHeight
   const top = Math.max(-height / 2, Math.min(height * 0.05, firstLineTop - 18))
@@ -93,14 +93,14 @@ export const paintTitle = (context: CanvasRenderingContext2D, item: DrawnPoster,
   context.roundRect(-width / 2, -height / 2, width, height, item.radius)
   context.clip()
   const gradient = context.createLinearGradient(0, top, 0, height / 2)
-  gradient.addColorStop(0, '#090a1000')
-  if (lines.length > 1) {
-    gradient.addColorStop(Math.max(0, (firstLineTop - top) / (height / 2 - top)), '#090a1099')
-  }
-  gradient.addColorStop(1, '#090a10e8')
+  // Match the home banner, keeping the entire label over the denser part of the fade.
+  const base = light ? '#fafafa' : '#05070d'
+  gradient.addColorStop(0, base + '00')
+  gradient.addColorStop(Math.max(0, (firstLineTop - top) / (height / 2 - top)), base + 'b3')
+  gradient.addColorStop(1, base + 'e6')
   context.fillStyle = gradient
   context.fillRect(-width / 2, top, width, height / 2 - top)
-  context.fillStyle = '#fff'
+  context.fillStyle = light ? '#171717' : '#f4f4f5'
   context.textBaseline = 'bottom'
   for (const [index, line] of lines.entries()) {
     context.fillText(line, -width / 2 + inset, bottom - (lines.length - 1 - index) * titleLineHeight)
