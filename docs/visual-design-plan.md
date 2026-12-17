@@ -56,7 +56,13 @@ The poster’s **corners are part of the flight** and are unified: `--poster-rad
 
 Poster size inside the dialog is CSS, not JS: `.tour-modal__panel` sets `--poster-max-height` and `--poster-max-width`, and `.tour-modal__poster-wrap` derives its width as `min(var(--poster-max-width), calc(var(--poster-max-height) * var(--poster-aspect)))`. Raise `--poster-max-height` for a taller image (it currently caps portrait posters well below full height) or `--poster-max-width` for a wider landscape one; each breakpoint (`640px`, `1024px`, short-viewport `max-height: 620px`) overrides both.
 
+## Page transitions
+
+Public page content fades in over 400 ms on first load and route entry. Shared navigation stays visible. Admin and development pages skip the fade, as do visitors who prefer reduced motion.
+
 ## Poster wall tuning
+
+Opening a tour from the wall dialog carries its poster into the detail slot over 600 ms. The moving poster stays opaque during the page fade. The destination poster stays hidden until landing. Reduced motion skips both animations.
 
 All wall knobs live in one object: [`shared/poster-wall.ts`](../shared/poster-wall.ts) → `POSTER_WALL_CONFIG`. Edit it there and the wall picks the change up on reload.
 

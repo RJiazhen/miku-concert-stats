@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { landTourPoster } from '~/utils/tour-poster-flight.ts'
 import toursFile from '~~/data/tours.json'
 import { buildCityIndex, cityLabel, matchCity } from '~~/shared/cities.ts'
 import { posterForTour } from '~~/shared/homepage-carousel.ts'
@@ -78,6 +79,13 @@ const setlistIds = computed(() => (catalog.value ? setlistPerformanceIds(catalog
 
 /** Tour poster when the registry has one. */
 const poster = computed(() => (tour.value ? posterForTour(tour.value.id) : null))
+
+const detailPoster = ref<HTMLImageElement | null>(null)
+
+/** Start before paint even when the catalog skeleton delays the poster mount. */
+watch(detailPoster, (image) => {
+  if (image) void landTourPoster(tourId.value, image)
+}, { flush: 'post' })
 
 /** Whether the lightweight poster lightbox is open. */
 const posterLightboxOpen = ref(false)
@@ -467,6 +475,7 @@ useHead({ title: computed(() => tourTitle.value || t('tour.notFound')) })
             @click="openPosterLightbox"
           >
             <img
+              ref="detailPoster"
               :src="poster.src"
               :alt="poster.sourceLabel || tour.name"
               class="tour-poster w-full object-contain object-top md:max-h-[28rem]"

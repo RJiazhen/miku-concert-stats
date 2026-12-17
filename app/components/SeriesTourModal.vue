@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { carryTourPoster } from '~/utils/tour-poster-flight.ts'
 import type { SeriesPosterCard } from '~~/shared/series-poster-rows.ts'
 import type { PosterWallRect } from '~~/shared/poster-wall.ts'
 import { LOCALES, localeSelfName, type Locale } from '~~/shared/i18n/index.ts'
@@ -35,6 +36,18 @@ const emit = defineEmits<{
 }>()
 
 const { t, locale, setLocale } = useLocale()
+
+const router = useRouter()
+const modalPoster = ref<HTMLImageElement | null>(null)
+
+/** Capture only successful same-tab tour visits before Vue removes the dialog. */
+const stopNavigation = router.afterEach((to, _from, failure) => {
+  const tour = props.tour
+  if (failure || !props.open || props.reducedMotion || !tour || !modalPoster.value) return
+  if (to.fullPath !== router.resolve(tour.href).fullPath) return
+  carryTourPoster(router, tour.id, modalPoster.value)
+})
+onBeforeUnmount(stopNavigation)
 
 /** The animated layers inside one dialog instance, queried from its root. */
 type ModalParts = {
@@ -463,6 +476,7 @@ onBeforeUnmount(() => {
           <div class="tour-modal__poster-wrap">
             <img
               v-if="posterSrc"
+              ref="modalPoster"
               :src="posterSrc"
               :alt="tour.posterAlt"
               class="tour-modal__poster"
@@ -529,7 +543,6 @@ onBeforeUnmount(() => {
                 size="sm"
                 trailing-icon="i-lucide-arrow-right"
                 :label="t('series.overlayOpenTour')"
-                @click="emit('close')"
               />
               <UPopover
                 v-model:open="languageOpen"
