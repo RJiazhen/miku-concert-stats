@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import Database from 'better-sqlite3'
 import { describe, expect, it } from 'vitest'
-import { answerOverlap, parseOverlapQuestion } from '../shared/chat-overlap.ts'
+import { compareSetlists } from '../shared/chat-overlap.ts'
 import { loadCatalog } from '../shared/catalog.ts'
 import { parseCharacterConfig } from '../shared/characters.ts'
 import { buildCityIndex } from '../shared/cities.ts'
@@ -42,7 +42,7 @@ const fixture = () => {
 }
 
 describe('timeline API asset', () => {
-  it('answers a two-series chat question across cities and counts repeated songs once', () => {
+  it('compares two series across cities and counts repeated songs once', () => {
     const labels = readData('series-titles.zh-CN.json') as Record<string, string>
     const asset = buildTimelineAsset({
       ...fixture(),
@@ -53,14 +53,15 @@ describe('timeline API asset', () => {
       /** Resolve the same Chinese series names the visitor typed. */
       seriesNamesOf: (name) => ({ nameEn: name, nameZh: labels[name] ?? name }),
     })
-    const pair = parseOverlapQuestion('魔法未来2024和未来有你2025有什么一样的歌？')
-    expect(pair).not.toBeNull()
-    const answer = answerOverlap(pair!, asset)
-    expect(answer).toContain('3 首')
-    for (const title of ['快晴', 'Satisfaction', '僕が夢を捨てて大人になるまで']) {
-      expect(answer).toContain(title)
-    }
-    expect(answerOverlap([pair![0], { label: '未来有你', year: '2099' }], asset)).toBeNull()
+    const args = { seriesA: '魔法未来', yearA: 2024, seriesB: '未来有你', yearB: 2025 }
+    const result = compareSetlists(args, asset)
+    expect(result.shared?.map((song) => song.name).sort()).toEqual(
+      ['快晴', 'Satisfaction', '僕が夢を捨てて大人になるまで'].sort(),
+    )
+    const retry = compareSetlists({ ...args, seriesA: 'unknown' }, asset)
+    const id = retry.options?.find((row) => row.nameZh === args.seriesA)?.id
+    expect(compareSetlists({ ...args, seriesA: id }, asset).shared).toEqual(result.shared)
+    expect(compareSetlists({ ...args, yearB: 2099 }, asset).error).toBeDefined()
   })
 
   it('rebuilds a catalog that aggregates to the same timeline as the page', () => {

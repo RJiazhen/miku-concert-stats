@@ -1,7 +1,5 @@
 import { createError, defineEventHandler, readBody, type H3Event } from 'h3'
 import { parseChatRequest, type ChatAction, type ChatMessage } from '../../shared/chat.ts'
-import { answerOverlap, parseOverlapQuestion } from '../../shared/chat-overlap.ts'
-import { loadTimelineApi } from '../utils/api-timeline.ts'
 import { runChatWithTools } from '../utils/chat.ts'
 
 /** Chinese error raised for invalid client payloads. */
@@ -117,14 +115,6 @@ const chatHandler = async (event: H3Event): Promise<Response> => {
   const body = await readBody(event)
   const parsed = parseChatRequest(body)
   if (!parsed.ok) throw badRequest(parsed.message)
-
-  // Resolve cross-city comparisons before the single-performance clarification loop.
-  const last = parsed.value.messages.at(-1)
-  const pair = last?.role === 'user' ? parseOverlapQuestion(last.content) : null
-  if (pair) {
-    const message = answerOverlap(pair, (await loadTimelineApi()).asset)
-    if (message) return streamReply({ message, actions: [], model: 'catalog' }, false)
-  }
 
   if (import.meta.dev && process.env.NUXT_CHAT_MODE !== 'live') {
     return streamReply(previewReply(parsed.value.messages), true)

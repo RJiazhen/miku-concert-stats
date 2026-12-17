@@ -1,3 +1,5 @@
+import { compareSetlists } from '../../shared/chat-overlap.ts'
+import { loadTimelineApi } from './api-timeline.ts'
 import { createError, getRequestURL, type H3Event } from 'h3'
 import { debutsResponse } from '../api/v1/debuts.get.ts'
 import { rankResponse } from '../api/v1/rank.get.ts'
@@ -98,8 +100,9 @@ const SYSTEM_PROMPT = [
   '- Never invent numbers, dates, titles, or links. If the catalog has no record, say so in one short sentence and offer what you can help with.',
   '',
   '## 3. Tool usage',
-  '- Catalog statistics, counts, rankings, entities, and setlists must come from `query_concert_api`. Never guess catalog data.',
-  '- For a setlist question, call `find_performances` first. It returns the 場次 labels and a `setlistHref`; fetch that href with `query_concert_api` instead of the full performance detail file, which is much larger.',
+  '- Catalog statistics, counts, rankings, entities, and setlists must come from catalog tools. Never guess catalog data.',
+  '- For shared songs across two series or tours by year, call `compare_setlists` directly. Include all cities unless the visitor specifies a narrower scope. Explain coverage and use the returned titles verbatim.',
+  '- For a single performance setlist, call `find_performances` first. It returns the 場次 labels and a `setlistHref`; fetch that href with `query_concert_api` instead of the full performance detail file, which is much larger.',
   '- Copy titles verbatim from the visitor\'s message or from a tool result. Never retype a long title from memory: one changed character or an escaped `\\u` sequence makes the lookup miss.',
   '- A result containing `candidates`, `hint`, or `mustClarify` means the question is still ambiguous: list the options with their dates and venues, ask one short question, then stop. Never guess an id.',
   '- If a song search returns nothing, retry once with its original Japanese or English title before reporting a gap.',
@@ -149,7 +152,7 @@ const TOOLS: AiTool[] = [
     name: 'query_concert_api',
     description: [
       'Call the site public JSON API, the same endpoints the /skill.md guide documents.',
-      'Every catalogue fact (counts, rankings, setlists, tours, series, producers, cities, timelines) must come from here.',
+      'Use for catalog lookups and rankings. Use compare_setlists for shared songs across tours.',
       'Endpoints and their parameters:',
       'GET /api/v1/index.json — table of contents: counts, counting modes, filters, every endpoint path.',
       'GET /api/v1/filters.json — valid series ids, producer names, character names, years.',
@@ -183,9 +186,23 @@ const TOOLS: AiTool[] = [
     },
   },
   {
+    name: 'compare_setlists',
+    description: 'Find songs played at least once in both series/year groups across all cities. Pass series names without years. Returns distinct shared songs and setlist coverage for live shows.',
+    parameters: {
+      type: 'object',
+      properties: {
+        seriesA: { type: 'string', description: 'First series name or ID, excluding year.' },
+        yearA: { type: 'integer' },
+        seriesB: { type: 'string', description: 'Second series name or ID, excluding year.' },
+        yearB: { type: 'integer' },
+      },
+      required: ['seriesA', 'yearA', 'seriesB', 'yearB'],
+    },
+  },
+  {
     name: 'find_performances',
     description:
-      'Search the performance index by tour, series, year, city, venue, or any title, and return candidate performances with their dates and hasSetlist. Use it before answering any setlist question; when several rows match, ask the visitor which performance they mean instead of picking one. Pass the visitor\'s own wording for the title verbatim (copy it, never retype it from memory).',
+      'Search the performance index by tour, series, year, city, venue, or any title, and return candidate performances with their dates and hasSetlist. Use it for individual performance setlists; when several rows match, ask the visitor which performance they mean instead of picking one. Pass the visitor\'s own wording for the title verbatim (copy it, never retype it from memory).',
     parameters: {
       type: 'object',
       properties: {
@@ -667,6 +684,7 @@ const runTool = async (
   actions: ChatAction[],
   lastUserText: string,
 ) => {
+  if (name === 'compare_setlists') return compareSetlists(argumentsMap, (await loadTimelineApi()).asset)
   if (name === 'query_concert_api') return toolQueryConcertApi(event, argumentsMap)
   if (name === 'find_performances') return toolFindPerformances(event, argumentsMap, lastUserText)
   if (name === 'navigate_to') return toolNavigateTo(argumentsMap, actions)
