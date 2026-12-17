@@ -1,4 +1,7 @@
+import { compareSetlists } from '../../shared/chat-overlap.ts'
+import { loadTimelineApi } from './api-timeline.ts'
 import { createError, getRequestURL, type H3Event } from 'h3'
+import { runModel, type AiBinding, type AiMessage, type AiTool } from '../lib/llm/index.ts'
 import { debutsResponse } from '../api/v1/debuts.get.ts'
 import { rankResponse } from '../api/v1/rank.get.ts'
 import { searchResponse } from '../api/v1/search.get.ts'
@@ -34,39 +37,11 @@ const MAX_TOOL_ROUNDS = 5
 /** Largest number of rows each tool returns to the model. */
 const MAX_TOOL_RESULT_ITEMS = 8
 
-/** One tool call emitted by the model response, with the id the follow-up turn needs. */
-type ToolCall = { id: string; name: string; arguments: Record<string, unknown> }
-
-/** Options the AI binding accepts as its third argument. */
-type AiRunOptions = {
-  /** Headers forwarded to Workers AI; `x-session-affinity` pins the model instance. */
-  extraHeaders?: Record<string, string>
-}
-
-/** Minimal shape the Worker needs from the AI binding. */
-type AiBinding = {
-  run: (model: string, payload: Record<string, unknown>, options?: AiRunOptions) => Promise<unknown>
-}
-
-/** One OpenAI-style tool call echoed back to the model as an assistant message. */
-type AiToolCallEcho = { id: string; type: 'function'; function: { name: string; arguments: string } }
-
 /** Worker bindings the chat route reads. */
-type ChatBindings = { AI?: AiBinding }
+type ChatBindings = { AI?: AiBinding; DASHSCOPE_API_KEY?: string }
 
 /** Cloudflare context wrapper that carries Worker bindings on Nitro events. */
 type CloudflareEventContext = { cloudflare?: { env?: ChatBindings } }
-
-/** One prompt message sent to Workers AI, covering OpenAI-style tool messages too. */
-type AiMessage = {
-  role: 'system' | 'user' | 'assistant' | 'tool'
-  content: string
-  tool_calls?: AiToolCallEcho[]
-  tool_call_id?: string
-}
-
-/** One tool descriptor in Workers AI's traditional function-calling format. */
-type AiTool = { name: string; description: string; parameters: Record<string, unknown> }
 
 /** Sampling temperature: low keeps tool choices and numbers stable across retries. */
 const CHAT_TEMPERATURE = 0.2
@@ -98,8 +73,9 @@ const SYSTEM_PROMPT = [
   '- Never invent numbers, dates, titles, or links. If the catalog has no record, say so in one short sentence and offer what you can help with.',
   '',
   '## 3. Tool usage',
-  '- Catalog statistics, counts, rankings, entities, and setlists must come from `query_concert_api`. Never guess catalog data.',
-  '- For a setlist question, call `find_performances` first. It returns the 場次 labels and a `setlistHref`; fetch that href with `query_concert_api` instead of the full performance detail file, which is much larger.',
+  '- Catalog statistics, counts, rankings, entities, and setlists must come from catalog tools. Never guess catalog data.',
+  '- For shared songs across two series or tours by year, call `compare_setlists` directly. Include all cities unless the visitor specifies a narrower scope. Explain coverage and use the returned titles verbatim.',
+  '- For a single performance setlist, call `find_performances` first. It returns the 場次 labels and a `setlistHref`; fetch that href with `query_concert_api` instead of the full performance detail file, which is much larger.',
   '- Copy titles verbatim from the visitor\'s message or from a tool result. Never retype a long title from memory: one changed character or an escaped `\\u` sequence makes the lookup miss.',
   '- A result containing `candidates`, `hint`, or `mustClarify` means the question is still ambiguous: list the options with their dates and venues, ask one short question, then stop. Never guess an id.',
   '- If a song search returns nothing, retry once with its original Japanese or English title before reporting a gap.',
@@ -108,7 +84,7 @@ const SYSTEM_PROMPT = [
   '- When a `find_performances` result carries `matchedOn: "visitor wording"`, the visitor\'s own message was searched because your argument looked corrupted; trust that result.',
   '',
   '## 4. Ambiguity and conversation context',
-  '- Search for likely matches before asking the visitor anything.',
+  '- For ambiguous setlists, call `find_performances` before asking for clarification. List only performances and dates returned by the tool. Never copy examples from these instructions.',
   '- Never guess when several performances, events, or entities match.',
   '- Keep established parameters across turns: tour, city, year, song, performance, and counting mode. Resolve pronouns and follow-ups such as 「那东京呢？」 from the conversation history.',
   '- When the visitor changes one parameter, keep every other established parameter.',
@@ -138,9 +114,8 @@ const SYSTEM_PROMPT = [
   '- Setlists: event name, performance date when known, then songs in order.',
   '- Missing record: one sentence that the catalog has no match, plus what you can do instead.',
   '',
-  'Good: 「融化按场次演了 102 次，按演出演了 67 次。」',
-  'Bad: 「102 / 67」 — a bare value with no sentence or mode label.',
-  'Good (ambiguous): 「东京有好几场演出，比如魔法未来 2024 东京（2024-08-30 – 2024-09-01）和初音未来交响乐 2025 东京（2025-07-06），您指的是哪一场？」',
+  '- Use counts from supplied context or a tool. Include both mode labels when comparing counts.',
+  '- For a city alone, look up candidates first. Ask which of the returned performances the visitor means.',
 ].join('\n')
 
 /** Tool declarations passed to Workers AI: the public API plus site navigation. */
@@ -149,7 +124,7 @@ const TOOLS: AiTool[] = [
     name: 'query_concert_api',
     description: [
       'Call the site public JSON API, the same endpoints the /skill.md guide documents.',
-      'Every catalogue fact (counts, rankings, setlists, tours, series, producers, cities, timelines) must come from here.',
+      'Use for catalog lookups and rankings. Use compare_setlists for shared songs across tours.',
       'Endpoints and their parameters:',
       'GET /api/v1/index.json — table of contents: counts, counting modes, filters, every endpoint path.',
       'GET /api/v1/filters.json — valid series ids, producer names, character names, years.',
@@ -183,9 +158,23 @@ const TOOLS: AiTool[] = [
     },
   },
   {
+    name: 'compare_setlists',
+    description: 'Find songs played at least once in both series/year groups across all cities. Pass series names without years. Returns distinct shared songs and setlist coverage for live shows.',
+    parameters: {
+      type: 'object',
+      properties: {
+        seriesA: { type: 'string', description: 'First series name or ID, excluding year.' },
+        yearA: { type: 'integer' },
+        seriesB: { type: 'string', description: 'Second series name or ID, excluding year.' },
+        yearB: { type: 'integer' },
+      },
+      required: ['seriesA', 'yearA', 'seriesB', 'yearB'],
+    },
+  },
+  {
     name: 'find_performances',
     description:
-      'Search the performance index by tour, series, year, city, venue, or any title, and return candidate performances with their dates and hasSetlist. Use it before answering any setlist question; when several rows match, ask the visitor which performance they mean instead of picking one. Pass the visitor\'s own wording for the title verbatim (copy it, never retype it from memory).',
+      'Search the performance index by tour, series, year, city, venue, or any title, and return candidate performances with their dates and hasSetlist. Use it for individual performance setlists; when several rows match, ask the visitor which performance they mean instead of picking one. Pass the visitor\'s own wording for the title verbatim (copy it, never retype it from memory).',
     parameters: {
       type: 'object',
       properties: {
@@ -227,74 +216,6 @@ const positiveInt = (value: unknown, fallback: number, max: number): number => {
 
 /** Lower-cases and trims search text for inclusive matching. */
 const normalizeText = (value: string): string => value.trim().toLowerCase()
-
-/** Returns the first text response from a Workers AI output payload. */
-const extractTextResponse = (raw: unknown): string => {
-  if (typeof raw === 'string') return raw.trim()
-  if (raw === null || typeof raw !== 'object') return ''
-  // Workers AI now answers in OpenAI's chat-completion shape; older models still
-  // expose a flat `response` string, so accept whichever is present.
-  const legacy = (raw as { response?: unknown }).response
-  if (typeof legacy === 'string' && legacy.trim() !== '') return legacy.trim()
-  const choices = (raw as { choices?: unknown }).choices
-  if (!Array.isArray(choices)) return ''
-  const message = (choices[0] as { message?: { content?: unknown } } | undefined)?.message
-  const content = message?.content
-  return typeof content === 'string' ? content.trim() : ''
-}
-
-/** Parses one unknown tool-call argument object into a plain map. */
-const parseToolArgs = (value: unknown): Record<string, unknown> | null => {
-  if (value === null || typeof value !== 'object' || Array.isArray(value)) return null
-  return value as Record<string, unknown>
-}
-
-/** Parses OpenAI-style tool-call arguments, which arrive as a JSON string. */
-const parseToolArguments = (value: unknown): Record<string, unknown> | null => {
-  if (typeof value !== 'string') return parseToolArgs(value)
-  try {
-    return parseToolArgs(JSON.parse(value) as unknown)
-  } catch {
-    return null
-  }
-}
-
-/** Parses Workers AI tool call output across the OpenAI and legacy response shapes. */
-const extractToolCalls = (raw: unknown): ToolCall[] => {
-  if (raw === null || typeof raw !== 'object') return []
-  const calls: ToolCall[] = []
-
-  // OpenAI-compatible shape: `choices[0].message.tool_calls`, each with an id.
-  const choices = (raw as { choices?: unknown }).choices
-  if (Array.isArray(choices)) {
-    const message = (choices[0] as { message?: { tool_calls?: unknown } } | undefined)?.message
-    if (Array.isArray(message?.tool_calls)) {
-      for (const item of message.tool_calls) {
-        if (item === null || typeof item !== 'object') continue
-        const call = item as { id?: unknown; function?: { name?: unknown; arguments?: unknown } }
-        if (typeof call.function?.name !== 'string') continue
-        const args = parseToolArguments(call.function.arguments)
-        if (args === null) continue
-        const id = typeof call.id === 'string' ? call.id : `call-${calls.length}`
-        calls.push({ id, name: call.function.name, arguments: args })
-      }
-    }
-  }
-  if (calls.length > 0) return calls
-
-  // Legacy shape: a flat `tool_calls` list without ids, so synthesize stable ones.
-  const list = (raw as { tool_calls?: unknown }).tool_calls
-  if (!Array.isArray(list)) return []
-  for (const item of list) {
-    if (item === null || typeof item !== 'object') continue
-    const row = item as { name?: unknown; arguments?: unknown }
-    if (typeof row.name !== 'string') continue
-    const args = parseToolArguments(row.arguments)
-    if (args === null) continue
-    calls.push({ id: `call-${calls.length}`, name: row.name, arguments: args })
-  }
-  return calls
-}
 
 /** Public API paths the assistant may call; every one appears in `/skill.md`. */
 const API_PATH_PATTERNS: RegExp[] = [
@@ -667,6 +588,7 @@ const runTool = async (
   actions: ChatAction[],
   lastUserText: string,
 ) => {
+  if (name === 'compare_setlists') return compareSetlists(argumentsMap, (await loadTimelineApi()).asset)
   if (name === 'query_concert_api') return toolQueryConcertApi(event, argumentsMap)
   if (name === 'find_performances') return toolFindPerformances(event, argumentsMap, lastUserText)
   if (name === 'navigate_to') return toolNavigateTo(argumentsMap, actions)
@@ -705,17 +627,10 @@ const mentionedSongsContext = async (text: string): Promise<string | null> => {
   ].join('\n')
 }
 
-/** Runs Workers AI with tool loops and returns the assistant text plus client actions. */
+/** Runs the provider chain with tool loops and returns the assistant text plus client actions. */
 export const runChatWithTools = async (event: H3Event, messages: ChatMessage[]) => {
   const ai = aiBindingOf(event)
-  if (ai === undefined) {
-    throw createError({
-      statusCode: 503,
-      statusMessage: 'AI unavailable',
-      message: 'AI 服务暂不可用，请稍后再试。',
-    })
-  }
-
+  const key = chatBindingsOf(event).DASHSCOPE_API_KEY ?? (import.meta.dev ? process.env.DASHSCOPE_API_KEY : undefined)
   const promptMessages = aiMessagesFromChat(messages)
   const lastUserText = [...messages].reverse().find((message) => message.role === 'user')?.content ?? ''
   // Supply the counts for songs the visitor named, before the model can mistype a search.
@@ -725,12 +640,6 @@ export const runChatWithTools = async (event: H3Event, messages: ChatMessage[]) 
   if (mentions !== null) promptMessages.push({ role: 'system', content: mentions })
 
   const actions: ChatAction[] = []
-  let lastText = ''
-  /** Set when a tool says the question is ambiguous, so the next round must ask, not fetch. */
-  let clarifyPending = false
-  /** Stable id that keeps every round of one conversation on the same model instance. */
-  const affinityId = `chat-${crypto.randomUUID()}`
-
   /** Dev-only trace so `dev:ai` can show what the live model asked for each round. */
   const trace = (label: string, detail: unknown): void => {
     if (!import.meta.dev) return
@@ -740,86 +649,34 @@ export const runChatWithTools = async (event: H3Event, messages: ChatMessage[]) 
   // A named song with counts supplied up front should not trigger a search round.
   if (mentions !== null) trace('supplied song counts', mentions.slice(0, 200))
 
-  for (let round = 0; round < MAX_TOOL_ROUNDS; round += 1) {
-    // The last round drops `tools`, so a model that keeps asking for data still has to answer.
-    const lastRound = round === MAX_TOOL_ROUNDS - 1 || clarifyPending
-    // Workers AI errors (quota exhausted, model unavailable) are operational, not answers:
-    // surface one friendly message instead of the raw provider text.
-    let response: unknown
-    try {
-      response = await ai.run(
-        CHAT_MODEL,
-        lastRound
-          ? { messages: promptMessages, temperature: CHAT_TEMPERATURE }
-          : { messages: promptMessages, tools: TOOLS, temperature: CHAT_TEMPERATURE },
-        // Prefix caching only reuses tensors on the same model instance, so pin this
-        // conversation to one instance. Round boundaries share the prompt prefix on purpose;
-        // a stable id per request keeps that prefix (system prompt + tools) cacheable for
-        // every round. Switch models only after measuring `cached_tokens`.
-        { extraHeaders: { 'x-session-affinity': affinityId } },
-      )
-    } catch (error) {
-      trace('ai error', error instanceof Error ? error.message.slice(0, 200) : error)
-      throw createError({
-        statusCode: 503,
-        statusMessage: 'AI unavailable',
-        message: 'AI 暂时无法回答，请稍后再试。',
-      })
-    }
-    const text = extractTextResponse(response)
-    if (text !== '') lastText = text
-    const toolCalls = extractToolCalls(response)
-    trace(`round ${round}${lastRound ? ' (final)' : ''}`, {
-      tools: !lastRound,
-      text: text.slice(0, 80),
-      calls: toolCalls.map((call) => ({ name: call.name, args: call.arguments })),
+  try {
+    const { text, model } = await runModel({
+      ai,
+      apiKey: key,
+      model: CHAT_MODEL,
+      messages: promptMessages,
+      tools: TOOLS,
+      maxRounds: MAX_TOOL_ROUNDS,
+      temperature: CHAT_TEMPERATURE,
+      trace,
+      /** Keep catalog navigation and clarification rules in the chat feature. */
+      execute: async ({ name, arguments: args }) => {
+        const result = await runTool(event, name, args, actions, lastUserText)
+        trace(`tool ${name}`, result)
+        return {
+          content: JSON.stringify({ tool: name, result }),
+          finalInstruction: result && typeof result === 'object' && 'mustClarify' in result && result.mustClarify === true
+            ? 'Several performances match, so you cannot answer yet. Ask the visitor one short question naming the candidates with their dates and venues, do not list any setlist, and do not call another tool.'
+            : undefined,
+        }
+      },
     })
-    // Token/neuron cost per round, so a question's real price is visible while developing.
-    const usage = (response as { usage?: { prompt_tokens?: number; completion_tokens?: number; neurons?: number } }).usage
-    if (usage !== undefined) {
-      trace(`usage round ${round}`, {
-        in: usage.prompt_tokens ?? null,
-        out: usage.completion_tokens ?? null,
-        neurons: usage.neurons === undefined ? null : Number(usage.neurons.toFixed(2)),
-      })
-    }
-    if (toolCalls.length === 0) break
-
-    // Answer with real tool results: echo the calls, then one `tool` message per result.
-    const results: string[] = []
-    for (const call of toolCalls) {
-      const result = await runTool(event, call.name, call.arguments, actions, lastUserText)
-      results.push(JSON.stringify({ tool: call.name, result }))
-      trace(`tool ${call.name}`, result)
-    }
-    promptMessages.push({
-      role: 'assistant',
-      content: '',
-      tool_calls: toolCalls.map((call) => ({
-        id: call.id,
-        type: 'function',
-        function: { name: call.name, arguments: JSON.stringify(call.arguments) },
-      })),
+    return { message: text || CHAT_UNANSWERABLE_ANSWER, actions, model }
+  } catch {
+    throw createError({
+      statusCode: 503,
+      statusMessage: 'AI unavailable',
+      message: 'AI 暂时无法回答，请稍后再试。',
     })
-    toolCalls.forEach((call, index) => {
-      promptMessages.push({ role: 'tool', tool_call_id: call.id, content: results[index] ?? '{}' })
-    })
-    // A `mustClarify` result ends tool use: the next round has no tools, so the model must ask.
-    // The instruction is appended last, after the tool results, so it is the newest context.
-    if (results.some((entry) => entry.includes('"mustClarify":true'))) {
-      clarifyPending = true
-      promptMessages.push({
-        role: 'system',
-        content:
-          'Several performances match, so you cannot answer yet. Ask the visitor one short question naming the candidates with their dates and venues, do not list any setlist, and do not call another tool.',
-      })
-    }
-  }
-
-  return {
-    // An empty generation also falls back to the sentinel; the browser localizes it for display.
-    message: lastText === '' ? CHAT_UNANSWERABLE_ANSWER : lastText,
-    actions,
-    model: CHAT_MODEL,
   }
 }

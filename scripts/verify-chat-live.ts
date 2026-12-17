@@ -123,6 +123,17 @@ const scenarios: Scenario[] = [
     },
   },
   {
+    name: 'shared songs across all tour stops',
+    turns: ['魔法未来2024和未来有你2025有什么一样的歌？'],
+    /** Verify the catalog titles regardless of how the model phrases the answer. */
+    check: (answer) => {
+      for (const title of ['快晴', 'Satisfaction', '僕が夢を捨てて大人になるまで']) {
+        if (!answer.includes(title)) return `missing shared song ${title}`
+      }
+      return null
+    },
+  },
+  {
     name: 'ambiguous city asks back',
     turns: ['东京场的歌单是什么？'],
     check: (answer) => {

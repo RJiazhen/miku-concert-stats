@@ -10,6 +10,7 @@ This project hosts production on Cloudflare Workers. **Forks and local UI work d
 | `PAGEVIEWS` Analytics Engine | First-party pageviews | **Yes** — dataset name only |
 | `ANOMALIES` Analytics Engine | First-party anomaly counts (`/admin/anomalies`) | **Yes** — dataset name only; created on the first write |
 | `AI` Workers AI binding | AI chat (`POST /api/chat`); `remote = true` also powers local `dev:ai` | **Yes** — `[ai] binding = "AI"` |
+| Secret `DASHSCOPE_API_KEY` | Optional Beijing Model Studio fallback for chat | **No** — dashboard Secret only |
 | `ACCESS_TEAM_DOMAIN` / `ACCESS_AUD` | Cloudflare Access for `/admin` and admin APIs | **No** — dashboard Variables only |
 | `CF_ACCOUNT_TAG` / `CF_ANALYTICS_HOST` | First-party Analytics Engine query scope | **No** — dashboard Variables |
 | Secret `CF_ANALYTICS_API_TOKEN` | Account Analytics Read | **No** — dashboard Secrets / `wrangler secret put` |
@@ -19,6 +20,12 @@ This project hosts production on Cloudflare Workers. **Forks and local UI work d
 `keep_vars` only **preserves** Variables that already exist on the previously deployed version; it never **restores** ones a deploy already deleted. A deploy built from a commit that predates the flag (or a local deploy from an old worktree) therefore leaves them gone for good: every later deploy faithfully keeps the now-empty set, so the Variables look deleted "again". After such a wipe, re-add them once in the dashboard (or with `wrangler deploy --var NAME:value`). The old values are still readable from the last Worker version that had them (Dashboard → Deployments → that version, `wrangler versions view`, or the versions API), so they rarely need retyping.
 
 Missing Access on the Worker → all admin APIs **401** (fail closed). Missing KV binding → public feedback **503**. Missing `ANOMALIES` binding → anomaly writes are skipped (local dev and previews), so `/admin/anomalies` stays empty instead of failing.
+
+## Chat fallback
+
+1. Create a Beijing API key in [Model Studio](https://bailian.console.aliyun.com/). Verify the [free quota stop switch](https://help.aliyun.com/zh/model-studio/new-free-quota) for **each** model in `server/lib/llm/providers.ts`. Do this before adding the key. The API can bill after the free grant if this switch is off. Cloudflare Workers Paid also bills overages instead of signaling free quota exhaustion.
+2. In Cloudflare, open Workers & Pages → miku-concert-stats → Settings → Variables and Secrets → Add. Choose Secret, name it `DASHSCOPE_API_KEY`, paste the value and deploy. Never put the key in the client, git, build variables, or logs. Remove this secret to disable fallback.
+3. With the key installed, fallback requests send conversation history and any tool results to Alibaba Cloud's Beijing endpoint. Check Worker logs for `[llm] usage round` (model and token counts) and `[llm] fallback unavailable` (model and failure class). An invalid key stops retries. A free quota stop advances to the next eligible grant. Keep the grant list and Beijing expiry dates aligned with the console.
 
 ## Access destinations
 

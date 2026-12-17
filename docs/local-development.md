@@ -66,6 +66,8 @@ Wiki curation helpers under `.agents/skills/` may need `uv` / Python; they are o
 
 ### Test the production chat locally (`dev:ai`)
 
+For optional [Model Studio fallback](./cloudflare.md#chat-fallback), put `DASHSCOPE_API_KEY=your-beijing-key` in the gitignored root `.env` and restart `vp run dev:ai -- --host 127.0.0.1`. Ordinary `vp dev` still returns the fixed preview. Run `vp test tests/chat-providers.test.ts` to simulate quota exhaustion without spending tokens.
+
 `vp run dev:ai` is the only extra step: it is `vp dev` with `NUXT_CHAT_MODE=live`, so the dock talks to the real Workers AI model, runs the real tool loop (`query_concert_api`, `find_performances`, `navigate_to`), and returns the same Markdown answers and navigation actions as production.
 
 The default model is `@cf/meta/llama-3.3-70b-instruct-fp8-fast`; override it per run with `NUXT_CHAT_MODEL`:
@@ -85,7 +87,7 @@ pnpm exec wrangler whoami    # shows the account + the `ai` scope
 
 `[ai] binding = "AI"` with `remote = true` in `wrangler.toml` is what makes `getPlatformProxy` hand the Worker a live binding; the startup log prints `⎔ Establishing remote connection...` when it works.
 
-The free Workers AI plan stops answering after **10,000 neurons/day**, but the freeze does not lift at 00:00 UTC. Measured over four days: 11-30 used 12,384 neurons (124%) and 12-01 was blocked; 12-02 used 10,397 (104%) and 12-03 was still blocked past 08:00 UTC with zero inference that day. The behaviour fits a ~24h freeze from the moment the cap is crossed, not a midnight reset. Blocked requests record 0 tokens and 0 neurons, so the dashboard can read `0/10k` while the account is still frozen. Keep each day under the cap, or upgrade to Workers Paid. The route maps any Workers AI failure to one `503 AI 暂时无法回答，请稍后再试。` so the quota text never reaches the visitor. Audit usage with `scripts/ai-usage.ts` (`AccountAiInferenceAdaptiveGroups`).
+The free Workers AI plan stops answering after **10,000 neurons/day**, but the freeze does not lift at 00:00 UTC. Measured over four days: 11-30 used 12,384 neurons (124%) and 12-01 was blocked; 12-02 used 10,397 (104%) and 12-03 was still blocked past 08:00 UTC with zero inference that day. The behaviour fits a ~24h freeze from the moment the cap is crossed, not a midnight reset. Blocked requests record 0 tokens and 0 neurons, so the dashboard can read `0/10k` while the account is still frozen. Keep each day under the cap, or upgrade to Workers Paid. When no fallback succeeds, the route maps inference failures to one `503 AI 暂时无法回答，请稍后再试。` so the quota text never reaches the visitor. Audit usage with `scripts/ai-usage.ts` (`AccountAiInferenceAdaptiveGroups`).
 
 Reading the dev terminal while chatting:
 
