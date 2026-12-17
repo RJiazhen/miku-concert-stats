@@ -208,6 +208,8 @@ export class PosterWall {
       loadPortrait: () => Promise<{ mosaic: MosaicSource; portrait: PortraitAssets }>
       canvas: HTMLCanvasElement
       host: HTMLElement
+      /** Optional CSS cursors for the embedding site. */
+      cursors?: Partial<Record<'default' | 'grab' | 'grabbing' | 'pointer', string>>
       settings: WallSettings
       /** Set false on drifting walls to warm the renderer but resample row positions at play time. */
       prewarmAssembly?: boolean
@@ -225,7 +227,7 @@ export class PosterWall {
         if (this.phase === 'holding') {
           // The portrait has no hover title, so moving across it must not repaint at all: the
           // cursor is decided by a geometric hit test, which touches no canvas state.
-          this.options.host.style.cursor = this.blockAt(point) === null ? 'grab' : 'pointer'
+          this.setCursor(this.blockAt(point) === null ? 'grab' : 'pointer')
           this.hover = null
           return false
         }
@@ -852,14 +854,12 @@ export class PosterWall {
     }
 
     if (this.phase === 'entering' || this.phase === 'leaving') {
-      this.options.host.style.cursor = 'default'
+      this.setCursor('default')
     } else if (this.phase === 'idle') {
-      this.options.host.style.cursor = this.input.dragging
-        ? 'grabbing'
-        : this.hovered !== null ? 'pointer' : 'grab'
+      this.setCursor(this.input.dragging ? 'grabbing' : this.hovered !== null ? 'pointer' : 'grab')
     } else if (this.input.dragging) {
       // The settled portrait keeps whatever the hover handler set, except while dragging.
-      this.options.host.style.cursor = 'grabbing'
+      this.setCursor('grabbing')
     }
     if (import.meta.env.DEV) {
       // Production builds drop this branch, and with it the `dev-readout` import.
@@ -1387,6 +1387,11 @@ export class PosterWall {
     this.prewarmed = null
     this.schedule()
     this.schedulePlanPrewarm()
+  }
+
+  /** Keep native cursor names for hosts without custom artwork. */
+  private setCursor(state: 'default' | 'grab' | 'grabbing' | 'pointer'): void {
+    this.options.host.style.cursor = this.options.cursors?.[state] ?? state
   }
 
   /** Drops the hover cursor when the page loses focus, so no title stays pinned. */

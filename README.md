@@ -69,6 +69,11 @@
 
 Development setup and contribution notes: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
+## Thanks
+
+- [VocaDB](https://vocadb.net/)
+- [Bibata Modern Amber](https://github.com/ful1e5/Bibata_Cursor)
+
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except for the [Bibata cursors](public/cursors/bibata/) ([GPL-3.0](public/cursors/bibata/LICENSE.txt)).

@@ -155,6 +155,12 @@ onMounted(() => {
     })),
     canvas,
     host,
+    cursors: {
+      default: 'var(--site-cursor, default)',
+      pointer: 'var(--site-link-cursor, pointer)',
+      grab: 'var(--site-grab-cursor, grab)',
+      grabbing: 'var(--site-grabbing-cursor, grabbing)',
+    },
     settings: { rowCount: POSTER_WALL_CONFIG.rowCount, speed: POSTER_WALL_CONFIG.speed, tilt: 0 },
     // Flight placement can block row drift for hundreds of milliseconds after each zoom.
     prewarmAssembly: false,
@@ -228,7 +234,7 @@ watch(
   background:
     radial-gradient(60% 50% at 50% 45%, color-mix(in oklab, var(--color-miku-400) 10%, transparent), transparent 70%),
     color-mix(in oklab, var(--ui-bg) 88%, black);
-  cursor: grab;
+  cursor: var(--site-grab-cursor, grab);
   touch-action: pan-y;
   user-select: none;
 }
