@@ -512,7 +512,7 @@ onUnmounted(() => {
       @pointerup="onPointerUp"
       @pointercancel="onPointerCancel"
     >
-      <div class="relative min-h-[24rem] w-full sm:min-h-[28rem]">
+      <div class="carousel-window relative min-h-[24rem] w-full sm:min-h-[28rem]">
         <article
           v-for="(slide, index) in slides"
           :key="slide.id"
@@ -672,8 +672,8 @@ onUnmounted(() => {
  * --home-banner-poster-max-width: max width of the cover IMAGE only (not the carousel).
  *   Default 72rem matches the body column; use a shorter length (e.g. 900px) for letterboxed sides.
  * --home-banner-stage-bg: stage/page-matching background (dark #05070d, light --color-neutral-50).
- * --home-banner-side-fade-width: how far the left/right fades run inward from the image edges
- *   (opacity is 0 when the image already fills the stage/window width).
+ * --home-banner-edge-x / -y: feather the stage into the page on each axis.
+ * --home-banner-side-fade-width: additional blend into letterboxed sides.
  * --home-banner-readability-mid / --home-banner-readability-end: tall bottom fade while the cover is full-bleed.
  * --home-banner-readability-mid-capped / --home-banner-readability-end-capped: shorter fade once the stage
  *   is wider than --home-banner-poster-max-width and side background appears.
@@ -681,10 +681,12 @@ onUnmounted(() => {
  */
 .banner-root {
   /* Same as --container-body so the cover fills the padded body column; use a shorter length
-   * (e.g. 900px) if you want letterboxed sides + edge fades again. */
+   * (e.g. 900px) if you want letterboxed sides. */
   --home-banner-poster-max-width: 72rem;
   --home-banner-stage-bg: #05070d;
   --home-banner-ink: #f4f4f5;
+  --home-banner-edge-x: clamp(1rem, 4vw, 3rem);
+  --home-banner-edge-y: clamp(0.75rem, 2vw, 1.5rem);
   --home-banner-side-fade-width: clamp(2.5rem, 12vw, 6rem);
   --home-banner-readability-mid: 42%;
   --home-banner-readability-end: 78%;
@@ -693,6 +695,14 @@ onUnmounted(() => {
   --home-banner-chip-bg: rgb(0 0 0 / 0.4);
   --home-banner-chip-ring: rgb(255 255 255 / 0.18);
   color: var(--home-banner-ink);
+}
+
+.carousel-window {
+  /* Keep the fade fixed so adjacent slides meet without a transparent seam. */
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--home-banner-edge-x), #000 calc(100% - var(--home-banner-edge-x)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--home-banner-edge-y), #000 calc(100% - var(--home-banner-edge-y)), transparent);
+  mask-composite: intersect;
 }
 
 .poster-stage {

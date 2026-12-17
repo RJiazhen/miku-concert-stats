@@ -26,7 +26,7 @@ Living visible design plan for this project’s web GUI. Agents update this file
 ## Layout principles
 
 - First viewport / home: banner (tour posters) then compact site-wide stat tiles, then Upcoming — one reading order, not a dashboard of competing cards in the hero.
-- Hero / banner: aligned to the page body column (`max-w-body` + same `px-4 sm:px-6` as the sections below); posters `object-fit: cover` filling that column by default (`--home-banner-poster-max-width: 72rem`); per-poster vertical focal point via `carouselYPercent` in `data/tour-posters.json` (`object-position: 50% Y%`, default `0%` / top); side fades only when the stage is wider than the image (hidden when the cover fills the stage/window width); no floating promo chips on the artwork.
+- Hero / banner: aligned to the page body column (`max-w-body` + same `px-4 sm:px-6` as the sections below); posters `object-fit: cover` filling that column by default (`--home-banner-poster-max-width: 72rem`); per-poster vertical focal point via `carouselYPercent` in `data/tour-posters.json` (`object-position: 50% Y%`, default `0%` / top); intersecting horizontal and vertical masks feather the fixed carousel window into the page, with extra side fades for letterboxed images; no floating promo chips on the artwork.
 - Global floating actions: feedback remains the only bottom-right pill (shifts left with `--ai-chat-inset` when the AI column is open). AI chat docks as a Nuxt-style right column that narrows the main page; open from the header AI control or Ctrl/⌘+I.
 - One job per section / screen region (rank filters+table, timeline chart+filters, tour setlist).
 
