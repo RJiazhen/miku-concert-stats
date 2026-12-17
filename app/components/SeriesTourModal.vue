@@ -591,7 +591,7 @@ onBeforeUnmount(() => {
   border: 0;
   background: color-mix(in oklab, black 62%, transparent);
   backdrop-filter: blur(6px);
-  cursor: pointer;
+  cursor: var(--link-cursor, pointer);
 }
 
 /*
@@ -638,7 +638,7 @@ onBeforeUnmount(() => {
   border: 0;
   background: transparent;
   color: var(--ui-text-muted);
-  cursor: pointer;
+  cursor: var(--link-cursor, pointer);
 }
 
 .tour-modal__close:hover,

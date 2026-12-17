@@ -203,13 +203,6 @@ export default {
     ko: '투어 포스터 월',
     en: 'Tour poster wall',
   },
-  'series.openWallTab': {
-    zh: '在新标签打开海报墙',
-    'zh-Hant': '在新分頁開啟海報牆',
-    ja: '新しいタブでポスターウォールを開く',
-    ko: '새 탭에서 포스터 월 열기',
-    en: 'Open poster wall in a new tab',
-  },
   'series.wallClose': {
     zh: '关闭海报墙',
     'zh-Hant': '關閉海報牆',

@@ -148,3 +148,18 @@ body {
 .ranking-scroll:focus-within::-webkit-scrollbar-thumb {
   background-color: color-mix(in oklab, currentColor 28%, transparent);
 }
+
+@media (any-pointer: fine) and (forced-colors: none) {
+  html {
+    cursor: url("/cursor.svg") 3 3, auto;
+    --link-cursor: url("/cursor-link.svg") 3 3, pointer;
+  }
+
+  :where(a[href], button:enabled, summary, [role="button"], [role="link"], .cursor-pointer):not([aria-disabled="true"]) {
+    cursor: var(--link-cursor);
+  }
+
+  :where(input, textarea, [contenteditable="true"]) {
+    cursor: auto;
+  }
+}

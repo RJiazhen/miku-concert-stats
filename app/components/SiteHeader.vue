@@ -249,10 +249,6 @@ type NavLink = {
   readonly to: string
   /** Icon shown before the label. */
   readonly icon: string
-  /** Opens in its own tab (the poster wall is a full-viewport, headerless page). */
-  readonly newTab?: boolean
-  /** Accessible label when it must say more than the visible label (e.g. "opens in a new tab"). */
-  readonly ariaKey?: MessageKey
 }
 
 const links: readonly NavLink[] = [
@@ -264,8 +260,6 @@ const links: readonly NavLink[] = [
     key: 'series.modeWall',
     to: SERIES_WALL_PATH,
     icon: 'i-lucide-layout-grid',
-    newTab: true,
-    ariaKey: 'series.openWallTab',
   },
   { key: 'nav.series', to: '/series', icon: 'i-lucide-layers' },
   { key: 'nav.cities', to: '/cities', icon: 'i-lucide-map-pin' },
@@ -313,11 +307,9 @@ onBeforeUnmount(() => {
           v-for="link in primaryLinks"
           :key="link.to"
           :to="link.to"
-          :target="link.newTab ? '_blank' : undefined"
-          :rel="link.newTab ? 'noopener noreferrer' : undefined"
           :icon="link.icon"
           :label="t(link.key)"
-          :aria-label="t(link.ariaKey ?? link.key)"
+          :aria-label="t(link.key)"
           color="neutral"
           variant="ghost"
           size="sm"
@@ -357,11 +349,9 @@ onBeforeUnmount(() => {
                 v-for="link in overflowLinks"
                 :key="link.to"
                 :to="link.to"
-                :target="link.newTab ? '_blank' : undefined"
-                :rel="link.newTab ? 'noopener noreferrer' : undefined"
                 :icon="link.icon"
                 :label="t(link.key)"
-                :aria-label="t(link.ariaKey ?? link.key)"
+                :aria-label="t(link.key)"
                 color="neutral"
                 variant="ghost"
                 size="sm"
@@ -550,11 +540,9 @@ onBeforeUnmount(() => {
             v-for="link in links"
             :key="link.to"
             :to="link.to"
-            :target="link.newTab ? '_blank' : undefined"
-            :rel="link.newTab ? 'noopener noreferrer' : undefined"
             :icon="link.icon"
             :label="t(link.key)"
-            :aria-label="t(link.ariaKey ?? link.key)"
+            :aria-label="t(link.key)"
             color="neutral"
             variant="ghost"
             size="md"

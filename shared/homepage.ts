@@ -53,7 +53,7 @@ export const RELATED_LINK_PERFORMANCE_LIMIT = 16
 /** Series and performances overview. */
 export const SERIES_INDEX_PATH = '/series'
 
-/** Immersive poster wall (blank layout; open in a new tab from `/series`). */
+/** Immersive poster wall (blank layout, same tab). */
 export const SERIES_WALL_PATH = '/series/wall'
 
 /**

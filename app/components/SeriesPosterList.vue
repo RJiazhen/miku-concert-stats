@@ -297,7 +297,7 @@ const empty = computed(() => props.tours.length === 0)
   border: 0;
   background: transparent;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--link-cursor, pointer);
   border-radius: inherit;
   /* The expanded row widens the poster column and its vertical padding; ease
      both so the row grows into place instead of snapping. The expand facts

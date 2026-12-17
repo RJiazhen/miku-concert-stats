@@ -41,7 +41,6 @@ describe('series index headings', () => {
       expect(messages['series.tableTitle'].length).toBeGreaterThan(0)
       expect(messages['series.toursTitle'].length).toBeGreaterThan(0)
       expect(messages['series.wallPageTitle'].length).toBeGreaterThan(0)
-      expect(messages['series.openWallTab'].length).toBeGreaterThan(0)
     }
     expect(catalogForLocale('en')['series.tableTitle']).toBe('Series')
     expect(catalogForLocale('en')['series.toursTitle']).toBe('Tours')
