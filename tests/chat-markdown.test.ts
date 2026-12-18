@@ -17,6 +17,18 @@ describe('renderChatMarkdown', () => {
     expect(html).toContain('<code>show</code>')
   })
 
+  it('links standalone related pages without rewriting Markdown links or code', () => {
+    const html = renderChatMarkdown(
+      '相关页面：\\\n/songs/121110\\\n/songs/164111\n\n- /songs/207476\n- [快晴](/songs/164111)\n\n`/songs/99`',
+      (id) => id === 121110 ? 'Satisfaction' : 'A < B',
+    )
+    expect(html).toContain('<a href="/songs/121110">Satisfaction</a>')
+    expect(html).toContain('<a href="/songs/164111">A &lt; B</a>')
+    expect(html).toContain('<a href="/songs/207476">A &lt; B</a>')
+    expect(html).toContain('<a href="/songs/164111">快晴</a>')
+    expect(html).toContain('<code>/songs/99</code>')
+  })
+
   it('escapes raw HTML instead of rendering it', () => {
     const html = renderChatMarkdown('<img src=x onerror=alert(1)>\n\n<script>alert(2)</script>')
     expect(html).not.toContain('<img')

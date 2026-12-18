@@ -27,15 +27,34 @@ renderer.use({
     // Escapes a raw HTML block or inline tag instead of passing it through.
     html: (token: Tokens.HTML | Tokens.Tag) => escapeHtml(token.text),
   },
-  // Neutralizes `javascript:` style targets before they reach the HTML output.
-  walkTokens: (token: Token) => {
-    if (token.type !== 'link' && token.type !== 'image') return
-    if (!isSafeHref(token.href)) token.href = '#'
-  },
 })
 
+/** Recover standalone site paths in plain paragraphs and list items, leaving code and links alone. */
+const linkPageLines = (tokens: Token[], songName?: (id: number) => string): void => {
+  for (const [index, part] of tokens.entries()) {
+    if (part.type !== 'text') continue
+    if (index > 0 && tokens[index - 1]?.type !== 'br') continue
+    if (index + 1 < tokens.length && tokens[index + 1]?.type !== 'br') continue
+    const href = part.text.trim()
+    const match = /^\/(?:songs\/(\d+)|(?:shows|series)\/\d+|tours\/[\w-]+|producers\/[^\s/?#<>"]+|rank|timeline|cities)(?:[?#][^\s<>"]+)?$/.exec(href)
+    if (!match) continue
+    const text = match[1] && songName ? songName(Number(match[1])) : href
+    tokens[index] = { type: 'link', raw: part.raw, href, text, tokens: [{ type: 'text', raw: text, text }] }
+  }
+}
+
 /** Renders one assistant answer from Markdown to sanitized HTML. */
-export const renderChatMarkdown = (text: string): string => {
+export const renderChatMarkdown = (text: string, songName?: (id: number) => string): string => {
   if (text === '') return ''
-  return renderer.parse(text, { async: false })
+  return renderer.parse(text, {
+    async: false,
+    // Validate explicit links and recover plain page lines before rendering.
+    walkTokens: (token: Token) => {
+      if (token.type === 'link' || token.type === 'image') {
+        if (!isSafeHref(token.href)) token.href = '#'
+      } else if ((token.type === 'paragraph' || token.type === 'text') && token.tokens) {
+        linkPageLines(token.tokens, songName)
+      }
+    },
+  })
 }

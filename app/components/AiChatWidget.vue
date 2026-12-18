@@ -4,6 +4,7 @@ import { useRoute, navigateTo } from '#imports'
 import { AI_CHAT_PANEL_WIDTH, useAiChatPanel } from '~/composables/useAiChatPanel.ts'
 import { useAiChatSession } from '~/composables/useAiChatSession.ts'
 import { useAiPrompt } from '~/composables/useAiPrompt.ts'
+import { useSongLookup } from '~/composables/useSongLookup.ts'
 import { useLocale } from '~/composables/useLocale.ts'
 import { CHAT_MAX_MESSAGE_CHARS, CHAT_MAX_ROUNDS } from '~~/shared/chat.ts'
 import { renderChatMarkdown } from '~~/shared/chat-markdown.ts'
@@ -20,6 +21,7 @@ type CopyHint = 'copied' | 'failed'
 type PresetQuestion = { id: string; labelKey: MessageKey; promptKey: MessageKey }
 
 const { t } = useLocale()
+const { songName } = useSongLookup()
 const route = useRoute()
 const { open, closePanel, togglePanel, syncInset } = useAiChatPanel()
 const { copyPrompt: writePrompt } = useAiPrompt()
@@ -196,7 +198,7 @@ const answerHtml = (message: MessageLike): string => {
   if (message.role === 'assistant' && isUnanswerableAnswer(rowText(message))) {
     return renderChatMarkdown(t('chat.unanswerable'))
   }
-  return renderChatMarkdown(visibleText(message))
+  return renderChatMarkdown(visibleText(message), songName)
 }
 
 /**
