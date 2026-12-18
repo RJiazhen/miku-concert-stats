@@ -24,6 +24,8 @@ export type SetlistSourceEntry = {
 
 /** Hand-checked facts about one 演出: day/night dates, sources, and a short note. */
 export type PerformanceCuration = {
+  /** Reorder only these song IDs within their existing slots for each named show. */
+  orderByShow?: Record<string, number[]>
   resolution?: SetlistResolution
   conflict?: boolean
   /** Dates this 演出 was verified to have a daytime and a night-time show. */
@@ -214,6 +216,19 @@ const parsePerformanceCuration = (value: unknown, performanceId: number): Perfor
   }
   const record = value as Record<string, unknown>
   const parsed: PerformanceCuration = {}
+  if (record.orderByShow !== undefined) {
+    const orders = record.orderByShow
+    if (!orders || typeof orders !== 'object' || Array.isArray(orders)) {
+      throw new Error(`Invalid show orders for ${performanceId}`)
+    }
+    parsed.orderByShow = {}
+    for (const [key, ids] of Object.entries(orders)) {
+      if (!Array.isArray(ids) || ids.length < 2 || !ids.every(Number.isSafeInteger) || new Set(ids).size !== ids.length) {
+        throw new Error(`Expected distinct song IDs for ${key}`)
+      }
+      parsed.orderByShow[key] = ids
+    }
+  }
   if (record.resolution !== undefined) {
     const resolution = record.resolution
     if (resolution !== 'vocadb-note' && resolution !== 'vocadb-shared' && resolution !== 'external' && resolution !== 'unresolved') {

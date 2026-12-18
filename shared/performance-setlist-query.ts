@@ -241,6 +241,29 @@ export const mergeShowSetlists = (
     }
   }
 
+  // Equal-length shows can move a song between slots (Tokyo 2019, 劣等上等).
+  // Preserve each slot's own dates instead of assigning every appearance to its first slot.
+  if (
+    mergeable &&
+    [...positionsByKey.values()].some((positions) => positions.size > 1) &&
+    ordered.every((show) => itemsByShow.get(show.show_key)?.length === representative.item_count)
+  ) {
+    const slots = new Map<number, Map<string, ShowSetlistPrintItem>>()
+    for (const show of ordered) {
+      for (const item of itemsOf(show)) {
+        const alternatives = slots.get(item.position) ?? new Map<string, ShowSetlistPrintItem>()
+        const key = setlistRowKey(item)
+        const existing = alternatives.get(key)
+        alternatives.set(key, { item: existing?.item ?? item, shows: [...(existing?.shows ?? []), show] })
+        slots.set(item.position, alternatives)
+      }
+    }
+    return {
+      mergeable,
+      rows: [...slots].map(([position, alternatives]) => ({ position, items: [...alternatives.values()] })),
+    }
+  }
+
   /** Slot key of a row: one single position means the other rows at that position are substitutes. */
   const slotKeyOf = (key: string): string => {
     const positions = positionsByKey.get(key)

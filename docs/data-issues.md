@@ -2,7 +2,9 @@
 
 A log of confirmed data gaps and model tensions as of **2026-11-07**, for follow-up fixes (often one agent per item). Each entry covers: what we see, impact, evidence (catalog ids), and suggested direction; resolved items are marked **Resolved** with a verification method.
 
-One-line data snapshot (rechecked **2026-12-01**): the catalog has **234 演出**, of which **215 have setlists**, expanded to **456 场次 / 11,001 song rows**; pending review / conflict / uncertain 场次 are all 0. Among the 演出 still without setlists: the upcoming 未来有你 2026 Chengdu (`3000000001`), three 初音ミクシンフォニー dates (`12740` / `13209` / `13210`), SNOW MIKU LIVE! 2027 (`13226`), MIKU EXPO 2020 Barcelona (`2790`), and the 13 cancelled stops from 1.3.
+One-line data snapshot (rechecked **2026-12-18**): the catalog has **234 演出**, of which **215 have setlists**, expanded to **458 场次 / 11,051 song rows**; pending review / conflict / uncertain 场次 are all 0. Among the 演出 still without setlists: the upcoming 未来有你 2026 Chengdu (`3000000001`), three 初音ミクシンフォニー dates (`12740` / `13209` / `13210`), SNOW MIKU LIVE! 2027 (`13226`), MIKU EXPO 2020 Barcelona (`2790`), and the 13 cancelled stops from 1.3.
+
+The [MikuOnly comparison](reports/mikuonly.md) tracks external discrepancies separately from internal validation. The schedule includes 469 shows when dates without songs are counted.
 
 Terminology:
 

@@ -1,3 +1,4 @@
+import scheduleOnly from '../data/schedule-only.json'
 import type { Translate } from './i18n/index.ts'
 import { parseNoteSelectors } from './setlist-slots.ts'
 import { performanceCityKey, splitNote, type RotationReview } from './rotation.ts'
@@ -8,13 +9,8 @@ import type { Catalog, PerformanceRow } from './types.ts'
  * 系列 (`series`) > 演出 (one `performances` row, one VocaDB release event / city stop) >
  * 场次 (one calendar day, or one half of a day that had two shows).
  *
- * Day/night evidence has one source today: the free-text setlist notes, read by
- * `dayNightDatesFor`. VocaDB stores no structured day/night field (`showtime_local` and
- * `time_evidence` are empty), so a day is one 场次 unless a note proves a 日场 / 夜场 pair.
- * The seam for a curated file is already here: `showsForPerformance` accepts the marked
- * dates, and `performanceSchedules` accepts an optional per-performance map of them. A future
- * `data/show-schedules.json` + `shared/show-schedules.ts` only has to build that map; nothing
- * in the derivation, the ranking, or the pages has to change shape.
+ * Setlist notes and curated programmes identify day/night pairs. For announced runs
+ * without a programme, schedule-only.json records official dates without creating song rows.
  *
  * A performance stores one `start_date`–`end_date` range and no per-day programme, so days
  * inside that range that were exhibition-only (no live) cannot be told apart from live days.
@@ -98,6 +94,8 @@ export const showsForPerformance = (
   t?: Translate,
 ): PerformanceShow[] => {
   const halved = new Set(dayNightDates)
+  const announced = scheduleOnly.find((row) => row.performanceId === performance.id)
+  for (const date of announced?.dayNight ?? []) halved.add(date)
   const shows: PerformanceShow[] = []
   /** Day/night word for schedule labels; Chinese when no translator is passed (stats/build). */
   const halfLabel = (half: ShowHalf): string => {

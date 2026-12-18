@@ -1,0 +1,503 @@
+date,archive,event,city,venue,region,start,scope,tracks,local_key,stop,local_venue,local_region,items,candidates_for_key,result,ranges
+2014-05-28,https://mikuonly.com/lives/EVT-0001,HATSUNE MIKU EXPO 2014 in INDONESIA,Jakarta,Jakarta Convention Center,Indonesia,19:30,exact,27,1939:2014-05-28:night,MIKU EXPO 2014 Jakarta,Balai Sidang Jakarta Convention Center,ID,27,1,titles,26/26
+2014-05-29,https://mikuonly.com/lives/EVT-0002-D,HATSUNE MIKU EXPO 2014 in INDONESIA,Jakarta,Jakarta Convention Center,Indonesia,13:00,shared,27,1939:2014-05-29:day,MIKU EXPO 2014 Jakarta,Balai Sidang Jakarta Convention Center,ID,27,1,titles,26/26
+2014-05-29,https://mikuonly.com/lives/EVT-0002-N,HATSUNE MIKU EXPO 2014 in INDONESIA,Jakarta,Jakarta Convention Center,Indonesia,19:30,shared,27,1939:2014-05-29:night,MIKU EXPO 2014 Jakarta,Balai Sidang Jakarta Convention Center,ID,27,1,titles,26/26
+2014-10-11,https://mikuonly.com/lives/EVT-0003,HATSUNE MIKU EXPO 2014 in LOS ANGELES and NEW YORK,Los Angeles,Nokia Theatre,United States,19:00,exact,27,1937:2014-10-11,MIKU EXPO 2014 Los Angeles,Nokia Theatre,US,27,1,titles,26-27/26-27
+2014-10-12,https://mikuonly.com/lives/EVT-0004,HATSUNE MIKU EXPO 2014 in LOS ANGELES and NEW YORK,Los Angeles,Nokia Theatre,United States,12:30,exact,27,1937:2014-10-12,MIKU EXPO 2014 Los Angeles,Nokia Theatre,US,27,1,titles,26-27/26-27
+2014-10-17,https://mikuonly.com/lives/EVT-0005,HATSUNE MIKU EXPO 2014 in LOS ANGELES and NEW YORK,New York City,Hammerstein Ballroom,United States,20:30,exact,27,1938:2014-10-17,MIKU EXPO 2014 New York,Hammerstein Ballroom,US,27,1,titles,26-27/26-27
+2014-10-18,https://mikuonly.com/lives/EVT-0006,HATSUNE MIKU EXPO 2014 in LOS ANGELES and NEW YORK,New York City,Hammerstein Ballroom,United States,18:30,exact,27,1938:2014-10-18,MIKU EXPO 2014 New York,Hammerstein Ballroom,US,27,1,titles,26-27/26-27
+2015-06-27,https://mikuonly.com/lives/EVT-0007-D,HATSUNE MIKU EXPO 2015 in SHANGHAI,上海,上海風雲電競館,中国大陸,13:00,shared,27,1940:2015-06-27:day,MIKU EXPO 2015 Shanghai,E-Sports Arena,CN,27,1,titles,9/9 17/17 25/25 27/27
+2015-06-27,https://mikuonly.com/lives/EVT-0007-N,HATSUNE MIKU EXPO 2015 in SHANGHAI,上海,上海風雲電競館,中国大陸,19:00,shared,27,1940:2015-06-27:night,MIKU EXPO 2015 Shanghai,E-Sports Arena,CN,27,1,titles,9/9 17/17 25/25 27/27
+2015-06-28,https://mikuonly.com/lives/EVT-0008-D,HATSUNE MIKU EXPO 2015 in SHANGHAI,上海,上海風雲電競館,中国大陸,13:00,shared,27,1940:2015-06-28:day,MIKU EXPO 2015 Shanghai,E-Sports Arena,CN,27,1,titles,9/9 17/17 25/25 27/27
+2015-06-28,https://mikuonly.com/lives/EVT-0008-N,HATSUNE MIKU EXPO 2015 in SHANGHAI,上海,上海風雲電競館,中国大陸,19:00,shared,27,1940:2015-06-28:night,MIKU EXPO 2015 Shanghai,E-Sports Arena,CN,27,1,titles,9/9 17/17 25/25 27/27
+2016-03-23,https://mikuonly.com/lives/EVT-0009,HATSUNE MIKU EXPO 2016 Japan Tour,福岡,Zepp Fukuoka,日本,19:00,exact,26,1399:2016-03-23:night,MIKU EXPO 2016 Fukuoka,Zepp Fukuoka,JP,26,1,titles,2/2 26/26
+2016-03-24,https://mikuonly.com/lives/EVT-0010,HATSUNE MIKU EXPO 2016 Japan Tour,福岡,Zepp Fukuoka,日本,19:00,exact,26,1399:2016-03-24:night,MIKU EXPO 2016 Fukuoka,Zepp Fukuoka,JP,26,1,titles,2/2 26/26
+2016-03-29,https://mikuonly.com/lives/EVT-0011-D,HATSUNE MIKU EXPO 2016 Japan Tour,大阪,Zepp Namba,日本,14:00,shared,26,1400:2016-03-29:day,MIKU EXPO 2016 Osaka,Zepp Namba,JP,26,1,titles,2/2 17/17 26/26
+2016-03-29,https://mikuonly.com/lives/EVT-0011-N,HATSUNE MIKU EXPO 2016 Japan Tour,大阪,Zepp Namba,日本,19:00,shared,26,1400:2016-03-29:night,MIKU EXPO 2016 Osaka,Zepp Namba,JP,26,1,titles,2/2 17/17 26/26
+2016-03-31,https://mikuonly.com/lives/EVT-0012-D,HATSUNE MIKU EXPO 2016 Japan Tour,名古屋,Zepp Nagoya,日本,14:00,shared,26,1401:2016-03-31:day,MIKU EXPO 2016 Nagoya,Zepp Nagoya,JP,26,1,titles,2/2 17/17 26/26
+2016-03-31,https://mikuonly.com/lives/EVT-0012-N,HATSUNE MIKU EXPO 2016 Japan Tour,名古屋,Zepp Nagoya,日本,19:00,shared,26,1401:2016-03-31:night,MIKU EXPO 2016 Nagoya,Zepp Nagoya,JP,26,1,titles,2/2 17/17 26/26
+2016-04-05,https://mikuonly.com/lives/EVT-0013-D,HATSUNE MIKU EXPO 2016 Japan Tour,札幌,Zepp Sapporo,日本,14:00,shared,26,1402:2016-04-05:day,MIKU EXPO 2016 Sapporo,Zepp Sapporo,JP,26,1,titles,2/2 17/17 26/26
+2016-04-05,https://mikuonly.com/lives/EVT-0013-N,HATSUNE MIKU EXPO 2016 Japan Tour,札幌,Zepp Sapporo,日本,19:00,shared,26,1402:2016-04-05:night,MIKU EXPO 2016 Sapporo,Zepp Sapporo,JP,26,1,titles,2/2 17/17 26/26
+2016-04-09,https://mikuonly.com/lives/EVT-0014-D,HATSUNE MIKU EXPO 2016 Japan Tour,東京,Zepp Tokyo,日本,14:00,shared,26,1403:2016-04-09:day,MIKU EXPO 2016 Tokyo,Zepp Haneda,JP,26,1,titles,2/2 17/17 26/26
+2016-04-09,https://mikuonly.com/lives/EVT-0014-N,HATSUNE MIKU EXPO 2016 Japan Tour,東京,Zepp Tokyo,日本,19:00,shared,26,1403:2016-04-09:night,MIKU EXPO 2016 Tokyo,Zepp Haneda,JP,26,1,titles,2/2 17/17 26/26
+2016-04-10,https://mikuonly.com/lives/EVT-0015-D,HATSUNE MIKU EXPO 2016 Japan Tour,東京,Zepp Tokyo,日本,14:00,shared,26,1403:2016-04-10:day,MIKU EXPO 2016 Tokyo,Zepp Haneda,JP,26,1,titles,2/2 17/17 26/26
+2016-04-10,https://mikuonly.com/lives/EVT-0015-N,HATSUNE MIKU EXPO 2016 Japan Tour,東京,Zepp Tokyo,日本,19:00,shared,26,1403:2016-04-10:night,MIKU EXPO 2016 Tokyo,Zepp Haneda,JP,26,1,titles,2/2 17/17 26/26
+2016-04-23,https://mikuonly.com/lives/EVT-0016,HATSUNE MIKU EXPO 2016 NORTH AMERICA,Seattle,WaMu Theater,United States,20:00,exact,27,1859:2016-04-23,MIKU EXPO 2016 Seattle,"Seattle, Washington: WaMu Theater",US,26,1,length,2/2 ∅/8 9/∅ 25/∅ 27/26
+2016-04-30,https://mikuonly.com/lives/EVT-0017-D,HATSUNE MIKU EXPO 2016 NORTH AMERICA,San Francisco,The Warfield,United States,13:30,shared,27,1930:2016-04-30:day,MIKU EXPO 2016 San Francisco,The Warfield,US,27,1,titles,2/2 ∅/8 9/∅ 16/16 27/27
+2016-04-30,https://mikuonly.com/lives/EVT-0017-N,HATSUNE MIKU EXPO 2016 NORTH AMERICA,San Francisco,The Warfield,United States,20:00,shared,27,1930:2016-04-30:night,MIKU EXPO 2016 San Francisco,The Warfield,US,27,1,titles,2/2 ∅/8 9/∅ 16/16 27/27
+2016-05-06,https://mikuonly.com/lives/EVT-0018,HATSUNE MIKU EXPO 2016 NORTH AMERICA,Los Angeles,Microsoft Theater,United States,20:00,exact,27,1931:2016-05-06,MIKU EXPO 2016 Los Angeles,Microsoft Theater,US,27,1,titles,2/2 ∅/8 9/∅ 27/27
+2016-05-14,https://mikuonly.com/lives/EVT-0019,HATSUNE MIKU EXPO 2016 NORTH AMERICA,Dallas,The Bomb Factory,United States,20:00,exact,27,1932:2016-05-14,MIKU EXPO 2016 Dallas,The Bomb Factory,US,27,1,titles,2/2 ∅/8 9/∅ 27/27
+2016-05-17,https://mikuonly.com/lives/EVT-0020,HATSUNE MIKU EXPO 2016 NORTH AMERICA,Houston,NRG Arena,United States,20:00,exact,27,1933:2016-05-17,MIKU EXPO 2016 Houston,NRG Arena,US,27,1,titles,2/2 ∅/8 9/∅ 27/27
+2016-05-20,https://mikuonly.com/lives/EVT-0021,HATSUNE MIKU EXPO 2016 NORTH AMERICA,Toronto,Sony Centre for the Performing Arts,Canada,20:00,exact,27,1934:2016-05-20,MIKU EXPO 2016 Toronto,Sony Centre for the Performing Arts,CA,27,1,titles,2/2 ∅/8 9/∅ 27/27
+2016-05-25,https://mikuonly.com/lives/EVT-0022,HATSUNE MIKU EXPO 2016 NORTH AMERICA,Chicago,Chicago Theatre,United States,19:30,exact,27,1935:2016-05-25,MIKU EXPO 2016 Chicago,The Chicago Theatre,US,27,1,titles,2/2 ∅/8 9/∅ 27/27
+2016-05-28,https://mikuonly.com/lives/EVT-0023-D,HATSUNE MIKU EXPO 2016 NORTH AMERICA,New York City,Hammerstein Ballroom,United States,13:30,shared,27,1936:2016-05-28:day,MIKU EXPO 2016 New York,Hammerstein Ballroom,US,27,1,titles,2/2 ∅/8 9/∅ 16/16 27/27
+2016-05-28,https://mikuonly.com/lives/EVT-0023-N,HATSUNE MIKU EXPO 2016 NORTH AMERICA,New York City,Hammerstein Ballroom,United States,20:00,shared,27,1936:2016-05-28:night,MIKU EXPO 2016 New York,Hammerstein Ballroom,US,27,1,titles,2/2 ∅/8 9/∅ 16/16 27/27
+2016-06-01,https://mikuonly.com/lives/EVT-0024,HATSUNE MIKU EXPO 2016 NORTH AMERICA,Monterrey,Auditorio Banamex,Mexico,20:00,exact,27,1860:2016-06-01,MIKU EXPO 2016 Monterrey,"Monterrey, Mexico: Auditorio Banamex",MX,27,1,titles,2/2 ∅/8 9/∅ 27/27
+2016-06-04,https://mikuonly.com/lives/EVT-0025-D,HATSUNE MIKU EXPO 2016 NORTH AMERICA,Mexico City,El Plaza Condesa,Mexico,14:30,shared,27,1924:2016-06-04:day,MIKU EXPO 2016 Mexico City,El Plaza Condesa,MX,27,1,titles,2/2 ∅/8 9/∅ 16/16 27/27
+2016-06-04,https://mikuonly.com/lives/EVT-0025-N,HATSUNE MIKU EXPO 2016 NORTH AMERICA,Mexico City,El Plaza Condesa,Mexico,20:30,shared,27,1924:2016-06-04:night,MIKU EXPO 2016 Mexico City,El Plaza Condesa,MX,27,1,titles,2/2 ∅/8 9/∅ 16/16 27/27
+2016-06-05,https://mikuonly.com/lives/EVT-0026,HATSUNE MIKU EXPO 2016 NORTH AMERICA,Mexico City,El Plaza Condesa,Mexico,14:30,exact,27,1924:2016-06-05:day,MIKU EXPO 2016 Mexico City,El Plaza Condesa,MX,27,1,titles,2/2 ∅/8 9/∅ 27/27
+2016-06-25,https://mikuonly.com/lives/EVT-0027,HATSUNE MIKU EXPO 2016 in TAIWAN,New Taipei City,New Taipei City Exhibition Hall,Taiwan,19:00,exact,26,1941:2016-06-25:night,MIKU EXPO 2016 New Taipei City,New Taipei City Exhibition Hall,TW,26,1,titles,20/20 26/26
+2016-06-26,https://mikuonly.com/lives/EVT-0028-D,HATSUNE MIKU EXPO 2016 in TAIWAN,New Taipei City,New Taipei City Exhibition Hall,Taiwan,14:00,shared,26,1941:2016-06-26:day,MIKU EXPO 2016 New Taipei City,New Taipei City Exhibition Hall,TW,26,1,titles,15-16/15-16 20/20 23/23 26/26
+2016-06-26,https://mikuonly.com/lives/EVT-0028-N,HATSUNE MIKU EXPO 2016 in TAIWAN,New Taipei City,New Taipei City Exhibition Hall,Taiwan,19:00,shared,26,1941:2016-06-26:night,MIKU EXPO 2016 New Taipei City,New Taipei City Exhibition Hall,TW,26,1,titles,15-16/15-16 20/20 23/23 26/26
+2016-12-03,https://mikuonly.com/lives/EVT-0029-D,HATSUNE MIKU EXPO 2016 CHINA TOUR,上海,上海歓楽谷,中国大陸,13:00,shared,26,1943:2016-12-03:day,MIKU EXPO 2016 Shanghai,Shanghai Happy Valley,CN,26,1,titles,7/7 11-12/11-12 16/16 24/24 26/26
+2016-12-03,https://mikuonly.com/lives/EVT-0029-N,HATSUNE MIKU EXPO 2016 CHINA TOUR,上海,上海歓楽谷,中国大陸,18:30,shared,26,1943:2016-12-03:night,MIKU EXPO 2016 Shanghai,Shanghai Happy Valley,CN,26,1,titles,7/7 11-12/11-12 16/16 24/24 26/26
+2016-12-04,https://mikuonly.com/lives/EVT-0030-D,HATSUNE MIKU EXPO 2016 CHINA TOUR,上海,上海歓楽谷,中国大陸,13:00,shared,26,1943:2016-12-04:day,MIKU EXPO 2016 Shanghai,Shanghai Happy Valley,CN,26,1,titles,7/7 11-12/11-12 16/16 24/24 26/26
+2016-12-04,https://mikuonly.com/lives/EVT-0030-N,HATSUNE MIKU EXPO 2016 CHINA TOUR,上海,上海歓楽谷,中国大陸,18:30,shared,26,1943:2016-12-04:night,MIKU EXPO 2016 Shanghai,Shanghai Happy Valley,CN,26,1,titles,7/7 11-12/11-12 16/16 24/24 26/26
+2016-12-10,https://mikuonly.com/lives/EVT-0031-D,HATSUNE MIKU EXPO 2016 CHINA TOUR,北京,北京展覧館,中国大陸,13:00,shared,26,1942:2016-12-10:day,MIKU EXPO 2016 Beijing,Beijing Exhibition Centre,CN,26,1,titles,7/7 12-13/12-13 17/17 24/24 26/26
+2016-12-10,https://mikuonly.com/lives/EVT-0031-N,HATSUNE MIKU EXPO 2016 CHINA TOUR,北京,北京展覧館,中国大陸,18:30,shared,26,1942:2016-12-10:night,MIKU EXPO 2016 Beijing,Beijing Exhibition Centre,CN,26,1,titles,7/7 12-13/12-13 17/17 24/24 26/26
+2016-12-11,https://mikuonly.com/lives/EVT-0032-D,HATSUNE MIKU EXPO 2016 CHINA TOUR,北京,北京展覧館,中国大陸,13:00,shared,26,1942:2016-12-11:day,MIKU EXPO 2016 Beijing,Beijing Exhibition Centre,CN,26,1,titles,7/7 12-13/12-13 17/17 24/24 26/26
+2016-12-11,https://mikuonly.com/lives/EVT-0032-N,HATSUNE MIKU EXPO 2016 CHINA TOUR,北京,北京展覧館,中国大陸,18:30,shared,26,1942:2016-12-11:night,MIKU EXPO 2016 Beijing,Beijing Exhibition Centre,CN,26,1,titles,7/7 12-13/12-13 17/17 24/24 26/26
+2017-12-16,https://mikuonly.com/lives/EVT-0033,HATSUNE MIKU EXPO 2017 MALAYSIA,Kuala Lumpur,Axiata Arena,Malaysia,20:00,exact,32,1584:2017-12-16,MIKU EXPO 2017 Kuala Lumpur,Kuala Lumpur Axiata Arena(Bukit Jalil),MY,27,1,length,1-5/∅ 16/11
+2018-06-29,https://mikuonly.com/lives/EVT-0034,HATSUNE MIKU EXPO 2018 USA & MEXICO,Los Angeles,Microsoft Theater,United States,20:00,exact,28,1673:2018-06-29,MIKU EXPO 2018 Los Angeles,Microsoft Theater,US,26,1,length,1/1 11/∅ ∅/13 18/∅ 26/∅
+2018-07-01,https://mikuonly.com/lives/EVT-0035,HATSUNE MIKU EXPO 2018 USA & MEXICO,San Jose,City National Civic,United States,20:00,exact,28,1674:2018-07-01,MIKU EXPO 2018 San Jose,City National Civic,US,26,1,length,1/1 11/∅ ∅/13 18/∅ 26/∅
+2018-07-06,https://mikuonly.com/lives/EVT-0036,HATSUNE MIKU EXPO 2018 USA & MEXICO,Dallas,The Bomb Factory,United States,20:00,exact,28,1675:2018-07-06,MIKU EXPO 2018 Dallas,The Bomb Factory,US,26,1,length,1/1 11/∅ ∅/13 18/∅ 26/∅
+2018-07-08,https://mikuonly.com/lives/EVT-0037,HATSUNE MIKU EXPO 2018 USA & MEXICO,Cedar Park,H-E-B Center at Cedar Park,United States,20:00,exact,28,1676:2018-07-08,MIKU EXPO 2018 Austin,H-E-B Center,US,26,1,length,1/1 3/3 11/∅ 14/13-14 18/∅ 20/19 26/∅
+2018-07-12,https://mikuonly.com/lives/EVT-0038,HATSUNE MIKU EXPO 2018 USA & MEXICO,"Washington, D.C.",The Anthem,United States,20:00,exact,28,1677:2018-07-12,"MIKU EXPO 2018 Washington, D.C.",The Anthem,US,26,1,length,1/1 11/∅ ∅/13 18/∅ 26/∅
+2018-07-14,https://mikuonly.com/lives/EVT-0039,HATSUNE MIKU EXPO 2018 USA & MEXICO,New York City,Hammerstein Ballroom,United States,20:00,exact,28,1678:2018-07-14,MIKU EXPO 2018 New York,Hammerstein Ballroom,US,26,1,length,1/1 11/∅ ∅/13 18/∅ 26/∅
+2018-07-19,https://mikuonly.com/lives/EVT-0040,HATSUNE MIKU EXPO 2018 USA & MEXICO,Mexico City,Pepsi Center WTC,Mexico,20:00,exact,28,1925:2018-07-19,MIKU EXPO 2018 Mexico City,Pepsi Center WTC,MX,26,1,length,1/1 11/∅ ∅/13 18/∅ 26/∅
+2018-12-01,https://mikuonly.com/lives/EVT-0041,HATSUNE MIKU EXPO 2018 EUROPE,Paris,La Seine Musicale,France,20:30,exact,26,1854:2018-12-01,MIKU EXPO 2018 Paris,"La Seine Musicale, Île Seguin, 92100 Boulogne-Billancourt",FR,26,1,titles,21/21
+2018-12-04,https://mikuonly.com/lives/EVT-0042,HATSUNE MIKU EXPO 2018 EUROPE,Cologne,Lanxess Arena,Germany,20:00,exact,26,1855:2018-12-04,MIKU EXPO 2018 Cologne,Lanxess Arena,DE,26,1,titles,21/21
+2018-12-08,https://mikuonly.com/lives/EVT-0043,HATSUNE MIKU EXPO 2018 EUROPE,London,Olympia London,United Kingdom,19:00,exact,26,1856:2018-12-08,MIKU EXPO 2018 London,Olympia London,GB,26,1,titles,14/14 21/21
+2019-05-11,https://mikuonly.com/lives/EVT-0044,HATSUNE MIKU EXPO 2019 Taiwan & Hong Kong,New Taipei City,New Taipei City Exhibition Hall,Taiwan,14:00,exact,25,2489:2019-05-11:day,MIKU EXPO 2019 New Taipei City,New Taipei City Exhibition Hall,TW,25,1,titles,1/1 7/7 21/21
+2019-07-27,https://mikuonly.com/lives/EVT-0045,HATSUNE MIKU EXPO 2019 Taiwan & Hong Kong,香港,KITEC Star Hall,中国大陸,15:00,exact,25,2490:2019-07-27:day,MIKU EXPO 2019 Hong Kong,STAR HALL,HK,25,1,titles,1/1 7/7 21/21
+2020-01-11,https://mikuonly.com/lives/EVT-0046,HATSUNE MIKU EXPO 2020 EUROPE,London,Brixton Academy,United Kingdom,20:30,exact,25,2786:2020-01-11,MIKU EXPO 2020 London,O2 Academy Brixton,GB,25,1,same titles,
+2020-01-16,https://mikuonly.com/lives/EVT-0047,HATSUNE MIKU EXPO 2020 EUROPE,Paris,Zénith Paris,France,20:00,exact,25,2787:2020-01-16,MIKU EXPO 2020 Paris,"Zenith Paris - La Villette 211 Avenue Jean Jaurès, 75019 Paris",FR,25,1,same titles,
+2020-01-20,https://mikuonly.com/lives/EVT-0048,HATSUNE MIKU EXPO 2020 EUROPE,Berlin,Verti Music Hall,Germany,20:00,exact,25,2788:2020-01-20,MIKU EXPO 2020 Berlin,"Verti Music Hall Mercedes Platz, 10243 Berlin",DE,25,1,same titles,
+2020-01-24,https://mikuonly.com/lives/EVT-0049,HATSUNE MIKU EXPO 2020 EUROPE,Amsterdam,Ziggo Dome,Netherlands,20:00,exact,25,2789:2020-01-24,MIKU EXPO 2020 Amsterdam,"Ziggo Dome De Passage 100, 1101 AX Amsterdam",NL,25,1,titles,6/6
+2020-01-28,https://mikuonly.com/lives/EVT-0050,HATSUNE MIKU EXPO 2020 EUROPE,Barcelona,Sant Jordi Club,Spain,20:00,exact,25,2790:2020-01-28,MIKU EXPO 2020 Barcelona,"Club Sant Jordi Passeig Olímpic, 5-7, 08038 Barcelone",ES,0,1,no local tracks,
+2024-04-04,https://mikuonly.com/lives/EVT-0051,HATSUNE MIKU EXPO 2024 North America,Vancouver,Thunderbird Sports Centre,Canada,20:00,exact,23,6516:2024-04-04,MIKU EXPO 2024 Vancouver,Thunderbird Arena,CA,24,1,length,8/8 ∅/21
+2024-04-06,https://mikuonly.com/lives/EVT-0052,HATSUNE MIKU EXPO 2024 North America,Portland,Keller Auditorium,United States,20:00,exact,23,6517:2024-04-06,MIKU EXPO 2024 Portland,Keller Auditorium,US,24,1,length,8/8 11-13/11-13 ∅/21
+2024-04-08,https://mikuonly.com/lives/EVT-0053,HATSUNE MIKU EXPO 2024 North America,San Jose,San Jose Civic,United States,20:00,exact,23,6518:2024-04-08,MIKU EXPO 2024 San Jose,San Jose Civic,US,24,1,length,8/8 11-13/11-13 ∅/21
+2024-04-09,https://mikuonly.com/lives/EVT-0054,HATSUNE MIKU EXPO 2024 North America,San Jose,San Jose Civic,United States,20:00,exact,23,6518:2024-04-09,MIKU EXPO 2024 San Jose,San Jose Civic,US,24,1,length,8/8 11-13/11-13 ∅/21
+2024-04-14,https://mikuonly.com/lives/EVT-0055,HATSUNE MIKU EXPO 2024 North America,Tempe,Mullett Arena,United States,20:00,exact,23,6519:2024-04-14,MIKU EXPO 2024 Phoenix,Mullett Arena,US,24,1,length,8/8 11-13/11-13 ∅/21
+2024-04-15,https://mikuonly.com/lives/EVT-0056,HATSUNE MIKU EXPO 2024 North America,Tempe,Mullett Arena,United States,20:00,exact,23,6519:2024-04-15,MIKU EXPO 2024 Phoenix,Mullett Arena,US,24,1,length,8/8 11-13/11-13 ∅/21
+2024-04-17,https://mikuonly.com/lives/EVT-0057,HATSUNE MIKU EXPO 2024 North America,Los Angeles,Shrine Auditorium,United States,20:00,exact,23,7186:2024-04-17,MIKU EXPO 2024 Los Angeles,Shrine Auditorium and Expo Hall,US,24,1,length,8/8 ∅/21
+2024-04-21,https://mikuonly.com/lives/EVT-0058,HATSUNE MIKU EXPO 2024 North America,Denver,Mission Ballroom,United States,20:00,exact,23,6520:2024-04-21,MIKU EXPO 2024 Denver,Mission Ballroom,US,24,1,length,8/8 11-13/11-13 ∅/21
+2024-04-22,https://mikuonly.com/lives/EVT-0059,HATSUNE MIKU EXPO 2024 North America,Denver,Mission Ballroom,United States,20:00,exact,23,6520:2024-04-22,MIKU EXPO 2024 Denver,Mission Ballroom,US,24,1,length,8/8 11-13/11-13 ∅/21
+2024-04-24,https://mikuonly.com/lives/EVT-0060,HATSUNE MIKU EXPO 2024 North America,Dallas,The Factory in Deep Ellum,United States,20:00,exact,23,6521:2024-04-24,MIKU EXPO 2024 Dallas,The Factory In Deep Ellum,US,24,1,length,8/8 ∅/21
+2024-04-25,https://mikuonly.com/lives/EVT-0061,HATSUNE MIKU EXPO 2024 North America,Dallas,The Factory in Deep Ellum,United States,20:00,exact,23,6521:2024-04-25,MIKU EXPO 2024 Dallas,The Factory In Deep Ellum,US,24,1,length,8/8 ∅/21
+2024-04-27,https://mikuonly.com/lives/EVT-0062,HATSUNE MIKU EXPO 2024 North America,Cedar Park,H-E-B Center at Cedar Park,United States,20:00,exact,23,6522:2024-04-27,MIKU EXPO 2024 Austin,H-E-B Center,US,24,1,length,8/8 11-13/11-13 ∅/21
+2024-04-30,https://mikuonly.com/lives/EVT-0063,HATSUNE MIKU EXPO 2024 North America,College Park,Gateway Center Arena,United States,20:00,exact,23,6523:2024-04-30,MIKU EXPO 2024 Atlanta,Gateway Center Arena,US,24,1,length,8/8 ∅/21
+2024-05-02,https://mikuonly.com/lives/EVT-0064,HATSUNE MIKU EXPO 2024 North America,Orlando,Walt Disney Theater,United States,20:00,exact,23,6524:2024-05-02,MIKU EXPO 2024 Orlando,Walt Disney Theatre,US,24,1,length,8/8 11-13/11-13 ∅/21
+2024-05-05,https://mikuonly.com/lives/EVT-0065,HATSUNE MIKU EXPO 2024 North America,"Washington, D.C.",The Anthem,United States,20:00,exact,23,6525:2024-05-05,MIKU EXPO 2024 Washington,Anthem,US,24,1,length,8/8 11-13/11-13 ∅/21
+2024-05-07,https://mikuonly.com/lives/EVT-0066,HATSUNE MIKU EXPO 2024 North America,Newark,Prudential Center,United States,20:00,exact,23,6526:2024-05-07,MIKU EXPO 2024 Newark,Prudential Center,US,24,1,length,8/8 ∅/21
+2024-05-09,https://mikuonly.com/lives/EVT-0067,HATSUNE MIKU EXPO 2024 North America,Boston,Wang Theatre,United States,20:00,exact,23,6527:2024-05-09,MIKU EXPO 2024 Boston,The Wang Theatre,US,24,1,length,8/8 11-13/11-13 ∅/21
+2024-05-12,https://mikuonly.com/lives/EVT-0068,HATSUNE MIKU EXPO 2024 North America,Detroit,Fisher Theatre,United States,20:00,exact,23,6528:2024-05-12,MIKU EXPO 2024 Detroit,Fisher Theatre,US,24,1,length,8/8 11-13/11-13 ∅/21
+2024-05-14,https://mikuonly.com/lives/EVT-0069,HATSUNE MIKU EXPO 2024 North America,Chicago,Auditorium Theatre,United States,20:00,exact,23,6529:2024-05-14,MIKU EXPO 2024 Chicago,Auditorium Theatre,US,24,1,length,8/8 ∅/21
+2024-05-16,https://mikuonly.com/lives/EVT-0070,HATSUNE MIKU EXPO 2024 North America,Toronto,Coca-Cola Coliseum,Canada,20:00,exact,23,6530:2024-05-16,MIKU EXPO 2024 Toronto,Coca Cola Coliseum,CA,24,1,length,8/8 11-13/11-13 ∅/21
+2024-05-21,https://mikuonly.com/lives/EVT-0071,HATSUNE MIKU EXPO 2024 North America,Mexico City,Pepsi Center WTC,Mexico,20:00,exact,23,6531:2024-05-21,MIKU EXPO 2024 Mexico City,Pepsi Center WTC,MX,24,1,length,8/8 11-13/11-13 ∅/21
+2024-10-26,https://mikuonly.com/lives/EVT-0072,HATSUNE MIKU EXPO 2024 EUROPE,London,Wembley Arena,United Kingdom,20:00,exact,23,7266:2024-10-26,MIKU EXPO 2024 London,OVO Arena Wembley,GB,23,1,titles,5/5
+2024-10-28,https://mikuonly.com/lives/EVT-0073,HATSUNE MIKU EXPO 2024 EUROPE,Brussels,ING Arena,Belgium,20:00,exact,23,7267:2024-10-28,MIKU EXPO 2024 Brussels,ING Arena,BE,23,1,titles,5/5
+2024-10-29,https://mikuonly.com/lives/EVT-0074,HATSUNE MIKU EXPO 2024 EUROPE,Paris,Zénith Paris,France,20:00,exact,23,7268:2024-10-29,MIKU EXPO 2024 Paris,Zénith Paris,FR,23,1,titles,5/5
+2024-10-30,https://mikuonly.com/lives/EVT-0075,HATSUNE MIKU EXPO 2024 EUROPE,Amsterdam,AFAS Live,Netherlands,20:00,exact,23,7269:2024-10-30,MIKU EXPO 2024 Amsterdam,AFA,NL,23,1,titles,5/5
+2024-11-01,https://mikuonly.com/lives/EVT-0076,HATSUNE MIKU EXPO 2024 EUROPE,Düsseldorf,Mitsubishi Electric Halle,Germany,20:00,exact,23,7270:2024-11-01,MIKU EXPO 2024 Düsseldorf,Mitsubishi Electric Halle,DE,23,1,titles,5/5
+2024-11-02,https://mikuonly.com/lives/EVT-0077,HATSUNE MIKU EXPO 2024 EUROPE,Berlin,Uber Eats Music Hall,Germany,20:00,exact,23,7271:2024-11-02,MIKU EXPO 2024 Berlin,Uber Eats Music Hall,DE,23,1,titles,5/5
+2024-11-15,https://mikuonly.com/lives/EVT-0078,HATSUNE MIKU EXPO 2024 New Zealand & Australia,Auckland,Spark Arena,New Zealand,20:00,exact,23,7765:2024-11-15,MIKU EXPO 2024 Auckland,Spark Arena,NZ,23,1,same titles,
+2024-11-18,https://mikuonly.com/lives/EVT-0079,HATSUNE MIKU EXPO 2024 New Zealand & Australia,Brisbane,Brisbane Convention & Exhibition Centre,Australia,20:00,exact,23,7766:2024-11-18,MIKU EXPO 2024 Brisbane,Brisbane Convention & Exhibition Centre,AU,23,1,same titles,
+2024-11-20,https://mikuonly.com/lives/EVT-0080,HATSUNE MIKU EXPO 2024 New Zealand & Australia,Sydney,ICC Sydney Theatre,Australia,20:00,exact,23,7767:2024-11-20,MIKU EXPO 2024 Sydney,ICC Sydney Theatre,AU,23,1,same titles,
+2024-11-22,https://mikuonly.com/lives/EVT-0081,HATSUNE MIKU EXPO 2024 New Zealand & Australia,Melbourne,John Cain Arena,Australia,20:00,exact,23,7768:2024-11-22,MIKU EXPO 2024 Melbourne,John Cain Arena,AU,23,1,titles,10-12/10-12
+2024-11-26,https://mikuonly.com/lives/EVT-0082,HATSUNE MIKU EXPO 2024 New Zealand & Australia,Perth,Perth Arena,Australia,20:00,exact,23,7769:2024-11-26,MIKU EXPO 2024 Perth,RAC Arena,AU,23,1,titles,10-12/10-12
+2025-11-05,https://mikuonly.com/lives/EVT-0083,HATSUNE MIKU EXPO 2025 ASIA,Bangkok,UOB LIVE,Thailand,20:00,exact,24,9341:2025-11-05,MIKU EXPO 2025 Bangkok,UOB LIVE,TH,24,1,titles,6/6 9/9
+2025-11-08,https://mikuonly.com/lives/EVT-0084,HATSUNE MIKU EXPO 2025 ASIA,香港,アジアワールド・アリーナ,中国大陸,20:00,exact,24,9348:2025-11-08,MIKU EXPO 2025 Hong Kong,AsiaWorld-Arena,HK,24,1,titles,4/4 6-7/6-7 9/9 13/13
+2025-11-12,https://mikuonly.com/lives/EVT-0085,HATSUNE MIKU EXPO 2025 ASIA,Jakarta,Tennis Indoor Senayan,Indonesia,20:00,exact,24,9349:2025-11-12,MIKU EXPO 2025 Jakarta,Tennis Indoor Senayan,ID,24,1,titles,6/6 9/9
+2025-11-16,https://mikuonly.com/lives/EVT-0086,HATSUNE MIKU EXPO 2025 ASIA,Manila,SM Mall of Asia Arena,Philippines,20:00,exact,24,9350:2025-11-16,MIKU EXPO 2025 Manila,SM Mall of Asia Arena,PH,24,1,titles,4/4 6-7/6-7 9/9 13/13
+2025-11-19,https://mikuonly.com/lives/EVT-0087,HATSUNE MIKU EXPO 2025 ASIA,Singapore,The Star Theatre,Singapore,20:00,exact,24,9351:2025-11-19,MIKU EXPO 2025 Singapore,The Star Theatre,SG,24,1,titles,6/6 9/9
+2025-11-22,https://mikuonly.com/lives/EVT-0088,HATSUNE MIKU EXPO 2025 ASIA,Kuala Lumpur,Idea Live KL,Malaysia,19:30,exact,24,9352:2025-11-22,MIKU EXPO 2025 Kuala Lumpur,Idea Live KL,MY,24,1,titles,4/4 6-7/6-7 9/9 13/13
+2025-11-26,https://mikuonly.com/lives/EVT-0089,HATSUNE MIKU EXPO 2025 ASIA,Taipei,Taipei Arena,Taiwan,19:30,exact,24,9555:2025-11-26,MIKU EXPO 2025 Taipei,Taipei Arena,TW,24,1,titles,6/6 9/9
+2025-11-29,https://mikuonly.com/lives/EVT-0090,HATSUNE MIKU EXPO 2025 ASIA,Seoul,Hwajeong Gymnasium,South Korea,19:00,exact,24,9353:2025-11-29,MIKU EXPO 2025 Seoul,Hwajeong Gymnasium,KR,24,1,titles,4/4 6-7/6-7 9/9 13/13
+2025-11-30,https://mikuonly.com/lives/EVT-0091,HATSUNE MIKU EXPO 2025 ASIA,Seoul,Hwajeong Gymnasium,South Korea,16:00,exact,24,9353:2025-11-30,MIKU EXPO 2025 Seoul,Hwajeong Gymnasium,KR,24,1,titles,4/4 6-7/6-7 9/9 13/13
+2026-04-12,https://mikuonly.com/lives/EVT-0092,HATSUNE MIKU EXPO 2026 North America,Chicago,The Auditorium Theatre,United States,20:00,exact,26,9811:2026-04-12,MIKU EXPO 2026 Chicago,The Auditorium Theatre,US,26,1,same titles,
+2026-04-13,https://mikuonly.com/lives/EVT-0093,HATSUNE MIKU EXPO 2026 North America,Chicago,The Auditorium Theatre,United States,20:00,exact,26,9811:2026-04-13,MIKU EXPO 2026 Chicago,The Auditorium Theatre,US,26,1,same titles,
+2026-04-15,https://mikuonly.com/lives/EVT-0094,HATSUNE MIKU EXPO 2026 North America,Denver,Mission Ballroom,United States,20:00,exact,26,9812:2026-04-15,MIKU EXPO 2026 Denver,Mission Ballroom,US,26,1,titles,2-3/2-3 7/7 16/16
+2026-04-18,https://mikuonly.com/lives/EVT-0095,HATSUNE MIKU EXPO 2026 North America,Vancouver,Doug Mitchell Thunderbird Sports Centre,Canada,20:00,exact,26,9813:2026-04-18,MIKU EXPO 2026 Vancouver,Doug Mitchell Thunderbird Sports Centre,CA,26,1,same titles,
+2026-04-20,https://mikuonly.com/lives/EVT-0096,HATSUNE MIKU EXPO 2026 North America,Seattle,WaMu Theater,United States,20:00,exact,26,9814:2026-04-20,MIKU EXPO 2026 Seattle,WAMU Theater,US,26,1,titles,2-3/2-3 7/7 16/16
+2026-04-22,https://mikuonly.com/lives/EVT-0097,HATSUNE MIKU EXPO 2026 North America,San Jose,San Jose Civic,United States,20:00,exact,26,9815:2026-04-22,MIKU EXPO 2026 San Jose,San Jose Civic,US,26,1,titles,2-3/2-3 7/7 16/16
+2026-04-23,https://mikuonly.com/lives/EVT-0098,HATSUNE MIKU EXPO 2026 North America,San Jose,San Jose Civic,United States,20:00,exact,26,9815:2026-04-23,MIKU EXPO 2026 San Jose,San Jose Civic,US,26,1,titles,2-3/2-3 7/7 16/16
+2026-04-25,https://mikuonly.com/lives/EVT-0099,HATSUNE MIKU EXPO 2026 North America,Los Angeles,Peacock Theater,United States,20:00,exact,26,9816:2026-04-25,MIKU EXPO 2026 Los Angeles,Peacock Theater,US,26,1,titles,2-3/2-3 7/7 16/16
+2026-04-26,https://mikuonly.com/lives/EVT-0100,HATSUNE MIKU EXPO 2026 North America,Los Angeles,Peacock Theater,United States,20:00,exact,26,9816:2026-04-26,MIKU EXPO 2026 Los Angeles,Peacock Theater,US,26,1,titles,2-3/2-3 7/7 16/16
+2026-04-28,https://mikuonly.com/lives/EVT-0101,HATSUNE MIKU EXPO 2026 North America,Glendale,Desert Diamond Arena,United States,20:00,exact,26,9817:2026-04-28,MIKU EXPO 2026 Glendale,Desert Diamond Arena,US,26,1,same titles,
+2026-04-30,https://mikuonly.com/lives/EVT-0102,HATSUNE MIKU EXPO 2026 North America,Grand Prairie,Texas Trust CU Theatre,United States,20:00,exact,26,9818:2026-04-30,MIKU EXPO 2026 Grand Prairie,Texas Trust CU Theatre,US,26,1,titles,2-3/2-3 7/7 16/16
+2026-05-01,https://mikuonly.com/lives/EVT-0103,HATSUNE MIKU EXPO 2026 North America,Cedar Park,H-E-B Center at Cedar Park,United States,20:00,exact,26,9819:2026-05-01,MIKU EXPO 2026 Cedar Park,H-E-B Center,US,26,1,titles,2-3/2-3 7/7 16/16
+2026-05-03,https://mikuonly.com/lives/EVT-0104,HATSUNE MIKU EXPO 2026 North America,Duluth,Gas South Arena,United States,19:00,exact,26,9820:2026-05-03,MIKU EXPO 2026 Duluth,Gas South Arena,US,26,1,same titles,
+2026-05-05,https://mikuonly.com/lives/EVT-0105,HATSUNE MIKU EXPO 2026 North America,Washington,The Anthem,United States,20:00,exact,26,9821:2026-05-05,MIKU EXPO 2026 Washington,The Anthem,US,26,1,titles,2-3/2-3 7/7 16/16
+2026-05-07,https://mikuonly.com/lives/EVT-0106,HATSUNE MIKU EXPO 2026 North America,Newark,Prudential Center,United States,20:00,exact,26,9822:2026-05-07,MIKU EXPO 2026 Newark,Prudential Center,US,26,1,titles,2-3/2-3 7/7 16/16
+2026-05-10,https://mikuonly.com/lives/EVT-0107,HATSUNE MIKU EXPO 2026 North America,Boston,Wang Theatre At The Boch Center,United States,20:00,exact,26,9823:2026-05-10,MIKU EXPO 2026 Boston,Wang Theatre,US,26,1,same titles,
+2026-05-11,https://mikuonly.com/lives/EVT-0108,HATSUNE MIKU EXPO 2026 North America,Boston,Wang Theatre At The Boch Center,United States,20:00,exact,26,9823:2026-05-11,MIKU EXPO 2026 Boston,Wang Theatre,US,26,1,same titles,
+2026-05-13,https://mikuonly.com/lives/EVT-0109,HATSUNE MIKU EXPO 2026 North America,Hamilton,TD Coliseum,Canada,20:00,exact,26,9824:2026-05-13,MIKU EXPO 2026 Hamilton,TD Coliseum,CA,26,1,titles,2-3/2-3 7/7 16/16
+2026-05-19,https://mikuonly.com/lives/EVT-0110,HATSUNE MIKU EXPO 2026 North America,Mexico City,Pepsi Center WTC,Mexico,20:00,exact,26,9825:2026-05-19,MIKU EXPO 2026 Mexico City,Pepsi Center WTC,MX,26,1,same titles,
+2026-11-12,https://mikuonly.com/lives/EVT-0111,HATSUNE MIKU EXPO 2026 EUROPE,London,The O2 Arena,United Kingdom,20:00,exact,26,12222:2026-11-12,MIKU EXPO 2026 London,The O2,GB,26,1,same titles,
+2026-11-14,https://mikuonly.com/lives/EVT-0112,HATSUNE MIKU EXPO 2026 EUROPE,Brussels,ING Arena,Belgium,20:00,exact,26,12223:2026-11-14,MIKU EXPO 2026 Brussels,ING Arena,BE,26,1,same titles,
+2026-11-15,https://mikuonly.com/lives/EVT-0113,HATSUNE MIKU EXPO 2026 EUROPE,Amsterdam,AFAS Live,Netherlands,20:00,exact,26,12224:2026-11-15,MIKU EXPO 2026 Amsterdam,AFAS Live,NL,26,1,same titles,
+2026-11-17,https://mikuonly.com/lives/EVT-0114,HATSUNE MIKU EXPO 2026 EUROPE,Berlin,Velodrom,Germany,20:00,exact,26,12225:2026-11-17,MIKU EXPO 2026 Berlin,Velodrom,DE,26,1,same titles,
+2026-11-20,https://mikuonly.com/lives/EVT-0115,HATSUNE MIKU EXPO 2026 EUROPE,Düsseldorf,PSD Bank Dome,Germany,20:00,exact,26,12226:2026-11-20,MIKU EXPO 2026 Düsseldorf,PSD Bank Dome,DE,26,1,same titles,
+2026-11-22,https://mikuonly.com/lives/EVT-0116,HATSUNE MIKU EXPO 2026 EUROPE,Paris,Accor Arena,France,20:00,exact,26,12227:2026-11-22,MIKU EXPO 2026 Paris,Accor Arena,FR,26,1,same titles,
+2026-11-24,https://mikuonly.com/lives/EVT-0117,HATSUNE MIKU EXPO 2026 EUROPE,Madrid,Palacio Vistalegre,Spain,20:30,exact,26,12228:2026-11-24,MIKU EXPO 2026 Madrid,Palacio Vistalegre,ES,26,1,same titles,
+2026-11-25,https://mikuonly.com/lives/EVT-0118,HATSUNE MIKU EXPO 2026 EUROPE,Madrid,Palacio Vistalegre,Spain,20:30,exact,26,12228:2026-11-25,MIKU EXPO 2026 Madrid,Palacio Vistalegre,ES,26,1,same titles,
+2026-11-27,https://mikuonly.com/lives/EVT-0119,HATSUNE MIKU EXPO 2026 EUROPE,Lisbon,Sagres Campo Pequeno,Portugal,20:00,exact,26,12449:2026-11-27,MIKU EXPO 2026 Lisbon,Sagres Campo Pequeno,PT,26,1,same titles,
+2013-08-30,https://mikuonly.com/lives/EVT-0120-D,初音ミク「マジカルミライ 2013」,横浜,横浜アリーナ,日本,13:30,exact,21,2519:2013-08-30:day,初音ミク「マジカルミライ 2013」in YOKOHAMA,横浜アリーナ,JP,21,1,same titles,
+2013-08-30,https://mikuonly.com/lives/EVT-0120-N,初音ミク「マジカルミライ 2013」,横浜,横浜アリーナ,日本,19:30,exact,24,2519:2013-08-30:night,初音ミク「マジカルミライ 2013」in YOKOHAMA,横浜アリーナ,JP,24,1,same titles,
+2014-08-30,https://mikuonly.com/lives/EVT-0121-D,初音ミク「マジカルミライ 2014」,大阪,インテックス大阪,日本,12:30,exact,25,2517:2014-08-30:day,初音ミク「マジカルミライ 2014」in OSAKA,インテックス大阪,JP,25,1,same titles,
+2014-08-30,https://mikuonly.com/lives/EVT-0121-N,初音ミク「マジカルミライ 2014」,大阪,インテックス大阪,日本,17:00,exact,25,2517:2014-08-30:night,初音ミク「マジカルミライ 2014」in OSAKA,インテックス大阪,JP,25,1,same titles,
+2014-09-20,https://mikuonly.com/lives/EVT-0122-D,初音ミク「マジカルミライ 2014」,東京,東京体育館,日本,13:00,exact,25,2518:2014-09-20:day,初音ミク「マジカルミライ 2014」in TOKYO,東京体育館,JP,25,1,same titles,
+2014-09-20,https://mikuonly.com/lives/EVT-0122-N,初音ミク「マジカルミライ 2014」,東京,東京体育館,日本,18:00,exact,25,2518:2014-09-20:night,初音ミク「マジカルミライ 2014」in TOKYO,東京体育館,JP,25,1,same titles,
+2015-09-04,https://mikuonly.com/lives/EVT-0123-N,初音ミク「マジカルミライ 2015」,東京,日本武道館,日本,18:30,exact,27,2514:2015-09-04:night,初音ミク「マジカルミライ 2015」in TOKYO,日本武道館,JP,27,1,titles,9/9
+2015-09-05,https://mikuonly.com/lives/EVT-0124-D,初音ミク「マジカルミライ 2015」,東京,日本武道館,日本,12:30,exact,27,2514:2015-09-05:day,初音ミク「マジカルミライ 2015」in TOKYO,日本武道館,JP,27,1,titles,9/9
+2015-09-05,https://mikuonly.com/lives/EVT-0124-N,初音ミク「マジカルミライ 2015」,東京,日本武道館,日本,18:30,exact,27,2514:2015-09-05:night,初音ミク「マジカルミライ 2015」in TOKYO,日本武道館,JP,27,1,titles,9/9
+2016-09-10,https://mikuonly.com/lives/EVT-0126-D,初音ミク「マジカルミライ 2016」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,12:30,exact,26,1398:2016-09-10:day,初音ミク「マジカルミライ 2016」in TOKYO,幕張メッセ,JP,26,1,titles,12/12
+2016-09-10,https://mikuonly.com/lives/EVT-0126-N,初音ミク「マジカルミライ 2016」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,18:00,exact,26,1398:2016-09-10:night,初音ミク「マジカルミライ 2016」in TOKYO,幕張メッセ,JP,26,1,titles,12/12
+2016-09-11,https://mikuonly.com/lives/EVT-0127-D,初音ミク「マジカルミライ 2016」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,12:30,exact,26,1398:2016-09-11:day,初音ミク「マジカルミライ 2016」in TOKYO,幕張メッセ,JP,26,1,titles,12/12
+2016-09-11,https://mikuonly.com/lives/EVT-0127-N,初音ミク「マジカルミライ 2016」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,18:00,exact,26,1398:2016-09-11:night,初音ミク「マジカルミライ 2016」in TOKYO,幕張メッセ,JP,26,1,titles,12/12
+2017-09-01,https://mikuonly.com/lives/EVT-0128-N,初音ミク「マジカルミライ 2017」,千葉（東京公演）,幕張メッセ 国際展示場 3ホール,日本,17:00,exact,28,1397:2017-09-01,初音ミク「マジカルミライ 2017」in TOKYO,幕張メッセ,JP,28,1,titles,1/1
+2017-09-02,https://mikuonly.com/lives/EVT-0129-D,初音ミク「マジカルミライ 2017」,千葉（東京公演）,幕張メッセ 国際展示場 3ホール,日本,12:00,exact,28,1397:2017-09-02:day,初音ミク「マジカルミライ 2017」in TOKYO,幕張メッセ,JP,28,1,titles,1/1
+2017-09-02,https://mikuonly.com/lives/EVT-0129-N,初音ミク「マジカルミライ 2017」,千葉（東京公演）,幕張メッセ 国際展示場 3ホール,日本,17:00,exact,28,1397:2017-09-02:night,初音ミク「マジカルミライ 2017」in TOKYO,幕張メッセ,JP,28,1,titles,1/1
+2017-09-03,https://mikuonly.com/lives/EVT-0130-D,初音ミク「マジカルミライ 2017」,千葉（東京公演）,幕張メッセ 国際展示場 3ホール,日本,12:00,exact,28,1397:2017-09-03:day,初音ミク「マジカルミライ 2017」in TOKYO,幕張メッセ,JP,28,1,titles,1/1
+2017-09-03,https://mikuonly.com/lives/EVT-0130-N,初音ミク「マジカルミライ 2017」,千葉（東京公演）,幕張メッセ 国際展示場 3ホール,日本,17:00,exact,28,1397:2017-09-03:night,初音ミク「マジカルミライ 2017」in TOKYO,幕張メッセ,JP,28,1,titles,1/1
+2018-08-25,https://mikuonly.com/lives/EVT-0131-D,初音ミク「マジカルミライ 2018」,大阪,インテックス大阪 5号館A,日本,12:00,exact,26,1561:2018-08-25:day,初音ミク「マジカルミライ 2018」in OSAKA,インテックス大阪,JP,26,1,titles,10/10
+2018-08-25,https://mikuonly.com/lives/EVT-0131-N,初音ミク「マジカルミライ 2018」,大阪,インテックス大阪 5号館A,日本,17:00,exact,26,1561:2018-08-25:night,初音ミク「マジカルミライ 2018」in OSAKA,インテックス大阪,JP,26,1,titles,10/10
+2018-08-26,https://mikuonly.com/lives/EVT-0132-D,初音ミク「マジカルミライ 2018」,大阪,インテックス大阪 5号館A,日本,12:00,exact,26,1561:2018-08-26:day,初音ミク「マジカルミライ 2018」in OSAKA,インテックス大阪,JP,26,1,titles,10/10
+2018-08-26,https://mikuonly.com/lives/EVT-0132-N,初音ミク「マジカルミライ 2018」,大阪,インテックス大阪 5号館A,日本,17:00,exact,26,1561:2018-08-26:night,初音ミク「マジカルミライ 2018」in OSAKA,インテックス大阪,JP,26,1,titles,10/10
+2018-09-01,https://mikuonly.com/lives/EVT-0134-D,初音ミク「マジカルミライ 2018」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,12:00,exact,26,1745:2018-09-01:day,初音ミク「マジカルミライ 2018」in TOKYO,幕張メッセ,JP,26,1,titles,10/10
+2018-09-01,https://mikuonly.com/lives/EVT-0134-N,初音ミク「マジカルミライ 2018」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,17:00,exact,26,1745:2018-09-01:night,初音ミク「マジカルミライ 2018」in TOKYO,幕張メッセ,JP,26,1,titles,10/10
+2018-09-02,https://mikuonly.com/lives/EVT-0135-D,初音ミク「マジカルミライ 2018」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,12:00,exact,26,1745:2018-09-02:day,初音ミク「マジカルミライ 2018」in TOKYO,幕張メッセ,JP,26,1,titles,10/10
+2018-09-02,https://mikuonly.com/lives/EVT-0135-N,初音ミク「マジカルミライ 2018」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,17:00,exact,26,1745:2018-09-02:night,初音ミク「マジカルミライ 2018」in TOKYO,幕張メッセ,JP,26,1,titles,10/10
+2019-08-10,https://mikuonly.com/lives/EVT-0137-D,初音ミク「マジカルミライ 2019」,大阪,インテックス大阪 5号館A,日本,12:00,exact,26,2515:2019-08-10:day,初音ミク「マジカルミライ 2019」in OSAKA,インテックス大阪,JP,26,1,titles,7-10/7-10 15-16/15-16 24/24
+2019-08-10,https://mikuonly.com/lives/EVT-0137-N,初音ミク「マジカルミライ 2019」,大阪,インテックス大阪 5号館A,日本,17:00,exact,26,2515:2019-08-10:night,初音ミク「マジカルミライ 2019」in OSAKA,インテックス大阪,JP,26,1,titles,7-10/7-10 15-16/15-16 24/24
+2019-08-11,https://mikuonly.com/lives/EVT-0138-D,初音ミク「マジカルミライ 2019」,大阪,インテックス大阪 5号館A,日本,12:00,exact,26,2515:2019-08-11:day,初音ミク「マジカルミライ 2019」in OSAKA,インテックス大阪,JP,26,1,same titles,
+2019-08-11,https://mikuonly.com/lives/EVT-0138-N,初音ミク「マジカルミライ 2019」,大阪,インテックス大阪 5号館A,日本,17:00,exact,26,2515:2019-08-11:night,初音ミク「マジカルミライ 2019」in OSAKA,インテックス大阪,JP,26,1,same titles,
+2019-08-30,https://mikuonly.com/lives/EVT-0139-N,初音ミク「マジカルミライ 2019」,千葉（東京公演）,幕張メッセ 国際展示場 3ホール,日本,17:00,exact,26,2516:2019-08-30:night,初音ミク「マジカルミライ 2019」in TOKYO,幕張メッセ,JP,26,1,same titles,
+2019-08-31,https://mikuonly.com/lives/EVT-0140-D,初音ミク「マジカルミライ 2019」,千葉（東京公演）,幕張メッセ 国際展示場 3ホール,日本,12:00,exact,26,2516:2019-08-31:day,初音ミク「マジカルミライ 2019」in TOKYO,幕張メッセ,JP,26,1,same titles,
+2019-08-31,https://mikuonly.com/lives/EVT-0140-N,初音ミク「マジカルミライ 2019」,千葉（東京公演）,幕張メッセ 国際展示場 3ホール,日本,17:00,exact,26,2516:2019-08-31:night,初音ミク「マジカルミライ 2019」in TOKYO,幕張メッセ,JP,26,1,same titles,
+2019-09-01,https://mikuonly.com/lives/EVT-0141-D,初音ミク「マジカルミライ 2019」,千葉（東京公演）,幕張メッセ 国際展示場 3ホール,日本,12:00,exact,26,2516:2019-09-01:day,初音ミク「マジカルミライ 2019」in TOKYO,幕張メッセ,JP,26,1,same titles,
+2019-09-01,https://mikuonly.com/lives/EVT-0141-N,初音ミク「マジカルミライ 2019」,千葉（東京公演）,幕張メッセ 国際展示場 3ホール,日本,17:00,exact,26,2516:2019-09-01:night,初音ミク「マジカルミライ 2019」in TOKYO,幕張メッセ,JP,26,1,same titles,
+2020-11-28,https://mikuonly.com/lives/EVT-0143-3,初音ミク「マジカルミライ 2020」,大阪,インテックス大阪 5号館A,日本,19:00,exact,18,2758:2020-11-28:night,初音ミク「マジカルミライ 2020」in OSAKA,インテックス大阪,JP,18,1,titles,14/14
+2020-11-28,https://mikuonly.com/lives/EVT-0143-D,初音ミク「マジカルミライ 2020」,大阪,インテックス大阪 5号館A,日本,11:00,exact,18,2758:2020-11-28:day,初音ミク「マジカルミライ 2020」in OSAKA,インテックス大阪,JP,18,2,titles,14/14
+2020-11-28,https://mikuonly.com/lives/EVT-0143-N,初音ミク「マジカルミライ 2020」,大阪,インテックス大阪 5号館A,日本,15:00,exact,18,2758:2020-11-28:day,初音ミク「マジカルミライ 2020」in OSAKA,インテックス大阪,JP,18,2,titles,14/14
+2020-11-29,https://mikuonly.com/lives/EVT-0144-3,初音ミク「マジカルミライ 2020」,大阪,インテックス大阪 5号館A,日本,19:00,exact,18,2758:2020-11-29:night,初音ミク「マジカルミライ 2020」in OSAKA,インテックス大阪,JP,18,1,titles,14/14
+2020-11-29,https://mikuonly.com/lives/EVT-0144-D,初音ミク「マジカルミライ 2020」,大阪,インテックス大阪 5号館A,日本,11:00,exact,18,2758:2020-11-29:day,初音ミク「マジカルミライ 2020」in OSAKA,インテックス大阪,JP,18,2,titles,14/14
+2020-11-29,https://mikuonly.com/lives/EVT-0144-N,初音ミク「マジカルミライ 2020」,大阪,インテックス大阪 5号館A,日本,15:00,exact,18,2758:2020-11-29:day,初音ミク「マジカルミライ 2020」in OSAKA,インテックス大阪,JP,18,2,titles,14/14
+2020-12-18,https://mikuonly.com/lives/EVT-0145-N,初音ミク「マジカルミライ 2020」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,19:00,exact,18,2759:2020-12-18:night,初音ミク「マジカルミライ 2020」in TOKYO,幕張メッセ,JP,18,1,titles,12/12 14/14
+2020-12-19,https://mikuonly.com/lives/EVT-0146-3,初音ミク「マジカルミライ 2020」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,19:00,exact,18,2759:2020-12-19:night,初音ミク「マジカルミライ 2020」in TOKYO,幕張メッセ,JP,18,1,titles,14/14
+2020-12-19,https://mikuonly.com/lives/EVT-0146-D,初音ミク「マジカルミライ 2020」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,11:00,exact,18,2759:2020-12-19:day,初音ミク「マジカルミライ 2020」in TOKYO,幕張メッセ,JP,18,2,titles,14/14
+2020-12-19,https://mikuonly.com/lives/EVT-0146-N,初音ミク「マジカルミライ 2020」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,15:00,exact,18,2759:2020-12-19:day,初音ミク「マジカルミライ 2020」in TOKYO,幕張メッセ,JP,18,2,titles,14/14
+2020-12-20,https://mikuonly.com/lives/EVT-0147-3,初音ミク「マジカルミライ 2020」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,19:00,exact,18,2759:2020-12-20:night,初音ミク「マジカルミライ 2020」in TOKYO,幕張メッセ,JP,18,1,titles,14/14
+2020-12-20,https://mikuonly.com/lives/EVT-0147-D,初音ミク「マジカルミライ 2020」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,11:00,exact,18,2759:2020-12-20:day,初音ミク「マジカルミライ 2020」in TOKYO,幕張メッセ,JP,18,2,titles,14/14
+2020-12-20,https://mikuonly.com/lives/EVT-0147-N,初音ミク「マジカルミライ 2020」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,15:00,exact,18,2759:2020-12-20:day,初音ミク「マジカルミライ 2020」in TOKYO,幕張メッセ,JP,18,2,titles,14/14
+2021-10-22,https://mikuonly.com/lives/EVT-0148-N,初音ミク「マジカルミライ 2021」,大阪,インテックス大阪 5号館A,日本,18:00,exact,25,3305:2021-10-22:night,初音ミク「マジカルミライ 2021」in OSAKA,インテックス大阪,JP,25,1,titles,3/3
+2021-10-23,https://mikuonly.com/lives/EVT-0149-D,初音ミク「マジカルミライ 2021」,大阪,インテックス大阪 5号館A,日本,13:00,exact,25,3305:2021-10-23:day,初音ミク「マジカルミライ 2021」in OSAKA,インテックス大阪,JP,25,1,titles,3/3
+2021-10-23,https://mikuonly.com/lives/EVT-0149-N,初音ミク「マジカルミライ 2021」,大阪,インテックス大阪 5号館A,日本,17:30,exact,25,3305:2021-10-23:night,初音ミク「マジカルミライ 2021」in OSAKA,インテックス大阪,JP,25,1,titles,3/3
+2021-10-24,https://mikuonly.com/lives/EVT-0150-D,初音ミク「マジカルミライ 2021」,大阪,インテックス大阪 5号館A,日本,13:00,exact,25,3305:2021-10-24:day,初音ミク「マジカルミライ 2021」in OSAKA,インテックス大阪,JP,25,1,titles,3/3
+2021-10-24,https://mikuonly.com/lives/EVT-0150-N,初音ミク「マジカルミライ 2021」,大阪,インテックス大阪 5号館A,日本,17:30,exact,25,3305:2021-10-24:night,初音ミク「マジカルミライ 2021」in OSAKA,インテックス大阪,JP,25,1,titles,3/3
+2021-11-05,https://mikuonly.com/lives/EVT-0151-D,初音ミク「マジカルミライ 2021」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,13:30,exact,25,3306:2021-11-05:day,初音ミク「マジカルミライ 2021」in TOKYO,幕張メッセ,JP,25,1,titles,3/3 17/17
+2021-11-05,https://mikuonly.com/lives/EVT-0151-N,初音ミク「マジカルミライ 2021」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,18:00,exact,25,3306:2021-11-05:night,初音ミク「マジカルミライ 2021」in TOKYO,幕張メッセ,JP,25,1,titles,3/3 17/17
+2021-11-06,https://mikuonly.com/lives/EVT-0152-D,初音ミク「マジカルミライ 2021」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,13:00,exact,25,3306:2021-11-06:day,初音ミク「マジカルミライ 2021」in TOKYO,幕張メッセ,JP,25,1,titles,3/3 17/17
+2021-11-06,https://mikuonly.com/lives/EVT-0152-N,初音ミク「マジカルミライ 2021」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,17:30,exact,25,3306:2021-11-06:night,初音ミク「マジカルミライ 2021」in TOKYO,幕張メッセ,JP,25,1,titles,3/3 17/17
+2021-11-07,https://mikuonly.com/lives/EVT-0153-D,初音ミク「マジカルミライ 2021」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,13:00,exact,25,3306:2021-11-07:day,初音ミク「マジカルミライ 2021」in TOKYO,幕張メッセ,JP,25,1,titles,3/3 17/17
+2021-11-07,https://mikuonly.com/lives/EVT-0153-N,初音ミク「マジカルミライ 2021」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,17:30,exact,25,3306:2021-11-07:night,初音ミク「マジカルミライ 2021」in TOKYO,幕張メッセ,JP,25,1,titles,3/3 17/17
+2022-08-12,https://mikuonly.com/lives/EVT-0154-N,初音ミク「マジカルミライ 2022」,大阪,インテックス大阪 5号館A,日本,18:00,exact,25,4233:2022-08-12:night,初音ミク「マジカルミライ」10th Anniversary in OSAKA,インテックス大阪,JP,25,1,titles,1/1
+2022-08-13,https://mikuonly.com/lives/EVT-0155-D,初音ミク「マジカルミライ 2022」,大阪,インテックス大阪 5号館A,日本,13:00,exact,25,4233:2022-08-13:day,初音ミク「マジカルミライ」10th Anniversary in OSAKA,インテックス大阪,JP,25,1,titles,1/1
+2022-08-13,https://mikuonly.com/lives/EVT-0155-N,初音ミク「マジカルミライ 2022」,大阪,インテックス大阪 5号館A,日本,17:30,exact,25,4233:2022-08-13:night,初音ミク「マジカルミライ」10th Anniversary in OSAKA,インテックス大阪,JP,25,1,titles,1/1
+2022-08-14,https://mikuonly.com/lives/EVT-0156-D,初音ミク「マジカルミライ 2022」,大阪,インテックス大阪 5号館A,日本,13:00,exact,25,4233:2022-08-14:day,初音ミク「マジカルミライ」10th Anniversary in OSAKA,インテックス大阪,JP,25,1,titles,1/1 18/18 20/20
+2022-08-14,https://mikuonly.com/lives/EVT-0156-N,初音ミク「マジカルミライ 2022」,大阪,インテックス大阪 5号館A,日本,17:30,exact,25,4233:2022-08-14:night,初音ミク「マジカルミライ」10th Anniversary in OSAKA,インテックス大阪,JP,25,1,titles,1/1 18/18 20/20
+2022-09-02,https://mikuonly.com/lives/EVT-0157-D,初音ミク「マジカルミライ 2022」,千葉（東京公演）,幕張メッセ 国際展示場9ホール,日本,13:30,exact,25,4234:2022-09-02:day,初音ミク「マジカルミライ」10th Anniversary in TOKYO,幕張メッセ,JP,25,1,titles,1/1
+2022-09-02,https://mikuonly.com/lives/EVT-0157-N,初音ミク「マジカルミライ 2022」,千葉（東京公演）,幕張メッセ 国際展示場9ホール,日本,18:00,exact,25,4234:2022-09-02:night,初音ミク「マジカルミライ」10th Anniversary in TOKYO,幕張メッセ,JP,25,1,titles,1/1
+2022-09-03,https://mikuonly.com/lives/EVT-0158-D,初音ミク「マジカルミライ 2022」,千葉（東京公演）,幕張メッセ 国際展示場9ホール,日本,13:00,exact,25,4234:2022-09-03:day,初音ミク「マジカルミライ」10th Anniversary in TOKYO,幕張メッセ,JP,25,1,titles,1/1
+2022-09-03,https://mikuonly.com/lives/EVT-0158-N,初音ミク「マジカルミライ 2022」,千葉（東京公演）,幕張メッセ 国際展示場9ホール,日本,17:30,exact,25,4234:2022-09-03:night,初音ミク「マジカルミライ」10th Anniversary in TOKYO,幕張メッセ,JP,25,1,titles,1/1
+2022-09-04,https://mikuonly.com/lives/EVT-0159-D,初音ミク「マジカルミライ 2022」,千葉（東京公演）,幕張メッセ 国際展示場9ホール,日本,13:00,exact,25,4234:2022-09-04:day,初音ミク「マジカルミライ」10th Anniversary in TOKYO,幕張メッセ,JP,25,1,titles,1/1 18/18 20/20
+2022-09-04,https://mikuonly.com/lives/EVT-0159-N,初音ミク「マジカルミライ 2022」,千葉（東京公演）,幕張メッセ 国際展示場9ホール,日本,17:30,exact,25,4234:2022-09-04:night,初音ミク「マジカルミライ」10th Anniversary in TOKYO,幕張メッセ,JP,25,1,titles,1/1 18/18 20/20
+2023-02-04,https://mikuonly.com/lives/EVT-0160-D,初音ミク「マジカルミライ 2022」,札幌,札幌文化芸術劇場 hitaru,日本,12:30,exact,20,4235:2023-02-04:day,初音ミク「マジカルミライ」10th Anniversary in SAPPORO,札幌文化芸術劇場 (hitaru),JP,20,1,titles,∅/11 12/∅ 14/14
+2023-02-04,https://mikuonly.com/lives/EVT-0160-N,初音ミク「マジカルミライ 2022」,札幌,札幌文化芸術劇場 hitaru,日本,16:00,exact,20,4235:2023-02-04:night,初音ミク「マジカルミライ」10th Anniversary in SAPPORO,札幌文化芸術劇場 (hitaru),JP,20,1,titles,∅/11 12/∅ 14/14
+2023-02-05,https://mikuonly.com/lives/EVT-0161-D,初音ミク「マジカルミライ 2022」,札幌,札幌文化芸術劇場 hitaru,日本,12:30,exact,20,4235:2023-02-05:day,初音ミク「マジカルミライ」10th Anniversary in SAPPORO,札幌文化芸術劇場 (hitaru),JP,20,1,titles,∅/11 12/∅ 14/14
+2023-02-05,https://mikuonly.com/lives/EVT-0161-N,初音ミク「マジカルミライ 2022」,札幌,札幌文化芸術劇場 hitaru,日本,16:00,exact,20,4235:2023-02-05:night,初音ミク「マジカルミライ」10th Anniversary in SAPPORO,札幌文化芸術劇場 (hitaru),JP,20,1,titles,∅/11 12/∅ 14/14
+2023-08-11,https://mikuonly.com/lives/EVT-0162-D,初音ミク「マジカルミライ 2023」,大阪,インテックス大阪 5号館A,日本,13:30,exact,24,6045:2023-08-11:day,初音ミク「マジカルミライ 2023」in OSAKA,インテックス大阪,JP,24,1,same titles,
+2023-08-11,https://mikuonly.com/lives/EVT-0162-N,初音ミク「マジカルミライ 2023」,大阪,インテックス大阪 5号館A,日本,18:30,exact,24,6045:2023-08-11:night,初音ミク「マジカルミライ 2023」in OSAKA,インテックス大阪,JP,24,1,titles,18/18
+2023-08-12,https://mikuonly.com/lives/EVT-0163-D,初音ミク「マジカルミライ 2023」,大阪,インテックス大阪 5号館A,日本,12:30,exact,24,6045:2023-08-12:day,初音ミク「マジカルミライ 2023」in OSAKA,インテックス大阪,JP,24,1,titles,18/18
+2023-08-12,https://mikuonly.com/lives/EVT-0163-N,初音ミク「マジカルミライ 2023」,大阪,インテックス大阪 5号館A,日本,17:30,exact,24,6045:2023-08-12:night,初音ミク「マジカルミライ 2023」in OSAKA,インテックス大阪,JP,24,1,same titles,
+2023-08-13,https://mikuonly.com/lives/EVT-0164-D,初音ミク「マジカルミライ 2023」,大阪,インテックス大阪 5号館A,日本,12:30,exact,24,6045:2023-08-13:day,初音ミク「マジカルミライ 2023」in OSAKA,インテックス大阪,JP,24,1,same titles,
+2023-08-13,https://mikuonly.com/lives/EVT-0164-N,初音ミク「マジカルミライ 2023」,大阪,インテックス大阪 5号館A,日本,17:30,exact,24,6045:2023-08-13:night,初音ミク「マジカルミライ 2023」in OSAKA,インテックス大阪,JP,24,1,titles,18/18
+2023-09-01,https://mikuonly.com/lives/EVT-0165-D,初音ミク「マジカルミライ 2023」,千葉（東京公演）,幕張メッセ 国際展示場9ホール,日本,13:30,exact,24,6046:2023-09-01:day,初音ミク「マジカルミライ 2023」in TOKYO,幕張メッセ,JP,24,1,same titles,
+2023-09-01,https://mikuonly.com/lives/EVT-0165-N,初音ミク「マジカルミライ 2023」,千葉（東京公演）,幕張メッセ 国際展示場9ホール,日本,18:30,exact,24,6046:2023-09-01:night,初音ミク「マジカルミライ 2023」in TOKYO,幕張メッセ,JP,24,1,titles,18/18
+2023-09-02,https://mikuonly.com/lives/EVT-0166-D,初音ミク「マジカルミライ 2023」,千葉（東京公演）,幕張メッセ 国際展示場9ホール,日本,12:30,exact,24,6046:2023-09-02:day,初音ミク「マジカルミライ 2023」in TOKYO,幕張メッセ,JP,24,1,titles,18/18
+2023-09-02,https://mikuonly.com/lives/EVT-0166-N,初音ミク「マジカルミライ 2023」,千葉（東京公演）,幕張メッセ 国際展示場9ホール,日本,17:30,exact,24,6046:2023-09-02:night,初音ミク「マジカルミライ 2023」in TOKYO,幕張メッセ,JP,24,1,same titles,
+2023-09-03,https://mikuonly.com/lives/EVT-0167-D,初音ミク「マジカルミライ 2023」,千葉（東京公演）,幕張メッセ 国際展示場9ホール,日本,12:30,exact,24,6046:2023-09-03:day,初音ミク「マジカルミライ 2023」in TOKYO,幕張メッセ,JP,24,1,same titles,
+2023-09-03,https://mikuonly.com/lives/EVT-0167-N,初音ミク「マジカルミライ 2023」,千葉（東京公演）,幕張メッセ 国際展示場9ホール,日本,17:30,exact,24,6046:2023-09-03:night,初音ミク「マジカルミライ 2023」in TOKYO,幕張メッセ,JP,24,1,titles,18/18
+2024-08-17,https://mikuonly.com/lives/EVT-0168-D,初音ミク「マジカルミライ 2024」,福岡,福岡サンパレス,日本,13:00,exact,24,7214:2024-08-17:day,初音ミク「マジカルミライ 2024」in FUKUOKA,福岡国際会議場,JP,24,1,same titles,
+2024-08-17,https://mikuonly.com/lives/EVT-0168-N,初音ミク「マジカルミライ 2024」,福岡,福岡サンパレス,日本,17:30,exact,24,7214:2024-08-17:night,初音ミク「マジカルミライ 2024」in FUKUOKA,福岡国際会議場,JP,24,1,same titles,
+2024-08-18,https://mikuonly.com/lives/EVT-0169-D,初音ミク「マジカルミライ 2024」,福岡,福岡サンパレス,日本,12:00,exact,24,7214:2024-08-18:day,初音ミク「マジカルミライ 2024」in FUKUOKA,福岡国際会議場,JP,24,1,same titles,
+2024-08-18,https://mikuonly.com/lives/EVT-0169-N,初音ミク「マジカルミライ 2024」,福岡,福岡サンパレス,日本,16:30,exact,24,7214:2024-08-18:night,初音ミク「マジカルミライ 2024」in FUKUOKA,福岡国際会議場,JP,24,1,same titles,
+2024-08-30,https://mikuonly.com/lives/EVT-0170-D,初音ミク「マジカルミライ 2024」,千葉（東京公演）,幕張メッセ 国際展示場3ホール,日本,13:00,exact,24,7215:2024-08-30:day,初音ミク「マジカルミライ 2024」in TOKYO,幕張メッセ,JP,24,1,same titles,
+2024-08-30,https://mikuonly.com/lives/EVT-0170-N,初音ミク「マジカルミライ 2024」,千葉（東京公演）,幕張メッセ 国際展示場3ホール,日本,17:30,exact,24,7215:2024-08-30:night,初音ミク「マジカルミライ 2024」in TOKYO,幕張メッセ,JP,24,1,same titles,
+2024-08-31,https://mikuonly.com/lives/EVT-0171-D,初音ミク「マジカルミライ 2024」,千葉（東京公演）,幕張メッセ 国際展示場3ホール,日本,12:30,exact,24,7215:2024-08-31:day,初音ミク「マジカルミライ 2024」in TOKYO,幕張メッセ,JP,24,1,same titles,
+2024-08-31,https://mikuonly.com/lives/EVT-0171-N,初音ミク「マジカルミライ 2024」,千葉（東京公演）,幕張メッセ 国際展示場3ホール,日本,17:00,exact,24,7215:2024-08-31:night,初音ミク「マジカルミライ 2024」in TOKYO,幕張メッセ,JP,24,1,same titles,
+2024-09-01,https://mikuonly.com/lives/EVT-0172-D,初音ミク「マジカルミライ 2024」,千葉（東京公演）,幕張メッセ 国際展示場3ホール,日本,12:00,exact,24,7215:2024-09-01:day,初音ミク「マジカルミライ 2024」in TOKYO,幕張メッセ,JP,24,1,same titles,
+2024-09-01,https://mikuonly.com/lives/EVT-0172-N,初音ミク「マジカルミライ 2024」,千葉（東京公演）,幕張メッセ 国際展示場3ホール,日本,16:30,exact,24,7215:2024-09-01:night,初音ミク「マジカルミライ 2024」in TOKYO,幕張メッセ,JP,24,1,same titles,
+2024-10-12,https://mikuonly.com/lives/EVT-0173-D,初音ミク「マジカルミライ 2024」,大阪,インテックス大阪 5号館A,日本,13:00,exact,24,7217:2024-10-12:day,初音ミク「マジカルミライ 2024」in OSAKA,インテックス大阪,JP,24,1,same titles,
+2024-10-12,https://mikuonly.com/lives/EVT-0173-N,初音ミク「マジカルミライ 2024」,大阪,インテックス大阪 5号館A,日本,17:30,exact,24,7217:2024-10-12:night,初音ミク「マジカルミライ 2024」in OSAKA,インテックス大阪,JP,24,1,same titles,
+2024-10-13,https://mikuonly.com/lives/EVT-0174-D,初音ミク「マジカルミライ 2024」,大阪,インテックス大阪 5号館A,日本,12:30,exact,24,7217:2024-10-13:day,初音ミク「マジカルミライ 2024」in OSAKA,インテックス大阪,JP,24,1,same titles,
+2024-10-13,https://mikuonly.com/lives/EVT-0174-N,初音ミク「マジカルミライ 2024」,大阪,インテックス大阪 5号館A,日本,17:00,exact,24,7217:2024-10-13:night,初音ミク「マジカルミライ 2024」in OSAKA,インテックス大阪,JP,24,1,same titles,
+2024-10-14,https://mikuonly.com/lives/EVT-0175-D,初音ミク「マジカルミライ 2024」,大阪,インテックス大阪 5号館A,日本,12:00,exact,24,7217:2024-10-14:day,初音ミク「マジカルミライ 2024」in OSAKA,インテックス大阪,JP,24,1,same titles,
+2024-10-14,https://mikuonly.com/lives/EVT-0175-N,初音ミク「マジカルミライ 2024」,大阪,インテックス大阪 5号館A,日本,16:30,exact,24,7217:2024-10-14:night,初音ミク「マジカルミライ 2024」in OSAKA,インテックス大阪,JP,24,1,same titles,
+2025-08-01,https://mikuonly.com/lives/EVT-0176-N,初音ミク「マジカルミライ 2025」,仙台,仙台サンプラザホール,日本,17:00,exact,25,8768:2025-08-01:night,初音ミク「マジカルミライ 2025」in SENDAI,仙台サンプラザ,JP,25,1,titles,16-18/16-18 20/20
+2025-08-02,https://mikuonly.com/lives/EVT-0177-D,初音ミク「マジカルミライ 2025」,仙台,仙台サンプラザホール,日本,12:00,exact,25,8768:2025-08-02:day,初音ミク「マジカルミライ 2025」in SENDAI,仙台サンプラザ,JP,25,1,titles,16/16 18/18 20/20
+2025-08-02,https://mikuonly.com/lives/EVT-0177-N,初音ミク「マジカルミライ 2025」,仙台,仙台サンプラザホール,日本,16:30,exact,25,8768:2025-08-02:night,初音ミク「マジカルミライ 2025」in SENDAI,仙台サンプラザ,JP,25,1,titles,16-18/16-18 20/20
+2025-08-03,https://mikuonly.com/lives/EVT-0178-D,初音ミク「マジカルミライ 2025」,仙台,仙台サンプラザホール,日本,12:00,exact,25,8768:2025-08-03:day,初音ミク「マジカルミライ 2025」in SENDAI,仙台サンプラザ,JP,25,1,titles,16/16 18/18 20/20
+2025-08-03,https://mikuonly.com/lives/EVT-0178-N,初音ミク「マジカルミライ 2025」,仙台,仙台サンプラザホール,日本,16:30,exact,25,8768:2025-08-03:night,初音ミク「マジカルミライ 2025」in SENDAI,仙台サンプラザ,JP,25,1,titles,16-18/16-18 20/20
+2025-08-09,https://mikuonly.com/lives/EVT-0179-D,初音ミク「マジカルミライ 2025」,大阪,インテックス大阪 5号館A,日本,12:00,exact,25,8769:2025-08-09:day,初音ミク「マジカルミライ 2025」in OSAKA,インテックス大阪,JP,25,1,titles,16/16 18/18 20/20
+2025-08-09,https://mikuonly.com/lives/EVT-0179-N,初音ミク「マジカルミライ 2025」,大阪,インテックス大阪 5号館A,日本,16:30,exact,25,8769:2025-08-09:night,初音ミク「マジカルミライ 2025」in OSAKA,インテックス大阪,JP,25,1,titles,16-18/16-18 20/20
+2025-08-10,https://mikuonly.com/lives/EVT-0180-D,初音ミク「マジカルミライ 2025」,大阪,インテックス大阪 5号館A,日本,12:00,exact,25,8769:2025-08-10:day,初音ミク「マジカルミライ 2025」in OSAKA,インテックス大阪,JP,25,1,titles,16/16 18/18 20/20
+2025-08-10,https://mikuonly.com/lives/EVT-0180-N,初音ミク「マジカルミライ 2025」,大阪,インテックス大阪 5号館A,日本,16:30,exact,25,8769:2025-08-10:night,初音ミク「マジカルミライ 2025」in OSAKA,インテックス大阪,JP,25,1,titles,16-18/16-18 20/20
+2025-08-11,https://mikuonly.com/lives/EVT-0181-D,初音ミク「マジカルミライ 2025」,大阪,インテックス大阪 5号館A,日本,12:00,exact,25,8769:2025-08-11:day,初音ミク「マジカルミライ 2025」in OSAKA,インテックス大阪,JP,25,1,titles,16/16 18/18 20/20
+2025-08-11,https://mikuonly.com/lives/EVT-0181-N,初音ミク「マジカルミライ 2025」,大阪,インテックス大阪 5号館A,日本,16:30,exact,25,8769:2025-08-11:night,初音ミク「マジカルミライ 2025」in OSAKA,インテックス大阪,JP,25,1,titles,16-18/16-18 20/20
+2025-08-29,https://mikuonly.com/lives/EVT-0182-D,初音ミク「マジカルミライ 2025」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,12:00,exact,25,8770:2025-08-29:day,初音ミク「マジカルミライ 2025」in TOKYO,幕張メッセ,JP,25,1,titles,16/16 18/18 20/20
+2025-08-29,https://mikuonly.com/lives/EVT-0182-N,初音ミク「マジカルミライ 2025」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,16:30,exact,25,8770:2025-08-29:night,初音ミク「マジカルミライ 2025」in TOKYO,幕張メッセ,JP,25,1,titles,16-18/16-18 20/20
+2025-08-30,https://mikuonly.com/lives/EVT-0183-D,初音ミク「マジカルミライ 2025」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,12:00,exact,25,8770:2025-08-30:day,初音ミク「マジカルミライ 2025」in TOKYO,幕張メッセ,JP,25,1,titles,16/16 18/18 20/20
+2025-08-30,https://mikuonly.com/lives/EVT-0183-N,初音ミク「マジカルミライ 2025」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,16:30,exact,25,8770:2025-08-30:night,初音ミク「マジカルミライ 2025」in TOKYO,幕張メッセ,JP,25,1,titles,16-18/16-18 20/20
+2025-08-31,https://mikuonly.com/lives/EVT-0184-D,初音ミク「マジカルミライ 2025」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,12:00,exact,25,8770:2025-08-31:day,初音ミク「マジカルミライ 2025」in TOKYO,幕張メッセ,JP,25,1,titles,16/16 18/18 20/20
+2025-08-31,https://mikuonly.com/lives/EVT-0184-N,初音ミク「マジカルミライ 2025」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,16:30,exact,25,8770:2025-08-31:night,初音ミク「マジカルミライ 2025」in TOKYO,幕張メッセ,JP,25,1,titles,16-18/16-18 20/20
+2017-11-25,https://mikuonly.com/lives/EVT-0185,未来有你・HATSUNE MIKU WITH YOU 2017 CHINA FESTIVAL,上海,上海新国際博覧センター E5展示スペース,中国大陸,13:00,exact,26,1619:2017-11-25:day,MIKU WITH YOU 2017 in Shanghai,上海新国际博览中心E5馆,CN,26,1,titles,6/6 13-14/13-14
+2017-11-25,https://mikuonly.com/lives/EVT-0186,未来有你・HATSUNE MIKU WITH YOU 2017 CHINA FESTIVAL,上海,上海新国際博覧センター E5展示スペース,中国大陸,18:30,exact,26,1619:2017-11-25:night,MIKU WITH YOU 2017 in Shanghai,上海新国际博览中心E5馆,CN,26,1,titles,6/6 13-14/13-14
+2020-12-25,https://mikuonly.com/lives/EVT-0192,未来有你・HATSUNE MIKU WITH YOU 2020 特別感謝LIVE,オンライン,中国本土限定オンライン配信,中国大陸,19:30,exact,18,3250:2020-12-25,MIKU WITH YOU 2020,bilibili,ONLINE,18,1,titles,5/5 13/13
+2021-12-25,https://mikuonly.com/lives/EVT-0193,未来有你・HATSUNE MIKU WITH YOU 2021,オンライン,中国本土限定オンライン配信,中国大陸,18:00,exact,17,4058:2021-12-25,MIKU WITH YOU 2021,bilibili,ONLINE,17,1,titles,6/6 9/9
+2024-07-13,https://mikuonly.com/lives/EVT-0194-13-D,MIKU WITH YOU 2024,上海,NEW BUND 31演芸センター・大劇場,中国大陸,12:00,exact,23,7673:2024-07-13:day,MIKU WITH YOU 2024 in Shanghai,前滩31演艺中心·大剧场,CN,23,1,titles,8-10/8-10 16/16 23/23
+2024-07-13,https://mikuonly.com/lives/EVT-0194-13-N,MIKU WITH YOU 2024,上海,NEW BUND 31演芸センター・大劇場,中国大陸,18:00,exact,23,7673:2024-07-13:night,MIKU WITH YOU 2024 in Shanghai,前滩31演艺中心·大剧场,CN,23,1,titles,8-10/8-10 16/16 23/23
+2024-07-14,https://mikuonly.com/lives/EVT-0194-14-D,MIKU WITH YOU 2024,上海,NEW BUND 31演芸センター・大劇場,中国大陸,12:00,exact,23,7673:2024-07-14:day,MIKU WITH YOU 2024 in Shanghai,前滩31演艺中心·大剧场,CN,23,1,titles,8-10/8-10 16/16 23/23
+2024-07-14,https://mikuonly.com/lives/EVT-0194-14-N,MIKU WITH YOU 2024,上海,NEW BUND 31演芸センター・大劇場,中国大陸,18:00,exact,23,7673:2024-07-14:night,MIKU WITH YOU 2024 in Shanghai,前滩31演艺中心·大剧场,CN,23,1,titles,8-10/8-10 16/16 23/23
+2024-07-20,https://mikuonly.com/lives/EVT-0195-20-D,MIKU WITH YOU 2024,北京,華熙LIVE・五棵松M SPACE,中国大陸,14:00,exact,23,7675:2024-07-20:day,MIKU WITH YOU 2024 in Beijing,五棵松M空间 (M Space),CN,23,1,titles,8-10/8-10 16/16 23/23
+2024-07-20,https://mikuonly.com/lives/EVT-0195-20-N,MIKU WITH YOU 2024,北京,華熙LIVE・五棵松M SPACE,中国大陸,18:00,exact,23,7675:2024-07-20:night,MIKU WITH YOU 2024 in Beijing,五棵松M空间 (M Space),CN,23,1,titles,8-10/8-10 16/16 23/23
+2024-07-21,https://mikuonly.com/lives/EVT-0195-21-D,MIKU WITH YOU 2024,北京,華熙LIVE・五棵松M SPACE,中国大陸,12:00,exact,23,7675:2024-07-21:day,MIKU WITH YOU 2024 in Beijing,五棵松M空间 (M Space),CN,23,1,titles,8-10/8-10 16/16 23/23
+2024-07-21,https://mikuonly.com/lives/EVT-0195-21-N,MIKU WITH YOU 2024,北京,華熙LIVE・五棵松M SPACE,中国大陸,18:00,exact,23,7675:2024-07-21:night,MIKU WITH YOU 2024 in Beijing,五棵松M空间 (M Space),CN,23,1,titles,8-10/8-10 16/16 23/23
+2024-07-27,https://mikuonly.com/lives/EVT-0196-27-D,MIKU WITH YOU 2024,広州,広東芸術劇院,中国大陸,12:00,exact,23,7674:2024-07-27:day,MIKU WITH YOU 2024 in Guangzhou,广东艺术剧院,CN,23,1,titles,8-10/8-10 16/16 23/23
+2024-07-27,https://mikuonly.com/lives/EVT-0196-27-N,MIKU WITH YOU 2024,広州,広東芸術劇院,中国大陸,18:00,exact,23,7674:2024-07-27:night,MIKU WITH YOU 2024 in Guangzhou,广东艺术剧院,CN,23,1,titles,8-10/8-10 16/16 23/23
+2024-07-28,https://mikuonly.com/lives/EVT-0196-28-D,MIKU WITH YOU 2024,広州,広東芸術劇院,中国大陸,12:00,exact,23,7674:2024-07-28:day,MIKU WITH YOU 2024 in Guangzhou,广东艺术剧院,CN,23,1,titles,8-10/8-10 16/16 23/23
+2024-07-28,https://mikuonly.com/lives/EVT-0196-28-N,MIKU WITH YOU 2024,広州,広東芸術劇院,中国大陸,18:00,exact,23,7674:2024-07-28:night,MIKU WITH YOU 2024 in Guangzhou,广东艺术剧院,CN,23,1,titles,8-10/8-10 16/16 23/23
+2025-12-20,https://mikuonly.com/lives/EVT-0197-20-D,MIKU WITH YOU 2025,上海,静安体育中心,中国大陸,12:00,exact,23,9644:2025-12-20:day,MIKU WITH YOU 2025,Jing'an Sports Center,CN,23,1,titles,3-4/3-4 11/11 13/13 15/15
+2025-12-20,https://mikuonly.com/lives/EVT-0197-20-N,MIKU WITH YOU 2025,上海,静安体育中心,中国大陸,18:00,exact,23,9644:2025-12-20:night,MIKU WITH YOU 2025,Jing'an Sports Center,CN,23,1,titles,3-4/3-4 11-13/11-13 15/15
+2025-12-21,https://mikuonly.com/lives/EVT-0197-21-D,MIKU WITH YOU 2025,上海,静安体育中心,中国大陸,12:00,exact,23,9644:2025-12-21:day,MIKU WITH YOU 2025,Jing'an Sports Center,CN,23,1,titles,3-4/3-4 11/11 13/13 15/15
+2025-12-21,https://mikuonly.com/lives/EVT-0197-21-N,MIKU WITH YOU 2025,上海,静安体育中心,中国大陸,18:00,exact,23,9644:2025-12-21:night,MIKU WITH YOU 2025,Jing'an Sports Center,CN,23,1,titles,3-4/3-4 11/11 13/13 15/15
+2010-03-09,https://mikuonly.com/lives/EVT-0198-D,ミクの日感謝祭 39's Giving Day Project DIVA Presents,東京,Zepp Tokyo,日本,13:30,exact,39,2520:2010-03-09:day,ミクの日感謝祭39's Giving Day,Zepp Tokyo,JP,40,1,length,∅/16 27/28 32/33
+2010-03-09,https://mikuonly.com/lives/EVT-0198-N,ミクの日感謝祭 39's Giving Day Project DIVA Presents,東京,Zepp Tokyo,日本,19:30,exact,39,2520:2010-03-09:night,ミクの日感謝祭39's Giving Day,Zepp Tokyo,JP,40,1,length,∅/16 27/28 32/33
+2011-03-09,https://mikuonly.com/lives/EVT-0199,ミクパ 2011 in Tokyo,東京,Zepp Tokyo,日本,19:00,exact,39,2523:2011-03-09,初音ミクライブパーティー 2011 Tokyo,Zepp Haneda,JP,39,1,same titles,
+2011-07-02,https://mikuonly.com/lives/EVT-0200,MIKUNOPOLIS 2011 in LOS ANGELES,Los Angeles,Nokia Theatre,United States,20:30,exact,24,2521:2011-07-02,MIKUNOPOLIS in LOS ANGELES “はじめまして、初音ミクです”,Nokia theater,US,24,1,titles,17/17 20/20
+2011-08-16,https://mikuonly.com/lives/EVT-0201-20110816,ミクパ 2011 in Sapporo,札幌,札幌市教育文化会館 大ホール,日本,18:00,exact,26,2526:2011-08-16,初音ミクライブパーティー 2011 Sapporo,札幌市教育文化会館,JP,26,1,same titles,
+2011-08-17,https://mikuonly.com/lives/EVT-0201-20110817,ミクパ 2011 in Sapporo,札幌,札幌市教育文化会館 大ホール,日本,16:00,exact,26,2526:2011-08-17,初音ミクライブパーティー 2011 Sapporo,札幌市教育文化会館,JP,26,1,same titles,
+2011-11-11,https://mikuonly.com/lives/EVT-0202,初音ミク ライブパーティー 2011 -39's LIVE IN SINGAPORE-,Singapore,Suntec Singapore Exhibition Hall 402,Singapore,19:00,exact,27,2527:2011-11-11,初音ミクライブパーティー 2011 Singapore,Suntec Singapore Exhibition Hall 402,SG,27,1,titles,8/8 21/21 25/25
+2012-03-08,https://mikuonly.com/lives/EVT-0203-D,初音ミクライブパーティー2012 ひる（ミクパ♪）,東京,TOKYO DOME CITY HALL,日本,14:00,exact,33,4056:2012-03-08:day,初音ミクライブパーティー 2012 Tokyo,,JP,33,1,titles,29/29
+2012-03-08,https://mikuonly.com/lives/EVT-0203-N,初音ミクライブパーティー2012 よる（ミクパ♪）,東京,TOKYO DOME CITY HALL,日本,19:00,exact,33,4056:2012-03-08:night,初音ミクライブパーティー 2012 Tokyo,,JP,33,1,titles,29/29
+2012-03-09,https://mikuonly.com/lives/EVT-0204-D,初音ミクコンサート 最後のミクの日感謝祭,東京,TOKYO DOME CITY HALL,日本,14:00,exact,30,3000000011:2012-03-09:day,初音ミクコンサート 最後のミクの日感謝祭,TOKYO DOME CITY HALL,JP,29,1,length,9/9 30/∅
+2012-03-09,https://mikuonly.com/lives/EVT-0204-N,初音ミクコンサート 最後のミクの日感謝祭 ファイナル,東京,TOKYO DOME CITY HALL,日本,19:00,exact,30,3000000011:2012-03-09:night,初音ミクコンサート 最後のミクの日感謝祭,TOKYO DOME CITY HALL,JP,29,1,length,9/9 30/∅
+2012-10-02,https://mikuonly.com/lives/EVT-0205-HK-D,初音ミク 香港ファーストコンサート “ミクパ♪”,Hong Kong,KITEC Star Hall,Hong Kong,15:00,exact,25,2524:2012-10-02:day,初音ミクライブパーティー 2012 Hong Kong,KITEC Star Hall,HK,25,1,titles,1/1
+2012-10-02,https://mikuonly.com/lives/EVT-0205-HK-N,初音ミク 香港ファーストコンサート “ミクパ♪”,Hong Kong,KITEC Star Hall,Hong Kong,20:00,exact,25,2524:2012-10-02:night,初音ミクライブパーティー 2012 Hong Kong,KITEC Star Hall,HK,25,1,titles,1/1
+2012-10-06,https://mikuonly.com/lives/EVT-0205-TW-D,初音ミク 台湾ファーストコンサート “ミクパ♪”,Taipei,Taipeishow（台北展演二館）,Taiwan,14:00,exact,25,2525:2012-10-06:day,初音ミクライブパーティー 2012 Taiwan,Taipeishow(台北展演二館),TW,25,1,titles,1/1
+2012-10-06,https://mikuonly.com/lives/EVT-0205-TW-N,初音ミク 台湾ファーストコンサート “ミクパ♪”,Taipei,Taipeishow（台北展演二館）,Taiwan,19:00,exact,25,2525:2012-10-06:night,初音ミクライブパーティー 2012 Taiwan,Taipeishow(台北展演二館),TW,25,1,titles,1/1
+2013-02-09,https://mikuonly.com/lives/EVT-0206-0209-D,初音ミク ライブパーティー 2013 in Sapporo（ミクパ♪）,札幌,札幌市民ホール,日本,13:00,exact,26,2510:2013-02-09:day,初音ミクライブパーティー 2013 Sapporo,カナモトホール,JP,26,1,same titles,
+2013-02-09,https://mikuonly.com/lives/EVT-0206-0209-N,初音ミク ライブパーティー 2013 in Sapporo（ミクパ♪）,札幌,札幌市民ホール,日本,18:00,exact,26,2510:2013-02-09:night,初音ミクライブパーティー 2013 Sapporo,カナモトホール,JP,26,1,same titles,
+2013-02-10,https://mikuonly.com/lives/EVT-0206-0210-D,初音ミク ライブパーティー 2013 in Sapporo（ミクパ♪）,札幌,札幌市民ホール,日本,12:00,exact,26,2510:2013-02-10:day,初音ミクライブパーティー 2013 Sapporo,カナモトホール,JP,26,1,same titles,
+2013-02-10,https://mikuonly.com/lives/EVT-0206-0210-N,初音ミク ライブパーティー 2013 in Sapporo（ミクパ♪）,札幌,札幌市民ホール,日本,17:00,exact,26,2510:2013-02-10:night,初音ミクライブパーティー 2013 Sapporo,カナモトホール,JP,26,1,same titles,
+2013-03-09,https://mikuonly.com/lives/EVT-0207,初音ミク ライブパーティー 2013 in Kansai（ミクパ♪）,和歌山,和歌山ビッグホエール,日本,14:00,exact,39,2511:2013-03-09,初音ミクライブパーティー 2013 Kansai,和歌山ビッグホエール,JP,39,1,titles,23/23
+2013-08-09,https://mikuonly.com/lives/EVT-0208,SONICMANIA 2013,千葉,幕張メッセ,日本,22:00,exact,7,,,,,,,archive only,
+2014-03-09,https://mikuonly.com/lives/EVT-0209-D,MATSURI DA DIVA,東京,TOKYO DOME CITY HALL,日本,14:00,shared,7,,,,,,,archive only,
+2014-03-09,https://mikuonly.com/lives/EVT-0209-N,MATSURI DA DIVA,東京,TOKYO DOME CITY HALL,日本,18:00,shared,7,,,,,,,archive only,
+2014-11-01,https://mikuonly.com/lives/EVT-0210,初音ミク×TOUCH！WOWOW2014 スペシャルライブ,東京,チームスマイル／豊洲PIT,日本,18:00,exact,8,3000000012:2014-11-01,初音ミク×TOUCH！WOWOW2014 スペシャルライブ,チームスマイル／豊洲PIT,JP,8,1,same titles,
+2015-01-16,https://mikuonly.com/lives/EVT-0211,Lantis Festival 2015 in Las Vegas,Las Vegas,The Joint – Hard Rock Hotel and Casino,United States,19:00,aggregate,3,,,,,,,archive only,
+2015-07-18,https://mikuonly.com/lives/EVT-0213,JOIN ALIVE 2015,岩見沢,いわみざわ公園（野外音楽堂キタオン＆北海道グリーンランド遊園地）,日本,20:00,presence_only,8,,,,,,,archive only,
+2017-03-05,https://mikuonly.com/lives/EVT-0214-20170305-D,初音ミク×鼓童 2017,東京,NHKホール,日本,0.541666667,exact,22,2947:2017-03-05:day,初音ミク×鼓童スペシャルライブ,NHK Hall,JP,22,1,same titles,
+2017-03-05,https://mikuonly.com/lives/EVT-0214-20170305-N,初音ミク×鼓童 2017,東京,NHKホール,日本,0.791666667,exact,22,2947:2017-03-05:night,初音ミク×鼓童スペシャルライブ,NHK Hall,JP,22,1,same titles,
+2017-03-04,https://mikuonly.com/lives/EVT-0214,初音ミク×鼓童 2017,東京,NHKホール,日本,0.791666667,exact,22,2947:2017-03-04:night,初音ミク×鼓童スペシャルライブ,NHK Hall,JP,22,1,same titles,
+2017-04-22,https://mikuonly.com/lives/EVT-0215,B.I.G. Carnival“Banana.IP.Galaxy”,上海,上海世博公园,中国大陸,19:15,exact,8,,,,,,,archive only,
+2018-06-03,https://mikuonly.com/lives/EVT-0217-20180603-D,初音ミク×鼓童 2018,東京,NHKホール,日本,13:00,exact,25,2948:2018-06-03:day,初音ミク×鼓童スペシャルライブ２０１８,NHK Hall,JP,26,1,length,1/1 13/13 ∅/19
+2018-06-02,https://mikuonly.com/lives/EVT-0217-20180603-N,初音ミク×鼓童 2018,東京,NHKホール,日本,19:00,exact,25,2948:2018-06-02:night,初音ミク×鼓童スペシャルライブ２０１８,NHK Hall,JP,26,1,length,1/1 13/13 ∅/19
+2018-06-02,https://mikuonly.com/lives/EVT-0217,初音ミク×鼓童 2018,東京,NHKホール,日本,13:00,exact,25,2948:2018-06-02:day,初音ミク×鼓童スペシャルライブ２０１８,NHK Hall,JP,26,1,length,1/1 13/13 ∅/19
+2019-02-06,https://mikuonly.com/lives/EVT-0218,Hard Rock Family Live,札幌,わくわくホリデーホール（札幌市民ホール）,日本,19:00,presence_only,11,,,,,,,archive only,
+2019-07-19,https://mikuonly.com/lives/EVT-0220,BILIBILI MACRO LINK – VISUAL RELEASE 2019,上海,Mercedes-Benz Arena Shanghai,中国大陸,17:00,exact,14,,,,,,,archive only,
+2019-09-22,https://mikuonly.com/lives/EVT-0221-0922-D,DIVE XR FESTIVAL supported by SoftBank,千葉（東京公演）,幕張メッセ,日本,12:00,shared,5,,,,,,,archive only,
+2019-09-22,https://mikuonly.com/lives/EVT-0221-0922-N,DIVE XR FESTIVAL supported by SoftBank,千葉（東京公演）,幕張メッセ,日本,18:00,shared,5,,,,,,,archive only,
+2019-09-23,https://mikuonly.com/lives/EVT-0221-0923-D,DIVE XR FESTIVAL supported by SoftBank,千葉（東京公演）,幕張メッセ,日本,12:00,exact,5,,,,,,,archive only,
+2020-08-09,https://mikuonly.com/lives/EVT-0222,UNTITLED 0,,,オンライン,19:00,exact,17,,,,,,,archive only,
+2020-12-14,https://mikuonly.com/lives/EVT-0223,ABUソングフェスティバル,,,オンライン,15:00,presence_only,1,,,,,,,archive only,
+2023-02-23,https://mikuonly.com/lives/EVT-0225-20230223-D,初音ミク JAPAN TOUR 2023 ～THUNDERBOLT～,名古屋,Zepp Nagoya,日本,13:00,exact,23,4765:2023-02-23:day,初音ミク JAPAN TOUR 2023 〜THUNDERBOLT〜 名古屋,Zepp Nagoya,JP,23,1,same titles,
+2023-02-23,https://mikuonly.com/lives/EVT-0225-20230223-N,初音ミク JAPAN TOUR 2023 ～THUNDERBOLT～,名古屋,Zepp Nagoya,日本,18:00,exact,23,4765:2023-02-23:night,初音ミク JAPAN TOUR 2023 〜THUNDERBOLT〜 名古屋,Zepp Nagoya,JP,23,1,same titles,
+2023-03-04,https://mikuonly.com/lives/EVT-0225-20230304-D,初音ミク JAPAN TOUR 2023 ～THUNDERBOLT～,大阪,Zepp Namba（OSAKA）,日本,13:00,exact,23,4766:2023-03-04:day,初音ミク JAPAN TOUR 2023 〜THUNDERBOLT〜 大阪,Zepp Namba,JP,23,1,same titles,
+2023-03-04,https://mikuonly.com/lives/EVT-0225-20230304-N,初音ミク JAPAN TOUR 2023 ～THUNDERBOLT～,大阪,Zepp Namba（OSAKA）,日本,18:00,exact,23,4766:2023-03-04:night,初音ミク JAPAN TOUR 2023 〜THUNDERBOLT〜 大阪,Zepp Namba,JP,23,1,same titles,
+2023-03-11,https://mikuonly.com/lives/EVT-0225-20230311-N,初音ミク JAPAN TOUR 2023 ～THUNDERBOLT～,福岡,Zepp Fukuoka,日本,18:00,exact,23,4767:2023-03-11:night,初音ミク JAPAN TOUR 2023 〜THUNDERBOLT〜 福岡市,Zepp Fukuoka,JP,23,1,same titles,
+2023-03-18,https://mikuonly.com/lives/EVT-0225-20230318-D,初音ミク JAPAN TOUR 2023 ～THUNDERBOLT～,東京,Zepp DiverCity（TOKYO）,日本,13:00,exact,23,4768:2023-03-18:day,初音ミク JAPAN TOUR 2023 〜THUNDERBOLT〜 東京,Zepp DiverCity,JP,23,1,same titles,
+2023-03-18,https://mikuonly.com/lives/EVT-0225-20230318-N,初音ミク JAPAN TOUR 2023 ～THUNDERBOLT～,東京,Zepp DiverCity（TOKYO）,日本,18:00,exact,23,4768:2023-03-18:night,初音ミク JAPAN TOUR 2023 〜THUNDERBOLT〜 東京,Zepp DiverCity,JP,23,1,same titles,
+2023-03-19,https://mikuonly.com/lives/EVT-0225-20230319-D,初音ミク JAPAN TOUR 2023 ～THUNDERBOLT～,東京,Zepp DiverCity（TOKYO）,日本,13:00,exact,23,4768:2023-03-19:day,初音ミク JAPAN TOUR 2023 〜THUNDERBOLT〜 東京,Zepp DiverCity,JP,23,1,same titles,
+2023-03-19,https://mikuonly.com/lives/EVT-0225-20230319-N,初音ミク JAPAN TOUR 2023 ～THUNDERBOLT～,東京,Zepp DiverCity（TOKYO）,日本,18:00,exact,23,4768:2023-03-19:night,初音ミク JAPAN TOUR 2023 〜THUNDERBOLT〜 東京,Zepp DiverCity,JP,23,1,same titles,
+2023-03-25,https://mikuonly.com/lives/EVT-0225-20230325-N,初音ミク JAPAN TOUR 2023 ～THUNDERBOLT～,札幌,Zepp Sapporo,日本,18:00,exact,23,4769:2023-03-25:night,初音ミク JAPAN TOUR 2023 〜THUNDERBOLT〜 札幌,Zepp Sapporo,JP,23,1,same titles,
+2023-06-04,https://mikuonly.com/lives/EVT-0226-20230604-D,初音ミク×鼓童 2023 結,東京,NHKホール,日本,13:00,exact,23,5910:2023-06-04:day,初音ミク×鼓童スペシャルライブ２０２３ ～結～,NHK Hall,JP,24,1,length,3/3 ∅/8
+2023-06-03,https://mikuonly.com/lives/EVT-0226-20230604-N,初音ミク×鼓童 2023 結,東京,NHKホール,日本,19:00,exact,23,5910:2023-06-03:night,初音ミク×鼓童スペシャルライブ２０２３ ～結～,NHK Hall,JP,24,1,length,3/3 6/6 ∅/8
+2023-06-03,https://mikuonly.com/lives/EVT-0226,初音ミク×鼓童 2023 結,東京,NHKホール,日本,13:00,exact,24,5910:2023-06-03:day,初音ミク×鼓童スペシャルライブ２０２３ ～結～,NHK Hall,JP,24,1,titles,3/3
+2024-03-31,https://mikuonly.com/lives/EVT-0228,MIKU FES’24(春)～Happy 16th Birthday～,東京,日本武道館,日本,17:30,exact,23,3000000003:2024-03-31,MIKU FES '24（春）,日本武道館,JP,23,1,titles,1/1 16/16
+2024-04-12,https://mikuonly.com/lives/EVT-0229,Coachella 2024,Indio,Coachella会場 Mojave Stage,未確定,21:50,aggregate,10,,,,,,,archive only,
+2024-04-27,https://mikuonly.com/lives/EVT-0230,Ado SPECIAL LIVE 2024「心臓」,東京,国立競技場,日本,18:00,aggregate,1,,,,,,,archive only,
+2025-04-19,https://mikuonly.com/lives/EVT-0231-20250419-D,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～,大阪,Zepp Namba（OSAKA）,日本,13:00,exact,23,8380:2025-04-19:day,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～ 大阪,Zepp Namba,JP,23,1,same titles,
+2025-04-19,https://mikuonly.com/lives/EVT-0231-20250419-N,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～,大阪,Zepp Namba（OSAKA）,日本,18:00,exact,23,8380:2025-04-19:night,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～ 大阪,Zepp Namba,JP,23,1,same titles,
+2025-04-26,https://mikuonly.com/lives/EVT-0231-20250426-D,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～,愛知,Zepp Nagoya,日本,13:00,exact,23,8381:2025-04-26:day,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～ 愛知,Zepp Nagoya,JP,23,1,same titles,
+2025-04-26,https://mikuonly.com/lives/EVT-0231-20250426-N,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～,愛知,Zepp Nagoya,日本,18:00,exact,23,8381:2025-04-26:night,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～ 愛知,Zepp Nagoya,JP,23,1,same titles,
+2025-04-29,https://mikuonly.com/lives/EVT-0231-20250429-D,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～,福岡,Zepp Fukuoka,日本,13:00,exact,23,8382:2025-04-29:day,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～ 福岡,Zepp Fukuoka,JP,23,1,same titles,
+2025-04-29,https://mikuonly.com/lives/EVT-0231-20250429-N,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～,福岡,Zepp Fukuoka,日本,18:00,exact,23,8382:2025-04-29:night,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～ 福岡,Zepp Fukuoka,JP,23,1,same titles,
+2025-05-02,https://mikuonly.com/lives/EVT-0231-20250502-D,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～,東京,Zepp Haneda（TOKYO）,日本,13:00,exact,23,8383:2025-05-02:day,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～ 東京,Zepp Haneda,JP,23,1,same titles,
+2025-05-02,https://mikuonly.com/lives/EVT-0231-20250502-N,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～,東京,Zepp Haneda（TOKYO）,日本,18:00,exact,23,8383:2025-05-02:night,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～ 東京,Zepp Haneda,JP,23,1,same titles,
+2025-05-03,https://mikuonly.com/lives/EVT-0231-20250503-D,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～,東京,Zepp Haneda（TOKYO）,日本,13:00,exact,23,8383:2025-05-03:day,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～ 東京,Zepp Haneda,JP,23,1,same titles,
+2025-05-03,https://mikuonly.com/lives/EVT-0231-20250503-N,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～,東京,Zepp Haneda（TOKYO）,日本,18:00,exact,23,8383:2025-05-03:night,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～ 東京,Zepp Haneda,JP,23,1,same titles,
+2025-05-06,https://mikuonly.com/lives/EVT-0231-20250506-D,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～,香川,レクザムホール 大ホール,日本,13:00,exact,23,8384:2025-05-06:day,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～ 香川,レクザムホール 大ホール,JP,23,1,same titles,
+2025-05-17,https://mikuonly.com/lives/EVT-0231-20250517-N,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～,札幌,Zepp Sapporo,日本,18:00,exact,23,8385:2025-05-17:night,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～ 北海道,Zepp Sapporo,JP,23,1,same titles,
+2025-05-31,https://mikuonly.com/lives/EVT-0231-20250531-D,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～,沖縄,那覇文化芸術劇場なはーと 大劇場,日本,13:00,exact,23,8386:2025-05-31:day,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～ 沖縄,那覇文化芸術劇場なはーと 大劇場,JP,23,1,same titles,
+2025-05-31,https://mikuonly.com/lives/EVT-0231-20250531-N,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～,沖縄,那覇文化芸術劇場なはーと 大劇場,日本,18:00,exact,23,8386:2025-05-31:night,初音ミク JAPAN LIVE TOUR 2025 ～BLOOMING～ 沖縄,那覇文化芸術劇場なはーと 大劇場,JP,23,1,same titles,
+2026-01-24,https://mikuonly.com/lives/EVT-0233,PENTATONIC,横浜,横浜BUNTAI,日本,14:00,exact,4,,,,,,,archive only,
+2026-02-11,https://mikuonly.com/lives/EVT-0234-D,SATELIGHT 30th Anniversary SATEFES！,立川,TACHIKAWA STAGE GARDEN（立川ステージガーデン）,日本,14:00,presence_only,1,,,,,,,archive only,
+2026-02-11,https://mikuonly.com/lives/EVT-0234-N,SATELIGHT 30th Anniversary SATEFES！,立川,TACHIKAWA STAGE GARDEN（立川ステージガーデン）,日本,19:00,presence_only,1,,,,,,,archive only,
+2026-04-30,https://mikuonly.com/lives/EVT-0236-0430,Project Circles Live at KT Zepp Yokohama - Psychedelic Live Day,横浜,KT Zepp Yokohama,日本,18:45,none,2,,,,,,,archive only,
+2026-05-01,https://mikuonly.com/lives/EVT-0236-0501-A1,Project Circles Live at KT Zepp Yokohama - Hybrid Live Day (Act.1),横浜,KT Zepp Yokohama,日本,12:45,none,1,,,,,,,archive only,
+2026-05-01,https://mikuonly.com/lives/EVT-0236-0501-A2,Project Circles Live at KT Zepp Yokohama - Hybrid Live Day (Act.2),横浜,KT Zepp Yokohama,日本,18:30,none,0,,,,,,,archive only,
+2026-05-04,https://mikuonly.com/lives/EVT-0236-0504,Project Circles Live at KT Zepp Yokohama - Acoustic Live Day,横浜,KT Zepp Yokohama,日本,17:45,none,6,,,,,,,archive only,
+2009-08-31,https://mikuonly.com/lives/EVT-0237,ミクFES '09（夏）- 初音ミク 2nd Anniversary -,東京,新木場STUDIO COAST,日本,19:00,exact,28,3000000002:2009-08-31,ミクFES '09（夏）,新木場STUDIO COAST,JP,28,1,titles,1/1 4/4 17/17 21-22/21-22
+2019-07-27,https://mikuonly.com/lives/EVT-40AEE0E150D14DF49630,HATSUNE MIKU EXPO 2019 Taiwan & Hong Kong,香港,スターホール,中国大陸,20:00,exact,25,2490:2019-07-27:night,MIKU EXPO 2019 Hong Kong,STAR HALL,HK,25,1,titles,1/1 7/7 21/21
+2019-05-11,https://mikuonly.com/lives/EVT-D52B81F3D76D4D81B01C,HATSUNE MIKU EXPO 2019 Taiwan & Hong Kong,New Taipei City,New Taipei City Exhibition Hall,Taiwan,19:00,exact,25,2489:2019-05-11:night,MIKU EXPO 2019 New Taipei City,New Taipei City Exhibition Hall,TW,25,1,titles,1/1 7/7 21/21
+2026-02-14,https://mikuonly.com/lives/EVT-DECO-D,デコミク LIVE starring 初音ミク『Hello』Produced by DECO*27 / OTOIRO,東京,国立代々木競技場 第一体育館,日本,12:00,exact,27,9401:2026-02-14:day,デコミク LIVE starring 初音ミク『Hello』,国立代々木競技場第一体育館,JP,27,1,titles,3/3 13-14/13-14
+2026-02-14,https://mikuonly.com/lives/EVT-DECO-N,デコミク LIVE starring 初音ミク『Hello』Produced by DECO*27 / OTOIRO,東京,国立代々木競技場 第一体育館,日本,0.75,exact,27,9401:2026-02-14:night,デコミク LIVE starring 初音ミク『Hello』,国立代々木競技場第一体育館,JP,27,1,titles,3/3 13-14/13-14
+2026-01-17,https://mikuonly.com/lives/EVT-LAWSON50-2026-0117-D,初音ミク LAWSON 50th Anniversary Special LIVE,横浜,横浜アリーナ,日本,14:00,exact,24,3000000008:2026-01-17:day,初音ミク LAWSON 50th Anniversary Special LIVE,横浜アリーナ,JP,24,1,same titles,
+2026-01-17,https://mikuonly.com/lives/EVT-LAWSON50-2026-0117-N,初音ミク LAWSON 50th Anniversary Special LIVE,横浜,横浜アリーナ,日本,19:00,exact,24,3000000008:2026-01-17:night,初音ミク LAWSON 50th Anniversary Special LIVE,横浜アリーナ,JP,24,1,same titles,
+2026-01-18,https://mikuonly.com/lives/EVT-LAWSON50-2026-0118-D,初音ミク LAWSON 50th Anniversary Special LIVE,横浜,横浜アリーナ,日本,14:00,exact,24,3000000008:2026-01-18:day,初音ミク LAWSON 50th Anniversary Special LIVE,横浜アリーナ,JP,24,1,same titles,
+2021-06-06,https://mikuonly.com/lives/EVT-ME-2021-0606-1,HATSUNE MIKU EXPO 2021 Online,オンライン,オンライン配信（Twitch / YouTube / Niconico）,日本,10:00,shared,16,3224:2021-06-06,MIKU EXPO 2021 Online,Twitch,ONLINE,16,3,same titles,
+2021-06-06,https://mikuonly.com/lives/EVT-ME-2021-0606-2,HATSUNE MIKU EXPO 2021 Online,オンライン,オンライン配信（Twitch / YouTube / Niconico）,日本,17:00,shared,16,3224:2021-06-06,MIKU EXPO 2021 Online,Twitch,ONLINE,16,3,same titles,
+2021-06-06,https://mikuonly.com/lives/EVT-ME-2021-0606-3,HATSUNE MIKU EXPO 2021 Online,オンライン,オンライン配信（Twitch / YouTube / Niconico）,日本,21:00,shared,16,3224:2021-06-06,MIKU EXPO 2021 Online,Twitch,ONLINE,16,3,same titles,
+2022-06-05,https://mikuonly.com/lives/EVT-ME-2022-0605-1,HATSUNE MIKU EXPO Rewind,オンライン,オンライン配信（Twitch / YouTube）,日本,12:30,shared,18,4114:2022-06-05,MIKU EXPO 2022 Rewind,Twitch,ONLINE,18,3,same titles,
+2022-06-05,https://mikuonly.com/lives/EVT-ME-2022-0605-2,HATSUNE MIKU EXPO Rewind,オンライン,オンライン配信（Twitch / YouTube）,日本,19:30,shared,18,4114:2022-06-05,MIKU EXPO 2022 Rewind,Twitch,ONLINE,18,3,same titles,
+2022-06-05,https://mikuonly.com/lives/EVT-ME-2022-0605-3,HATSUNE MIKU EXPO Rewind,オンライン,オンライン配信（Twitch / YouTube）,日本,23:30,shared,18,4114:2022-06-05,MIKU EXPO 2022 Rewind,Twitch,ONLINE,18,3,same titles,
+2022-11-06,https://mikuonly.com/lives/EVT-ME-2022-1106-1,HATSUNE MIKU EXPO Rewind+,オンライン,オンライン配信（Twitch / YouTube）,日本,10:30,shared,28,4490:2022-11-06,MIKU EXPO 2022 Rewind+,Twitch,ONLINE,28,2,same titles,
+2022-11-06,https://mikuonly.com/lives/EVT-ME-2022-1106-2,HATSUNE MIKU EXPO Rewind+,オンライン,オンライン配信（Twitch / YouTube）,日本,17:30,shared,28,4490:2022-11-06,MIKU EXPO 2022 Rewind+,Twitch,ONLINE,28,2,same titles,
+2023-11-12,https://mikuonly.com/lives/EVT-ME-2023-1112-1,HATSUNE MIKU EXPO 2023 VR,オンライン,オンライン配信（Twitch / YouTube）,日本,11:00,shared,14,5751:2023-11-12,MIKU EXPO 2023 VR,Twitch,ONLINE,14,3,titles,1-2/1-2 10/10
+2023-11-12,https://mikuonly.com/lives/EVT-ME-2023-1112-2,HATSUNE MIKU EXPO 2023 VR,オンライン,オンライン配信（Twitch / YouTube）,日本,17:00,shared,14,5751:2023-11-12,MIKU EXPO 2023 VR,Twitch,ONLINE,14,3,titles,1-2/1-2 10/10
+2023-11-12,https://mikuonly.com/lives/EVT-ME-2023-1112-3,HATSUNE MIKU EXPO 2023 VR,オンライン,オンライン配信（Twitch / YouTube）,日本,21:00,shared,14,5751:2023-11-12,MIKU EXPO 2023 VR,Twitch,ONLINE,14,3,titles,1-2/1-2 10/10
+2026-07-24,https://mikuonly.com/lives/EVT-MM26-HAM-0724-D,初音ミク「マジカルミライ 2026」,浜松,アクトシティ浜松 大ホール,日本,12:00,exact,26,12249:2026-07-24:day,初音ミク「マジカルミライ 2026」in HAMAMATSU,アクトシティ,JP,26,1,titles,25/25
+2026-07-24,https://mikuonly.com/lives/EVT-MM26-HAM-0724-N,初音ミク「マジカルミライ 2026」,浜松,アクトシティ浜松 大ホール,日本,16:30,exact,26,12249:2026-07-24:night,初音ミク「マジカルミライ 2026」in HAMAMATSU,アクトシティ,JP,26,1,titles,25/25
+2026-07-25,https://mikuonly.com/lives/EVT-MM26-HAM-0725-D,初音ミク「マジカルミライ 2026」,浜松,アクトシティ浜松 大ホール,日本,12:00,exact,26,12249:2026-07-25:day,初音ミク「マジカルミライ 2026」in HAMAMATSU,アクトシティ,JP,26,1,titles,25/25
+2026-07-25,https://mikuonly.com/lives/EVT-MM26-HAM-0725-N,初音ミク「マジカルミライ 2026」,浜松,アクトシティ浜松 大ホール,日本,16:30,exact,26,12249:2026-07-25:night,初音ミク「マジカルミライ 2026」in HAMAMATSU,アクトシティ,JP,26,1,titles,25/25
+2026-07-26,https://mikuonly.com/lives/EVT-MM26-HAM-0726-D,初音ミク「マジカルミライ 2026」,浜松,アクトシティ浜松 大ホール,日本,12:00,exact,26,12249:2026-07-26:day,初音ミク「マジカルミライ 2026」in HAMAMATSU,アクトシティ,JP,26,1,titles,25/25
+2026-07-26,https://mikuonly.com/lives/EVT-MM26-HAM-0726-N,初音ミク「マジカルミライ 2026」,浜松,アクトシティ浜松 大ホール,日本,16:30,exact,26,12249:2026-07-26:night,初音ミク「マジカルミライ 2026」in HAMAMATSU,アクトシティ,JP,26,1,titles,25/25
+2026-08-14,https://mikuonly.com/lives/EVT-MM26-OSA-0814-D,初音ミク「マジカルミライ 2026」,大阪,インテックス大阪 5号館A,日本,12:00,exact,26,12250:2026-08-14:day,初音ミク「マジカルミライ 2026」in OSAKA,インテックス大阪,JP,26,1,titles,25/25
+2026-08-14,https://mikuonly.com/lives/EVT-MM26-OSA-0814-N,初音ミク「マジカルミライ 2026」,大阪,インテックス大阪 5号館A,日本,16:30,exact,26,12250:2026-08-14:night,初音ミク「マジカルミライ 2026」in OSAKA,インテックス大阪,JP,26,1,titles,25/25
+2026-08-15,https://mikuonly.com/lives/EVT-MM26-OSA-0815-D,初音ミク「マジカルミライ 2026」,大阪,インテックス大阪 5号館A,日本,12:00,exact,26,12250:2026-08-15:day,初音ミク「マジカルミライ 2026」in OSAKA,インテックス大阪,JP,26,1,titles,25/25
+2026-08-15,https://mikuonly.com/lives/EVT-MM26-OSA-0815-N,初音ミク「マジカルミライ 2026」,大阪,インテックス大阪 5号館A,日本,16:30,exact,26,12250:2026-08-15:night,初音ミク「マジカルミライ 2026」in OSAKA,インテックス大阪,JP,26,1,titles,25/25
+2026-08-16,https://mikuonly.com/lives/EVT-MM26-OSA-0816-D,初音ミク「マジカルミライ 2026」,大阪,インテックス大阪 5号館A,日本,12:00,exact,26,12250:2026-08-16:day,初音ミク「マジカルミライ 2026」in OSAKA,インテックス大阪,JP,26,1,titles,25/25
+2026-08-16,https://mikuonly.com/lives/EVT-MM26-OSA-0816-N,初音ミク「マジカルミライ 2026」,大阪,インテックス大阪 5号館A,日本,16:30,exact,26,12250:2026-08-16:night,初音ミク「マジカルミライ 2026」in OSAKA,インテックス大阪,JP,26,1,titles,25/25
+2026-08-28,https://mikuonly.com/lives/EVT-MM26-TOK-0828-D,初音ミク「マジカルミライ 2026」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,12:00,shared,26,12251:2026-08-28:day,初音ミク「マジカルミライ 2026」in TOKYO,幕張メッセ,JP,26,1,titles,25/25
+2026-08-28,https://mikuonly.com/lives/EVT-MM26-TOK-0828-N,初音ミク「マジカルミライ 2026」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,16:30,shared,26,12251:2026-08-28:night,初音ミク「マジカルミライ 2026」in TOKYO,幕張メッセ,JP,26,1,titles,25/25
+2026-08-29,https://mikuonly.com/lives/EVT-MM26-TOK-0829-D,初音ミク「マジカルミライ 2026」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,12:00,shared,26,12251:2026-08-29:day,初音ミク「マジカルミライ 2026」in TOKYO,幕張メッセ,JP,26,1,titles,25/25
+2026-08-29,https://mikuonly.com/lives/EVT-MM26-TOK-0829-N,初音ミク「マジカルミライ 2026」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,16:30,shared,26,12251:2026-08-29:night,初音ミク「マジカルミライ 2026」in TOKYO,幕張メッセ,JP,26,1,titles,25/25
+2026-08-30,https://mikuonly.com/lives/EVT-MM26-TOK-0830-D,初音ミク「マジカルミライ 2026」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,12:00,shared,26,12251:2026-08-30:day,初音ミク「マジカルミライ 2026」in TOKYO,幕張メッセ,JP,26,1,titles,25/25
+2026-08-30,https://mikuonly.com/lives/EVT-MM26-TOK-0830-N,初音ミク「マジカルミライ 2026」,千葉（東京公演）,幕張メッセ 国際展示場 9ホール,日本,16:30,shared,26,12251:2026-08-30:night,初音ミク「マジカルミライ 2026」in TOKYO,幕張メッセ,JP,26,1,titles,25/25
+2018-10-13,https://mikuonly.com/lives/EVT-MWY-2018-BJ-1013-D,未来有你・HATSUNE MIKU WITH YOU 2018 未来之旅・期待有你,北京,華熙LIVE・五棵松M空間,中国大陸,14:00,exact,25,2085:2018-10-13:day,MIKU WITH YOU 2018 in Beijing,五棵松M空间 (M Space),CN,25,1,titles,1/1 5/5 8/8 10/10 20/20
+2018-10-13,https://mikuonly.com/lives/EVT-MWY-2018-BJ-1013-N,未来有你・HATSUNE MIKU WITH YOU 2018 未来之旅・期待有你,北京,華熙LIVE・五棵松M空間,中国大陸,19:30,exact,22,2085:2018-10-13:night,MIKU WITH YOU 2018 in Beijing,五棵松M空间 (M Space),CN,25,1,length,1/1 5/5 8/8 10/10 20/20 ∅/23-25
+2018-10-20,https://mikuonly.com/lives/EVT-MWY-2018-CD-1020-D,未来有你・HATSUNE MIKU WITH YOU 2018 未来之旅・期待有你,成都,華熙LIVE・528空間,中国大陸,14:00,exact,25,2086:2018-10-20:day,MIKU WITH YOU 2018 in Chengdu,华熙LIVE·528,CN,25,1,titles,1/1 5/5 8/8 20/20
+2018-10-20,https://mikuonly.com/lives/EVT-MWY-2018-CD-1020-N,未来有你・HATSUNE MIKU WITH YOU 2018 未来之旅・期待有你,成都,華熙LIVE・528空間,中国大陸,19:30,exact,25,2086:2018-10-20:night,MIKU WITH YOU 2018 in Chengdu,华熙LIVE·528,CN,25,1,titles,1/1 5/5 8/8 20/20
+2018-10-27,https://mikuonly.com/lives/EVT-MWY-2018-SH-1027-D,未来有你・HATSUNE MIKU WITH YOU 2018 未来之旅・期待有你,上海,1862時尚芸術中心,中国大陸,14:00,exact,25,2087:2018-10-27:day,MIKU WITH YOU 2018 in Shanghai,1862時尚芸術中心,CN,25,1,titles,1/1 5/5 8/8 20/20
+2018-10-27,https://mikuonly.com/lives/EVT-MWY-2018-SH-1027-N,未来有你・HATSUNE MIKU WITH YOU 2018 未来之旅・期待有你,上海,1862時尚芸術中心,中国大陸,19:30,exact,25,2087:2018-10-27:night,MIKU WITH YOU 2018 in Shanghai,1862時尚芸術中心,CN,25,1,titles,1/1 5/5 8/8 20/20
+2018-10-28,https://mikuonly.com/lives/EVT-MWY-2018-SH-1028-D,未来有你・HATSUNE MIKU WITH YOU 2018 未来之旅・期待有你,上海,1862時尚芸術中心,中国大陸,14:00,exact,25,2087:2018-10-28:day,MIKU WITH YOU 2018 in Shanghai,1862時尚芸術中心,CN,25,1,titles,1/1 5/5 8/8 20/20
+2018-10-28,https://mikuonly.com/lives/EVT-MWY-2018-SH-1028-N,未来有你・HATSUNE MIKU WITH YOU 2018 未来之旅・期待有你,上海,1862時尚芸術中心,中国大陸,19:30,exact,25,2087:2018-10-28:night,MIKU WITH YOU 2018 in Shanghai,1862時尚芸術中心,CN,25,1,titles,1/1 5/5 8/8 20/20
+2019-11-16,https://mikuonly.com/lives/EVT-MWY-2019-BJ-1116-D,未来有你・HATSUNE MIKU WITH YOU 2019 中国4都市巡演,北京,華熙LIVE・五棵松M空間,中国大陸,14:00,exact,25,3754:2019-11-16:day,MIKU WITH YOU 2019 in Beijing,M Space,CN,25,1,titles,16-18/16-18
+2019-11-16,https://mikuonly.com/lives/EVT-MWY-2019-BJ-1116-N,未来有你・HATSUNE MIKU WITH YOU 2019 中国4都市巡演,北京,華熙LIVE・五棵松M空間,中国大陸,19:00,exact,25,3754:2019-11-16:night,MIKU WITH YOU 2019 in Beijing,M Space,CN,25,1,titles,16-18/16-18
+2019-11-09,https://mikuonly.com/lives/EVT-MWY-2019-CD-1109-N,未来有你・HATSUNE MIKU WITH YOU 2019 中国4都市巡演,成都,華熙LIVE・528M空間,中国大陸,19:00,exact,25,3753:2019-11-09,MIKU WITH YOU 2019 in Chengdu,HUAXI LIVE 528 M Space,CN,25,1,titles,16-18/16-18
+2019-11-23,https://mikuonly.com/lives/EVT-MWY-2019-GZ-1123-D,未来有你・HATSUNE MIKU WITH YOU 2019 中国4都市巡演,広州,広東芸術劇院,中国大陸,14:00,exact,25,3755:2019-11-23:day,MIKU WITH YOU 2019 in Guangzhou,Guangzhou Canton Art Theater (Guangzhou Opera House),CN,25,1,titles,16-18/16-18
+2019-11-23,https://mikuonly.com/lives/EVT-MWY-2019-GZ-1123-N,未来有你・HATSUNE MIKU WITH YOU 2019 中国4都市巡演,広州,広東芸術劇院,中国大陸,19:00,exact,25,3755:2019-11-23:night,MIKU WITH YOU 2019 in Guangzhou,Guangzhou Canton Art Theater (Guangzhou Opera House),CN,25,1,titles,16-18/16-18
+2019-11-24,https://mikuonly.com/lives/EVT-MWY-2019-GZ-1124-N,未来有你・HATSUNE MIKU WITH YOU 2019 中国4都市巡演,広州,広東芸術劇院,中国大陸,19:00,exact,25,3755:2019-11-24,MIKU WITH YOU 2019 in Guangzhou,Guangzhou Canton Art Theater (Guangzhou Opera House),CN,25,1,titles,16-18/16-18
+2019-11-02,https://mikuonly.com/lives/EVT-MWY-2019-SH-1102-D,未来有你・HATSUNE MIKU WITH YOU 2019 中国4都市巡演,上海,1862時尚芸術中心,中国大陸,14:00,exact,25,3752:2019-11-02:day,MIKU WITH YOU 2019 in Shanghai,1862 Theater,CN,25,1,titles,16-18/16-18
+2019-11-02,https://mikuonly.com/lives/EVT-MWY-2019-SH-1102-N,未来有你・HATSUNE MIKU WITH YOU 2019 中国4都市巡演,上海,1862時尚芸術中心,中国大陸,19:00,exact,25,3752:2019-11-02:night,MIKU WITH YOU 2019 in Shanghai,1862 Theater,CN,25,1,titles,16-18/16-18
+2019-11-03,https://mikuonly.com/lives/EVT-MWY-2019-SH-1103-D,未来有你・HATSUNE MIKU WITH YOU 2019 中国4都市巡演,上海,1862時尚芸術中心,中国大陸,14:00,exact,25,3752:2019-11-03:day,MIKU WITH YOU 2019 in Shanghai,1862 Theater,CN,25,1,titles,16-18/16-18
+2019-11-03,https://mikuonly.com/lives/EVT-MWY-2019-SH-1103-N,未来有你・HATSUNE MIKU WITH YOU 2019 中国4都市巡演,上海,1862時尚芸術中心,中国大陸,19:00,exact,25,3752:2019-11-03:night,MIKU WITH YOU 2019 in Shanghai,1862 Theater,CN,25,1,titles,16-18/16-18
+2026-12-26,https://mikuonly.com/lives/EVT-MWY-2026-CD-1226-N,MIKU WITH YOU 2026,成都,成都金融城演艺中心,中国大陸,19:00,none,0,3000000001:2026-12-26,MIKU WITH YOU 2026 in Chengdu,成都金融城演艺中心,CN,0,1,no reference tracks,
+2026-10-31,https://mikuonly.com/lives/EVT-MWY-2026-SH-1031-D,MIKU WITH YOU 2026,上海,静安体育中心,中国大陸,14:00,exact,24,13120:2026-10-31:day,MIKU WITH YOU 2026 in Shanghai,上海静安体育中心,CN,24,1,titles,7-8/7-8 11/11 22-23/22-23
+2026-10-31,https://mikuonly.com/lives/EVT-MWY-2026-SH-1031-N,MIKU WITH YOU 2026,上海,静安体育中心,中国大陸,19:00,exact,24,13120:2026-10-31:night,MIKU WITH YOU 2026 in Shanghai,上海静安体育中心,CN,24,1,titles,7-8/7-8 11/11 22-23/22-23
+2026-11-01,https://mikuonly.com/lives/EVT-MWY-2026-SH-1101-D,MIKU WITH YOU 2026,上海,静安体育中心,中国大陸,14:00,exact,24,13120:2026-11-01:day,MIKU WITH YOU 2026 in Shanghai,上海静安体育中心,CN,24,1,titles,7-8/7-8 11/11 22-23/22-23
+2026-11-01,https://mikuonly.com/lives/EVT-MWY-2026-SH-1101-N,MIKU WITH YOU 2026,上海,静安体育中心,中国大陸,19:00,exact,24,13120:2026-11-01:night,MIKU WITH YOU 2026 in Shanghai,上海静安体育中心,CN,24,1,titles,7-8/7-8 11/11 22-23/22-23
+2026-03-20,https://mikuonly.com/lives/EVT-PKM-20-D,ポケモン feat. 初音ミク VOLTAGE Live！,船橋,LaLa arena TOKYO-BAY,日本,12:00,exact,27,3000000009:2026-03-20:day,ポケモン feat. 初音ミク VOLTAGE Live！,LaLa arena TOKYO-BAY,JP,27,1,same titles,
+2026-03-20,https://mikuonly.com/lives/EVT-PKM-20-N,ポケモン feat. 初音ミク VOLTAGE Live！,船橋,LaLa arena TOKYO-BAY,日本,18:00,exact,27,3000000009:2026-03-20:night,ポケモン feat. 初音ミク VOLTAGE Live！,LaLa arena TOKYO-BAY,JP,27,1,same titles,
+2026-03-21,https://mikuonly.com/lives/EVT-PKM-21-D,ポケモン feat. 初音ミク VOLTAGE Live！,船橋,LaLa arena TOKYO-BAY,日本,12:00,exact,27,3000000009:2026-03-21:day,ポケモン feat. 初音ミク VOLTAGE Live！,LaLa arena TOKYO-BAY,JP,27,1,same titles,
+2026-03-21,https://mikuonly.com/lives/EVT-PKM-21-N,ポケモン feat. 初音ミク VOLTAGE Live！,船橋,LaLa arena TOKYO-BAY,日本,18:00,exact,27,3000000009:2026-03-21:night,ポケモン feat. 初音ミク VOLTAGE Live！,LaLa arena TOKYO-BAY,JP,27,1,same titles,
+2026-03-22,https://mikuonly.com/lives/EVT-PKM-22-D,ポケモン feat. 初音ミク VOLTAGE Live！,船橋,LaLa arena TOKYO-BAY,日本,12:00,exact,27,3000000009:2026-03-22:day,ポケモン feat. 初音ミク VOLTAGE Live！,LaLa arena TOKYO-BAY,JP,27,1,same titles,
+2026-03-22,https://mikuonly.com/lives/EVT-PKM-22-N,ポケモン feat. 初音ミク VOLTAGE Live！,船橋,LaLa arena TOKYO-BAY,日本,18:00,exact,27,3000000009:2026-03-22:night,ポケモン feat. 初音ミク VOLTAGE Live！,LaLa arena TOKYO-BAY,JP,27,1,same titles,
+2015-02-07,https://mikuonly.com/lives/EVT-SNOW15-0207-D,SNOW MIKU LIVE! 2015 presents MIKU EXPO Live Set,札幌,Zepp Sapporo,日本,13:00,shared,27,3792:2015-02-07:day,SNOW MIKU LIVE! 2015 presents MIKU EXPO Live Set,Zepp Sapporo,JP,27,1,titles,4/4 27/27
+2015-02-07,https://mikuonly.com/lives/EVT-SNOW15-0207-N,SNOW MIKU LIVE! 2015 presents MIKU EXPO Live Set,札幌,Zepp Sapporo,日本,19:00,shared,27,3792:2015-02-07:night,SNOW MIKU LIVE! 2015 presents MIKU EXPO Live Set,Zepp Sapporo,JP,27,1,titles,4/4 27/27
+2015-02-08,https://mikuonly.com/lives/EVT-SNOW15-0208-D,SNOW MIKU LIVE! 2015 presents MIKU EXPO Live Set,札幌,Zepp Sapporo,日本,13:00,shared,27,3792:2015-02-08:day,SNOW MIKU LIVE! 2015 presents MIKU EXPO Live Set,Zepp Sapporo,JP,27,1,titles,4/4 27/27
+2015-02-08,https://mikuonly.com/lives/EVT-SNOW15-0208-N,SNOW MIKU LIVE! 2015 presents MIKU EXPO Live Set,札幌,Zepp Sapporo,日本,18:00,shared,27,3792:2015-02-08:night,SNOW MIKU LIVE! 2015 presents MIKU EXPO Live Set,Zepp Sapporo,JP,27,1,titles,4/4 27/27
+2018-02-09,https://mikuonly.com/lives/EVT-SNOW18-0209-D,SNOW MIKU LIVE! 2018,札幌,Zepp Sapporo,日本,14:00,shared,26,1618:2018-02-09:day,SNOW MIKU LIVE! 2018,Zepp Sapporo,JP,26,1,same titles,
+2018-02-09,https://mikuonly.com/lives/EVT-SNOW18-0209-N,SNOW MIKU LIVE! 2018,札幌,Zepp Sapporo,日本,19:00,shared,26,1618:2018-02-09:night,SNOW MIKU LIVE! 2018,Zepp Sapporo,JP,26,1,same titles,
+2018-02-10,https://mikuonly.com/lives/EVT-SNOW18-0210-D,SNOW MIKU LIVE! 2018,札幌,Zepp Sapporo,日本,14:00,shared,26,1618:2018-02-10:day,SNOW MIKU LIVE! 2018,Zepp Sapporo,JP,26,1,same titles,
+2018-02-10,https://mikuonly.com/lives/EVT-SNOW18-0210-N,SNOW MIKU LIVE! 2018,札幌,Zepp Sapporo,日本,18:00,shared,26,1618:2018-02-10:night,SNOW MIKU LIVE! 2018,Zepp Sapporo,JP,26,1,same titles,
+2019-02-09,https://mikuonly.com/lives/EVT-SNOW19-0209-D,SNOW MIKU LIVE! 2019,札幌,Zepp Sapporo,日本,14:00,shared,25,2422:2019-02-09:day,SNOW MIKU LIVE! 2019,Zepp Sapporo,JP,26,1,length,∅/2 3/∅ ∅/18
+2019-02-09,https://mikuonly.com/lives/EVT-SNOW19-0209-N,SNOW MIKU LIVE! 2019,札幌,Zepp Sapporo,日本,19:00,shared,25,2422:2019-02-09:night,SNOW MIKU LIVE! 2019,Zepp Sapporo,JP,26,1,length,∅/2 3/∅ ∅/18
+2019-02-10,https://mikuonly.com/lives/EVT-SNOW19-0210-D,SNOW MIKU LIVE! 2019,札幌,Zepp Sapporo,日本,14:00,shared,25,2422:2019-02-10:day,SNOW MIKU LIVE! 2019,Zepp Sapporo,JP,26,1,length,∅/2 3/∅ ∅/18
+2019-02-10,https://mikuonly.com/lives/EVT-SNOW19-0210-N,SNOW MIKU LIVE! 2019,札幌,Zepp Sapporo,日本,18:00,shared,25,2422:2019-02-10:night,SNOW MIKU LIVE! 2019,Zepp Sapporo,JP,26,1,length,∅/2 3/∅ ∅/18
+2027-02-05,https://mikuonly.com/lives/EVT-SNOW27-0205-D,SNOW MIKU LIVE! 2027,札幌,Zepp Sapporo,日本,13:00,none,0,13226:2027-02-05:day,SNOW MIKU LIVE! 2027,Zepp Sapporo,JP,0,1,no reference tracks,
+2027-02-05,https://mikuonly.com/lives/EVT-SNOW27-0205-N,SNOW MIKU LIVE! 2027,札幌,Zepp Sapporo,日本,17:00,none,0,13226:2027-02-05:night,SNOW MIKU LIVE! 2027,Zepp Sapporo,JP,0,1,no reference tracks,
+2027-02-06,https://mikuonly.com/lives/EVT-SNOW27-0206-D,SNOW MIKU LIVE! 2027,札幌,Zepp Sapporo,日本,13:00,none,0,13226:2027-02-06:day,SNOW MIKU LIVE! 2027,Zepp Sapporo,JP,0,1,no reference tracks,
+2027-02-06,https://mikuonly.com/lives/EVT-SNOW27-0206-N,SNOW MIKU LIVE! 2027,札幌,Zepp Sapporo,日本,17:00,none,0,13226:2027-02-06:night,SNOW MIKU LIVE! 2027,Zepp Sapporo,JP,0,1,no reference tracks,
+2027-02-07,https://mikuonly.com/lives/EVT-SNOW27-0207-D,SNOW MIKU LIVE! 2027,札幌,Zepp Sapporo,日本,13:00,none,0,13226:2027-02-07:day,SNOW MIKU LIVE! 2027,Zepp Sapporo,JP,0,1,no reference tracks,
+2027-02-07,https://mikuonly.com/lives/EVT-SNOW27-0207-N,SNOW MIKU LIVE! 2027,札幌,Zepp Sapporo,日本,17:00,none,0,13226:2027-02-07:night,SNOW MIKU LIVE! 2027,Zepp Sapporo,JP,0,1,no reference tracks,
+2024-04-27,,,,,,,,,12709:2024-04-27,初音ミクシンフォニー 2024 〜Luka 15th Anniversary〜 東京,サントリーホール,JP,21,0,local only,
+2026-06-20,,,,,,,,,12713:2026-06-20,初音ミクシンフォニー 2026 札幌,札幌コンサートホール Kitara,JP,19,0,local only,
+2026-07-05,,,,,,,,,12714:2026-07-05,初音ミクシンフォニー 2026 東京,サントリーホール,JP,19,0,local only,
+2026-10-10,,,,,,,,,12739:2026-10-10,初音ミクシンフォニー 2026-2027 〜Melodies on the Keys〜 横浜,横浜国際平和会議場,JP,16,0,local only,
+2027-01-10,,,,,,,,,12740:2027-01-10,初音ミクシンフォニー 2026-2027 〜Melodies on the Keys〜 大阪,大阪府立国際会議場,JP,0,0,local only,
+2026-11-20,,,,,,,,,12940:2026-11-20:night,初音ミク×鼓童スペシャルライブ～響演～,NHK Hall,JP,18,0,local only,
+2026-11-21,,,,,,,,,12940:2026-11-21:day,初音ミク×鼓童スペシャルライブ～響演～,NHK Hall,JP,18,0,local only,
+2027-03-13,,,,,,,,,13209:2027-03-13,初音ミクシンフォニー 2027 featuring 39ch 横浜,横浜国際平和会議場,JP,0,0,local only,
+2027-04-10,,,,,,,,,13210:2027-04-10,初音ミクシンフォニー 2027 featuring 39ch 東京,東京オペラシティ コンサートホール,JP,0,0,local only,
+2018-11-24,,,,,,,,,2504:2018-11-24,初音ミクシンフォニー 2018-2019 東京都,横浜国際平和会議場,JP,25,0,local only,
+2019-10-14,,,,,,,,,2870:2019-10-14,初音ミクシンフォニー 2019 横浜市,横浜国際平和会議場,JP,28,0,local only,
+2019-12-23,,,,,,,,,2871:2019-12-23,初音ミクシンフォニー 2019 大阪市,Festival Hall,JP,28,0,local only,
+2020-09-21,,,,,,,,,2954:2020-09-21,初音ミクシンフォニー 2020 〜5th Anniversary〜 東京都,サントリーホール,JP,23,0,local only,
+2020-10-17,,,,,,,,,2955:2020-10-17,初音ミクシンフォニー 2020 〜5th Anniversary〜 横浜市,横浜国際平和会議場,JP,19,0,local only,
+2020-11-17,,,,,,,,,2956:2020-11-17,初音ミクシンフォニー 2020 〜5th Anniversary〜 大阪市,Festival Hall,JP,18,0,local only,
+2016-08-26,,,,,,,,,2957:2016-08-26,初音ミクシンフォニー 2016 東京都,東京国際フォーラム,JP,29,0,local only,
+2017-11-17,,,,,,,,,2958:2017-11-17,初音ミクシンフォニー 2017 大阪市,Festival Hall,JP,28,0,local only,
+2017-11-29,,,,,,,,,2959:2017-11-29,初音ミクシンフォニー 2017 東京都,東京国際フォーラム,JP,29,0,local only,
+2019-01-25,,,,,,,,,2960:2019-01-25,初音ミクシンフォニー 2018-2019 大阪市,オリックス劇場,JP,26,0,local only,
+2012-08-29,,,,,,,,,3000000004:2012-08-29,夏の終わりの39祭り,横浜赤レンガ倉庫 イベント広場,JP,4,0,local only,
+2013-08-03,,,,,,,,,3000000005:2013-08-03:day,「夏祭初音鑑」大阪公演,グランフロント大阪 北館4F ナレッジシアター,JP,11,0,local only,
+2013-08-03,,,,,,,,,3000000005:2013-08-03:night,「夏祭初音鑑」大阪公演,グランフロント大阪 北館4F ナレッジシアター,JP,11,0,local only,
+2013-08-04,,,,,,,,,3000000005:2013-08-04:day,「夏祭初音鑑」大阪公演,グランフロント大阪 北館4F ナレッジシアター,JP,11,0,local only,
+2013-08-04,,,,,,,,,3000000005:2013-08-04:night,「夏祭初音鑑」大阪公演,グランフロント大阪 北館4F ナレッジシアター,JP,11,0,local only,
+2013-08-05,,,,,,,,,3000000005:2013-08-05:day,「夏祭初音鑑」大阪公演,グランフロント大阪 北館4F ナレッジシアター,JP,11,0,local only,
+2013-08-05,,,,,,,,,3000000005:2013-08-05:night,「夏祭初音鑑」大阪公演,グランフロント大阪 北館4F ナレッジシアター,JP,11,0,local only,
+2013-08-06,,,,,,,,,3000000005:2013-08-06:day,「夏祭初音鑑」大阪公演,グランフロント大阪 北館4F ナレッジシアター,JP,11,0,local only,
+2013-08-06,,,,,,,,,3000000005:2013-08-06:night,「夏祭初音鑑」大阪公演,グランフロント大阪 北館4F ナレッジシアター,JP,11,0,local only,
+2013-08-07,,,,,,,,,3000000005:2013-08-07:day,「夏祭初音鑑」大阪公演,グランフロント大阪 北館4F ナレッジシアター,JP,11,0,local only,
+2013-08-07,,,,,,,,,3000000005:2013-08-07:night,「夏祭初音鑑」大阪公演,グランフロント大阪 北館4F ナレッジシアター,JP,11,0,local only,
+2020-09-26,,,,,,,,,3000000006:2020-09-26,初音ミク GALAXY LIVE 2020,オンライン,ONLINE,8,0,local only,
+2020-09-27,,,,,,,,,3000000006:2020-09-27,初音ミク GALAXY LIVE 2020,オンライン,ONLINE,8,0,local only,
+2021-12-18,,,,,,,,,3000000007:2021-12-18,初音ミク GALAXY LIVE 2021,オンライン,ONLINE,12,0,local only,
+2021-12-19,,,,,,,,,3000000007:2021-12-19,初音ミク GALAXY LIVE 2021,オンライン,ONLINE,12,0,local only,
+2013-08-21,,,,,,,,,3000000010:2013-08-21:day,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-21,,,,,,,,,3000000010:2013-08-21:night,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-22,,,,,,,,,3000000010:2013-08-22:day,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-22,,,,,,,,,3000000010:2013-08-22:night,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-23,,,,,,,,,3000000010:2013-08-23:day,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-23,,,,,,,,,3000000010:2013-08-23:night,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-24,,,,,,,,,3000000010:2013-08-24:day,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-24,,,,,,,,,3000000010:2013-08-24:night,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-25,,,,,,,,,3000000010:2013-08-25:day,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-25,,,,,,,,,3000000010:2013-08-25:night,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-26,,,,,,,,,3000000010:2013-08-26:day,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-26,,,,,,,,,3000000010:2013-08-26:night,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-27,,,,,,,,,3000000010:2013-08-27:day,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-27,,,,,,,,,3000000010:2013-08-27:night,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-28,,,,,,,,,3000000010:2013-08-28:day,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-28,,,,,,,,,3000000010:2013-08-28:night,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-29,,,,,,,,,3000000010:2013-08-29:day,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2013-08-29,,,,,,,,,3000000010:2013-08-29:night,「夏祭初音鑑」東京公演,ベルサール秋葉原 B1F,JP,20,0,local only,
+2021-09-20,,,,,,,,,3710:2021-09-20,初音ミクシンフォニー 2021 〜KAITO 15th Anniversary〜 横浜市,横浜国際平和会議場,JP,20,0,local only,
+2021-11-20,,,,,,,,,3869:2021-11-20,初音ミクシンフォニー 2021 〜KAITO 15th Anniversary〜 神戸市,神戸国際会館,JP,20,0,local only,
+2022-07-02,,,,,,,,,4322:2022-07-02,"初音ミクシンフォニー 2022 〜Hatsune Miku,Kagamine Rin,Kagamine Len 15th Anniversary〜 東京",サントリーホール,JP,25,0,local only,
+2022-09-25,,,,,,,,,4808:2022-09-25,"初音ミクシンフォニー 2022 〜Hatsune Miku,Kagamine Rin,Kagamine Len 15th Anniversary〜 横浜",横浜国際平和会議場,JP,22,0,local only,
+2022-11-23,,,,,,,,,4814:2022-11-23,"初音ミクシンフォニー 2022 〜Hatsune Miku,Kagamine Rin,Kagamine Len 15th Anniversary〜 大阪",ザ・シンフォニーホール,JP,23,0,local only,
+2023-08-29,,,,,,,,,4877:2023-08-29,初音ミクシンフォニー 2023 東京,サントリーホール,JP,22,0,local only,
+2023-10-14,,,,,,,,,4878:2023-10-14,初音ミクシンフォニー 2023 横浜,横浜国際平和会議場,JP,25,0,local only,
+2023-12-13,,,,,,,,,4879:2023-12-13,初音ミクシンフォニー 2023 神戸,神戸国際会館,JP,26,0,local only,
+2024-10-05,,,,,,,,,8033:2024-10-05,初音ミクシンフォニー 2024 〜Luka 15th Anniversary〜 横浜,横浜国際平和会議場,JP,22,0,local only,
+2024-12-29,,,,,,,,,8035:2024-12-29,初音ミクシンフォニー 2024 〜Luka 15th Anniversary〜 神戸,神戸国際会館,JP,22,0,local only,
+2025-02-11,,,,,,,,,8037:2025-02-11,初音ミクシンフォニー 2025 〜10th Anniversary〜 札幌,札幌コンサートホール Kitara,JP,27,0,local only,
+2025-04-12,,,,,,,,,8710:2025-04-12,初音ミクシンフォニー 2025 〜10th Anniversary〜 大阪,ザ・シンフォニーホール,JP,16,0,local only,
+2025-07-06,,,,,,,,,8711:2025-07-06,初音ミクシンフォニー 2025 〜10th Anniversary〜 東京,サントリーホール,JP,17,0,local only,
+2025-10-04,,,,,,,,,9267:2025-10-04,初音ミクシンフォニー 2025 〜10th Anniversary〜 横浜,横浜国際平和会議場,JP,30,0,local only,
+2025-12-27,,,,,,,,,9276:2025-12-27,初音ミクシンフォニー 2025 〜10th Anniversary〜 神戸,神戸国際会館,JP,30,0,local only,

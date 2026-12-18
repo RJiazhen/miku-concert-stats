@@ -175,3 +175,7 @@ Run: `bash .agents/scripts/diagnose-chat-prod.sh [base-url] [message]` (tails `w
 
 A `0` reply means the final model round came back empty, and `[request error]` lines in the tail log
 name the failing call.
+
+### Compare the pinned MikuOnly release
+
+After building the catalog, follow [the audit procedure](../docs/reports/mikuonly.md) and run `python3 .agents/scripts/audit-mikuonly.py /path/to/mikuonly-data/data > tmp/mikuonly.csv`.

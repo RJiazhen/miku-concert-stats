@@ -129,6 +129,12 @@ export const buildPerformanceSetlists = (
   for (const performance of catalog.performances) {
     const listId = performance.song_list_id
     const performanceCuration = curation.performances.get(performance.id)
+    const orders = performanceCuration?.orderByShow
+    for (const key of Object.keys(orders ?? {})) {
+      if (!schedules.get(performance.id)?.some((show) => show.key === key)) {
+        throw new Error(`Unknown show for order correction: ${key}`)
+      }
+    }
     // A 演出 with no upstream song list can still get one from a wiki table.
     if (listId === null && performanceCuration?.setlist === undefined) continue
     const songList = listId === null ? null : catalog.songLists.find((row) => row.id === listId)
@@ -343,6 +349,21 @@ export const buildPerformanceSetlists = (
 
     for (const show of showsOfRun) {
       const ordered = numberItems(pendingByShow.get(show.key) ?? [])
+      const order = orders?.[show.key]
+      if (order) {
+        const selected = ordered.filter((item) => item.songId !== null && order.includes(item.songId))
+        const byId = new Map(selected.map((item) => [item.songId, item]))
+        if (selected.length !== order.length || byId.size !== order.length) {
+          throw new Error(`Missing or repeated song in order correction for ${show.key}`)
+        }
+        const slots = selected.map((item) => ordered.indexOf(item))
+        order.forEach((id, index) => {
+          const slot = slots[index]
+          const item = byId.get(id)
+          if (slot === undefined || !item) throw new Error(`Invalid song order for ${show.key}`)
+          ordered[slot] = item
+        })
+      }
       const reasons = new Set<string>()
       if (anyUncertain) {
         for (const line of ownLines) {

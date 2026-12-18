@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import Database from 'better-sqlite3'
 import { applyCatalogSql } from '../scripts/build-catalog.ts'
 import { loadCatalog } from '../shared/catalog.ts'
-import { showCountsByPerformance } from '../shared/performance-setlists.ts'
+import { performanceSchedules } from '../shared/event-schedule.ts'
+import { derivedItemsByShow, mergeShowSetlists, showCountsByPerformance } from '../shared/performance-setlists.ts'
 import { reviewRotations } from '../shared/rotation.ts'
 import type { Catalog, SqlRow } from '../shared/types.ts'
 
@@ -207,18 +208,38 @@ describe('Official schedule corrections and WOWOW 2014 metadata (issue #66)', ()
         (sum, count) => sum + count,
         0,
       )
-      // Rebuilt from committed increments on this branch after merging current
-      // main. Derived rows are the performance_show_setlists table; site-wide
-      // 场次 use showCountsByPerformance (derived schedules win, date-range
-      // fallback otherwise). On d713f12 these were 447 and 456. After the
-      // official schedule batch plus the WOWOW programme they were 454 and 463.
-      // Merging main's provisional 2026 Kodo programme adds two derived rows
-      // (11/20 night and 11/21 day). Site-wide 场次 stay at 463, because those
-      // two dates and WOWOW were already counted via date-range fallback.
-      // 13210 (2027 symphony Tokyo) gained its official 2027-04-10 date, so the
-      // site-wide schedule now counts one more 场次 than the derived table.
-      expect(derivedShowRows).toBe(456)
-      expect(siteWideShows).toBe(464)
+      // Two EXPO stops gain a second show each. SNOW MIKU gains three schedule-only shows.
+      expect(derivedShowRows).toBe(458)
+      expect(siteWideShows).toBe(469)
+      for (const [id, date] of [[2489, '2019-05-11'], [2490, '2019-07-27']] as const) {
+        const day = songIdsForShow(catalog, `${id}:${date}:day`)
+        expect(day).toHaveLength(25)
+        expect(songIdsForShow(catalog, `${id}:${date}:night`)).toEqual(day)
+      }
+      const tokyo = catalog.performanceShowSetlists.filter((show) => show.performance_id === 2516)
+      const merged = mergeShowSetlists(tokyo, derivedItemsByShow(catalog, 2516))
+      expect(merged?.mergeable).toBe(true)
+      expect(merged?.rows).toHaveLength(26)
+      for (const show of tokyo) {
+        const printed = merged?.rows.flatMap((row) => row.items
+          .filter((entry) => entry.shows?.includes(show))
+          .map((entry) => entry.item.song_id))
+        expect(printed).toEqual(songIdsForShow(catalog, show.show_key))
+      }
+      for (const half of ['day', 'night']) {
+        const finale = songIdsForShow(catalog, `2516:2019-09-01:${half}`)
+        expect(finale.slice(6, 10)).toEqual([1032, 1363, 251481, 192291])
+        expect(finale.slice(14, 16)).toEqual([47401, 1435])
+      }
+      expect(songIdsForShow(catalog, '2516:2019-08-30:night')[6]).toBe(192291)
+      const snow = performanceSchedules(catalog, reviewRotations(catalog)).get(13226)
+      expect(snow?.map((show) => show.key)).toEqual(
+        ['2027-02-05', '2027-02-06', '2027-02-07'].flatMap((date) => [
+          `13226:${date}:day`,
+          `13226:${date}:night`,
+        ]),
+      )
+      expect(catalog.performanceShowSetlists.some((row) => row.performance_id === 13226)).toBe(false)
       expect(catalog.series.some((row) => row.id === 900000007)).toBe(true)
       expect(catalog.performances.some((row) => row.id === 3000000012)).toBe(true)
     } finally {

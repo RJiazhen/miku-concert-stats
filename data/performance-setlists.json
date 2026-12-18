@@ -1037,8 +1037,40 @@
           "title": "マジカルミライ 2019 TOKYO チケット",
           "accessedAt": "2026-11-05",
           "confidence": "high"
+        },
+        {
+          "url": "https://w.atwiki.jp/hmiku/pages/67123.html",
+          "title": "初音ミク Wiki：マジカルミライ 2019 東京3日目",
+          "accessedAt": "2026-12-18",
+          "confidence": "medium",
+          "note": "Tokyo day three, slots 7–10 and 15–16."
+        },
+        {
+          "url": "https://moegirl.uk/index.php?title=MAGICAL_MIRAI_2019&variant=zh-cn",
+          "title": "萌娘百科：MAGICAL MIRAI 2019 东京场",
+          "accessedAt": "2026-12-18",
+          "confidence": "medium",
+          "note": "Tokyo dates and positions 1–26. Day three differs from the filtered VocaDB list at 7–10 and 15–16."
         }
-      ]
+      ],
+      "orderByShow": {
+        "2516:2019-09-01:day": [
+          1032,
+          1363,
+          251481,
+          192291,
+          47401,
+          1435
+        ],
+        "2516:2019-09-01:night": [
+          1032,
+          1363,
+          251481,
+          192291,
+          47401,
+          1435
+        ]
+      }
     },
     "2758": {
       "note": "官方票务页：11/28、11/29 为 3 部制（11:00 / 15:00 / 19:00）；11/27 只有企划展。本目录只有日场/夜场两层，按 1 部+2 部=日场、3 部=夜场折算",
@@ -35869,9 +35901,19 @@
           "accessedAt": "2026-11-06",
           "confidence": "medium",
           "note": "逐曲表，含メドレー 拆分；25 行"
+        },
+        {
+          "url": "https://mikuexpo.com/twhk2019/images/twhk2019_accommodation_en.pdf",
+          "title": "MIKU EXPO 2019 Taiwan accommodation plans",
+          "accessedAt": "2026-12-18",
+          "confidence": "high",
+          "note": "Schedule only. Both halves use the city programme pending separate setlist evidence."
         }
       ],
-      "note": "歌单来自初音ミク Wiki 的逐曲表（台北），25 行"
+      "note": "歌单来自初音ミク Wiki 的逐曲表（台北），25 行",
+      "dayNight": [
+        "2019-05-11"
+      ]
     },
     "2490": {
       "setlist": {
@@ -35996,9 +36038,19 @@
           "accessedAt": "2026-11-06",
           "confidence": "medium",
           "note": "逐曲表，含メドレー 拆分；25 行"
+        },
+        {
+          "url": "https://blog.piapro.net/2019/07/fm1907031-1.html",
+          "title": "Piapro Blog – MIKU EXPO 2019 Hong Kong",
+          "accessedAt": "2026-12-18",
+          "confidence": "high",
+          "note": "Schedule only. Both halves use the city programme pending separate setlist evidence."
         }
       ],
-      "note": "歌单来自初音ミク Wiki 的逐曲表（香港），25 行"
+      "note": "歌单来自初音ミク Wiki 的逐曲表（香港），25 行",
+      "dayNight": [
+        "2019-07-27"
+      ]
     },
     "2504": {
       "setlist": {

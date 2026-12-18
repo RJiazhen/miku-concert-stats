@@ -1657,6 +1657,45 @@ for pid, page_note in PAGE_NOTES.items():
     entry = performances.setdefault(pid, {})
     entry["pageNote"] = page_note
 
+
+# Keep the original source rows and apply the Tokyo day-three sequence to both shows.
+performances["2516"]["sources"].append({
+    "url": "https://w.atwiki.jp/hmiku/pages/67123.html",
+    "title": "初音ミク Wiki：マジカルミライ 2019 東京3日目",
+    "accessedAt": "2026-12-18",
+    "confidence": "medium",
+    "note": "Tokyo day three, slots 7–10 and 15–16."
+})
+performances["2516"]["sources"].append({
+    "url": "https://moegirl.uk/index.php?title=MAGICAL_MIRAI_2019&variant=zh-cn",
+    "title": "萌娘百科：MAGICAL MIRAI 2019 东京场",
+    "accessedAt": "2026-12-18",
+    "confidence": "medium",
+    "note": "Tokyo dates and positions 1–26. Day three differs from the filtered VocaDB list at 7–10 and 15–16."
+})
+performances["2516"]["orderByShow"] = {
+    "2516:2019-09-01:" + half: [1032, 1363, 251481, 192291, 47401, 1435]
+    for half in ("day", "night")
+}
+
+# Official schedules confirm two shows per stop. The wiki supplies one programme per city.
+performances["2489"]["dayNight"] = ["2019-05-11"]
+performances["2489"]["sources"].append({
+    "url": "https://mikuexpo.com/twhk2019/images/twhk2019_accommodation_en.pdf",
+    "title": "MIKU EXPO 2019 Taiwan accommodation plans",
+    "accessedAt": "2026-12-18",
+    "confidence": "high",
+    "note": "Schedule only. Both halves use the city programme pending separate setlist evidence."
+})
+performances["2490"]["dayNight"] = ["2019-07-27"]
+performances["2490"]["sources"].append({
+    "url": "https://blog.piapro.net/2019/07/fm1907031-1.html",
+    "title": "Piapro Blog – MIKU EXPO 2019 Hong Kong",
+    "accessedAt": "2026-12-18",
+    "confidence": "high",
+    "note": "Schedule only. Both halves use the city programme pending separate setlist evidence."
+})
+
 curation = {"version": 1, "performances": performances, "lists": lists, "statuses": statuses}
 target = ROOT / "data" / "performance-setlists.json"
 target.write_text(json.dumps(curation, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

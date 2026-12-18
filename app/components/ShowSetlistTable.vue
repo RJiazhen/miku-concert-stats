@@ -153,6 +153,7 @@ const shortShowLabel = (show: PerformanceShowSetlistRow): string => {
         status: performanceStatusOf(props.catalog.performanceStatus, show.performance_id),
       })
     : monthDay(date)
+  if (date !== null && dateCount(date) === 1) return label
   if (show.half === 'day') return `${label} ${t('common.dayShow')}`
   if (show.half === 'night') return `${label} ${t('common.nightShow')}`
   return label
@@ -174,13 +175,18 @@ const showScopeOf = (item: ShowSetlistPrintItem): string => {
   if (played.length === 0 || played.length >= all.length) return ''
   const first = played[0]
   if (first === undefined) return ''
-  const halves = new Set(played.map((show) => show.half))
-  if (halves.size === 1 && (first.half === 'day' || first.half === 'night') && played.length === halfCount(first.half)) {
-    return first.half === 'day' ? t('setlist.onlyDay') : t('setlist.onlyNight')
-  }
   const dates = new Set(played.map((show) => show.date))
   if (dates.size === 1 && first.date !== null && played.length === dateCount(first.date)) {
     return t('setlist.onlyDate', { date: monthDay(first.date) })
+  }
+  const halves = new Set(played.map((show) => show.half))
+  if (
+    halves.size === 1 &&
+    first.half !== null &&
+    played.length === halfCount(first.half) &&
+    played.every((show) => show.date === null || dateCount(show.date) > 1)
+  ) {
+    return first.half === 'day' ? t('setlist.onlyDay') : t('setlist.onlyNight')
   }
   return t('setlist.onlyShows', { shows: played.map(shortShowLabel).join(t('setlist.join')) })
 }

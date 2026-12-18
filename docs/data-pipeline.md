@@ -47,6 +47,8 @@ Performance ids that do not exist on VocaDB start at `3_000_000_000` (`LOCAL_PER
 
 The numeric prefix only decides run order. New manual data goes into the matching hand file; do not add a new `00xx-*.sql`. All three hand files run after `0001`, and their statements are idempotent.
 
+Use `data/schedule-only.json` for official day/night pairs awaiting a programme. Move those dates into `data/performance-setlists.json` once a setlist is available. Its optional `orderByShow` maps a show key to the desired sequence of selected song IDs. Only their occupied slots change. Each selected ID must occur exactly once. See the [MikuOnly audit](reports/mikuonly.md) for examples.
+
 ## Stack
 
 - **Nuxt 4.6**, with `srcDir` `app/`. `shared/`, `scripts/`, `tests/`, `server/`, and `data/` stay at the repo root. `app/**` imports pure logic through `~~/shared/*`.
