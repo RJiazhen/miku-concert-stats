@@ -38,7 +38,7 @@ import {
   renderFlightFrames,
   type FlightSettings,
 } from './portrait-flight.ts'
-import type { PlacedBlock } from './mosaic.ts'
+import { MOSAIC_TARGET, type PlacedBlock } from './mosaic.ts'
 import type { MosaicSource } from '../src/wall/types.ts'
 
 /** One high-resolution tile: where it belongs in the full-resolution portrait. */
@@ -176,8 +176,11 @@ export const generatePortraitAssets = async (
   const posters = await decodePosters(root, input.posters, bandHeight)
   const region = { left: 0, top: 0, width: input.size.width, height: input.size.height }
 
+  const renderSolid = parts.has('image') || !(await exists(PORTRAIT_FILES.solid))
+  const artwork = renderSolid ? await loadImage(path.join(root, MOSAIC_TARGET)) : null
+
   // Snap shared edges once to avoid translucent seams between adjacent flat fills.
-  if (parts.has('image') || !(await exists(PORTRAIT_FILES.solid))) {
+  if (artwork) {
     const width = PORTRAIT_IMAGE_WIDTH / 2
     const scale = width / input.size.width
     const solid = createCanvas(width, Math.round(input.size.height * scale))
@@ -190,23 +193,35 @@ export const generatePortraitAssets = async (
       brush.fillStyle = `rgb(${input.source.posters[block.poster]!.fill.join(',')})`
       brush.fillRect(x, y, right - x, bottom - y)
     }
-    await sharp(solid.toBuffer('image/png')).webp({ lossless: true }).toFile(path.join(outputDir, PORTRAIT_FILES.solid))
+    // All slots have landed. Use the artwork itself as the complete reveal mask,
+    // filling narrow gaps and retaining the film's 28% artwork at maximum distance.
+    const distant = createCanvas(width, solid.height)
+    const context = distant.getContext('2d')
+    context.imageSmoothingQuality = 'high'
+    context.drawImage(artwork, 0, 0, width, solid.height)
+    context.globalCompositeOperation = 'source-atop'
+    context.globalAlpha = 0.72
+    context.drawImage(solid, 0, 0)
+    await sharp(distant.toBuffer('image/png')).webp({ lossless: true }).toFile(path.join(outputDir, PORTRAIT_FILES.solid))
   }
 
   // ---- the finished portrait, at the resolution used for the wide view ----
-  if (parts.has('image')) {
-  const imageScale = PORTRAIT_IMAGE_WIDTH / input.size.width
-  const imageHeight = Math.round(input.size.height * imageScale)
-  const full = createCanvas(PORTRAIT_IMAGE_WIDTH, imageHeight)
-  const fullContext = full.getContext('2d')
-  fullContext.clearRect(0, 0, PORTRAIT_IMAGE_WIDTH, imageHeight)
-  drawRegion(fullContext, posters, input.blocks, region, imageScale)
-  const fullPixels = fullContext.getImageData(0, 0, PORTRAIT_IMAGE_WIDTH, imageHeight).data
-  await sharp(Buffer.from(fullPixels.buffer, fullPixels.byteOffset, fullPixels.byteLength), {
-    raw: { width: PORTRAIT_IMAGE_WIDTH, height: imageHeight, channels: 4 },
-  })
-    .webp({ quality: 80, effort: 5 })
-    .toFile(path.join(outputDir, PORTRAIT_FILES.image))
+  if (parts.has('image') && artwork) {
+    const imageScale = PORTRAIT_IMAGE_WIDTH / input.size.width
+    const imageHeight = Math.round(input.size.height * imageScale)
+    const full = createCanvas(PORTRAIT_IMAGE_WIDTH, imageHeight)
+    const context = full.getContext('2d')
+    drawRegion(context, posters, input.blocks, region, imageScale)
+    // Clip the textured end of the zoom blend without tinting individual posters.
+    context.imageSmoothingQuality = 'high'
+    context.globalCompositeOperation = 'destination-in'
+    context.drawImage(artwork, 0, 0, full.width, full.height)
+    const pixels = context.getImageData(0, 0, full.width, full.height).data
+    await sharp(Buffer.from(pixels.buffer, pixels.byteOffset, pixels.byteLength), {
+      raw: { width: full.width, height: full.height, channels: 4 },
+    })
+      .webp({ quality: 80, effort: 5 })
+      .toFile(path.join(outputDir, PORTRAIT_FILES.image))
   }
 
   // ---- the detail tiles ----
