@@ -1,4 +1,5 @@
 import { createProgramInfo, drawBufferInfo, setBuffersAndAttributes, setUniforms, type BufferInfo } from 'twgl.js'
+import { createPortraitPass, type PortraitLayer } from './portrait-pass'
 import type { PosterImages } from '../../wall/images'
 import type { Poster, ViewportSize } from '../../wall/types'
 import type { FramePosters } from '../data/posters'
@@ -59,6 +60,7 @@ type Batch = {
   imageAlpha: number
   sampleHeight: number
   skipFilled: boolean
+  portrait?: PortraitLayer
   gpuField?: boolean
   capacity: number
 }
@@ -72,6 +74,7 @@ const createRenderer = (capacity: number) => {
   const gl = surface.getContext('webgl2', { alpha: true, depth: false, stencil: false, antialias: false })
   if (!gl) return null
   const program = createProgramInfo(gl, [vertex, fragment])
+  let portraitPass: ReturnType<typeof createPortraitPass> | undefined
   const buffer = gl.createBuffer()
   const texture = gl.createTexture()
   const scratch = document.createElement('canvas')
@@ -243,6 +246,21 @@ const createRenderer = (capacity: number) => {
     if (!count && !fixed) return 0
     gl.clear(gl.COLOR_BUFFER_BIT)
 
+    const index = fixed ? Math.floor(view.progress * fixed.frames.count + 1e-8) : 0
+    const layer = batch.portrait
+    if (fixed && layer) {
+      portraitPass ??= createPortraitPass(gl)
+      portraitPass.prepare(plan.slots, fixed, layer)
+      if (batch.skipFilled) {
+        const sx = 2 * view.zoom / viewport.width
+        const sy = -2 * view.zoom / viewport.height
+        portraitPass.draw(layer, [
+          (fixed.pictureCentre.x + view.pan.x) * sx,
+          (fixed.pictureCentre.y + view.pan.y) * sy,
+        ], [layer.width * sx, layer.height * sy], index, imageAlpha)
+        gl.useProgram(program.program)
+      }
+    }
     setUniforms(program, {
       artwork: texture,
       brake: fixed?.brake ?? 0,
@@ -258,10 +276,9 @@ const createRenderer = (capacity: number) => {
       setUniforms(program, { origin, unit, frameIndex: index })
       drawBufferInfo(gl, layout, gl.TRIANGLE_STRIP, 4, 0, size)
     }
-    const index = fixed ? Math.floor(view.progress * fixed.frames.count + 1e-8) : 0
     const centre = fixed ? [fixed.pictureCentre.x, fixed.pictureCentre.y] : [0, 0]
     const landed = fixed ? counts[index]! : 0
-    pass(settledInfo, landed, centre, 1)
+    if (!batch.skipFilled) pass(settledInfo, landed, centre, 1)
     if (count) {
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, instances, 0, offset)
@@ -287,6 +304,7 @@ const createRenderer = (capacity: number) => {
   }
   /** Release GPU memory when a page unmounts. */
   const dispose = () => {
+    portraitPass?.dispose()
     surface.remove()
     gl.deleteBuffer(settled)
     gl.deleteBuffer(airborne)

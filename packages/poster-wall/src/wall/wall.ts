@@ -1153,13 +1153,16 @@ export class PosterWall {
       const posters = this.options.posters
 
       await preparePosterRenderer(this.options.canvas, posters, this.images, signal, async (canvas) => {
-        const frames = await this.frameLoad
+        const [frames] = await Promise.all([this.frameLoad, preview])
         if (signal.aborted) return
         const pan = { x: this.camera.pan.x, y: wrap(this.camera.pan.y, this.stackPeriod) }
         const input = this.liveInput(this.assemblyPostersNow(), pan, frames)
         const setup = setupFrame(input)
         renderFrame({
           ...input,
+          portrait: this.solidPortrait && this.portraitImage
+            ? { solid: this.solidPortrait, image: this.portraitPreview ?? this.portraitImage }
+            : undefined,
           canvas,
           images: this.images,
           setup,
@@ -1285,6 +1288,9 @@ export class PosterWall {
           canvas,
           images: this.images,
           posters: this.assemblyPosters,
+          portrait: this.solidPortrait && this.portraitImage
+            ? { solid: this.solidPortrait, image: this.portraitPreview ?? this.portraitImage }
+            : undefined,
           slotPlan: portraitSlots,
           picture: this.assemblyPicture ?? {
             rows: portraitMeta.rows,

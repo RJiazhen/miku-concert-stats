@@ -12,6 +12,10 @@
  * 以及开场画框里那几张即将飞散的墙上海报。读数由 `renderFrame` 的返回值带回。
  */
 
+import { drawPortraitLayers } from '../../wall/mosaic'
+import type { PosterPlan } from '../data/build-plan'
+import { pictureWorldHeight } from '../data/picture'
+import { maskPixelsPerRow } from './portrait-pass'
 import { paintWebGLPosters } from './webgl-posters'
 import { fullCanvasPixelRatio, POSTER_FILL } from '../../wall/config'
 import type { PosterImages } from '../../wall/images'
@@ -41,6 +45,7 @@ import {
   lodConfigFromOptions,
   lodLevelOf,
   lodPaintPlanOf,
+  smoothstep01,
   type LodKind,
 } from '../../wall/lod'
 import {
@@ -51,6 +56,35 @@ import type { WorldBounds } from './filled-layer'
 import { tierCapsFromPlan } from './tier-caps'
 import { drawPoster } from './poster'
 import { paintViewFrame } from './view-frame'
+
+/** A small reveal mask in picture coordinates, independent of camera motion and DPR. */
+const createReveal = (slots: PosterPlan['slots'], width: number, height: number) => {
+  const mask = document.createElement('canvas')
+  mask.width = Math.ceil(width)
+  mask.height = Math.ceil(height)
+  const brush = mask.getContext('2d')!
+  brush.fillRect(0, 0, mask.width, mask.height)
+  const arrivals = [...slots].sort((a, b) => a.fillAt - b.fillAt)
+  let next = 0
+  /** Expand by one row to cover narrow gaps, leaving the stills to define the silhouette. */
+  return (progress: number, left: number, top: number, scale: number) => {
+    if (next && arrivals[next - 1]!.fillAt > progress) {
+      brush.fillRect(0, 0, mask.width, mask.height)
+      next = 0
+    }
+    while (next < arrivals.length && arrivals[next]!.fillAt <= progress) {
+      const slot = arrivals[next++]!
+      brush.clearRect(
+        (slot.x - slot.width / 2 - left) * scale - maskPixelsPerRow,
+        (slot.y - slot.height / 2 - top) * scale - maskPixelsPerRow,
+        slot.width * scale + 2 * maskPixelsPerRow, slot.height * scale + 2 * maskPixelsPerRow,
+      )
+    }
+    return mask
+  }
+}
+
+const reveals = new WeakMap<object, ReturnType<typeof createReveal>>()
 
 /** World-space stream layer blit (pan-free bake; live view transform applies). */
 export type StreamLayerBlit = {
@@ -167,6 +201,8 @@ export type PaintInput = FrameSource & {
   forwardPlay?: boolean
   /** Site playback can present the fixed field on a dedicated WebGL surface. */
   directPlayback?: boolean
+  /** Reuse the decoded stills for distant landed slots, underneath live flights. */
+  portrait?: { solid: HTMLImageElement; image: ImageBitmap | HTMLImageElement }
   /** 跳过墙飞 stream（由 `streamLayer` 合成时使用）。 */
   skipStream?: boolean
   /** 跳过开场飞散（stream 层 bake 时使用）。 */
@@ -514,15 +550,42 @@ export const renderFrame = (input: PaintInput): FrameReport => {
   const sampleHeight = level !== null && lod.kinds[level] === 'thumb'
     ? Math.min(naturalPosterPx, lod.bakeHeights[level]!)
     : naturalPosterPx
+  const portrait = input.portrait
+  const fixed = localPlan?.fixed
+  const portraitUnderlay = input.directPlayback === true && !skipFilled && tier >= 3 && !!portrait && !!fixed
+  const height = pictureWorldHeight(input.slotPlan, scene)
+  const width = height * input.slotPlan.size[0] / input.slotPlan.size[1]
+  const revealAlpha = smoothstep01((view.progress - 0.95) / 0.04)
+  const gpuPortrait = gpuField && portrait
   const gpuCount = paintMode === 'webgl2' && !input.streamLayer
     ? paintWebGLPosters(context, {
-      images, view, viewport, plan, frame: posters, skipFilled, sampleHeight, gpuField,
+      images, view, viewport, plan, frame: posters, sampleHeight, gpuField,
+      portrait: gpuPortrait ? { ...portrait, width, height, reveal: revealAlpha } : undefined,
+      skipFilled: skipFilled || portraitUnderlay,
       imageAlpha: lodPlan.imageAlpha,
       capacity: Math.max(1, input.posters.length + (input.slotArtwork?.length ?? 0)),
       filled: index => artworkForSlot(input, index),
       flying: index => artworkOf(input, index),
     })
     : null
+  if (portraitUnderlay && (!gpuPortrait || gpuCount === null)) {
+    const x = fixed.pictureCentre.x - width / 2
+    const y = fixed.pictureCentre.y - height / 2
+    const scale = maskPixelsPerRow / scene.rowHeight
+    let reveal = reveals.get(activePlan.slots)
+    if (!reveal) {
+      reveal = createReveal(activePlan.slots, width * scale, height * scale)
+      reveals.set(activePlan.slots, reveal)
+    }
+    const mask = reveal(view.progress, x, y, scale)
+    context.save()
+    drawPortraitLayers(context, { x, y, width, height }, portrait.image, portrait.solid, lodPlan.imageAlpha)
+    // Ease out the reveal mask during the final settle so even isolated wisps are complete.
+    context.globalCompositeOperation = 'destination-out'
+    context.globalAlpha = 1 - revealAlpha
+    context.drawImage(mask, x, y, mask.width / scale, mask.height / scale)
+    context.restore()
+  }
   if (gpuField && gpuCount === null) {
     // Rebuild both passes on the same frame after context loss or WebGL initialization failure.
     computePosterFrame(view.progress, { showOffscreen, cullBox, skipOpening })
@@ -707,7 +770,7 @@ export const renderFrame = (input: PaintInput): FrameReport => {
 
   // ---- 已填槽：正向播放可用分档底图；过锐 / 非播放 → 逐格 ----
   // 单色垫底（含混合带里的单色层）优先 blit；混合带上的小图仍逐格叠 alpha。
-  if (gpuCount === null && !skipFilled) {
+  if (gpuCount === null && !skipFilled && !portraitUnderlay) {
     if (lodPlan.solidUnderlay) {
       const stamped = blitFilledTier()
       if (stamped === null) paintFilledSolid(null)

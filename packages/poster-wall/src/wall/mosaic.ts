@@ -164,6 +164,29 @@ const portraitBox = (mosaic: Mosaic): { x: number; y: number; width: number; hei
   height: mosaic.height,
 })
 
+/** Blend identical premultiplied layers during assembly and after camera handoff. */
+export const drawPortraitLayers = (
+  context: CanvasRenderingContext2D,
+  box: { x: number; y: number; width: number; height: number },
+  image: CanvasImageSource,
+  solid?: CanvasImageSource | null,
+  imageAlpha = 1,
+  alpha = 1,
+): void => {
+  context.imageSmoothingEnabled = true
+  // Upscaling only happens near the switch to blocks, where a slightly softer filter is fine.
+  context.imageSmoothingQuality = 'high'
+  const weight = solid ? imageAlpha : 1
+  if (solid && weight < 1) {
+    // Add weighted premultiplied pixels so transparent edges keep their original coverage.
+    context.globalAlpha = alpha * (1 - weight)
+    context.drawImage(solid, box.x, box.y, box.width, box.height)
+    context.globalCompositeOperation = 'lighter'
+    context.globalAlpha = alpha * weight
+  }
+  if (weight > 0) context.drawImage(image, box.x, box.y, box.width, box.height)
+}
+
 /**
  * Blits the prerendered portrait.
  *
@@ -184,18 +207,7 @@ export const paintPortrait = (scene: PortraitScene): void => {
   if (alpha < 0.996) context.globalAlpha = alpha
   context.translate(viewport.width / 2 + pan.x * zoom, viewport.height / 2 + pan.y * zoom)
   context.scale(zoom, zoom)
-  context.imageSmoothingEnabled = true
-  // Upscaling only happens near the switch to blocks, where a slightly softer filter is fine.
-  context.imageSmoothingQuality = 'high'
-  const weight = scene.solid ? scene.imageAlpha ?? 1 : 1
-  if (scene.solid && weight < 1) {
-    // Add weighted premultiplied pixels so transparent edges keep their original coverage.
-    context.globalAlpha = alpha * (1 - weight)
-    context.drawImage(scene.solid, box.x, box.y, box.width, box.height)
-    context.globalCompositeOperation = 'lighter'
-    context.globalAlpha = alpha * weight
-  }
-  if (weight > 0) context.drawImage(image, box.x, box.y, box.width, box.height)
+  drawPortraitLayers(context, box, image, scene.solid, scene.imageAlpha, alpha)
 
   if (lifted !== null) {
     context.globalAlpha = 1
