@@ -10,6 +10,8 @@
  * The argument is the `miku-concert-stats` checkout; `MIKU_PARENT` works too.
  */
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import console from 'node:console'
+import process from 'node:process'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -41,7 +43,7 @@ const localizeName = (name, seriesName, tools, locale) => {
 
 /** One city label per language, mirroring the site's city picker. */
 const cityLabels = (city, tools) => {
-  const ja = city.originalNames?.find((name) => /[^\x00-\x7f]/.test(name)) ?? city.cityEn ?? city.city
+  const ja = city.originalNames?.find((name) => /[\u0080-\uffff]/.test(name)) ?? city.cityEn ?? city.city
   const zh = city.city ?? ja
   const en = city.cityEn ?? ja
   return {

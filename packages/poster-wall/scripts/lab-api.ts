@@ -9,7 +9,7 @@ const compress = promisify(gzip)
 /** Installed on the lab dev server only. Never deploy the planner as a Worker endpoint. */
 export const labAnimationApi = (): Plugin => ({
   name: 'poster-wall-lab-animation',
-  configureServer(server) {
+  configureServer: (server) => {
     let active: Promise<Worker> | undefined
     let sequence = 0
     const pending = new Map<number, {
@@ -18,7 +18,7 @@ export const labAnimationApi = (): Plugin => ({
     }>()
 
     /** Load Vite-only data here, then isolate the planner and its cache in one bounded heap. */
-    async function start() {
+    const start = async () => {
       const [{ posters }, { slots }, { meta }] = await Promise.all(
         ['virtual:posters', 'virtual:portrait-slots', 'virtual:portrait-meta'].map(id => server.ssrLoadModule(id)),
       )
@@ -46,7 +46,7 @@ export const labAnimationApi = (): Plugin => ({
     }
 
     /** Route each response back to the requesting preview. */
-    async function run(message: object) {
+    const run = async (message: object) => {
       const worker = await (active ??= start().catch(error => { active = undefined; throw error }))
       return new Promise<Buffer | undefined>((resolve, reject) => {
         const id = ++sequence

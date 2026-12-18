@@ -15,7 +15,7 @@ export type AnimationInfo = {
 }
 
 /** Three counts, then the renderer's parallel arrays. Pad byte arrays to a word boundary. */
-export function encodeFrame(frame: FramePosters) {
+export const encodeFrame = (frame: FramePosters) => {
   const n = frame.count
   const maskSize = frame.slotFilled.length
   const bytes = new Uint8Array(12 + 24 * n + Math.ceil(n / 4) * 4 + Math.ceil(maskSize / 4) * 4)
@@ -32,7 +32,7 @@ export function encodeFrame(frame: FramePosters) {
   return bytes
 }
 
-export function decodeChunk(buffer: ArrayBuffer) {
+export const decodeChunk = (buffer: ArrayBuffer) => {
   const frames: FramePosters[] = []
   let offset = 0
   while (offset < buffer.byteLength) {

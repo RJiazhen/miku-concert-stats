@@ -4,13 +4,13 @@ let worker: Worker | undefined
 let idleTimer: ReturnType<typeof setTimeout> | undefined
 let tail = Promise.resolve()
 
-function releaseWorker() {
+const releaseWorker = () => {
   worker?.terminate()
   worker = undefined
 }
 
 /** Keep downloads parallel but only hold one full-size source bitmap at a time. */
-export async function resizeImage(src: string, size: { width: number } | { maxEdge: number }) {
+export const resizeImage = async (src: string, size: { width: number } | { maxEdge: number }) => {
   if (typeof Worker === 'undefined') throw new Error('Image worker unavailable')
   const response = await fetch(src)
   if (!response.ok) throw new Error(`Image HTTP ${response.status}`)

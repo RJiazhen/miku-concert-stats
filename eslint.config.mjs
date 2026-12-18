@@ -23,14 +23,15 @@ export default tseslint.config(
           ignoreRestSiblings: true,
         },
       ],
+      // Arrows cannot yield or replace constructors, prototype methods or accessors.
       'no-restricted-syntax': [
         'error',
         {
-          selector: 'FunctionDeclaration',
+          selector: 'FunctionDeclaration[generator=false]',
           message: 'Use an arrow function assigned to a const.',
         },
         {
-          selector: 'FunctionExpression',
+          selector: "FunctionExpression[generator=false]:not(MethodDefinition > FunctionExpression):not(Property[kind=/^(get|set)$/] > FunctionExpression)",
           message: 'Use an arrow function.',
         },
       ],

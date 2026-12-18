@@ -63,7 +63,7 @@ In this single phase:
    vp run task -- start <type-short-kebab> [--issue N]
    ```
 
-   (from `origin/main`, registers workspace, writes `tmp/task-issue`). Do not `checkout -b` on the busy `main` checkout. Then **continue immediately** with step 2 in the same invocation.
+   (from `origin/main`, registers workspace, writes `tmp/task-issue`). For managed worktrees, the branch folder may symlink to an empty checkout directory before start. The CLI resolves the link for Git and dev server discovery. Do not `checkout -b` on the busy `main` checkout. Then **continue immediately** with step 2 in the same invocation.
 
 2. **Always start (or reuse) the feature worktree’s Nuxt dev server** in the same invocation once the worktree exists — every Develop task, not only UI polish. From the feature worktree:
 

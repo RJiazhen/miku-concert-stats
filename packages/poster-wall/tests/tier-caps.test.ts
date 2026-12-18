@@ -14,7 +14,7 @@ import type { CameraLike } from '../src/lab/shared/camera'
  * @param end 终点 zoom
  */
 const zoomCamera = (start: number, end: number): CameraLike => ({
-  viewAt(progress: number) {
+  viewAt: (progress: number) => {
     const t = Math.min(1, Math.max(0, progress))
     const zoom = start + (end - start) * t
     return {

@@ -21,7 +21,7 @@ import type { StreamPoster } from './plan/types'
  * targets (dx - v0*T/2, dy), so both components together reach the exact slot.
  * Returns the horizontal correction to the ordinary path at fraction u.
  */
-export function driftOffset(v0: number, duration: number, local: number, u: number): number {
+export const driftOffset = (v0: number, duration: number, local: number, u: number): number => {
   return v0 * duration * (local - (local * local + u) / 2)
 }
 

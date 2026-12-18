@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, lstatSync, mkdirSync, readdirSync, realpathSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { mainRoot, REPO, taskIssueFile, worktreePath } from './paths.ts'
 import { out, run, runOrThrow } from './run.ts'
@@ -98,8 +98,13 @@ export const addWorktreeFromOriginMain = (branch: string): string => {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(branch)) {
     throw new Error(`branch must be kebab-case (got ${branch})`)
   }
-  const dest = worktreePath(branch)
-  if (existsSync(dest)) throw new Error(`worktree already exists: ${dest}`)
+  const folder = worktreePath(branch)
+  // A managed checkout may have an empty target linked into the workspace.
+  const linked = existsSync(folder) && lstatSync(folder).isSymbolicLink()
+  const dest = linked ? realpathSync(folder) : folder
+  if (existsSync(dest) && (!linked || readdirSync(dest).length > 0)) {
+    throw new Error(`worktree already exists: ${dest}`)
+  }
   fetchOriginMain()
   runOrThrow('git', ['-C', mainRoot(), 'worktree', 'add', dest, '-b', branch, 'origin/main'])
   return dest

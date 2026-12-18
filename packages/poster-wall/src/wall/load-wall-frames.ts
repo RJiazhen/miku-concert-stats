@@ -2,7 +2,7 @@ import { fetchWallFrames, type WallFrames } from './wall-frames'
 
 let pending: Promise<WallFrames | undefined> | undefined
 
-async function loadInBackground(url: string, bytes: number): Promise<WallFrames> {
+const loadInBackground = async (url: string, bytes: number): Promise<WallFrames> => {
   let worker: Worker
   try {
     worker = new Worker(new URL('./frame-worker.ts', import.meta.url), { type: 'module' })

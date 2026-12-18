@@ -92,7 +92,7 @@ const adoptPlanBuffers = (built: PosterPlan): void => {
 }
 
 /** A server preview owns its buffer independently of exports and other tabs. */
-export function frameBufferFor(built: PosterPlan, existing?: FramePosters | null): FramePosters {
+export const frameBufferFor = (built: PosterPlan, existing?: FramePosters | null): FramePosters => {
   const size = Math.max(1, built.opening.length + built.stream.length + (built.fixed?.frames.order.length ?? 0))
   const slotN = Math.max(1, built.slots.length)
   if (existing && existing.poster.length >= size && existing.slotFilled.length >= slotN) return existing
@@ -225,9 +225,9 @@ export const computePosterFrame = (
 }
 
 /** Shared production and preview sampler. The caller owns the reusable output. */
-export function samplePosterFrame(
+export const samplePosterFrame = (
   pinned: PosterPlan, out: FramePosters, progress: number, opts?: ComputePosterFrameOpts,
-): FramePosters {
+): FramePosters => {
   let at = 0
   const showOffscreen = opts?.showOffscreen === true
   /** 有 cullBox 用它；否则 showOffscreen 不裁；否则裁动画取景。 */

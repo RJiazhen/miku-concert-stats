@@ -29,7 +29,7 @@ const fieldKeys = [
 ] as const
 
 /** Use the production encoder and decoder, including quantization and reserved landing order. */
-function compiledField() {
+const compiledField = () => {
   if (!baked) {
     const { asset, rowSpeeds } = bakeWallFrames(slots, meta.rows, meta.aspect)
     baked = decodeWallFrames(Uint8Array.from(gunzipSync(asset)).buffer)
@@ -38,7 +38,7 @@ function compiledField() {
   return baked
 }
 
-function prepare(form: RawOptions) {
+const prepare = (form: RawOptions) => {
   const options = normalizeOptions(form)
   const frames = fieldKeys.every(key => options[key] === defaults[key]) ? compiledField() : undefined
   const started = performance.now()
@@ -66,14 +66,14 @@ function prepare(form: RawOptions) {
 // Retain separate immutable plans for concurrent previews. Each sample reads its own plan.
 const previews = new Map<string, ReturnType<typeof prepare>>()
 /** Cache a plan for subsequent frame requests. */
-export function begin(form: RawOptions) {
+export const begin = (form: RawOptions) => {
   const preview = prepare(form)
   if (previews.size >= 4) previews.delete(previews.keys().next().value!)
   previews.set(preview.info.id, preview)
   return preview.info
 }
 
-export function chunk(id: string, first: number, offscreen: boolean, single: boolean) {
+export const chunk = (id: string, first: number, offscreen: boolean, single: boolean) => {
   const preview = previews.get(id)
   if (!preview || first < 0 || first >= preview.info.views.length) return
   previews.delete(id)

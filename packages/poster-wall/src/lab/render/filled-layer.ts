@@ -232,7 +232,7 @@ export const createFilledLayer = (config: FilledLayerConfig): FilledLayer => {
     get stampedCount() {
       return stamped.size
     },
-    sync(slots, slotFilled, artworkOf, images, posterPx, lodInput) {
+    sync: (slots, slotFilled, artworkOf, images, posterPx, lodInput) => {
       const lod = lodInput ?? DEFAULT_LOD_CONFIG
       const nextLevel = lodLevelOf(posterPx, lod)
       const prevLevel = level
@@ -264,11 +264,11 @@ export const createFilledLayer = (config: FilledLayerConfig): FilledLayer => {
         stamped.add(index)
       }
     },
-    blit(target) {
+    blit: (target) => {
       if (canvas === null) return
       target.drawImage(canvas as CanvasImageSource, bounds.left, bounds.top, worldW, worldH)
     },
-    clear() {
+    clear: () => {
       canvas = null
       context = null
       stamped.clear()

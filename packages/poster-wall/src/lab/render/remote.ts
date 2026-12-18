@@ -6,7 +6,7 @@ const endpoint = '/api/lab/animation'
 export class PreviewExpired extends Error {}
 
 /** Each request contains final coordinates, including edge overlaps. Keep a bounded scrub cache. */
-export async function requestAnimation(form: RawOptions, signal: AbortSignal) {
+export const requestAnimation = async (form: RawOptions, signal: AbortSignal) => {
   const response = await fetch(endpoint, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form), signal,
   })
@@ -38,7 +38,7 @@ export async function requestAnimation(form: RawOptions, signal: AbortSignal) {
   }
   return {
     info, camera,
-    async frame(index: number, all: boolean, playing: boolean) {
+    frame: async (index: number, all: boolean, playing: boolean) => {
       const first = Math.floor(index / CHUNK_SIZE) * CHUNK_SIZE
       // A scrub miss only needs one frame. Do not wait for 23 unrelated neighbours.
       if (!playing && !cache.has(keyOf(first, all))) return (await read(index, all, true))[0]!

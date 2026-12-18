@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import path from 'node:path'
 import { lanAddress } from '../dev-network.ts'
 import { screenName } from './paths.ts'
@@ -30,6 +30,7 @@ export const portFromDevLog = (worktree: string): number | null => {
  * Lists TCP listen ports for processes whose cwd is exactly `worktree`.
  */
 export const listenPortsForWorktree = (worktree: string): number[] => {
+  const directory = existsSync(worktree) ? realpathSync(worktree) : worktree
   const pids = out(run('lsof', ['-nP', '-iTCP', '-sTCP:LISTEN', '-t']).stdout)
     .split(/\s+/)
     .filter(Boolean)
@@ -40,7 +41,7 @@ export const listenPortsForWorktree = (worktree: string): number[] => {
       .split('\n')
       .find((line) => line.startsWith('n'))
       ?.slice(1)
-    if (cwd !== worktree) continue
+    if (cwd !== directory) continue
     const listen = run('lsof', ['-nP', '-a', '-p', pid, '-iTCP', '-sTCP:LISTEN', '-Fn']).stdout
     for (const line of listen.split('\n')) {
       if (!line.startsWith('n')) continue
@@ -99,6 +100,7 @@ export const waitForDevUrl = async (worktree: string, timeoutMs = 60_000): Promi
  * Kills LISTEN processes whose cwd is this worktree and quits the matching screen session.
  */
 export const stopDevServer = (worktree: string, branch: string): { killedPids: string[]; screenQuit: boolean } => {
+  const directory = existsSync(worktree) ? realpathSync(worktree) : worktree
   const pids = out(run('lsof', ['-nP', '-iTCP', '-sTCP:LISTEN', '-t']).stdout)
     .split(/\s+/)
     .filter(Boolean)
@@ -109,7 +111,7 @@ export const stopDevServer = (worktree: string, branch: string): { killedPids: s
       .split('\n')
       .find((line) => line.startsWith('n'))
       ?.slice(1)
-    if (cwd !== worktree) continue
+    if (cwd !== directory) continue
     run('kill', [pid])
     killedPids.push(pid)
   }

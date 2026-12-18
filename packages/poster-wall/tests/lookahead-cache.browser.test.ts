@@ -179,14 +179,14 @@ const measureAtFps = (input: {
       bytesEstimate: 0,
       score: Number.POSITIVE_INFINITY,
     }
-    // eslint-disable-next-line no-console
+
     console.log(`[${fps}fps] baseline live skipped (constrained / BENCH_SKIP_LIVE)`)
   } else {
     for (const warm of [0, Math.floor(frameCount * 0.4), Math.floor(frameCount * 0.75), frameCount - 1]) {
       liveHost.paintFrame(warm, liveHost.display)
     }
     baseline = runLiveBaselineOnTime({ frameCount, fps, host: liveHost })
-    // eslint-disable-next-line no-console
+
     console.log(`[${fps}fps] baseline live ${formatRow(baseline)}`)
   }
 
@@ -266,7 +266,7 @@ const measureAtFps = (input: {
   }
   const prebakeMs = performance.now() - prebakeStarted
   const prebakeBytes = layer.bytesEstimate()
-  // eslint-disable-next-line no-console
+
   console.log(
     `[${fps}fps] prebake done items=${prebakeItems} fail=${prebakeFailures} `
     + `ready=${layer.readyCount()} stopFrame=${prebakeStoppedAt}/${frameCount} `
@@ -382,7 +382,7 @@ const measureAtFps = (input: {
     ...compositeRow,
     score: scoreLookaheadResult(compositeRow),
   }
-  // eslint-disable-next-line no-console
+
   console.log(`[${fps}fps] stream world+mip composite ${formatRow(streamLayerComposite)}`)
   layer.clear()
 
@@ -405,7 +405,7 @@ describe('assembly stream-flight on-time (browser)', () => {
     const loadBefore = await commands.captureHostLoad('before')
     const browserEnv = readBrowserEnvSnapshot()
 
-    // eslint-disable-next-line no-console
+
     console.log(
       `bench flags: fill=${flags.fillSeconds}s fps=${flags.fpsSweep.join('/')} `
       + `constrained=${flags.constrained ? 1 : 0} skipLive=${flags.skipLive ? 1 : 0} `
@@ -448,10 +448,10 @@ describe('assembly stream-flight on-time (browser)', () => {
       )
     }
 
-    // eslint-disable-next-line no-console
+
     console.log('\n=== fps comparison (full prebake then play) ===')
     for (const row of byFps) {
-      // eslint-disable-next-line no-console
+
       console.log(
         `${row.fps}fps  prebake=${row.prebakeMs.toFixed(0)}ms/${row.prebakeItems}items  `
         + `budget=${row.frameDurationMs.toFixed(1)}ms  `

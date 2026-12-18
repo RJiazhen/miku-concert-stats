@@ -11,7 +11,7 @@ import { MIN_ZOOM, MOSAIC_FIT, MOSAIC_MOTION, ROW_GAP } from '../src/wall/config
 import { HEADER_WORDS, WALL_FRAME_MAGIC } from '../src/wall/wall-frames'
 
 /** Size the shared pool for a QHD viewport in CSS pixels, independent of device DPR. */
-export function openingCapacity(rows: number, padRows: number) {
+export const openingCapacity = (rows: number, padRows: number) => {
   const viewport = { width: 2560, height: 1440 }
   const posters = posterWallPlaceholders().map(slot => ({ ...slot, title: slot.id, src: '' }))
   const scene = buildLabScene(posters, { ...LAB_DEFAULTS, rows }, viewport)

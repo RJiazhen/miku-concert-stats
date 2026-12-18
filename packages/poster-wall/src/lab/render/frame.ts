@@ -70,7 +70,7 @@ let tierCacheSlotCount = -1
 /** 当前计划的五档 cap；计划重建时重算。 */
 let tierCaps: [number, number, number, number, number] | null = null
 
-export function clearFrameCache() {
+export const clearFrameCache = () => {
   tierCache?.clear()
   tierCache = null
   tierCacheSlotCount = -1
@@ -575,34 +575,12 @@ export const renderFrame = (input: PaintInput): FrameReport => {
     return stamped
   }
 
-  // ---- 已填槽：正向播放可用分档底图；过锐 / 非播放 → 逐格 ----
-  // 单色垫底（含混合带里的单色层）优先 blit；混合带上的小图仍逐格叠 alpha。
-  if (gpuCount === null && !skipFilled) {
-    if (lodPlan.solidUnderlay) {
-      const stamped = blitFilledTier()
-      if (stamped === null) paintFilledSolid(null)
-      else paintFilledSolid(stamped)
-    }
-    if (lodPlan.imageLevel !== null && lodPlan.imageAlpha > 0.004) {
-      // A cached solid layer still needs the same image blend as the WebGL pass.
-      if (lodPlan.solidUnderlay) {
-        paintFilledSlots(lodPlan.imageAlpha, lodPlan.imageLevel, null)
-      } else {
-        const stamped = blitFilledTier()
-        if (stamped === null) paintFilledSlots(lodPlan.imageAlpha, lodPlan.imageLevel, null)
-        else paintFilledSlots(lodPlan.imageAlpha, lodPlan.imageLevel, stamped)
-      }
-    } else if (!lodPlan.solidUnderlay) {
-      paintFilledSlots(1, null, null)
-    }
-  }
-
   /**
    * 单色已填槽：世界坐标直接 fillRect（与飞行色块相同）。
    *
    * @param skipStamped 已由分档底图盖过的槽；`null` = 全画
    */
-  function paintFilledSolid(skipStamped: ReadonlySet<number> | null): void {
+  const paintFilledSolid = (skipStamped: ReadonlySet<number> | null): void => {
     const buckets = new Map<string, number[]>()
     for (const slot of posters.visibleFilled) {
       if (skipStamped?.has(slot)) continue
@@ -635,11 +613,11 @@ export const renderFrame = (input: PaintInput): FrameReport => {
    * @param imageLevel 取图档；`null` 时按 posterPx 常规选择
    * @param skipStamped 已由分档底图盖过的槽（只画 overflow）；`null` = 全画
    */
-  function paintFilledSlots(
+  const paintFilledSlots = (
     imageAlpha: number,
     imageLevel: 0 | 1 | 2 | 3 | 4 | null,
     skipStamped: ReadonlySet<number> | null,
-  ): void {
+  ): void => {
     if (imageAlpha <= 0.004) return
     if (!useBatch) {
       const imageOnly = {
@@ -724,6 +702,28 @@ export const renderFrame = (input: PaintInput): FrameReport => {
         drawn += 1
       }
       context.globalAlpha = 1
+    }
+  }
+
+  // ---- 已填槽：正向播放可用分档底图；过锐 / 非播放 → 逐格 ----
+  // 单色垫底（含混合带里的单色层）优先 blit；混合带上的小图仍逐格叠 alpha。
+  if (gpuCount === null && !skipFilled) {
+    if (lodPlan.solidUnderlay) {
+      const stamped = blitFilledTier()
+      if (stamped === null) paintFilledSolid(null)
+      else paintFilledSolid(stamped)
+    }
+    if (lodPlan.imageLevel !== null && lodPlan.imageAlpha > 0.004) {
+      // A cached solid layer still needs the same image blend as the WebGL pass.
+      if (lodPlan.solidUnderlay) {
+        paintFilledSlots(lodPlan.imageAlpha, lodPlan.imageLevel, null)
+      } else {
+        const stamped = blitFilledTier()
+        if (stamped === null) paintFilledSlots(lodPlan.imageAlpha, lodPlan.imageLevel, null)
+        else paintFilledSlots(lodPlan.imageAlpha, lodPlan.imageLevel, stamped)
+      }
+    } else if (!lodPlan.solidUnderlay) {
+      paintFilledSlots(1, null, null)
     }
   }
 

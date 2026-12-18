@@ -9,7 +9,7 @@ let flight: {
 } | null = null
 
 /** Keep the decoded artwork in viewport coordinates across the layout change. */
-export function carryTourPoster(router: Router, id: string, source: HTMLImageElement) {
+export const carryTourPoster = (router: Router, id: string, source: HTMLImageElement) => {
   flight?.finish()
   const box = source.getBoundingClientRect()
   if (!source.naturalWidth || !box.width || !box.height) return
@@ -35,7 +35,7 @@ export function carryTourPoster(router: Router, id: string, source: HTMLImageEle
   document.body.append(image)
 
   /** Release the overlay on arrival, interrupted navigation, or a missing destination. */
-  function finish() {
+  const finish = () => {
     if (flight?.image !== image) return
     const { target } = flight
     flight = null
@@ -53,7 +53,7 @@ export function carryTourPoster(router: Router, id: string, source: HTMLImageEle
 }
 
 /** Reserve the detail slot before first paint, then land on the object-contain artwork. */
-export async function landTourPoster(id: string, target: HTMLImageElement) {
+export const landTourPoster = async (id: string, target: HTMLImageElement) => {
   const current = flight
   if (!current || current.id !== id) return
   const { image, finish } = current

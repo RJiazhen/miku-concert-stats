@@ -142,7 +142,7 @@ const extentsOf = (cells: readonly OpeningExtentCell[]): Map<number, RowExtent> 
 }
 
 /** Swap nearby starts only when both destination neighbourhoods remain distinct. */
-function separateArtwork<T>(row: T[], artwork: (item: T) => string, boundary?: string) {
+const separateArtwork = <T>(row: T[], artwork: (item: T) => string, boundary?: string) => {
   let previous = boundary
   for (let i = 0; i < row.length; i++) {
     const key = artwork(row[i]!)
@@ -172,7 +172,7 @@ function separateArtwork<T>(row: T[], artwork: (item: T) => string, boundary?: s
 const packedRows = new WeakMap<Int16Array, { bands: Map<number, number[]>; rows: number[] }>()
 
 /** Reuse the immutable left-to-right order across prewarming, pan changes and playback. */
-function packedRowsOf(xy: Int16Array) {
+const packedRowsOf = (xy: Int16Array) => {
   const cached = packedRows.get(xy)
   if (cached) return cached
   const bands = new Map<number, number[]>()
@@ -194,10 +194,10 @@ function packedRowsOf(xy: Int16Array) {
  * Store a world-space offset and inverse landing frame in packed flight order.
  * Both renderers release the offset with the baked travel fraction.
  */
-export function alignPackedStarts(
+export const alignPackedStarts = (
   frames: WallFrames, slots: readonly SlotRecord[], centre: { x: number; y: number },
   height: number, cells: readonly OpeningExtentCell[], artwork: readonly string[],
-): Float32Array {
+): Float32Array => {
   const offsets = new Float32Array(frames.order.length * 3)
   const xy = frames.positions[0]
   if (!xy || !cells.length) return offsets

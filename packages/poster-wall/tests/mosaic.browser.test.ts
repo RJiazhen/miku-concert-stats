@@ -114,6 +114,7 @@ describe('portrait', () => {
   const savePortrait = async (): Promise<{ name: string; width: number; height: number; bytes: number; coverage: number; pixels: Uint8ClampedArray }> => {
     const captured: { href: string; name: string }[] = []
     const original = HTMLAnchorElement.prototype.click
+    // eslint-disable-next-line no-restricted-syntax -- The browser binds this to the clicked anchor.
     HTMLAnchorElement.prototype.click = function capture(this: HTMLAnchorElement): void {
       if (this.download === '') {
         original.call(this)

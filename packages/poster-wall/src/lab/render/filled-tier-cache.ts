@@ -191,7 +191,7 @@ const fitCanvasSize = (
   let scale = cellPx / Math.max(1e-6, rowHeight)
   let width = Math.max(1, Math.ceil(worldW * scale))
   let height = Math.max(1, Math.ceil(worldH * scale))
-  let bytes = width * height * 4
+  const bytes = width * height * 4
   if (bytes > TIER_BYTES_BUDGET) {
     const factor = Math.sqrt(TIER_BYTES_BUDGET / bytes)
     cellPx = Math.max(1, Math.floor(cellPx * factor))
@@ -392,7 +392,7 @@ export const createFilledTierCache = (config: FilledTierCacheConfig): FilledTier
     get stampedCount() {
       return tiers[activeLevel]!.stamped.size
     },
-    bytesEstimate() {
+    bytesEstimate: () => {
       let total = 0
       for (let level = 0; level < 5; level += 1) {
         const canvas = tiers[level as LodLevel]!.canvas
@@ -400,7 +400,7 @@ export const createFilledTierCache = (config: FilledTierCacheConfig): FilledTier
       }
       return total
     },
-    diagnostics() {
+    diagnostics: () => {
       const tier = tiers[activeLevel]!
       const width = tier.canvas?.width ?? 0
       const height = tier.canvas?.height ?? 0
@@ -415,7 +415,7 @@ export const createFilledTierCache = (config: FilledTierCacheConfig): FilledTier
         bytes: width * height * 4,
       }
     },
-    sync(slots, visibleFilled, artworkOf, images, posterPx, lodInput) {
+    sync: (slots, visibleFilled, artworkOf, images, posterPx, lodInput) => {
       const lod = lodInput ?? DEFAULT_LOD_CONFIG
       const nextKey = lodFingerprintOf(lod)
       if (nextKey !== lodKey) {
@@ -438,14 +438,14 @@ export const createFilledTierCache = (config: FilledTierCacheConfig): FilledTier
       activeLevel = lodLevelOf(posterPx, lod)
       return tiers[activeLevel]!.stamped
     },
-    blit(target) {
+    blit: (target) => {
       const tier = tiers[activeLevel]!
       if (tier.canvas === null || tier.bounds === null) return
       const w = tier.bounds.right - tier.bounds.left
       const h = tier.bounds.bottom - tier.bounds.top
       target.drawImage(tier.canvas as CanvasImageSource, tier.bounds.left, tier.bounds.top, w, h)
     },
-    clear() {
+    clear: () => {
       for (let level = 0; level < 5; level += 1) {
         tiers[level as LodLevel] = emptyTier()
       }
