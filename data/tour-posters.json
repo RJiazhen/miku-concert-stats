@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "note": "Tour posters: originals under public/posters/originals/; packaged WebP previews under public/posters/ via `vp run posters:package`. Optional carouselYPercent (0–100) sets homepage banner object-position Y (default 0 = top); tune at /dev/carousel-poster-y. Each tour may list multiple posters; the UI shows the first until a multi-poster view exists. Lookup: 演出 → data/tours.json → tour id.",
+  "note": "Tour posters: originals under public/posters/originals/; packaged WebP previews under public/posters/ via `vp run posters:package`. Optional carouselYPercent (0–100) sets homepage banner object-position Y (default 0 = top); tune at /dev/carousel-poster-y. Each tour may list multiple posters. Tour pages show every poster. The carousel and wall use the first. Lookup: 演出 → data/tours.json → tour id.",
   "tours": {
     "magical-mirai-2013": {
       "posters": [

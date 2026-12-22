@@ -6,7 +6,7 @@ import { concertHasStarted } from '~~/shared/homepage.ts'
 import { isHourlyLoop } from '~~/shared/event-schedule.ts'
 import toursFile from '~~/data/tours.json'
 import { buildCityIndex, cityLabel, matchCity } from '~~/shared/cities.ts'
-import { posterForTour } from '~~/shared/homepage-carousel.ts'
+import { postersForTour } from '~~/shared/homepage-carousel.ts'
 import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance-date-label.ts'
 import { setlistPerformanceIds, showCountsByPerformance } from '~~/shared/performance-setlists.ts'
 import { reviewRotations } from '~~/shared/rotation.ts'
@@ -79,8 +79,11 @@ const showCounts = computed(() => {
 /** 演出 ids that have a setlist. */
 const setlistIds = computed(() => (catalog.value ? setlistPerformanceIds(catalog.value) : new Set<number>()))
 
-/** Tour poster when the registry has one. */
-const poster = computed(() => (tour.value ? posterForTour(tour.value.id) : null))
+/** Keep registry order so the first image matches the poster wall. */
+const posters = computed(() => postersForTour(tourId.value))
+const posterIndex = ref(0)
+/** The preview and fullscreen view share one selection. */
+const poster = computed(() => posters.value[posterIndex.value])
 
 const detailPoster = ref<HTMLImageElement | null>(null)
 
@@ -102,10 +105,20 @@ const closePosterLightbox = (): void => {
   posterLightboxOpen.value = false
 }
 
-/** Dismisses the lightbox when Escape is pressed. */
-const onPosterLightboxKeydown = (event: KeyboardEvent): void => {
-  if (event.key !== 'Escape' || !posterLightboxOpen.value) return
+/** Reset the gallery when adjacent tours reuse this page. */
+watch(tourId, () => {
   closePosterLightbox()
+  posterIndex.value = 0
+})
+
+/** Browse originals with the arrow keys while the lightbox is open. */
+const onPosterLightboxKeydown = (event: KeyboardEvent): void => {
+  if (!posterLightboxOpen.value) return
+  if (event.key === 'Escape') return closePosterLightbox()
+  const count = posters.value.length
+  if (count < 2 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return
+  event.preventDefault()
+  posterIndex.value = (posterIndex.value + (event.key === 'ArrowLeft' ? -1 : 1) + count) % count
 }
 
 watch(posterLightboxOpen, (open) => {
@@ -482,7 +495,7 @@ useHead({ title: computed(() => tourTitle.value || t('tour.notFound')) })
 
         <aside
           v-if="poster"
-          class="md:col-start-2 md:row-span-2 md:row-start-1 md:sticky md:top-20"
+          class="min-w-0 md:col-start-2 md:row-span-2 md:row-start-1 md:sticky md:top-20"
         >
           <button
             type="button"
@@ -498,6 +511,20 @@ useHead({ title: computed(() => tourTitle.value || t('tour.notFound')) })
               loading="lazy"
             >
           </button>
+          <div v-if="posters.length > 1" class="mt-3 flex flex-wrap justify-center gap-2">
+            <button
+              v-for="(item, index) in posters"
+              :key="item.src"
+              type="button"
+              class="size-14 cursor-pointer rounded-md bg-elevated p-1 ring-primary transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              :class="index === posterIndex ? 'ring-2' : 'opacity-75 hover:opacity-100'"
+              :aria-label="t('tour.posterSelect', { n: index + 1, total: posters.length })"
+              :aria-pressed="index === posterIndex"
+              @click="posterIndex = index"
+            >
+              <img :src="item.src" alt="" class="size-full object-contain" loading="lazy">
+            </button>
+          </div>
         </aside>
 
         <section

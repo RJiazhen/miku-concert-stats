@@ -297,10 +297,7 @@ export const postersForTour = (
   posters: TourPostersFile = defaultPosters,
 ): HomepagePosterRecord[] => postersForTourEntry(posters.tours[tourId])
 
-/**
- * Primary (first) poster for a tour id. Later posters stay in the registry for
- * a future multi-poster UI.
- */
+/** Primary poster for single-image surfaces such as the carousel. */
 export const posterForTour = (
   tourId: string,
   posters: TourPostersFile = defaultPosters,

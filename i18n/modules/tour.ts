@@ -111,6 +111,13 @@ export default {
     ko: '도시 미상',
     en: 'Unknown city',
   },
+  'tour.posterSelect': {
+    zh: '查看第 {n} 张海报，共 {total} 张',
+    'zh-Hant': '查看第 {n} 張海報，共 {total} 張',
+    ja: 'ポスター {n} 枚目を表示（全 {total} 枚）',
+    ko: '포스터 {total}장 중 {n}번째 보기',
+    en: 'Show poster {n} of {total}',
+  },
   'tour.posterExpand': {
     zh: '全屏查看海报',
     'zh-Hant': '全螢幕查看海報',
