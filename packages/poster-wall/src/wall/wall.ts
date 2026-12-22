@@ -17,6 +17,7 @@ import { normalizeOptions } from '../lab/shared/normalize'
 import { lodConfigFromOptions } from './lod'
 import { resizeImage } from './resize'
 import { hidePosterRenderer, preparePosterRenderer, releasePosterRenderer } from '../lab/render/webgl-posters'
+import { playbackFrameAt } from './wall-frames'
 import { loadWallFrames } from './load-wall-frames'
 import { buildRows, rowDirection, clampRowCount, stackPeriodOf } from './layout'
 import { Camera } from './camera'
@@ -787,13 +788,12 @@ export class PosterWall {
       }
     }
 
-    // Compare timeline frames, not time since the last paint. Keeping the fractional
-    // remainder lets a 60 Hz display present 45 frames per second instead of 30.
-    const frameMs = 1000 / MOSAIC_MOTION.playbackFps
+    // Use the same clock as the baked positions, including on high-refresh displays.
+    const fps = this.streamLiveSetupInput?.frames?.fps ?? MOSAIC_MOTION.playbackFps
     if (
       this.phase !== 'entering'
       || previousElapsed === 0
-      || Math.floor(this.transitionElapsed / frameMs) > Math.floor(previousElapsed / frameMs)
+      || playbackFrameAt(this.transitionElapsed, fps) > playbackFrameAt(previousElapsed, fps)
     ) {
       // Reserve most of the frame for drawing and compositing. Subtract any overrun
       // from the previous 60 Hz frame and use a shorter window on faster displays.
@@ -1278,7 +1278,7 @@ export class PosterWall {
       const duration = Math.max(1, this.transitionDuration())
       const frames = this.streamLiveSetupInput?.frames
       const progress = frames
-        ? Math.min(1, Math.floor(this.transitionElapsed * frames.fps / 1000) / frames.count)
+        ? Math.min(1, playbackFrameAt(this.transitionElapsed, frames.fps) / frames.count)
         : Math.min(1, this.transitionElapsed / duration)
       const view = cameraForView(setup).viewAt(progress)
       const canvas = this.options.canvas

@@ -1,3 +1,7 @@
+/** Allow half a 0.1 ms timestamp tick so rounded frame boundaries stay on time. */
+export const playbackFrameAt = (elapsedMs: number, fps: number): number =>
+  Math.floor((elapsedMs + 0.05) * fps / 1000)
+
 /** A fixed flight's position is relative to the picture centre, in row heights. */
 export type WallFrames = {
   /** Server-only row velocities for previewing adjustments to the baked drift. */

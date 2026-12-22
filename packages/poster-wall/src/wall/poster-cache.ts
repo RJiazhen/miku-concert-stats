@@ -262,22 +262,16 @@ export const blitCachedRowCopy = (
   copyStart: number,
   rowHeight: number,
   images: PosterImages,
-  skip: (poster: RowPoster) => boolean,
+  skip?: (poster: RowPoster) => boolean,
 ): void => {
-  let holed = false
-  for (const poster of row.posters) {
-    if (skip(poster)) {
-      holed = true
-      break
-    }
-  }
+  const holed = skip && row.posters.some(skip)
   const strip = holed ? null : cachedRowStrip(row, rowHeight, images)
   if (strip !== null) {
     context.drawImage(strip as CanvasImageSource, copyStart, -rowHeight / 2, row.period, rowHeight)
     return
   }
   for (const poster of row.posters) {
-    if (skip(poster)) continue
+    if (holed && skip(poster)) continue
     blitCachedPoster(
       context,
       poster,

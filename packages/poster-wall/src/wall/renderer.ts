@@ -107,6 +107,7 @@ export const paintWall = (scene: Scene): PaintResult => {
     labelFor,
   } = scene
 
+  const hasHiddenCells = liftedKey !== null || !!hiddenKeys?.size
   const alpha = scene.alpha ?? 1
   if (alpha <= 0) return { drawn: recorded, drawnCount: 0, hovered: null }
 
@@ -168,10 +169,10 @@ export const paintWall = (scene: Scene): PaintResult => {
           rowHeight,
           images,
           /** Reports whether this copy's cell is flying and must stay empty. */
-          (poster) => {
+          hasHiddenCells ? (poster) => {
             const key = `${tile}:${row.index}:${copyIndex}:${poster.id}`
             return liftedKey === key || hiddenKeys?.has(key) === true
-          },
+          } : undefined,
         )
 
         // Register what a click can hit. This mirrors the draw loop, so keyboard focus and
