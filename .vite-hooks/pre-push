@@ -1,0 +1,44 @@
+#!/bin/sh
+set -e
+
+if [ "${MIKU_PRE_PUSH_REPLAY:-0}" = "1" ]; then
+  exit 0
+fi
+
+remote="$1"
+zero_sha="0000000000000000000000000000000000000000"
+head_ref=$(git symbolic-ref -q HEAD 2>/dev/null || true)
+
+refspecs=""
+while read -r local_ref local_sha remote_ref _remote_sha; do
+  if [ -z "$local_ref" ] || [ "$local_sha" = "$zero_sha" ]; then
+    continue
+  fi
+  if [ "$local_ref" = "HEAD" ] || { [ -n "$head_ref" ] && [ "$local_ref" = "$head_ref" ]; }; then
+    refspecs="$refspecs $local_ref:$remote_ref"
+  fi
+done
+
+if [ -z "$refspecs" ]; then
+  exit 0
+fi
+
+if command -v vpx >/dev/null 2>&1; then
+  vpx scripts/producer-conflict-report.ts
+else
+  pnpm report:producers
+fi
+
+if [ -z "$(git status --porcelain -- docs/reports/producer-conflicts.md)" ]; then
+  exit 0
+fi
+
+echo "pre-push: docs/reports/producer-conflicts.md updated; committing and pushing automatically..."
+git add -- docs/reports/producer-conflicts.md
+git commit --only -m "docs: update producer conflicts report" -- docs/reports/producer-conflicts.md
+
+# Push the newly created commit directly, then abort the outer push (which still holds the pre-commit SHA).
+# shellcheck disable=SC2086
+MIKU_PRE_PUSH_REPLAY=1 git push --no-verify "$remote" $refspecs
+echo "pre-push: pushed updated commit including docs/reports/producer-conflicts.md."
+exit 1

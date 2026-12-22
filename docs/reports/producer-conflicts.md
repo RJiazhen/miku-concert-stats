@@ -22,7 +22,7 @@ Publisher、Illustrator、Animator、Lyricist、Mixer、Mastering、Instrumental
 | 只有结构化署名 | 0 | 歌曲条目有结构化署名，自由文本没有给出任何制作人 |
 | 两边一致 | 510 | 两边解析出的名字集合相同 |
 
-另有 29 首歌两边都没有制作人署名，未分类。
+另有 34 首歌两边都没有制作人署名，未分类。
 
 ## 双方各有对方没有的制作人（4 首）
 
