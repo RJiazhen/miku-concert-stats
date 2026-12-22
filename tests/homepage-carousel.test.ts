@@ -426,7 +426,7 @@ describe('buildRecentSetlistBannerSlides', () => {
       expect(kodo?.dates).toBe('2026-11-20 – 2026-11-21')
       expect(kodo?.stopCount).toBe(1)
       expect(kodo?.showtime).toBeNull()
-      expect(kodo?.songCount).toBe(18)
+      expect(kodo?.songCount).toBe(24)
       expect(kodo?.poster?.src).toBe('/posters/hatsune-miku-x-kodo-2026.webp')
       expect(kodo?.estimatedSongDurationSeconds).toBeNull()
       expect(kodo?.href).toBe('/tours/hatsune-miku-x-kodo-2026')

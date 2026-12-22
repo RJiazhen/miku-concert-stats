@@ -208,13 +208,14 @@ describe('committed catalog', () => {
       const wowow2014 = catalog.performanceShowSetlists.filter((row) => row.performance_id === 3000000012)
       expect(wowow2014).toHaveLength(1)
       expect(wowow2014[0]?.item_count).toBe(8)
-      // 鼓童×初音ミク 響演 2026: 11/20 night + 11/21 day, one shared 18-row table.
+      // 鼓童×初音ミク 響演 2026: 11/20 night + 11/21 day, one shared 24-row table
+      // (17 Vocaloid rows + 7 Kodo instrumentals completed from an attendee summary).
       const kodo2026 = catalog.performanceShowSetlists.filter((row) => row.performance_id === 12940)
       expect(kodo2026.map((row) => row.show_key)).toEqual([
         '12940:2026-11-20:night',
         '12940:2026-11-21:day',
       ])
-      expect(kodo2026.every((row) => row.item_count === 18)).toBe(true)
+      expect(kodo2026.every((row) => row.item_count === 24)).toBe(true)
       // EXPO 2026 Europe: 8 cities / 9 shows (Madrid two nights), same 26-song table for every stop.
       const expo2026Eu = catalog.performanceShowSetlists.filter((row) =>
         [12222, 12223, 12224, 12225, 12226, 12227, 12228, 12449].includes(row.performance_id),

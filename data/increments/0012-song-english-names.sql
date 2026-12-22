@@ -66,7 +66,12 @@ UPDATE songs SET name_en = 'SWEET MEMORIES' WHERE id = 683540;
 UPDATE songs SET name_en = 'Orange Crossroads' WHERE id = 25668;
 UPDATE songs SET name_en = 'ONE NIGHT GIRL' WHERE id = 1089;
 UPDATE songs SET name_en = 'SWEET MEMORIES' WHERE id = 2000000029;
-UPDATE songs SET name_en = 'Kodo Piece' WHERE id = 2000000030;
+UPDATE songs SET name_en = 'Chō' WHERE id = 2000000030;
+UPDATE songs SET name_en = 'Mine no Kaze' WHERE id = 2000000031;
+UPDATE songs SET name_en = 'Kiyari' WHERE id = 2000000032;
+UPDATE songs SET name_en = 'Yama Uta' WHERE id = 2000000033;
+UPDATE songs SET name_en = 'Ōdaiko' WHERE id = 2000000034;
+UPDATE songs SET name_en = 'Yatai Bayashi' WHERE id = 2000000035;
 UPDATE songs SET name_en = 'Hundred-Demon Festival' WHERE id = 281763;
 UPDATE songs SET name_en = 'Corrupted Flower' WHERE id = 13418;
 

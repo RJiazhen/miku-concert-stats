@@ -1427,6 +1427,84 @@ for pid, setlist in HAND_SETLISTS.items():
     entry["note"] = setlist.pop("note", None) or f"歌单 {len(setlist['songs'])} 首（观众记录逐曲表）"
     entry["setlist"] = setlist
 
+# YOZORA fireworks programmes were committed in 500f1f5 as generated data without
+# generator support, so a rebuild dropped them. Keep the entries here verbatim
+# (same reason as HAND_SETLISTS above) so the pipeline stays reproducible.
+YOZORA_DIRECT_ENTRIES = {
+    "9317": {
+        "note": "Date of the musical fireworks only.",
+        "sources": [{**official_page("https://blog.piapro.net/2023/06/mo20230616.html", "初音ミク 夜空プログラム 2023 音楽花火", "音楽花火の楽曲"), "accessedAt": "2026-12-22"}],
+        "setlist": {
+            "source": "https://blog.piapro.net/2023/06/mo20230616.html",
+            "title": "初音ミク 夜空プログラム 2023 音楽花火",
+            "accessedAt": "2026-12-22",
+            "confidence": "high",
+            "label": "音楽花火",
+            "songs": [{"id": 8394, "title": "千本桜"}],
+        },
+    },
+    "7704": {
+        "note": "Date of the musical fireworks only.",
+        "sources": [{**official_page("https://blog.piapro.net/2024/08/mo20240802.html", "初音ミク 夜空プログラム 2024 音楽花火", "音楽花火の楽曲"), "accessedAt": "2026-12-22"}],
+        "setlist": {
+            "source": "https://blog.piapro.net/2024/08/mo20240802.html",
+            "title": "初音ミク 夜空プログラム 2024 音楽花火",
+            "accessedAt": "2026-12-22",
+            "confidence": "high",
+            "label": "音楽花火",
+            "songs": [{"id": 683964, "title": "ミルコメダ"}],
+        },
+    },
+    "9123": {
+        "note": "Date of the musical fireworks only.",
+        "sources": [{**official_page("https://prtimes.jp/main/html/rd/p/000000263.000074603.html", "初音ミク 夜空プログラム 2025 音楽花火", "音楽花火の楽曲"), "accessedAt": "2026-12-22"}],
+        "setlist": {
+            "source": "https://prtimes.jp/main/html/rd/p/000000263.000074603.html",
+            "title": "初音ミク 夜空プログラム 2025 音楽花火",
+            "accessedAt": "2026-12-22",
+            "confidence": "high",
+            "label": "音楽花火",
+            "songs": [{"id": 839298, "title": "星屑ジェットコースター"}],
+        },
+    },
+    "12715": {
+        "note": "Date of the musical fireworks only.",
+        "sources": [{**official_page("https://prtimes.jp/main/html/rd/p/000000384.000074603.html", "初音ミク 夜空プログラム 2026 音楽花火", "音楽花火の楽曲"), "accessedAt": "2026-12-22"}],
+        "setlist": {
+            "source": "https://prtimes.jp/main/html/rd/p/000000384.000074603.html",
+            "title": "初音ミク 夜空プログラム 2026 音楽花火",
+            "accessedAt": "2026-12-22",
+            "confidence": "high",
+            "label": "音楽花火",
+            "songs": [{"id": 1036302, "title": "Bloom Out"}],
+        },
+    },
+    "3000000014": {
+        "note": "Hourly from midnight JST. Count the looping stage programme once.",
+        "sources": [
+            {**official_page("https://yozora39.com/events/virtualworld2026", "初音ミク 夜空プログラム 2026 萬代橋スペシャルライブ in VRChat", "開催期間・毎時公演"), "accessedAt": "2026-12-22"},
+            {
+                "url": "https://www.youtube.com/watch?v=kj068ZlP1L0",
+                "title": "Yozora Program 2026 - A Live Hatsune Miku Event in VRChat!",
+                "accessedAt": "2026-12-22",
+                "confidence": "medium",
+                "note": "Video description and stage chapter at 05:33, separate from the boat ride.",
+            },
+        ],
+        "setlist": {
+            "source": "https://www.youtube.com/watch?v=kj068ZlP1L0",
+            "title": "初音ミク 夜空プログラム 2026 萬代橋スペシャルライブ in VRChat",
+            "accessedAt": "2026-12-22",
+            "confidence": "medium",
+            "label": "萬代橋スペシャルライブ in VRChat",
+            "songs": [{"id": 1036302, "title": "Bloom Out"}],
+        },
+    },
+}
+# Registers the preserved YOZORA entries above into the curation output.
+for pid, entry in YOZORA_DIRECT_ENTRIES.items():
+    performances[pid] = entry
+
 # 逐曲表循环会用表格说明覆盖 note；只看日程的百科证据在这里补回，避免昼夜结构无处留档。
 SCHEDULE_NOTES = {
     9401: "2026-02-14 国立代々木競技場第一体育館 昼・夜 2 场，每场 27 首；VocaDB 歌单 24530 只录了前 10 行，但同样把《ストリーミングハート》标成 Daytime、《キメラ》标成 Nighttime，昼夜结构一致",
@@ -1441,7 +1519,7 @@ SCHEDULE_NOTES = {
     3000000007: "2021-12-18–19 在线演唱会，两天同一套 12 首",
     3000000008: "2026-01-17 昼+夜、01-18 仅昼，共 3 场；每场 24 首，第 8 首按场次替换",
     3000000009: "2026-03-20–22 每天昼 12:00 + 夜 18:00，共 6 场；每场 27 首",
-    12940: "官方页：2026-11-20 仅夜场（开场 18:00／开演 19:00），11-21 仅昼场（开场 12:00／开演 13:00），共 2 场。百科注明鼓童原创曲名未定、曲顺暂定",
+    12940: "官方页：2026-11-20 仅夜场（开场 18:00／开演 19:00），11-21 仅昼场（开场 12:00／开演 13:00），共 2 场。百科曲顺暂定；鼓童原创曲名与两段鼓童パート的曲目据观众总结（X @tellT25）补全，共 24 首",
     2520: "2010-03-09 Zepp Tokyo 昼 + 夜 2 场，逐曲表 40 行两场共用；昼场的嘉宾环节与夜场的应援 P MC 不计入曲目",
     2521: "2011-07-02 洛杉矶 Nokia Theatre 单场，24 首；沿用 2010 感謝祭节目并加入英语版",
     3000000011: "2012-03-09 TOKYO DOME CITY HALL 昼 + 夜 2 场，每场 29 首；昼场音响故障后「ワールドイズマイン」再演不计入曲数",
@@ -1481,7 +1559,6 @@ for pid, suffix in NOTE_SUFFIXES.items():
 # 针对某一首的说明写进该行备注，不放进演出页页头。
 SONG_ROW_NOTES: dict[int, dict[int, str]] = {
     12940: {
-        2000000030: "曲名未定",
         186877: "通常版歌词",
         8741: "鼓童成员主唱，初音未来和声",
     },
@@ -1591,7 +1668,14 @@ EXTRA_SOURCES = {
             "accessedAt": "2026-11-22",
             "confidence": "high",
             "note": "11/20 開場 18:00／開演 19:00；11/21 開場 12:00／開演 13:00",
-        }
+        },
+        {
+            "url": "https://x.com/tellT25/status/2124444845498626383",
+            "title": "X @tellT25：響演观众总结歌单",
+            "accessedAt": "2026-12-22",
+            "confidence": "medium",
+            "note": "百科只写了段落名的两段鼓童パート与第 2 首正式曲名据此补全；汇总自多位观众提供的信息，共 24 首",
+        },
     ],
     "2521": [
         official_page(
