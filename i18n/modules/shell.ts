@@ -139,6 +139,13 @@ export default {
     ko: '지우기',
     en: 'Clear',
   },
+  'common.morningShow': {
+    zh: '早场',
+    'zh-Hant': '早場',
+    ja: '朝公演',
+    ko: '오전 공연',
+    en: 'Morning show',
+  },
   'common.dayShow': {
     zh: '日场',
     'zh-Hant': '日場',

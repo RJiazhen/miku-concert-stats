@@ -1,5 +1,5 @@
 import type { Translate } from './i18n/index.ts'
-import { performanceSchedules, type PerformanceShow } from './event-schedule.ts'
+import { showSlotOrder, performanceSchedules, type PerformanceShow } from './event-schedule.ts'
 import { performanceDateLabel, performanceStatusOf } from './performance-date-label.ts'
 import type { RotationReview } from './rotation.ts'
 import type { Catalog, PerformanceShowSetlistItemRow, PerformanceShowSetlistRow } from './types.ts'
@@ -11,7 +11,8 @@ import type { Catalog, PerformanceShowSetlistItemRow, PerformanceShowSetlistRow 
 export const catalogSchedules = (catalog: Catalog, t?: Translate): Map<number, PerformanceShow[]> => {
   const map = new Map<number, PerformanceShow[]>()
   /** Schedule label when no translator is passed (stats/build keep Chinese source labels). */
-  const halfLabel = (half: 'day' | 'night'): string => {
+  const halfLabel = (half: 'morning' | 'day' | 'night'): string => {
+    if (half === 'morning') return t ? t('common.morningShow') : '早场'
     if (t) return t(half === 'day' ? 'common.dayShow' : 'common.nightShow')
     return half === 'day' ? '日场' : '夜场'
   }
@@ -34,7 +35,7 @@ export const catalogSchedules = (catalog: Catalog, t?: Translate): Map<number, P
     map.set(row.performance_id, bucket)
   }
   for (const bucket of map.values()) {
-    bucket.sort((left, right) => left.date.localeCompare(right.date) || (left.half ?? '').localeCompare(right.half ?? ''))
+    bucket.sort((left, right) => left.date.localeCompare(right.date) || showSlotOrder(left.half) - showSlotOrder(right.half))
   }
   return map
 }
@@ -170,7 +171,7 @@ export const mergeShowSetlists = (
 ): MergedShowSetlist | null => {
   const ordered = [...shows].sort(
     (left, right) =>
-      (left.date ?? '9999').localeCompare(right.date ?? '9999') || (left.half ?? '').localeCompare(right.half ?? ''),
+      (left.date ?? '9999').localeCompare(right.date ?? '9999') || showSlotOrder(left.half) - showSlotOrder(right.half),
   )
   const first = ordered[0]
   if (first === undefined || ordered.length < 2) return null
@@ -287,7 +288,7 @@ export const mergeShowSetlists = (
   /** Calendar order of the first 場次 that played a row, used to order the alternatives. */
   const firstShowOf = (key: string): string => {
     const show = showsByKey.get(key)?.[0]
-    return `${show?.date ?? '9999'}:${show?.half ?? ''}`
+    return `${show?.date ?? '9999'}:${showSlotOrder(show?.half)}`
   }
 
   const rows: ShowSetlistPrintRow[] = slotKeys.map((slotKey, index) => {

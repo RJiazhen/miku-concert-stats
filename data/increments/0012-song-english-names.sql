@@ -205,4 +205,7 @@ UPDATE songs SET name_en = 'Ochame Kinou' WHERE id = 2000000021;
 UPDATE songs SET name_en = 'Nyan Cat' WHERE id = 2000000022;
 UPDATE songs SET name_en = 'Otome Dissection' WHERE id = 2000000023;
 
+UPDATE songs SET name_en = 'Milkomeda' WHERE id = 683964;
+UPDATE songs SET name_en = 'Stardust Roller Coaster' WHERE id = 839298;
+UPDATE songs SET name_en = 'Bloom Out' WHERE id = 1036302;
 COMMIT;

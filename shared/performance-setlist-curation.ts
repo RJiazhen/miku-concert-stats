@@ -9,7 +9,7 @@ import type { RotationReview } from './rotation.ts'
 import type { Catalog, SetlistConfidence, SetlistResolution } from './types.ts'
 
 /** One half of a show day, as stored in a curated schedule. */
-export type SetlistHalf = 'day' | 'night'
+export type SetlistHalf = 'morning' | 'day' | 'night'
 
 /** One outside source cited by a 演出. Dates are plain calendar days. */
 export type SetlistSourceEntry = {
@@ -52,7 +52,7 @@ export type PerformanceCuration = {
 }
 
 /** Shapes a slot marker may take: a half, a date, a date and a half, or a full 場次 key. */
-const SETLIST_SLOT_MATCH = /^(?:\d+:)?(?:day|night|\d{4}-\d{2}-\d{2}(?::(?:day|night))?)$/
+const SETLIST_SLOT_MATCH = /^(?:\d+:)?(?:morning|day|night|\d{4}-\d{2}-\d{2}(?::(?:morning|day|night))?)$/
 
 /** One song of a wiki-sourced setlist, already resolved to a catalog song id. */
 export type CuratedSetlistSong = {
@@ -279,7 +279,7 @@ const parsePerformanceCuration = (value: unknown, performanceId: number): Perfor
         throw new Error(`Curation for ${performanceId} halves ${date} is not a non-empty list`)
       }
       for (const half of value) {
-        if (half !== 'day' && half !== 'night') {
+        if (half !== 'morning' && half !== 'day' && half !== 'night') {
           throw new Error(`Curation for ${performanceId} halves ${date} has an unknown half`)
         }
       }

@@ -91,7 +91,7 @@ export type SongRanking = {
 }
 
 /** Livestream, online, and VR wording on a performance name or series suffix. */
-const BROADCAST_NAME = /livestream|online|オンライン|\bVR\b|ＶＲ|配信/i
+const BROADCAST_NAME = /livestream|online|オンライン|\bVR(?:Chat)?\b|ＶＲ|配信/i
 
 /** Fields needed to tell whether a performance is a livestream, online show, or VR show. */
 export type BroadcastLabel = Pick<PerformanceRow, 'role' | 'name' | 'name_ja' | 'series_suffix'>

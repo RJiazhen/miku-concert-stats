@@ -907,4 +907,13 @@ INSERT OR IGNORE INTO performance_links (performance_id, url, description) VALUE
 (3000000012, 'https://mikudoc.blogspot.com/2014/11/wowow_1.html', 'Attendee report and eight-song programme; recording variants not adjudicated');
 INSERT OR IGNORE INTO edition_premieres (series_id, series_number, premiere_performance_id, premiere_date, premiere_showtime_local, rule) VALUES
 (900000007, 2014, 3000000012, '2014-11-01', '18:00', 'Manual: this group contains one verified standalone concert, so the concert is its own edition premiere. No recurring series or tour is asserted.');
+-- December VRChat programme, distinct from September's in-person event (E/12715).
+INSERT OR IGNORE INTO series (id, name, name_ja, description, source_url, retrieved_at) VALUES
+(908, '初音ミク 夜空プログラム', '初音ミク 夜空プログラム', 'Hatsune Miku YOZORA PROGRAM', 'https://vocadb.net/EventSeries/908', '2026-12-21T10:00:00Z');
+INSERT OR IGNORE INTO performances (id, series_id, name, name_ja, venue_name, country_code, start_date, end_date, timezone, time_precision, time_evidence, role, series_number, series_suffix, source_url, retrieved_at) VALUES
+(3000000013, 908, '初音ミク 夜空プログラム PLAYBACK LIVE in VRChat', '初音ミク 夜空プログラム PLAYBACK LIVE in VRChat', 'VRChat', 'ONLINE', '2026-12-05', '2026-12-19', 'Asia/Tokyo', 'day', '09:00, 14:00 and 22:00 JST each Saturday', 'show', 2026, 'PLAYBACK LIVE in VRChat', 'https://yozora39.com/playback-live', '2026-12-21T10:00:00Z');
+INSERT OR IGNORE INTO performance_links (performance_id, url, description) VALUES
+(3000000013, 'https://yozora39.com/playback-live', 'Official schedule and programme');
+INSERT OR IGNORE INTO edition_premieres (series_id, series_number, premiere_performance_id, premiere_date, premiere_showtime_local, rule) VALUES
+(908, 2026, 3000000013, '2026-12-05', '09:00', 'First VRChat performance in the catalog.');
 COMMIT;

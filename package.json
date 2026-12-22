@@ -19,8 +19,6 @@
     "collect:vocalists": "tsx scripts/vocadb/vocalists.ts",
     "collect:producers": "tsx scripts/vocadb/producers.ts",
     "report:setlist": "tsx scripts/setlist-diff-report.ts",
-    "report:setlist-review": "tsx scripts/setlist-review-report.ts",
-    "report:confirmation": "uv run .agents/skills/update-concert-data/scripts/confirmation-report.py",
     "derive:setlists": "tsx scripts/derive-performance-setlists.ts",
     "derive:tour-programmes": "tsx scripts/derive-tour-programmes.ts",
     "locations": "tsx scripts/show-locations.ts",

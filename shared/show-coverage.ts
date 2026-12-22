@@ -110,6 +110,7 @@ const shortShowLabel = (show: PerformanceShow, t: Translate): string => {
   const date = show.date
   if (!date) return show.label
   const monthDay = `${Number(date.slice(5, 7))}/${Number(date.slice(8, 10))}`
+  if (show.half === 'morning') return `${monthDay} ${t('common.morningShow')}`
   if (show.half === 'day') return `${monthDay} ${t('common.dayShow')}`
   if (show.half === 'night') return `${monthDay} ${t('common.nightShow')}`
   return monthDay

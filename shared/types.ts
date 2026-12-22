@@ -226,7 +226,7 @@ export type PerformanceShowSetlistRow = {
   performance_id: number
   show_key: string
   date: string | null
-  half: 'day' | 'night' | null
+  half: 'morning' | 'day' | 'night' | null
   item_count: number
   omitted_count: number
   uncertain: number
@@ -302,7 +302,7 @@ export type TourShowRow = {
   show_key: string
   performance_id: number
   date: string | null
-  half: 'day' | 'night' | null
+  half: 'morning' | 'day' | 'night' | null
   short_name: string
 }
 

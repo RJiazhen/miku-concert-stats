@@ -981,6 +981,15 @@
         3000000012
       ],
       "note": "One-night WOWOW subscriber special at Toyosu PIT (2014-11-01), organized with Crypton to mark WOWOW's exclusive broadcast of HATSUNE MIKU EXPO 2014 in New York. Not a MIKU EXPO tour stop and not the 2014-11-22 television programmes."
+    },
+    {
+      "id": "yozora-playback-2026",
+      "name": "初音ミク 夜空プログラム PLAYBACK LIVE in VRChat",
+      "seriesId": 908,
+      "sourceUrl": "https://yozora39.com/playback-live",
+      "performanceIds": [
+        3000000013
+      ]
     }
   ]
 }

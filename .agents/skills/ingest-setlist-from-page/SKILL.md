@@ -152,7 +152,6 @@ pnpm build:catalog                         # 让 0009 的歌进 catalog
 uv run .agents/skills/update-concert-data/scripts/build-setlist-curation.py   # → data/performance-setlists.json
 pnpm derive:setlists                       # → data/increments/0008-*.sql
 pnpm build:catalog                         # 站点实际加载的 catalog
-pnpm report:confirmation                   # docs/setlist-confirmation.md
 pnpm report:setlist                        # docs/reports/setlist-differences（改数据后必跑）
 ```
 
@@ -206,7 +205,7 @@ screen -dmS miku-dev zsh -lc 'cd <repo> && NUXT_IGNORE_LOCK=1 vp run dev >> tmp/
 - 只 `git add` 本次涉及的路径（先 `git status --short` 确认没有别的任务的改动），提交并 push。
 - 汇报口径：演出 id / 名称、这张表覆盖几个场次、每场条数、新增多少首、仍未匹配的曲目标题、
   后续动作（等确认 / 已部署 / dev server 地址）。
-- `docs/setlist-confirmation.md` 的「待核实 / 冲突」不为 0 时不要提交，先修数据。
+- `pnpm derive:setlists` 输出的待核实和冲突数必须均为 0，否则先修正数据再提交。
 
 ## 冲突文件模板（`tmp/setlist-<id>-conflict.md`）
 

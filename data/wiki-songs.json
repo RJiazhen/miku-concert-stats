@@ -1074,6 +1074,33 @@
       "publishDate": "2020-05-10",
       "lengthSeconds": 192,
       "sourceUrl": "https://vocadb.net/S/281763"
+    },
+    "Bloom Out": {
+      "id": 1036302,
+      "title": "Bloom Out",
+      "artistString": "emon(Tes.) feat. 初音ミク",
+      "songType": "Original",
+      "publishDate": "2026-09-20",
+      "lengthSeconds": 195,
+      "sourceUrl": "https://vocadb.net/S/1036302"
+    },
+    "星屑ジェットコースター": {
+      "id": 839298,
+      "title": "星屑ジェットコースター",
+      "artistString": "かめりあ feat. 初音ミク",
+      "songType": "Original",
+      "publishDate": "2025-09-12",
+      "lengthSeconds": 253,
+      "sourceUrl": "https://vocadb.net/S/839298"
+    },
+    "ミルコメダ": {
+      "id": 683964,
+      "title": "ミルコメダ",
+      "artistString": "まらしぃ, KOUICHI, びび feat. 初音ミク",
+      "songType": "Original",
+      "publishDate": "2024-11-19",
+      "lengthSeconds": 182,
+      "sourceUrl": "https://vocadb.net/S/683964"
     }
   }
 }

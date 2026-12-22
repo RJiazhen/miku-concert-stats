@@ -154,13 +154,14 @@ const shortShowLabel = (show: PerformanceShowSetlistRow): string => {
       })
     : monthDay(date)
   if (date !== null && dateCount(date) === 1) return label
+  if (show.half === 'morning') return `${label} ${t('common.morningShow')}`
   if (show.half === 'day') return `${label} ${t('common.dayShow')}`
   if (show.half === 'night') return `${label} ${t('common.nightShow')}`
   return label
 }
 
 /** 场次 of the whole 演出 that share one half. */
-const halfCount = (half: 'day' | 'night'): number => (props.shows ?? []).filter((show) => show.half === half).length
+const halfCount = (half: 'morning' | 'day' | 'night'): number => (props.shows ?? []).filter((show) => show.half === half).length
 
 /** 场次 of the whole 演出 that share one date. */
 const dateCount = (date: string): number => (props.shows ?? []).filter((show) => show.date === date).length
@@ -186,6 +187,7 @@ const showScopeOf = (item: ShowSetlistPrintItem): string => {
     played.length === halfCount(first.half) &&
     played.every((show) => show.date === null || dateCount(show.date) > 1)
   ) {
+    if (first.half === 'morning') return t('setlist.onlyMorning')
     return first.half === 'day' ? t('setlist.onlyDay') : t('setlist.onlyNight')
   }
   return t('setlist.onlyShows', { shows: played.map(shortShowLabel).join(t('setlist.join')) })

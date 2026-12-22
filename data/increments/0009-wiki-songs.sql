@@ -104,6 +104,7 @@ INSERT OR IGNORE INTO songs (id, name, name_ja, name_en, artist_string, song_typ
 (650687, 'チャンピオン', NULL, NULL, 'Kanaria feat. 初音ミク V4X (Dark), 初音ミク V4X (Original)', 'Original', '2024-07-19', 138, 'https://vocadb.net/S/650687', '2026-11-06T00:00:00.000Z'),
 (668053, 'ラビットホール (Reloaded)', NULL, NULL, 'DECO*27, OTOIRO feat. 初音ミク', 'Remaster', '2024-11-27', 160, 'https://vocadb.net/S/668053', '2026-11-06T00:00:00.000Z'),
 (668055, 'モニタリング', NULL, NULL, 'DECO*27, Hayato Yamamoto, OTOIRO feat. 初音ミク', 'Original', '2024-11-22', 176, 'https://vocadb.net/S/668055', '2026-11-06T00:00:00.000Z'),
+(683964, 'ミルコメダ', NULL, NULL, 'まらしぃ, KOUICHI, びび feat. 初音ミク', 'Original', '2024-11-19', 182, 'https://vocadb.net/S/683964', '2026-11-06T00:00:00.000Z'),
 (703459, 'クリスタルスノウ', NULL, NULL, 'Aqu3ra feat. 初音ミク V4X (Soft)', 'Original', '2025-01-10', 226, 'https://vocadb.net/S/703459', '2026-11-06T00:00:00.000Z'),
 (709668, 'しんかしんかしんか', NULL, NULL, '原口沙輔 feat. 初音ミク', 'Original', '2024-12-06', 197, 'https://vocadb.net/S/709668', '2026-11-06T00:00:00.000Z'),
 (752940, 'テレパシ', NULL, NULL, 'DECO*27, tepe, OTOIRO feat. 初音ミク V4X (Original)', 'Original', '2025-02-21', 145, 'https://vocadb.net/S/752940', '2026-11-06T00:00:00.000Z'),
@@ -111,6 +112,7 @@ INSERT OR IGNORE INTO songs (id, name, name_ja, name_en, artist_string, song_typ
 (771172, 'ファサード・クエスチョン', NULL, NULL, 'サツキ feat. 初音ミク, 重音テト, 重音テトSV', 'Original', '2025-04-01', 250, 'https://vocadb.net/S/771172', '2026-11-06T00:00:00.000Z'),
 (777659, '弱虫モンブラン (Reloaded)', NULL, NULL, 'DECO*27, Hayato Yamamoto, OTOIRO feat. 初音ミク', 'Remaster', '2025-04-15', 233, 'https://vocadb.net/S/777659', '2026-11-06T00:00:00.000Z'),
 (816725, 'チェリーポップ', NULL, NULL, 'DECO*27, Hayato Yamamoto, OTOIRO feat. 初音ミク, しぐれうい', 'Original', '2025-07-25', 138, 'https://vocadb.net/S/816725', '2026-11-06T00:00:00.000Z'),
+(839298, '星屑ジェットコースター', NULL, NULL, 'かめりあ feat. 初音ミク', 'Original', '2025-09-12', 253, 'https://vocadb.net/S/839298', '2026-11-06T00:00:00.000Z'),
 (840401, 'オーパーツ', NULL, NULL, '煮ル果実 feat. 初音ミク V4X (Solid)', 'Original', '2025-09-18', 172, 'https://vocadb.net/S/840401', '2026-11-06T00:00:00.000Z'),
 (848354, 'マシュマロ', NULL, NULL, 'DECO*27, Hayato Yamamoto, OTOIRO feat. 初音ミク', 'Original', '2025-10-08', 178, 'https://vocadb.net/S/848354', '2026-11-06T00:00:00.000Z'),
 (853916, 'ドキドキ！', NULL, NULL, 'すりぃ feat. 初音ミク, 鏡音レン', 'Original', '2025-10-21', 220, 'https://vocadb.net/S/853916', '2026-11-06T00:00:00.000Z'),
@@ -123,6 +125,7 @@ INSERT OR IGNORE INTO songs (id, name, name_ja, name_en, artist_string, song_typ
 (925294, 'スパイラル・メロディーズ', NULL, NULL, 'Omoi feat. 初音ミク', 'Original', '2026-02-27', 210, 'https://vocadb.net/S/925294', '2026-11-06T00:00:00.000Z'),
 (929916, 'クロスロード', NULL, NULL, 'kz, TAKU INOUE feat. 初音ミク', 'Original', '2026-03-09', 267, 'https://vocadb.net/S/929916', '2026-11-06T00:00:00.000Z'),
 (1011745, '開演', NULL, NULL, 'まらしぃ, びび, KOUICHI feat. 初音ミク V6 (Unknown)', 'Original', '2026-05-04', 77, 'https://vocadb.net/S/1011745', '2026-11-06T00:00:00.000Z'),
+(1036302, 'Bloom Out', NULL, NULL, 'emon(Tes.) feat. 初音ミク', 'Original', '2026-09-20', 195, 'https://vocadb.net/S/1036302', '2026-11-06T00:00:00.000Z'),
 (1037976, '彩虹游乐园', NULL, NULL, '烧烤年糕, Xyanide, 动点P feat. 初音ミク V4 (中文版)', 'Original', '2026-09-23', 221, 'https://vocadb.net/S/1037976', '2026-11-06T00:00:00.000Z'),
 (1054502, '让我们拥抱哭泣', NULL, NULL, '福音莱, 徐肖@Alnova, iPaulWong feat. 初音ミク V4 (中文版)', 'Original', '2026-06-10', 261, 'https://vocadb.net/S/1054502', '2026-11-06T00:00:00.000Z');
 

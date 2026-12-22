@@ -97,6 +97,13 @@ export default {
     ko: '{date}만',
     en: '{date} only',
   },
+  'setlist.onlyMorning': {
+    zh: '仅早场',
+    'zh-Hant': '僅早場',
+    ja: '朝公演のみ',
+    ko: '오전 공연만',
+    en: 'Morning shows only',
+  },
   'setlist.onlyDay': {
     zh: '仅日场',
     'zh-Hant': '僅日場',

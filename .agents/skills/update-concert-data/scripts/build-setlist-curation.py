@@ -1377,7 +1377,32 @@ for item in WIKI_SETLISTS["entries"]:
 
 # Attendee-report programmes with no atwiki table: keep them in the generator so a rebuild
 # does not drop the curated song order (WOWOW 2014 was lost that way once).
+YOZORA_URL = "https://yozora39.com/playback-live"
+YOZORA_TITLE = "初音ミク 夜空プログラム PLAYBACK LIVE in VRChat"
+YOZORA_DATES = ("2026-12-05", "2026-12-12", "2026-12-19")
+add(
+    3000000013,
+    no_show=[f"2026-12-{day:02}" for day in range(6, 19) if day != 12],
+    halves={date: ["morning", "day", "night"] for date in YOZORA_DATES},
+    sources=[{**official_page(YOZORA_URL, YOZORA_TITLE, "ライブ日程・演目"), "accessedAt": "2026-12-21"}],
+    note="12 月 5、12、19 日每天 09:00、14:00、22:00（JST），9 场内容相同。",
+)
+
 HAND_SETLISTS = {
+    "3000000013": {
+        "source": YOZORA_URL,
+        "title": YOZORA_TITLE,
+        "accessedAt": "2026-12-21",
+        "confidence": "high",
+        "label": "VRChat",
+        "note": performances["3000000013"]["note"] + "按官网演目列出 4 首，实际演唱顺序未确认。",
+        "songs": [
+            {"id": 1036302, "title": "Bloom Out"},
+            {"id": 839298, "title": "星屑ジェットコースター"},
+            {"id": 683964, "title": "ミルコメダ"},
+            {"id": 8394, "title": "千本桜"},
+        ],
+    },
     "3000000012": {
         "source": "https://nat.hatenadiary.com/entry/20141101/p1",
         "title": "日替わり NAT’s Champloo：初音ミク×TOUCH！WOWOW2014 スペシャルライブ（豊洲PIT）",

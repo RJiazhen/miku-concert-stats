@@ -149,10 +149,10 @@ const derivedEvidence = (row: SqlRow): 'note' | 'shared' | 'curated' | 'wiki' =>
 }
 
 /** Narrows the derived 场次 half column. */
-const showHalf = (row: SqlRow): 'day' | 'night' | null => {
+const showHalf = (row: SqlRow): 'morning' | 'day' | 'night' | null => {
   const value = row.half
   if (value === undefined || value === null) return null
-  if (value === 'day' || value === 'night') return value
+  if (value === 'morning' || value === 'day' || value === 'night') return value
   throw new Error(`Unknown show half ${String(value)}`)
 }
 

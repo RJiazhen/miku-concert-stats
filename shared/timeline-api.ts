@@ -22,7 +22,7 @@ import type {
 export type TimelineAssetShow = {
   key: string
   date: string | null
-  half: 'day' | 'night' | null
+  half: 'morning' | 'day' | 'night' | null
   /** Song ids in printed order; medley rows are already expanded into their parts. */
   songs: number[]
 }

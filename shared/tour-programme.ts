@@ -2,6 +2,7 @@
  * Tour-level programme: one setlist skeleton with slot alternatives and curated
  * appearance rules (`when_display` / `when_show_keys`).
  */
+import { showSlotOrder } from './event-schedule.ts'
 import type { ShowSetlistPrintItem, ShowSetlistPrintRow } from './performance-setlist-query.ts'
 import type {
   Catalog,
@@ -32,7 +33,7 @@ export type TourProgrammeShow = {
   showKey: string
   performanceId: number
   date: string | null
-  half: 'day' | 'night' | null
+  half: 'morning' | 'day' | 'night' | null
   shortName: string
 }
 
@@ -215,7 +216,7 @@ export const programmeShowRows = (programme: TourProgramme): PerformanceShowSetl
   [...programme.shows]
     .sort(
       (left, right) =>
-        (left.date ?? '').localeCompare(right.date ?? '') || (left.half ?? '').localeCompare(right.half ?? ''),
+        (left.date ?? '').localeCompare(right.date ?? '') || showSlotOrder(left.half) - showSlotOrder(right.half),
     )
     .map((show) => ({
       performance_id: show.performanceId,

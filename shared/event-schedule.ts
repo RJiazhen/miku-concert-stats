@@ -7,7 +7,7 @@ import type { Catalog, PerformanceRow } from './types.ts'
 /**
  * The three-level concert model this module implements:
  * 系列 (`series`) > 演出 (one `performances` row, one VocaDB release event / city stop) >
- * 场次 (one calendar day, or one half of a day that had two shows).
+ * 场次 (one calendar day or a specific time slot).
  *
  * Setlist notes and curated programmes identify day/night pairs. For announced runs
  * without a programme, schedule-only.json records official dates without creating song rows.
@@ -23,8 +23,11 @@ export type SchedulePerformance = Pick<
   'id' | 'name' | 'name_ja' | 'venue_name' | 'series_suffix' | 'start_date' | 'end_date'
 >
 
-/** One half of a day that had a daytime and a night-time show. */
-export type ShowHalf = 'day' | 'night'
+/** Time slot of a performance with multiple shows per day. */
+export type ShowHalf = 'morning' | 'day' | 'night'
+
+/** Chronological order within one concert date. */
+export const showSlotOrder = (half?: ShowHalf | null): number => half === 'morning' ? 0 : half === 'night' ? 2 : 1
 
 /** One 场次 of one 演出. */
 export type PerformanceShow = {
@@ -33,7 +36,7 @@ export type PerformanceShow = {
   performanceId: number
   /** Calendar day, `YYYY-MM-DD`. */
   date: string
-  /** Day or night half; null when the day had a single show. */
+  /** Time slot, null when the day had a single show. */
   half: ShowHalf | null
   /** Display label: `2020-11-28`, `2023-08-11 日场`, or `2023-08-11 夜场`. */
   label: string
@@ -99,10 +102,18 @@ export const showsForPerformance = (
   const shows: PerformanceShow[] = []
   /** Day/night word for schedule labels; Chinese when no translator is passed (stats/build). */
   const halfLabel = (half: ShowHalf): string => {
+    if (half === 'morning') return t ? t('common.morningShow') : '早场'
     if (t) return t(half === 'day' ? 'common.dayShow' : 'common.nightShow')
     return half === 'day' ? '日场' : '夜场'
   }
-  for (const date of performanceDates(performance)) {
+  // Explicit slots can extend beyond the safety cap on inferred calendar days.
+  const dates = new Set(performanceDates(performance))
+  for (const date of halfOverrides?.keys() ?? []) {
+    if (performance.start_date && date >= performance.start_date && date <= (performance.end_date ?? performance.start_date)) {
+      dates.add(date)
+    }
+  }
+  for (const date of [...dates].sort()) {
     const override = halfOverrides?.get(date)
     if (override !== undefined) {
       for (const half of override) {

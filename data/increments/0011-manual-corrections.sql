@@ -128,4 +128,13 @@ UPDATE performances
        name_ja = '初音ミクシンフォニー 2027 featuring 39ch 東京',
        start_date = '2027-04-10'
  WHERE id = 13210;
+-- VocaDB artist credits for the YOZORA songs added by 0009.
+INSERT OR IGNORE INTO song_vocalists (song_id, name, role) VALUES
+(683964, '初音ミク', 'lead'), (839298, '初音ミク', 'lead'), (1036302, '初音ミク', 'lead');
+INSERT OR IGNORE INTO song_producers (song_id, artist_id, name, roles) VALUES
+(683964, 494, 'まらしぃ', 'producer, composer'),
+(683964, 59029, 'KOUICHI', 'producer, arranger'),
+(683964, 5658, 'びび', 'producer, voicemanipulator'),
+(839298, 445, 'かめりあ', 'producer'),
+(1036302, 179, 'emon(Tes.)', 'producer');
 COMMIT;

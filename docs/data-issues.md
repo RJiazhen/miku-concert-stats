@@ -133,7 +133,7 @@ Unconfirmed or noteworthy:
 
 **Direction**: New `data/show-schedules.json` (manual) + `shared/show-schedules.ts` (validating loader), keyed by VocaDB performance id per day — suggested structure:
 
-**Done (2026-11-05, plan B)**: Manual list lives in `data/performance-setlists.json` `performances.<id>`: `dayNight` (day + night), `noShowDates` (exhibition only), `halves` (day-only or night-only). Validator: `shared/performance-setlists.ts`; 场次 derivation via extra args to `performanceSchedules`, materialized in `performance_setlists`. Day/night sources at 演出 level (`performance_setlist_sources`); pending items in `docs/reports/setlist-review.md` section A.
+**Done (2026-11-05, plan B)**: Manual list lives in `data/performance-setlists.json` `performances.<id>`: `dayNight` (day + night), `noShowDates` (exhibition only), `halves` (day-only or night-only). Validator: `shared/performance-setlists.ts`; 场次 derivation via extra args to `performanceSchedules`, materialized in `performance_setlists`. Day/night sources at 演出 level (`performance_setlist_sources`).
 
 **Status (2026-11-06)**: `pending review = 0`, `conflict = 0`, `uncertain = 0`. Two former conflicts — MIKU EXPO 2015 Shanghai (Fandom 6/26–6/27 vs VocaDB 6/27–6/28) and Live Party 2011 Sapporo (Fandom 8/17 only vs VocaDB 8/16–8/17) — resolved using SCLA and 5pb official archives: **6/27–6/28 four shows / 8/16–8/17 two shows**, no longer open.
 
@@ -179,7 +179,7 @@ Known example: song list 31 row 25 (Starduster) note `Taiwan only` → only 2525
 
 **Suggestion**: Do not infer per-city diffs from shared lists; per-场次 precision needs the same manual file as 2.3.
 
-**Handled (2026-11-05, plan B)**: 场次 layer in catalog. `pnpm derive:setlists` expands each source row to the 场次 it covers → `performance_show_setlist_items`; `/shows/{id}` lists songs per 场次, not via notes. Source lists unchanged; `/raw` cross-演出 diff and `/report` still read source layer. Gaps listed in `docs/reports/setlist-review.md`, confirmed into `data/performance-setlists.json`. See `docs/architecture.md` “Source setlist layer vs 场次 layer.”
+**Handled (2026-11-05, plan B)**: 场次 layer in catalog. `pnpm derive:setlists` expands each source row to the 场次 it covers → `performance_show_setlist_items`; `/shows/{id}` lists songs per 场次, not via notes. Source lists unchanged; `/raw` cross-演出 diff and `/report` still read source layer. Confirmed corrections live in `data/performance-setlists.json`. See `docs/architecture.md` “Source setlist layer vs 场次 layer.”
 
 ### 2.5 `series_suffix` semantics inconsistent
 
@@ -274,7 +274,7 @@ Also: **初音ミク×鼓童 2018 (2948) did not play 初音ミクの消失**; c
 2. **Sources are 演出-level only**, not per-row URL. `performance_show_setlist_items` only has `evidence` (`wiki` / `shared` / `note`) and original row notes. Per-row source pitfalls: see 3.6.
 3. **Wiki can be wrong**. `evidence` = attribution rule, not “verified”; `confidence` default `medium` (`high` for official pages only).
 
-**How to verify**: `docs/setlist-confirmation.md` (场次 × songs, notes, links per 演出) and `docs/reports/setlist-review.md`. Ingestion: `.agents/skills/update-concert-data/SKILL.md`.
+Run `pnpm derive:setlists --check` to verify the derived setlists. See `.agents/skills/update-concert-data/SKILL.md` for ingestion and source checks.
 
 ### 3.6 Registering non-VOCALOID songs
 

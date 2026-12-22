@@ -95,7 +95,8 @@
     "/posters/snow-miku-live-2018.webp": "art-e7ae5da26191",
     "/posters/snow-miku-live-2019.webp": "art-38cacf83d3d0",
     "/posters/snow-miku-live-2027.webp": "art-0ebbaa620cf5",
-    "/posters/wowow-2014.webp": "art-e70c90f87c76"
+    "/posters/wowow-2014.webp": "art-e70c90f87c76",
+    "/posters/yozora-playback-2026.webp": "art-b9ecf38c3b7f"
   },
   "sizes": {
     "/posters/decomiku-live-2026.webp": {
@@ -477,6 +478,10 @@
     "/posters/wowow-2014.webp": {
       "width": 636,
       "height": 450
+    },
+    "/posters/yozora-playback-2026.webp": {
+      "width": 1800,
+      "height": 1013
     }
   }
 }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { showSlotOrder } from '~~/shared/event-schedule.ts'
 import { computed } from 'vue'
 import { derivedItemsByShow, mergeShowSetlists, type ShowSetlistPrintRow } from '~~/shared/performance-setlists.ts'
 import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance-date-label.ts'
@@ -21,7 +22,7 @@ const setlist = computed<PerformanceSetlistRow | null>(
 const shows = computed<PerformanceShowSetlistRow[]>(() =>
   props.catalog.performanceShowSetlists
     .filter((row) => row.performance_id === props.performanceId)
-    .sort((left, right) => (left.date ?? '9999').localeCompare(right.date ?? '9999') || (left.half ?? '').localeCompare(right.half ?? '')),
+    .sort((left, right) => (left.date ?? '9999').localeCompare(right.date ?? '9999') || showSlotOrder(left.half) - showSlotOrder(right.half)),
 )
 
 /** Ordered rows of one 场次. */
@@ -35,6 +36,7 @@ const showLabel = (row: PerformanceShowSetlistRow): string => {
   const date = row.date ?? performanceDateLabel(null, t, {
     status: performanceStatusOf(props.catalog.performanceStatus, props.performanceId),
   })
+  if (row.half === 'morning') return `${date} ${t('common.morningShow')}`
   if (row.half === 'day') return `${date} ${t('common.dayShow')}`
   if (row.half === 'night') return `${date} ${t('common.nightShow')}`
   return date

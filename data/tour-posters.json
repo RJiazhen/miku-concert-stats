@@ -1312,6 +1312,20 @@
           "rightsNote": "Official event visual by へちま, used for identification on this unofficial catalog, with attribution. Not an official endorsement."
         }
       ]
+    },
+    "yozora-playback-2026": {
+      "posters": [
+        {
+          "src": "/posters/yozora-playback-2026.webp",
+          "originalSrc": "/posters/originals/yozora-playback-2026-01.png",
+          "sourceUrl": "https://storage.googleapis.com/production-os-assets/assets/d3c61134-9bc7-42e4-a980-eb7188a76428",
+          "sourcePage": "https://yozora39.com/playback-live",
+          "sourceLabel": "初音ミク 夜空プログラム PLAYBACK LIVE in VRChat",
+          "artistCredit": null,
+          "accessedAt": "2026-12-21",
+          "rightsNote": "Official event visual used for identification on this unofficial catalog."
+        }
+      ]
     }
   }
 }

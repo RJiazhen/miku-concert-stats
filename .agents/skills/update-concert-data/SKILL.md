@@ -1,6 +1,6 @@
 ---
 name: update-concert-data
-description: Add or correct Hatsune Miku concert setlists in the miku-concert-stats catalog by collecting per-city, per-slot song lists from the 初音ミク Wiki (atwiki) and the official sites, filling in Chinese and English song titles from official names, voca.wiki and 萌娘百科, then rebuilding the derived 場次 layer and the review reports. Use when asked to 更新歌单数据, 补录某场演出, 对齐百科逐曲表, add a tour's setlist, 补歌名中文译名, fix a wrong setlist, or refresh docs/setlist-confirmation.md.
+description: Add or correct Hatsune Miku concert setlists in the miku-concert-stats catalog by collecting per-city, per-slot song lists from the 初音ミク Wiki (atwiki) and the official sites, filling in Chinese and English song titles from official names, voca.wiki and 萌娘百科, then rebuilding the derived 場次 layer. Use when asked to 更新歌单数据, 补录某场演出, 对齐百科逐曲表, add a tour's setlist, 补歌名中文译名 or fix a wrong setlist.
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ disable-model-invocation: true
 > [../ingest-setlist-from-page/SKILL.md](../ingest-setlist-from-page/SKILL.md)；
 > 本文件负责从系列层面把整段巡演补齐。
 
-一条歌单从百科表格到站点显示要过五道工序：**抓表 → 定归属 → 对曲名 → 展开场次 → 出报告**。
+一条歌单从百科表格到站点显示要过五道工序：**抓表 → 定归属 → 对曲名 → 展开场次 → 校验数据**。
 每一步都有脚本，手改中间产物会在下一次生成时被覆盖。
 
 ## 0. 先读这份事实
@@ -59,13 +59,11 @@ pnpm build:catalog                          # 让 0009 的歌进 catalog
 uv run .agents/skills/update-concert-data/scripts/build-setlist-curation.py    # → data/performance-setlists.json
 pnpm derive:setlists                        # → data/increments/0008-*.sql
 pnpm build:catalog
-pnpm report:confirmation                    # docs/setlist-confirmation.md
-pnpm report:setlist-review --force          # docs/reports/setlist-review.md
 pnpm test && pnpm lint && pnpm typecheck
 ```
 
 两次 `pnpm build:catalog` 各有用途：第一次让后续步骤看到 `0009` 新增的歌；
-最后一次产出站点实际加载的 `catalog.sqlite(.gz)`（`confirmation-report.py` 也直接读它）。
+最后一次产出站点实际加载的 `catalog.sqlite(.gz)`。
 
 两个生成脚本都幂等：连跑两次，`data/wiki-setlists.json` 与 `data/performance-setlists.json`
 的 `git diff` 应为空。（`0008` 首行的 `Generated:` 时间戳每次都会变，用 `pnpm derive:setlists --check`
@@ -246,7 +244,7 @@ VocaDB 查不到、但确实是演过的曲目**必须登记**，否则演出页
 
 - 百科 `備考` 里本来就给读者看的短句（`初披露`、`オープニング`、`アンコール`）随逐曲表进 `songs[].note`。只用来选场次的片段（`Day 1`、城市名、`昼` / `夜`）不要当备注翻译：页面已经用「仅日场 / 仅 8/11」表示。单独一个 `※` 是脚注记号，换成正文，不要原样显示。
 - 需要我们补的一句（通常版歌词、谁主唱、曲名未定）写在 `build-setlist-curation.py` 的 `SONG_ROW_NOTES`：演出 id → 歌曲 id → 行上保存的原文。它盖掉该行已有的 `※`。
-- `pageNote` / `PAGE_NOTES` 只留给整场才能看懂、页面别处没有的说明，例如真实场次数被日场/夜场两层折算之后。开演钟点已经出现在场次标题里的，不要再写进页头。整场仍要留档的日程写进演出 `note`（确认报告用），那不是页头。
+- `pageNote` / `PAGE_NOTES` 只留给整场才能看懂、页面别处没有的说明，例如真实场次数被日场/夜场两层折算之后。开演钟点已经出现在场次标题里的，不要再写进页头。整场仍要留档的日程写进演出 `note`，那不是页头。
 
 新写的备注要能跟着界面语言走。译文放在 `data/setlist-remarks.json`，键就是行上那句原文：
 
@@ -327,4 +325,4 @@ print(missing)  # 每一条都要么在 JSON 里有中文名，要么本来就�
 
 - 汇报口径：本次新增/改动的演出数、新增歌曲数、未匹配的曲目标题、还没中文／英文名的曲目、仍无歌单的演出。
 - 提交信息写清改了什么源；**不要**加 Cursor 的 co-author trailer。
-- 只要 `docs/setlist-confirmation.md` 的「待核实 / 冲突」不再是 0，就不要提交 —— 先修数据。
+- `pnpm derive:setlists` 输出的待核实和冲突数必须均为 0，否则先修正数据再提交。
