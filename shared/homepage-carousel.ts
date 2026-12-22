@@ -1,13 +1,6 @@
 /**
- * Homepage setlist banner: recently held tours that already have an available
- * setlist at least at one stop, plus poster mapping and display facts.
- *
- * Eligibility walks `buildRecentConcerts` (dated, already started, not
- * cancelled or postponed, has a setlist) and a 12-month concert-date lookback,
- * then collapses matching 演出 into one slide per tour (newest stop first).
- * Concerts are ordered by concert `start_date`, not by catalog programme
- * revisions, `retrieved_at`, or `accessed_at`. A historical setlist backfill
- * does not qualify.
+ * Homepage tours sorted by eligible stop date. Include started stops with setlists
+ * from the past year and upcoming stops within one calendar month.
  *
  * Poster art is resolved tour → `data/tour-posters.json` (via 演出 → tour when
  * looking up from a performance id). Packaged previews live under
@@ -18,11 +11,11 @@ import tourPostersFile from '../data/tour-posters.json'
 import toursFile from '../data/tours.json'
 import { performanceHeaderFacts } from './performance-header.ts'
 import { derivedItemsByShow } from './performance-setlist-query.ts'
-import { buildRecentConcerts } from './homepage.ts'
+import { buildRecentConcerts, buildUpcomingConcerts } from './homepage.ts'
 import { parseTours, tourForPerformance, tourPath, type Tour, type TourIndex } from './tours.ts'
 import type { Catalog, PerformanceRow, PerformanceShowSetlistItemRow } from './types.ts'
 
-/** Default number of recently held setlist slides the homepage banner can show. */
+/** Default number of tour slides the homepage banner can show. */
 export const SETLIST_CAROUSEL_LIMIT = 5
 
 /** Idle interval before the homepage banner advances one slide, including after the last interaction. */
@@ -232,9 +225,9 @@ export type HomepageSetlistSlide = {
    * multi-city tour does not pretend to have one venue.
    */
   venue: string | null
-  /** Song count from the newest eligible setlisted stop. */
+  /** Song count from the newest eligible stop, if known. */
   songCount: number | null
-  /** Estimated duration from the newest eligible setlisted stop. */
+  /** Estimated duration from the newest eligible stop, if known. */
   estimatedSongDurationSeconds: number | null
   poster: HomepagePosterRecord | null
 }
@@ -249,6 +242,13 @@ const defaultTours = parseTours(toursFile)
 export const utcCalendarDateMonthsAgo = (now: Date, months: number): string => {
   const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - months, now.getUTCDate()))
   return date.toISOString().slice(0, 10)
+}
+
+/** Inclusive UTC horizon, clamping dates such as January 31 to February's last day. */
+const nextMonthCutoff = (now: Date): string => {
+  const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 2, 0))
+  end.setUTCDate(Math.min(now.getUTCDate(), end.getUTCDate()))
+  return end.toISOString().slice(0, 10)
 }
 
 /** True when the concert's last recorded night is on or after the cutoff date. */
@@ -450,12 +450,7 @@ const slideFromTour = (
   }
 }
 
-/**
- * Homepage banner slides: recently held tours that already have a setlist at
- * a stop inside the lookback window, newest triggering concert date first.
- * Multiple stops of the same tour collapse to one slide. Historical catalogue
- * backfills are not selected from revision timestamps.
- */
+/** Merge both windows before deduplicating tours and applying the slide limit. */
 export const buildRecentSetlistBannerSlides = (
   catalog: Catalog,
   options: {
@@ -474,9 +469,14 @@ export const buildRecentSetlistBannerSlides = (
   const cutoff = utcCalendarDateMonthsAgo(now, lookbackMonths)
   const performances = new Map(catalog.performances.map((row) => [row.id, row]))
   const recent = buildRecentConcerts(catalog, catalog.performances.length, now)
+  const horizon = nextMonthCutoff(now)
+  const upcoming = buildUpcomingConcerts(catalog, now).filter((row) => row.startDate <= horizon)
+  const candidates = [...recent, ...upcoming].sort(
+    (a, b) => b.startDate.localeCompare(a.startDate) || b.id - a.id,
+  )
   const seenTours = new Set<string>()
   const slides: HomepageSetlistSlide[] = []
-  for (const row of recent) {
+  for (const row of candidates) {
     const performance = performances.get(row.id)
     if (performance === undefined || !isWithinRecentLookback(performance, cutoff)) continue
     const tour = tourForPerformance(tours, performance.id)

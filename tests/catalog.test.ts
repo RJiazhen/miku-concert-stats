@@ -150,6 +150,9 @@ describe('committed catalog', () => {
       const wikiOnly = catalog.performanceSetlists.filter((row) => row.source_list_id === null)
       expect(catalog.performanceSetlists).toHaveLength(withList.length + wikiOnly.length)
       expect(wikiOnly.map((row) => row.performance_id)).toEqual([
+        7704,
+        9123,
+        9317,
         12222,
         12223,
         12224,
@@ -160,6 +163,7 @@ describe('committed catalog', () => {
         12449,
         12713,
         12714,
+        12715,
         12739,
         12940,
         3000000002,
@@ -174,6 +178,7 @@ describe('committed catalog', () => {
         3000000011,
         3000000012,
         3000000013,
+        3000000014,
       ])
       expect(wikiOnly.every((row) => row.source_kind === 'wiki')).toBe(true)
       // 夏祭初音鑑 ran twice: 5 days in Osaka (27 shows) and 9 days in Tokyo (38 shows).
@@ -192,6 +197,8 @@ describe('committed catalog', () => {
       expect(lawson.every((row) => row.item_count === 24)).toBe(true)
       const mikufes2009 = catalog.performanceShowSetlists.find((row) => row.performance_id === 3000000002)
       expect(mikufes2009?.item_count).toBe(28)
+      const loop = catalog.performanceShowSetlists.filter((row) => row.performance_id === 3000000014)
+      expect(loop.map((row) => [row.date, row.item_count])).toEqual([['2026-09-21', 1]])
       const yozora = catalog.performanceShowSetlists.filter((row) => row.performance_id === 3000000013)
       expect(yozora).toHaveLength(9)
       expect(yozora.every((row) => row.item_count === 4)).toBe(true)

@@ -375,33 +375,54 @@ describe('buildRecentSetlistBannerSlides', () => {
     expect(splitDuration(3720)).toEqual({ hours: 1, minutes: 2 })
   })
 
-  it('uses recently held tours with setlists on the live catalog, excluding the WOWOW 2014 backfill', () => {
+  it('includes upcoming stops without setlists through the last day of a shorter month', () => {
+    const catalog = emptyCatalog({
+      performances: [
+        performance({ id: 1, series_id: 10, start_date: '2027-02-28', song_list_id: null }),
+        performance({ id: 2, series_id: 10, start_date: '2027-03-01', song_list_id: null }),
+        performance({ id: 3, series_id: 10, start_date: '2027-01-28', song_list_id: null }),
+        performance({ id: 21, series_id: 10, start_date: '2027-01-25' }),
+        performance({ id: 22, series_id: 10, start_date: '2027-02-10', song_list_id: null }),
+        performance({ id: 5, series_id: 1, start_date: '2027-01-30' }),
+      ],
+      performanceSetlists: [setlistRow(21, 8), setlistRow(5, 6)],
+    })
+    const slides = buildRecentSetlistBannerSlides(catalog, {
+      now: new Date('2027-01-31T12:00:00Z'),
+      tours: fixtureTours,
+      posters: posters({}),
+    })
+    expect(slides.map((row) => row.id)).toEqual(['tour-1', 'shared-europe', 'tour-5'])
+    expect(slides[1]).toMatchObject({ songCount: null, estimatedSongDurationSeconds: null })
+  })
+
+  it('combines upcoming and recent tours on the live catalog, excluding the WOWOW 2014 backfill', () => {
     const { catalog, close } = loadCommittedCatalog()
     try {
       const slides = buildRecentSetlistBannerSlides(catalog, { now })
       expect(slides.map((row) => row.id)).toEqual([
+        'yozora-playback-2026',
         'miku-expo-2026-europe',
         'hatsune-miku-x-kodo-2026',
         'miku-with-you-2026',
         'hatsune-miku-symphony-2026-2027',
-        'magical-mirai-2026',
       ])
       expect(slides).toHaveLength(5)
       expect(slides.length).toBeLessThanOrEqual(SETLIST_CAROUSEL_LIMIT)
       expect(slides.some((row) => row.id === 'wowow-2014')).toBe(false)
-      const paris = slides[0]
-      const kodo = slides[1]
-      expect(paris?.name).toBe('HATSUNE MIKU EXPO 2026 EUROPE')
-      expect(paris?.dates).toBe('2026-11-12 – 2026-11-27')
-      expect(paris?.stopCount).toBe(8)
-      expect(paris?.venue).toBeNull()
-      expect(paris?.showtime).toBeNull()
-      expect(paris?.songCount).toBe(26)
-      expect(paris?.poster?.src).toBe('/posters/miku-expo-2026-europe.webp')
-      expect(paris?.poster?.sourcePage).toBe('https://mikuexpo.com/europe2026/')
-      expect(paris?.href).toBe('/tours/miku-expo-2026-europe')
-      // Paris is B日程 on the Europe programme (overlay from tour-programmes).
-      expect(paris?.estimatedSongDurationSeconds).toBe(5828)
+      const europe = slides.find((slide) => slide.id === 'miku-expo-2026-europe')
+      const kodo = slides.find((slide) => slide.id === 'hatsune-miku-x-kodo-2026')
+      expect(europe?.name).toBe('HATSUNE MIKU EXPO 2026 EUROPE')
+      expect(europe?.dates).toBe('2026-11-12 – 2026-11-27')
+      expect(europe?.stopCount).toBe(8)
+      expect(europe?.venue).toBeNull()
+      expect(europe?.showtime).toBeNull()
+      expect(europe?.songCount).toBe(26)
+      expect(europe?.poster?.src).toBe('/posters/miku-expo-2026-europe.webp')
+      expect(europe?.poster?.sourcePage).toBe('https://mikuexpo.com/europe2026/')
+      expect(europe?.href).toBe('/tours/miku-expo-2026-europe')
+      // The upcoming Lisbon stop now supplies the European tour programme.
+      expect(europe?.estimatedSongDurationSeconds).toBe(5916)
       expect(kodo?.dates).toBe('2026-11-20 – 2026-11-21')
       expect(kodo?.stopCount).toBe(1)
       expect(kodo?.showtime).toBeNull()

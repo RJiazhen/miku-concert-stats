@@ -3,6 +3,16 @@
   "note": "按城市登记演出国家。aliases / venues 由 pnpm locations --sync 从目录刷新，country 手工维护；出现冲突时不覆盖 performances.country_code。",
   "locations": [
     {
+      "city": "阿贺野",
+      "country": "JP",
+      "aliases": [
+        "阿賀野市"
+      ],
+      "venues": [
+        "阿賀野市 サントピアワールド"
+      ]
+    },
+    {
       "city": "阿姆斯特丹",
       "country": "NL",
       "aliases": [
@@ -731,6 +741,17 @@
       "venues": [
         "Suntec Singapore Exhibition Hall 402",
         "The Star Theatre"
+      ]
+    },
+    {
+      "city": "新潟",
+      "country": "JP",
+      "aliases": [
+        "新潟市"
+      ],
+      "venues": [
+        "新潟市 信濃川やすらぎ堤緑地",
+        "新潟市 信濃川河畔"
       ]
     },
     {

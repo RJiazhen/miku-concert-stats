@@ -10,7 +10,7 @@ import type { Catalog, PerformanceRow } from './types.ts'
  * 场次 (one calendar day or a specific time slot).
  *
  * Setlist notes and curated programmes identify day/night pairs. For announced runs
- * without a programme, schedule-only.json records official dates without creating song rows.
+ * and recurring installations, schedule-only.json records schedule rules independently of songs.
  *
  * A performance stores one `start_date`–`end_date` range and no per-day programme, so days
  * inside that range that were exhibition-only (no live) cannot be told apart from live days.
@@ -22,6 +22,19 @@ export type SchedulePerformance = Pick<
   PerformanceRow,
   'id' | 'name' | 'name_ja' | 'venue_name' | 'series_suffix' | 'start_date' | 'end_date'
 >
+
+/** Identifies hourly reruns of the same programme, counted once on opening day. */
+export const isHourlyLoop = (id: number): boolean =>
+  scheduleOnly.some((row) => row.performanceId === id && row.hourlyLoop === true)
+
+/** Preserve the public run of an hourly loop even though only its opening date counts. */
+export const tourStopDates = (stop: Pick<PerformanceRow, 'id' | 'start_date' | 'end_date'>): string[] => {
+  if (!stop.start_date) return []
+  if (isHourlyLoop(stop.id) && stop.end_date && stop.end_date > stop.start_date) {
+    return [stop.start_date, stop.end_date]
+  }
+  return [stop.start_date]
+}
 
 /** Time slot of a performance with multiple shows per day. */
 export type ShowHalf = 'morning' | 'day' | 'night'
@@ -96,6 +109,11 @@ export const showsForPerformance = (
   halfOverrides?: ReadonlyMap<string, readonly ShowHalf[]>,
   t?: Translate,
 ): PerformanceShow[] => {
+  if (isHourlyLoop(performance.id)) {
+    const date = performance.start_date
+    if (!isDay(date)) return []
+    return [{ key: `${performance.id}:${date}`, performanceId: performance.id, date, half: null, label: date }]
+  }
   const halved = new Set(dayNightDates)
   const announced = scheduleOnly.find((row) => row.performanceId === performance.id)
   for (const date of announced?.dayNight ?? []) halved.add(date)

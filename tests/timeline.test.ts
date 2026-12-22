@@ -385,10 +385,10 @@ describe('timeline against the committed catalog', () => {
     }
   })
 
-  it('counts the nine known online performances as online, not unknown or overseas', () => {
+  it('counts the known online performances as online, not unknown or overseas', () => {
     const { catalog, db } = loadCommittedCatalog()
     try {
-      const onlineIds = new Set([3000000006, 3224, 3000000007, 4114, 4490, 5751, 3250, 4058, 3000000013])
+      const onlineIds = new Set([3000000006, 3224, 3000000007, 4114, 4490, 5751, 3250, 4058, 3000000013, 3000000014])
       for (const performance of catalog.performances) {
         if (onlineIds.has(performance.id)) {
           expect(performance.country_code).toBe('ONLINE')
@@ -401,7 +401,7 @@ describe('timeline against the committed catalog', () => {
       expect(onlineByYear.get(2021)).toBe(3)
       expect(onlineByYear.get(2022)).toBe(2)
       expect(onlineByYear.get(2023)).toBe(1)
-      expect(onlineByYear.get(2026)).toBe(1)
+      expect(onlineByYear.get(2026)).toBe(2)
       expect(timeline.cityByYear.every((row) => row.unknownCountry === 0)).toBe(true)
     } finally {
       db.close()
@@ -437,10 +437,10 @@ describe('timeline against the committed catalog', () => {
       const withoutBroadcast = buildTimeline(catalog, { includeBroadcast: false, cityIndex: testCityIndex })
       const onlineTotal = (timeline: typeof withBroadcast) => timeline.cityByYear.reduce((sum, row) => sum + row.online, 0)
 
-      // All nine are online; when broadcasts are excluded, six are dropped by role or name/VR match.
+      // All ten are online; when broadcasts are excluded, seven are dropped by role or name/VR match.
       // 4490 (MIKU EXPO 2022 Rewind+), 3250 and 4058 (bilibili streams) stay because role=show and
       // their names do not hit the broadcast regex; they are still online by country_code.
-      expect(onlineTotal(withBroadcast)).toBe(9)
+      expect(onlineTotal(withBroadcast)).toBe(10)
       expect(onlineTotal(withoutBroadcast)).toBe(3)
     } finally {
       db.close()

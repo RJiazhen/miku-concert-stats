@@ -2,6 +2,8 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { landTourPoster } from '~/utils/tour-poster-flight.ts'
+import { concertHasStarted } from '~~/shared/homepage.ts'
+import { isHourlyLoop } from '~~/shared/event-schedule.ts'
 import toursFile from '~~/data/tours.json'
 import { buildCityIndex, cityLabel, matchCity } from '~~/shared/cities.ts'
 import { posterForTour } from '~~/shared/homepage-carousel.ts'
@@ -162,6 +164,17 @@ const stopEntries = computed(() =>
     }
   }),
 )
+
+/** Only announce a future tour when every scheduled stop is still ahead. */
+const tourNotStarted = computed(() => {
+  const scheduled = stopEntries.value.filter(({ statusNote }) =>
+    statusNote === null || statusNote.status === 'upcoming',
+  )
+  const now = new Date()
+  return scheduled.length > 0 && scheduled.every(({ performance }) =>
+    performance.start_date !== null && !concertHasStarted(performance, now),
+  )
+})
 
 /** Compact `M/D` (or range) for snake nodes. */
 const shortStopDate = (startDate: string | null, endDate: string | null): string => {
@@ -428,6 +441,9 @@ useHead({ title: computed(() => tourTitle.value || t('tour.notFound')) })
         <div class="min-w-0 space-y-3 md:col-start-1 md:row-start-1">
           <h1 class="text-2xl font-semibold tracking-tight text-highlighted sm:text-3xl">{{ tourTitle }}</h1>
           <p v-if="summaryLine" class="text-sm text-muted">{{ summaryLine }}</p>
+          <p v-if="tour.performanceIds.some(isHourlyLoop)" class="text-sm text-muted">
+            {{ t('tour.hourlyLoop') }}
+          </p>
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
             <NuxtLink
               v-if="seriesView && series"
@@ -536,10 +552,10 @@ useHead({ title: computed(() => tourTitle.value || t('tour.notFound')) })
 
         <UAlert
           v-if="setlistView.tabs.length === 0 && tourProgramme === null"
-          color="warning"
+          :color="tourNotStarted ? 'info' : 'warning'"
           variant="subtle"
           icon="i-lucide-info"
-          :title="t('tour.noSetlistStops')"
+          :title="tourNotStarted ? t('tour.notStarted') : t('tour.noSetlistStops')"
         />
         <ShowSetlistTable
           v-else-if="catalog && tourProgramme !== null"

@@ -32,14 +32,6 @@ const cityIndex = buildCityIndex(placeNames)
 /** Hand registry of tours shown on the wall. */
 const tours = parseTours(toursFile)
 
-/** `?series=<id>` scopes the wall to one series (set by the series pages). */
-const scopedSeriesId = computed(() => {
-  const raw = route.query.series
-  const value = Array.isArray(raw) ? raw[0] : raw
-  if (typeof value !== 'string' || !/^\d+$/.test(value)) return null
-  return Number(value)
-})
-
 /** `?place=<venue>` keeps the series-index venue filter when the wall opens from it. */
 const scopedPlace = computed(() => {
   const raw = route.query.place
@@ -104,7 +96,6 @@ const rebuildCards = async (): Promise<void> => {
     cityLabel: cityNameOf,
     dateLabel: dateLabelOf,
     tourLabel: tourLabelOf,
-    seriesId: scopedSeriesId.value,
   })
   const scoped =
     scopedPlace.value === null
@@ -114,24 +105,12 @@ const rebuildCards = async (): Promise<void> => {
   cardsReady.value = true
 }
 
-/** Heading shown in the floating control strip. */
-const wallTitle = computed(() =>
-  scopedSeriesId.value === null
-    ? t('series.wallPageTitle')
-    : seriesLabelOf(scopedSeriesId.value),
-)
-
 /**
  * Skeleton slots for the first paint. They come from committed tour and poster
  * JSON (with the precomputed aspect index), so the wall can drift before the
  * catalog arrives instead of showing a loading sentence.
  */
-const placeholders = computed(() => posterWallPlaceholders(scopedSeriesId.value))
-
-/** Back link: the scoped series page when one is selected, otherwise the series index. */
-const backHref = computed(() =>
-  scopedSeriesId.value === null ? SERIES_INDEX_PATH : `${SERIES_INDEX_PATH}/${scopedSeriesId.value}`,
-)
+const placeholders = posterWallPlaceholders()
 
 /** Poster currently morphed into the dialog; null closes it. */
 const selection = ref<PosterWallPick | null>(null)
@@ -144,7 +123,7 @@ const modalTour = computed(
 )
 
 watch(
-  [catalog, locale, scopedSeriesId, scopedPlace],
+  [catalog, locale, scopedPlace],
   () => {
     void rebuildCards()
   },
@@ -380,7 +359,7 @@ watch(selection, (pick) => {
 })
 
 useHead({
-  title: computed(() => wallTitle.value),
+  title: computed(() => t('series.wallPageTitle')),
   meta: [{ name: 'robots', content: 'noindex' }],
 })
 </script>
@@ -423,7 +402,7 @@ useHead({
         />
         <div v-if="barExpanded" class="wall-page__menu">
           <UButton
-            :to="backHref"
+            :to="SERIES_INDEX_PATH"
             color="neutral"
             variant="ghost"
             size="sm"

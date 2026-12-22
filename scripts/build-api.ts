@@ -8,7 +8,7 @@ import { characterNameFor, parseCharacterNames } from '../shared/character-names
 import { parseCharacterConfig } from '../shared/characters.ts'
 import { buildCityIndex, rankCities } from '../shared/cities.ts'
 import { parseSetlistMerges } from '../shared/edition-setlists.ts'
-import { performanceSchedules } from '../shared/event-schedule.ts'
+import { performanceSchedules, tourStopDates } from '../shared/event-schedule.ts'
 import { allPerformanceNames, allSeriesNames, type LocalizedText, venueNameEn } from '../shared/localized-names.ts'
 import { parsePlaceNames } from '../shared/place-names.ts'
 import {
@@ -295,8 +295,7 @@ export const buildApiFiles = (root = repoRoot()): void => {
       return row === undefined ? [] : [row]
     })
     const dates = stops
-      .map((row) => row.start_date)
-      .filter((date): date is string => date !== null)
+      .flatMap(tourStopDates)
       .sort((left, right) => left.localeCompare(right))
     return {
       id: tour.id,

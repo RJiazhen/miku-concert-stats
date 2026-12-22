@@ -32,6 +32,16 @@ const labels = {
 }
 
 describe('series poster rows', () => {
+  it('shows the full hourly VRChat run while counting its programme once', () => {
+    const stop = { ...performance(3000000014, 908, '2026-09-21'), end_date: '2026-10-30' }
+    const rows = buildSeriesPosterRows({
+      ...labels,
+      tours: [{ id: 'yozora-2026-vrchat', name: 'YOZORA', seriesId: 908, sourceUrl: null, performanceIds: [stop.id] }],
+      performances: [stop],
+    })
+    expect(rows[0]).toMatchObject({ dates: '2026-09-21 – 2026-10-30', shows: 1 })
+  })
+
   it('uses the localized tour name when the caller supplies one', () => {
     const rows = buildSeriesPosterRows({
       ...labels,

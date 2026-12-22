@@ -7,6 +7,7 @@
  * write goes through a temporary file and rename so an interrupted build cannot leave a truncated
  * cache entry behind.
  */
+import { randomUUID } from 'node:crypto'
 import { mkdir, readFile, readdir, rename, stat, unlink, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
@@ -25,7 +26,7 @@ export const listFilesDeep = async (directory: string): Promise<string[]> => {
 /** Atomically replaces `file` with `content`, creating parent directories on demand. */
 const writeAtomic = async (file: string, content: string | Uint8Array): Promise<void> => {
   await mkdir(path.dirname(file), { recursive: true })
-  const temporary = `${file}.${process.pid}.${Date.now()}.tmp`
+  const temporary = `${file}.${randomUUID()}.tmp`
   await writeFile(temporary, content)
   await rename(temporary, file)
 }

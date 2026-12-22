@@ -208,9 +208,9 @@ describe('Official schedule corrections and WOWOW 2014 metadata (issue #66)', ()
         (sum, count) => sum + count,
         0,
       )
-      // Two EXPO stops gain a second show each. SNOW MIKU gains three schedule-only shows.
-      expect(derivedShowRows).toBe(467)
-      expect(siteWideShows).toBe(478)
+      // YOZORA adds four fireworks shows and one looping VRChat programme.
+      expect(derivedShowRows).toBe(472)
+      expect(siteWideShows).toBe(483)
       for (const [id, date] of [[2489, '2019-05-11'], [2490, '2019-07-27']] as const) {
         const day = songIdsForShow(catalog, `${id}:${date}:day`)
         expect(day).toHaveLength(25)

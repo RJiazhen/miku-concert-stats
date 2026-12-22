@@ -13,6 +13,13 @@ export default {
     ko: '해당 투어를 찾을 수 없습니다',
     en: 'Tour not found',
   },
+  'tour.hourlyLoop': {
+    zh: '活动期间每小时整点播放，每天 24 次。由于同一节目循环播放，整个活动仅计 1 场演出，每首歌仅计 1 次。',
+    'zh-Hant': '活動期間每小時整點播放，每天 24 次。由於同一節目循環播放，整個活動僅計 1 場演出，每首歌僅計 1 次。',
+    ja: '期間中は毎時00分に1日24回、同じ公演を繰り返し上映します。このため、全期間を通して1公演、各曲の演奏回数も1回と集計します。',
+    ko: '기간 중 매시 정각에 하루 24회 같은 공연을 반복합니다. 따라서 전체 기간을 통틀어 공연 1회, 각 곡의 연주 1회로 집계합니다.',
+    en: 'The show plays every hour on the hour, 24 times a day. Because each screening repeats the same programme, we count one show and one performance of each song for the entire run.',
+  },
   'tour.pageSummary': {
     zh: '{performances} 站 · {shows} 场',
     'zh-Hant': '{performances} 站 · {shows} 場',
@@ -61,6 +68,13 @@ export default {
     ja: '公式ページ',
     ko: '공식 페이지',
     en: 'Official page',
+  },
+  'tour.notStarted': {
+    zh: '本巡演尚未开始，敬请期待',
+    'zh-Hant': '本巡演尚未開始，敬請期待',
+    ja: 'このツアーはまだ始まっていません。開幕をお楽しみに！',
+    ko: '아직 투어가 시작되지 않았습니다. 기대해 주세요!',
+    en: 'This tour hasn’t started yet. Stay tuned!',
   },
   'tour.noSetlistStops': {
     zh: '本巡演暂无歌单',

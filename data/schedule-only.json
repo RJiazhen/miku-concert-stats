@@ -1,5 +1,11 @@
 [
   {
+    "performanceId": 3000000014,
+    "hourlyLoop": true,
+    "sourceUrl": "https://yozora39.com/events/virtualworld2026",
+    "accessedAt": "2026-12-22"
+  },
+  {
     "performanceId": 13226,
     "dayNight": ["2027-02-05", "2027-02-06", "2027-02-07"],
     "sourceUrl": "https://snowmiku.com/2027/event-live.html",

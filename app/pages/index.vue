@@ -38,7 +38,7 @@ const now = new Date()
 const stats = computed(() => (catalog.value ? buildSiteWideStats(catalog.value) : null))
 const upcomingConcerts = computed(() => (catalog.value ? buildUpcomingConcerts(catalog.value, now) : []))
 const carouselSlides = computed(() =>
-  catalog.value ? buildRecentSetlistBannerSlides(catalog.value) : [],
+  catalog.value ? buildRecentSetlistBannerSlides(catalog.value, { now }) : [],
 )
 
 type ConcertSection = {

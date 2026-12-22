@@ -914,6 +914,32 @@ INSERT OR IGNORE INTO performances (id, series_id, name, name_ja, venue_name, co
 (3000000013, 908, '初音ミク 夜空プログラム PLAYBACK LIVE in VRChat', '初音ミク 夜空プログラム PLAYBACK LIVE in VRChat', 'VRChat', 'ONLINE', '2026-12-05', '2026-12-19', 'Asia/Tokyo', 'day', '09:00, 14:00 and 22:00 JST each Saturday', 'show', 2026, 'PLAYBACK LIVE in VRChat', 'https://yozora39.com/playback-live', '2026-12-21T10:00:00Z');
 INSERT OR IGNORE INTO performance_links (performance_id, url, description) VALUES
 (3000000013, 'https://yozora39.com/playback-live', 'Official schedule and programme');
+INSERT OR IGNORE INTO performances (id, series_id, name, name_ja, venue_name, country_code, start_date, end_date, timezone, time_precision, time_evidence, role, series_number, series_suffix, source_url, retrieved_at) VALUES
+(9317, 908, '初音ミク 夜空プログラム 2023 音楽花火', '初音ミク 夜空プログラム 2023 音楽花火', '新潟市 信濃川河畔', 'JP', '2023-08-06', '2023-08-06', 'Asia/Tokyo', 'day', 'Date of the musical fireworks only.', 'show', 2023, '音楽花火', 'https://blog.piapro.net/2023/06/mo20230616.html', '2026-12-22T00:00:00Z');
+INSERT OR IGNORE INTO performance_links (performance_id, url, description) VALUES
+(9317, 'https://blog.piapro.net/2023/06/mo20230616.html', 'Official event information');
 INSERT OR IGNORE INTO edition_premieres (series_id, series_number, premiere_performance_id, premiere_date, premiere_showtime_local, rule) VALUES
-(908, 2026, 3000000013, '2026-12-05', '09:00', 'First VRChat performance in the catalog.');
+(908, 2023, 9317, '2023-08-06', NULL, 'First performance of the annual programme.');
+INSERT OR IGNORE INTO performances (id, series_id, name, name_ja, venue_name, country_code, start_date, end_date, timezone, time_precision, time_evidence, role, series_number, series_suffix, source_url, retrieved_at) VALUES
+(7704, 908, '初音ミク 夜空プログラム 2024 音楽花火', '初音ミク 夜空プログラム 2024 音楽花火', '新潟市 信濃川河畔', 'JP', '2024-08-11', '2024-08-11', 'Asia/Tokyo', 'day', 'Date of the musical fireworks only.', 'show', 2024, '音楽花火', 'https://blog.piapro.net/2024/08/mo20240802.html', '2026-12-22T00:00:00Z');
+INSERT OR IGNORE INTO performance_links (performance_id, url, description) VALUES
+(7704, 'https://blog.piapro.net/2024/08/mo20240802.html', 'Official event information');
+INSERT OR IGNORE INTO edition_premieres (series_id, series_number, premiere_performance_id, premiere_date, premiere_showtime_local, rule) VALUES
+(908, 2024, 7704, '2024-08-11', NULL, 'First performance of the annual programme.');
+INSERT OR IGNORE INTO performances (id, series_id, name, name_ja, venue_name, country_code, start_date, end_date, timezone, time_precision, time_evidence, role, series_number, series_suffix, source_url, retrieved_at) VALUES
+(9123, 908, '初音ミク 夜空プログラム 2025 音楽花火', '初音ミク 夜空プログラム 2025 音楽花火', '阿賀野市 サントピアワールド', 'JP', '2025-09-15', '2025-09-15', 'Asia/Tokyo', 'day', 'Date of the musical fireworks only.', 'show', 2025, '音楽花火', 'https://prtimes.jp/main/html/rd/p/000000263.000074603.html', '2026-12-22T00:00:00Z');
+INSERT OR IGNORE INTO performance_links (performance_id, url, description) VALUES
+(9123, 'https://prtimes.jp/main/html/rd/p/000000263.000074603.html', 'Official event information');
+INSERT OR IGNORE INTO edition_premieres (series_id, series_number, premiere_performance_id, premiere_date, premiere_showtime_local, rule) VALUES
+(908, 2025, 9123, '2025-09-15', NULL, 'First performance of the annual programme.');
+INSERT OR IGNORE INTO performances (id, series_id, name, name_ja, venue_name, country_code, start_date, end_date, timezone, time_precision, time_evidence, role, series_number, series_suffix, source_url, retrieved_at) VALUES
+(12715, 908, '初音ミク 夜空プログラム 2026 音楽花火', '初音ミク 夜空プログラム 2026 音楽花火', '新潟市 信濃川やすらぎ堤緑地', 'JP', '2026-09-21', '2026-09-21', 'Asia/Tokyo', 'day', 'Date of the musical fireworks only.', 'show', 2026, '音楽花火', 'https://prtimes.jp/main/html/rd/p/000000384.000074603.html', '2026-12-22T00:00:00Z');
+INSERT OR IGNORE INTO performance_links (performance_id, url, description) VALUES
+(12715, 'https://prtimes.jp/main/html/rd/p/000000384.000074603.html', 'Official event information');
+INSERT OR IGNORE INTO performances (id, series_id, name, name_ja, venue_name, country_code, start_date, end_date, timezone, time_precision, time_evidence, role, series_number, series_suffix, source_url, retrieved_at) VALUES
+(3000000014, 908, '初音ミク 夜空プログラム 2026 萬代橋スペシャルライブ in VRChat', '初音ミク 夜空プログラム 2026 萬代橋スペシャルライブ in VRChat', 'VRChat', 'ONLINE', '2026-09-21', '2026-10-30', 'Asia/Tokyo', 'day', 'Hourly from midnight JST. Count the looping stage programme once.', 'show', 2026, '萬代橋スペシャルライブ in VRChat', 'https://yozora39.com/events/virtualworld2026', '2026-12-22T00:00:00Z');
+INSERT OR IGNORE INTO performance_links (performance_id, url, description) VALUES
+(3000000014, 'https://yozora39.com/events/virtualworld2026', 'Official event information');
+INSERT OR IGNORE INTO edition_premieres (series_id, series_number, premiere_performance_id, premiere_date, premiere_showtime_local, rule) VALUES
+(908, 2026, 3000000014, '2026-09-21', '00:00', 'First performance of the annual programme.');
 COMMIT;

@@ -1,4 +1,4 @@
-import { showsForPerformance } from './event-schedule.ts'
+import { showsForPerformance, tourStopDates } from './event-schedule.ts'
 import { performanceHeaderFacts } from './performance-header.ts'
 import { performanceYear } from './stats.ts'
 import type { Tour } from './tours.ts'
@@ -65,7 +65,7 @@ export type TourOverviewRow = {
   seriesId: number
   /** Earliest stop start date, or registry `originalFirstDate` when stops are undated. */
   firstDate: string | null
-  /** Latest stop start date, or registry `originalLastDate` / first when stops are undated. */
+  /** Latest stop start date or hourly loop end date, falling back to registry `originalLastDate` / first when stops are undated. */
   lastDate: string | null
   /** Single date or `first – last` across stops; null when undated. */
   dates: string | null
@@ -221,8 +221,7 @@ export const buildTourOverview = (
       const listed =
         setlistIds === undefined ? stop.song_list_id !== null : setlistIds.has(stop.id)
       if (listed) hasSetlist = true
-      const date = stop.start_date
-      if (date !== null) {
+      for (const date of tourStopDates(stop)) {
         if (firstDate === null || date.localeCompare(firstDate) < 0) firstDate = date
         if (lastDate === null || date.localeCompare(lastDate) > 0) lastDate = date
       }

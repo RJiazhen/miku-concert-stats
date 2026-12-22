@@ -25,9 +25,10 @@ const publicFileFromSrc = (src: string): string => {
 }
 
 /**
- * Packages every mapped original into its compressed `src` preview path.
+ * Packages mapped originals into previews. In dev, limit work to changed
+ * originals and missing previews when the registry gains a mapping.
  */
-const packageAllPosters = async (): Promise<number> => {
+const packageAllPosters = async (changed?: ReadonlySet<string>): Promise<number> => {
   const filePath = path.join(process.cwd(), 'data', 'tour-posters.json')
   const data = JSON.parse(readFileSync(filePath, 'utf8')) as TourPostersFile
   let count = 0
@@ -36,6 +37,7 @@ const packageAllPosters = async (): Promise<number> => {
     for (const [index, poster] of posters.entries()) {
       const input = publicFileFromSrc(poster.originalSrc || poster.src)
       const output = publicFileFromSrc(poster.src)
+      if (changed && !changed.has(input) && existsSync(output)) continue
       if (!existsSync(input)) {
         console.warn(`skip ${tourId}#${index + 1}: missing original ${poster.originalSrc}`)
         continue

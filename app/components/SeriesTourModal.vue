@@ -508,7 +508,7 @@ onBeforeUnmount(() => {
                 <dt class="w-16 shrink-0 text-muted">{{ t('col.locations') }}</dt>
                 <dd class="min-w-0 text-highlighted">
                   <span v-if="tour.locationList.length === 0">—</span>
-                  <span v-else class="flex flex-wrap gap-1.5">
+                  <span v-else class="-ms-2 flex flex-wrap gap-1.5">
                     <span
                       v-for="city in tour.locationList"
                       :key="city"

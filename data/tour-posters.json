@@ -1313,6 +1313,76 @@
         }
       ]
     },
+    "yozora-2023": {
+      "posters": [
+        {
+          "src": "/posters/yozora-2023.webp",
+          "originalSrc": "/posters/originals/yozora-2023-01.png",
+          "sourceUrl": "https://storage.googleapis.com/production-os-assets/assets/843c96e1-f33c-47bc-a379-63a67add51e5",
+          "sourcePage": "https://yozora39.com/2023",
+          "sourceLabel": "初音ミク 夜空プログラム 2023",
+          "artistCredit": "さいとうなおき",
+          "accessedAt": "2026-12-22",
+          "rightsNote": "Official event visual used for identification on this unofficial catalog."
+        }
+      ]
+    },
+    "yozora-2024": {
+      "posters": [
+        {
+          "src": "/posters/yozora-2024.webp",
+          "originalSrc": "/posters/originals/yozora-2024-01.png",
+          "sourceUrl": "https://storage.googleapis.com/production-os-assets/assets/1a1ea5c1-1909-47d6-a646-45c88d8d54f6",
+          "sourcePage": "https://yozora39.com/2024",
+          "sourceLabel": "初音ミク 夜空プログラム 2024",
+          "artistCredit": "荻pote",
+          "accessedAt": "2026-12-22",
+          "rightsNote": "Official event visual used for identification on this unofficial catalog."
+        }
+      ]
+    },
+    "yozora-2025": {
+      "posters": [
+        {
+          "src": "/posters/yozora-2025.webp",
+          "originalSrc": "/posters/originals/yozora-2025-01.png",
+          "sourceUrl": "https://storage.googleapis.com/production-os-assets/assets/0dc6260f-dee3-4f7b-9fcc-37dcdf437a9e",
+          "sourcePage": "https://yozora39.com/2025",
+          "sourceLabel": "初音ミク 夜空プログラム 2025",
+          "artistCredit": "うなさか",
+          "accessedAt": "2026-12-22",
+          "rightsNote": "Official event visual used for identification on this unofficial catalog."
+        }
+      ]
+    },
+    "yozora-2026": {
+      "posters": [
+        {
+          "src": "/posters/yozora-2026.webp",
+          "originalSrc": "/posters/originals/yozora-2026-01.jpg",
+          "sourceUrl": "https://storage.googleapis.com/production-os-assets/assets/67d50a3c-8636-43ae-a5c2-a2b0b89e06a4",
+          "sourcePage": "https://yozora39.com/",
+          "sourceLabel": "初音ミク 夜空プログラム 2026",
+          "artistCredit": "リン☆ユウ",
+          "accessedAt": "2026-12-22",
+          "rightsNote": "Official event visual used for identification on this unofficial catalog."
+        }
+      ]
+    },
+    "yozora-2026-vrchat": {
+      "posters": [
+        {
+          "src": "/posters/yozora-2026-vrchat.webp",
+          "originalSrc": "/posters/originals/yozora-2026-vrchat-01.png",
+          "sourceUrl": "https://x.com/HATSUNEMIKU_YZR/status/2094583540482777196/photo/1",
+          "sourcePage": "https://x.com/HATSUNEMIKU_YZR/status/2094583540482777196",
+          "sourceLabel": "初音ミク 夜空プログラム 2026 特別バーチャルワールド",
+          "artistCredit": "リン☆ユウ",
+          "accessedAt": "2026-12-22",
+          "rightsNote": "Official event visual by リン☆ユウ © Crypton Future Media, INC., used for identification on this unofficial catalog."
+        }
+      ]
+    },
     "yozora-playback-2026": {
       "posters": [
         {

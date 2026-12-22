@@ -983,6 +983,52 @@
       "note": "One-night WOWOW subscriber special at Toyosu PIT (2014-11-01), organized with Crypton to mark WOWOW's exclusive broadcast of HATSUNE MIKU EXPO 2014 in New York. Not a MIKU EXPO tour stop and not the 2014-11-22 television programmes."
     },
     {
+      "id": "yozora-2023",
+      "name": "初音ミク 夜空プログラム 2023 音楽花火",
+      "seriesId": 908,
+      "sourceUrl": "https://blog.piapro.net/2023/06/mo20230616.html",
+      "performanceIds": [
+        9317
+      ]
+    },
+    {
+      "id": "yozora-2024",
+      "name": "初音ミク 夜空プログラム 2024 音楽花火",
+      "seriesId": 908,
+      "sourceUrl": "https://blog.piapro.net/2024/08/mo20240802.html",
+      "performanceIds": [
+        7704
+      ]
+    },
+    {
+      "id": "yozora-2025",
+      "name": "初音ミク 夜空プログラム 2025 音楽花火",
+      "seriesId": 908,
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000263.000074603.html",
+      "performanceIds": [
+        9123
+      ]
+    },
+    {
+      "id": "yozora-2026",
+      "name": "初音ミク 夜空プログラム 2026 音楽花火",
+      "seriesId": 908,
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000384.000074603.html",
+      "performanceIds": [
+        12715
+      ]
+    },
+    {
+      "id": "yozora-2026-vrchat",
+      "name": "初音ミク 夜空プログラム 2026 萬代橋スペシャルライブ in VRChat",
+      "seriesId": 908,
+      "sourceUrl": "https://yozora39.com/events/virtualworld2026",
+      "performanceIds": [
+        3000000014
+      ],
+      "note": "The Bandai Bridge stage ran hourly from September 21 to October 30 (JST). The repeating programme counts as one show and one performance of each song."
+    },
+    {
       "id": "yozora-playback-2026",
       "name": "初音ミク 夜空プログラム PLAYBACK LIVE in VRChat",
       "seriesId": 908,

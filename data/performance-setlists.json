@@ -45612,7 +45612,7 @@
       "note": "歌单来自初音ミク Wiki 的逐曲表（横浜），16 行；其中 1 首不是 VOCALOID 歌曲（古典・管弦乐曲），按普通曲目登记、没有对应歌手"
     },
     "3000000013": {
-      "note": "12 月 5、12、19 日每天 09:00、14:00、22:00（JST），9 场内容相同。按官网演目列出 4 首，实际演唱顺序未确认。",
+      "note": "12 月 5、12、19 日每天 09:00、14:00、22:00（JST），9 场内容相同。曲目据官网，曲序据两份观演记录。",
       "noShowDates": [
         "2026-12-06",
         "2026-12-07",
@@ -45651,6 +45651,20 @@
           "accessedAt": "2026-12-21",
           "confidence": "high",
           "note": "ライブ日程・演目"
+        },
+        {
+          "url": "https://note.com/123_ninomae/n/na85029b2c580",
+          "title": "PLAYBACK LIVE in VRChat 観覧レポート",
+          "accessedAt": "2026-12-22",
+          "confidence": "medium",
+          "note": "曲順"
+        },
+        {
+          "url": "https://note.com/mukuge_mojiokiba/n/nd5f294b97a5b",
+          "title": "PLAYBACK LIVE in VRChat 観覧レポート",
+          "accessedAt": "2026-12-22",
+          "confidence": "medium",
+          "note": "曲順"
         }
       ],
       "setlist": {
@@ -45661,20 +45675,152 @@
         "label": "VRChat",
         "songs": [
           {
-            "id": 1036302,
-            "title": "Bloom Out"
-          },
-          {
-            "id": 839298,
-            "title": "星屑ジェットコースター"
+            "id": 8394,
+            "title": "千本桜"
           },
           {
             "id": 683964,
             "title": "ミルコメダ"
           },
           {
+            "id": 839298,
+            "title": "星屑ジェットコースター"
+          },
+          {
+            "id": 1036302,
+            "title": "Bloom Out"
+          }
+        ]
+      }
+    },
+    "9317": {
+      "note": "Date of the musical fireworks only.",
+      "sources": [
+        {
+          "url": "https://blog.piapro.net/2023/06/mo20230616.html",
+          "title": "初音ミク 夜空プログラム 2023 音楽花火",
+          "accessedAt": "2026-12-22",
+          "confidence": "high",
+          "note": "音楽花火の楽曲"
+        }
+      ],
+      "setlist": {
+        "source": "https://blog.piapro.net/2023/06/mo20230616.html",
+        "title": "初音ミク 夜空プログラム 2023 音楽花火",
+        "accessedAt": "2026-12-22",
+        "confidence": "high",
+        "label": "音楽花火",
+        "songs": [
+          {
             "id": 8394,
             "title": "千本桜"
+          }
+        ]
+      }
+    },
+    "7704": {
+      "note": "Date of the musical fireworks only.",
+      "sources": [
+        {
+          "url": "https://blog.piapro.net/2024/08/mo20240802.html",
+          "title": "初音ミク 夜空プログラム 2024 音楽花火",
+          "accessedAt": "2026-12-22",
+          "confidence": "high",
+          "note": "音楽花火の楽曲"
+        }
+      ],
+      "setlist": {
+        "source": "https://blog.piapro.net/2024/08/mo20240802.html",
+        "title": "初音ミク 夜空プログラム 2024 音楽花火",
+        "accessedAt": "2026-12-22",
+        "confidence": "high",
+        "label": "音楽花火",
+        "songs": [
+          {
+            "id": 683964,
+            "title": "ミルコメダ"
+          }
+        ]
+      }
+    },
+    "9123": {
+      "note": "Date of the musical fireworks only.",
+      "sources": [
+        {
+          "url": "https://prtimes.jp/main/html/rd/p/000000263.000074603.html",
+          "title": "初音ミク 夜空プログラム 2025 音楽花火",
+          "accessedAt": "2026-12-22",
+          "confidence": "high",
+          "note": "音楽花火の楽曲"
+        }
+      ],
+      "setlist": {
+        "source": "https://prtimes.jp/main/html/rd/p/000000263.000074603.html",
+        "title": "初音ミク 夜空プログラム 2025 音楽花火",
+        "accessedAt": "2026-12-22",
+        "confidence": "high",
+        "label": "音楽花火",
+        "songs": [
+          {
+            "id": 839298,
+            "title": "星屑ジェットコースター"
+          }
+        ]
+      }
+    },
+    "12715": {
+      "note": "Date of the musical fireworks only.",
+      "sources": [
+        {
+          "url": "https://prtimes.jp/main/html/rd/p/000000384.000074603.html",
+          "title": "初音ミク 夜空プログラム 2026 音楽花火",
+          "accessedAt": "2026-12-22",
+          "confidence": "high",
+          "note": "音楽花火の楽曲"
+        }
+      ],
+      "setlist": {
+        "source": "https://prtimes.jp/main/html/rd/p/000000384.000074603.html",
+        "title": "初音ミク 夜空プログラム 2026 音楽花火",
+        "accessedAt": "2026-12-22",
+        "confidence": "high",
+        "label": "音楽花火",
+        "songs": [
+          {
+            "id": 1036302,
+            "title": "Bloom Out"
+          }
+        ]
+      }
+    },
+    "3000000014": {
+      "note": "Hourly from midnight JST. Count the looping stage programme once.",
+      "sources": [
+        {
+          "url": "https://yozora39.com/events/virtualworld2026",
+          "title": "初音ミク 夜空プログラム 2026 萬代橋スペシャルライブ in VRChat",
+          "accessedAt": "2026-12-22",
+          "confidence": "high",
+          "note": "開催期間・毎時公演"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=kj068ZlP1L0",
+          "title": "Yozora Program 2026 - A Live Hatsune Miku Event in VRChat!",
+          "accessedAt": "2026-12-22",
+          "confidence": "medium",
+          "note": "Video description and stage chapter at 05:33, separate from the boat ride."
+        }
+      ],
+      "setlist": {
+        "source": "https://www.youtube.com/watch?v=kj068ZlP1L0",
+        "title": "初音ミク 夜空プログラム 2026 萬代橋スペシャルライブ in VRChat",
+        "accessedAt": "2026-12-22",
+        "confidence": "medium",
+        "label": "萬代橋スペシャルライブ in VRChat",
+        "songs": [
+          {
+            "id": 1036302,
+            "title": "Bloom Out"
           }
         ]
       }

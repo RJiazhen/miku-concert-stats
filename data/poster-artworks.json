@@ -96,6 +96,11 @@
     "/posters/snow-miku-live-2019.webp": "art-38cacf83d3d0",
     "/posters/snow-miku-live-2027.webp": "art-0ebbaa620cf5",
     "/posters/wowow-2014.webp": "art-e70c90f87c76",
+    "/posters/yozora-2023.webp": "art-d9d45bbc1f1d",
+    "/posters/yozora-2024.webp": "art-506c6a9f2d41",
+    "/posters/yozora-2025.webp": "art-f0429e38b26d",
+    "/posters/yozora-2026-vrchat.webp": "art-f40760bf7a75",
+    "/posters/yozora-2026.webp": "art-a15d370185b0",
     "/posters/yozora-playback-2026.webp": "art-b9ecf38c3b7f"
   },
   "sizes": {
@@ -478,6 +483,26 @@
     "/posters/wowow-2014.webp": {
       "width": 636,
       "height": 450
+    },
+    "/posters/yozora-2023.webp": {
+      "width": 1200,
+      "height": 630
+    },
+    "/posters/yozora-2024.webp": {
+      "width": 1200,
+      "height": 630
+    },
+    "/posters/yozora-2025.webp": {
+      "width": 1200,
+      "height": 630
+    },
+    "/posters/yozora-2026-vrchat.webp": {
+      "width": 1800,
+      "height": 1013
+    },
+    "/posters/yozora-2026.webp": {
+      "width": 1200,
+      "height": 630
     },
     "/posters/yozora-playback-2026.webp": {
       "width": 1800,

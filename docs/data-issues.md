@@ -311,6 +311,10 @@ Currently 20 (classical 5 / instrumental 8 / traditional 3 / VOCALOID covers fou
 - After `pnpm collect`, compare 演出 count, 场次 count, `pnpm derive:setlists --check`; if one 演出 missing, check VocaDB deleted event — do not delete local data.
 - Song titles do not follow VocaDB default name: 404329 upstream default is emoji `🔪、🔪、🔪`; `names` list and wiki tracklist use `ナイフ、ナイフ、ナイフ`. Catalog `name` / `name_ja` keep upstream; display title in `data/song-aliases.json` `title` (other forms in `aliases` for search only); English names in `0012`, Chinese `刀, 刀, 刀` in `data/song-titles.zh-CN.json`; resolution in `shared/song-aliases.ts`; `pnpm collect` does not touch these files.
 
+### 3.9 YOZORA PROGRAM dates and repeat counts
+
+[Series 908](https://vocadb.net/EventSeries/908) groups the annual festivals. Events 9317, 7704, 9123 and 12715 use the musical fireworks date only. The [Bandai Bridge VRChat stage](https://yozora39.com/events/virtualworld2026) has a separate local ID (3000000014). Keep the September 21–October 30 run on the performance and count the hourly loop once on opening day. The September [recording description](https://www.youtube.com/watch?v=kj068ZlP1L0) identifies Bloom Out at medium confidence. The boat ride has no separate show row. [December PLAYBACK LIVE](https://yozora39.com/playback-live) (3000000013) retains all nine scheduled slots. Two audience reports in the curation file establish song order.
+
 ## 4. Collection pipeline notes
 
 ### 4.1 Cache hides upstream updates
