@@ -20,6 +20,7 @@ Read and follow these when relevant (plain Markdown under `.agents/rules/`):
 | Git worktree (this repo) | [.agents/rules/git-worktree.md](.agents/rules/git-worktree.md) | Feature worktrees / `vp run task` |
 | No Chrome Dev for debugging | [.agents/rules/no-chrome-dev-for-debugging.md](.agents/rules/no-chrome-dev-for-debugging.md) | Browser automation |
 | Frontend design | [.agents/rules/frontend-design.md](.agents/rules/frontend-design.md) | UI / landing design |
+| Visual acceptance | [.agents/rules/visual-acceptance.md](.agents/rules/visual-acceptance.md) | UI work / visual checks |
 | UI style review | [.agents/rules/ui-style-review.md](.agents/rules/ui-style-review.md) | Style handoff to user |
 | Testing scope | [.agents/rules/testing.md](.agents/rules/testing.md) | Writing or editing tests |
 | Data sources | [.agents/rules/data-sources.md](.agents/rules/data-sources.md) | Catalog / setlist curation |

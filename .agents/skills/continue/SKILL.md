@@ -74,7 +74,7 @@ In this single phase:
 
    No `--port`. Do not stop another task’s server. If `dev_url` is already set in `vp run task -- status --worktree <branch>`, reuse it. Report the URL in the response template when known.
 
-3. Implement toward acceptance from the feature worktree. Verify via repo docs / `package.json` / `vp test` when counting or parsing rules change. After a UI **bug** fix, visual-inspect per `AGENTS.md`. Style polish: hand off parameters per `.agents/rules/ui-style-review.md`.
+3. Implement toward acceptance from the feature worktree. Verify via repo docs / `package.json` / `vp test` when counting or parsing rules change. Style polish: hand off parameters per `.agents/rules/ui-style-review.md`.
 
 4. When the slice is ready to land: commit (short imperative English; one logical change per commit; never stage `temp/` or `tmp/`), then push the **feature branch** with upstream (`git push -u origin HEAD`). Do **not** open a PR.
 
