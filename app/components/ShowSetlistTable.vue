@@ -274,7 +274,11 @@ async function exportImage(action: 'download' | 'share') {
       }
     })
     const label = props.shows ? props.share.cityCounts : props.title
-    const heading = [label, props.count].filter(Boolean).join('  ·  ')
+    const first = props.shows?.[0]
+    const count = first && props.shows?.every(show => show.item_count === first.item_count)
+      ? t('common.songs', { n: first.item_count })
+      : props.count
+    const heading = [label, count].filter(Boolean).join('  ·  ')
     const result = await outputSetlist(props.share, heading, rows, action)
     if (result === 'fallback') toast.add({ title: t('tour.shareFallback'), color: 'info' })
   } catch {
