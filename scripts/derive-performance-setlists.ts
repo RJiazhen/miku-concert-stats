@@ -11,7 +11,7 @@ import {
   type PerformanceSetlistBuild,
   type PerformanceSetlistCurationIndex,
 } from '../shared/performance-setlists.ts'
-import { chunkInserts } from './sql/emit.ts'
+import { chunkInserts, sqlLiteral } from './sql/emit.ts'
 import type { SqlRow } from '../shared/types.ts'
 
 const TARGET = path.join('data', 'increments', '0008-performance-setlists.sql')
@@ -146,6 +146,20 @@ export const renderPerformanceSetlists = (build: PerformanceSetlistBuild, retrie
       ]),
     ),
   )
+  // Keep the sparse performance credits separate from unannotated inserts.
+  for (const row of build.items) {
+    if (row.medleyPart !== undefined) {
+      append(
+        `UPDATE performance_show_setlist_items SET medley_part = ${sqlLiteral(JSON.stringify(row.medleyPart))} ` +
+        `WHERE performance_id = ${row.performance_id} AND show_key = ${sqlLiteral(row.show_key)} AND position = ${row.position};`,
+      )
+    }
+    if (row.liveVocals === undefined) continue
+    append(
+      `UPDATE performance_show_setlist_items SET live_vocals = ${sqlLiteral(JSON.stringify(row.liveVocals))} ` +
+      `WHERE performance_id = ${row.performance_id} AND show_key = ${sqlLiteral(row.show_key)} AND position = ${row.position};`,
+    )
+  }
   append(
     chunkInserts(
       'medleys',

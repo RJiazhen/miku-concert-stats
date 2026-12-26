@@ -137,3 +137,9 @@ Rules:
 - Dropping `uncertain` / `approximate` flags or the `reasons` behind them.
 - Listing only one 場次's song at a 场替 slot without the parenthesis alternate, or implying every night shared that song.
 - Counting `items` to produce a different "total songs performed" number than the API reports.
+
+## Live setlist credits
+
+In performance details, shows[].items[].medleyPart groups individually credited songs. Its id identifies the group, number is the printed programme number (including E1), and position starts at 1 inside each group. Count each song row once.
+
+On /api/v1/performances/{id}.json, shows[].items[].liveVocals lists confirmed singers for that rendition. An empty array means instrumental. An omitted field means unverified. Never infer live singers from the recording credits. The compact setlist endpoint omits this field. Performance summaries include showtimeLocal (HH:MM) and timezone when known, otherwise null.

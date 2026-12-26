@@ -73,7 +73,7 @@ WHERE (country_code IS NULL OR trim(country_code) = '') AND id IN (…);
 
 | 演出 | `series_number` | Actual date |
 | --- | --- | --- |
-| 2504 初音ミクシンフォニー 2018–2019 Tokyo | 2018 | 2018-11-24 |
+| 2504 初音ミクシンフォニー 2018–2019 Yokohama | 2018 | 2018-11-24 |
 | 2960 初音ミクシンフォニー 2018–2019 Osaka | **2018** | **2019-01-25** |
 | 12739 2026–2027 〜Melodies on the Keys〜 Yokohama | 2026 | 2026-10-10 |
 | 12740 2026–2027 〜Melodies on the Keys〜 Osaka | **2026** | **2027-01-10** |

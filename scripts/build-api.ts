@@ -452,6 +452,9 @@ export const buildApiFiles = (root = repoRoot()): void => {
         'missing translation: use the reader language, else nameEn when the Japanese title is katakana-only, ' +
         'else the Japanese title (nameJa, then name); series, venue, city, and character names keep the catalog spelling',
     },
+    showtimeLocal: 'Local start time (HH:MM) with timezone on performance summaries, null when unknown.',
+    medleyPart: 'Grouped song rows include a medley id, printed programme number and one-based position within the medley.',
+    liveVocals: 'Performance setlist items: singer names for this rendition, [] for instrumental, omitted when unverified.',
     endpoints: {
       filters: '/api/v1/filters.json',
       search: '/api/v1/search?q={title}',

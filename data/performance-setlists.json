@@ -36085,141 +36085,215 @@
     "2504": {
       "setlist": {
         "source": "https://w.atwiki.jp/hmiku/pages/80287.html",
-        "title": "初音ミク Wiki：初音ミクシンフォニー 2018-2019 東京都（東京公演）",
+        "title": "初音ミク Wiki：初音ミクシンフォニー 2018-2019 横浜市（横浜公演）",
         "accessedAt": "2026-11-06",
         "confidence": "medium",
-        "label": "東京公演",
+        "label": "横浜公演",
         "songs": [
           {
             "id": 14480,
             "title": "39",
-            "note": "オープニング"
+            "note": "オープニング",
+            "liveVocals": []
           },
           {
             "id": 295872,
             "title": "初音ミクの消失",
-            "note": "メドレー東京公演"
+            "note": "メドレー横浜公演",
+            "medleyNumber": "2",
+            "liveVocals": []
           },
           {
             "id": 2927,
             "title": "初音ミクの激唱",
-            "note": "メドレー東京公演"
+            "note": "メドレー横浜公演",
+            "medleyNumber": "2",
+            "liveVocals": [
+              "初音ミク"
+            ]
           },
           {
             "id": 1360,
             "title": "Just Be Friends",
-            "note": "メドレー：巡音ルカ10周年"
+            "note": "メドレー：巡音ルカ10周年",
+            "medleyNumber": "3",
+            "liveVocals": []
           },
           {
             "id": 3129,
             "title": "ダブルラリアット",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "3",
+            "liveVocals": []
           },
           {
             "id": 1435,
             "title": "ルカルカ★ナイトフィーバー",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "3",
+            "liveVocals": []
           },
           {
             "id": 220960,
-            "title": "メモリ"
+            "title": "メモリ",
+            "liveVocals": [
+              "巡音ルカ"
+            ]
           },
           {
             "id": 35874,
-            "title": "四季折の羽"
+            "title": "四季折の羽",
+            "liveVocals": [
+              "鏡音リン",
+              "鏡音レン"
+            ]
           },
           {
             "id": 6387,
-            "title": "Fire◎Flower"
+            "title": "Fire◎Flower",
+            "liveVocals": [
+              "鏡音レン"
+            ]
           },
           {
             "id": 185363,
-            "title": "ロキ"
+            "title": "ロキ",
+            "liveVocals": []
           },
           {
             "id": 16459,
             "title": "耳のあるロボットの唄",
-            "note": "メドレー：重音テト10周年"
+            "note": "メドレー：重音テト10周年",
+            "medleyNumber": "8",
+            "liveVocals": []
           },
           {
             "id": 14435,
             "title": "吉原ラメント",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "8",
+            "liveVocals": []
           },
           {
             "id": 2000000021,
             "title": "おちゃめ機能",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "8",
+            "liveVocals": [
+              "重音テト"
+            ]
           },
           {
             "id": 3177,
             "title": "ハッピーシンセサイザ",
-            "note": "メドレー：名曲小編成"
+            "note": "メドレー：名曲小編成",
+            "medleyNumber": "9",
+            "liveVocals": []
           },
           {
             "id": 149312,
             "title": "いーあるふぁんくらぶ",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "9",
+            "liveVocals": []
           },
           {
             "id": 140137,
             "title": "ちがう!!!",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "9",
+            "liveVocals": []
           },
           {
             "id": 178226,
-            "title": "メルティランドナイトメア"
+            "title": "メルティランドナイトメア",
+            "liveVocals": []
           },
           {
             "id": 47354,
             "title": "好き！雪！本気マジック",
-            "note": "メドレー東京公演"
+            "note": "メドレー横浜公演",
+            "medleyNumber": "11",
+            "liveVocals": []
           },
           {
             "id": 79094,
             "title": "Snow Fairy Story",
-            "note": "メドレー東京公演"
+            "note": "メドレー横浜公演",
+            "medleyNumber": "11",
+            "liveVocals": []
           },
           {
             "id": 143132,
             "title": "スターナイトスノウ",
-            "note": "メドレー東京公演"
+            "note": "メドレー横浜公演",
+            "medleyNumber": "11",
+            "liveVocals": []
           },
           {
             "id": 730922,
-            "title": "星のカケラ"
+            "title": "星のカケラ",
+            "liveVocals": [
+              "杉並児童合唱団"
+            ]
           },
           {
             "id": 251477,
-            "title": "ガールズフレンドシップ"
+            "title": "ガールズフレンドシップ",
+            "liveVocals": [
+              "初音ミク",
+              "巡音ルカ"
+            ]
           },
           {
             "id": 588460,
             "title": "卑怯戦隊うろたんだー",
-            "note": "アンコール"
+            "note": "アンコール",
+            "liveVocals": [
+              "KAITO",
+              "MEIKO",
+              "初音ミク"
+            ]
           },
           {
             "id": 50721,
             "title": "ray",
-            "note": "アンコール"
+            "note": "アンコール",
+            "liveVocals": []
           },
           {
             "id": 214844,
             "title": "たいせつなこと",
-            "note": "アンコール"
+            "note": "アンコール",
+            "liveVocals": [
+              "初音ミク",
+              "鏡音リン",
+              "鏡音レン",
+              "巡音ルカ",
+              "MEIKO",
+              "KAITO",
+              "重音テト"
+            ]
           }
         ]
       },
       "sources": [
         {
           "url": "https://w.atwiki.jp/hmiku/pages/80287.html",
-          "title": "初音ミク Wiki：初音ミクシンフォニー 2018-2019 東京都（東京公演）",
+          "title": "初音ミク Wiki：初音ミクシンフォニー 2018-2019 横浜市（横浜公演）",
           "accessedAt": "2026-11-06",
           "confidence": "medium",
           "note": "逐曲表，含メドレー 拆分；25 行"
+        },
+        {
+          "url": "https://github.com/zhongyun-mikufan/mikuonly-data/pull/42",
+          "title": "初音ミクシンフォニー · 20181124",
+          "accessedAt": "2026-12-26",
+          "confidence": "medium",
+          "note": "逐曲演唱与器乐标记、场次资料"
         }
       ],
-      "note": "歌单来自初音ミク Wiki 的逐曲表（東京公演），25 行"
+      "note": "歌单来自初音ミク Wiki 的逐曲表（横浜公演），25 行"
     },
     "2511": {
       "setlist": {
@@ -37907,141 +37981,200 @@
           {
             "id": 136884,
             "title": "未来序曲",
-            "note": "オープニング"
+            "note": "オープニング / 1番のみ",
+            "liveVocals": [
+              "初音ミク"
+            ]
           },
           {
             "id": 10951,
-            "title": "ハジメテノオト"
+            "title": "ハジメテノオト",
+            "liveVocals": [
+              "初音ミク"
+            ]
           },
           {
             "id": 1355,
             "title": "みくみくにしてあげる♪【してやんよ】",
-            "note": "メドレー：2007年楽曲ヒストリー"
+            "note": "メドレー：2007年楽曲ヒストリー",
+            "medleyNumber": "3",
+            "liveVocals": []
           },
           {
             "id": 2915,
             "title": "えれくとりっく・えんじぇぅ",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "3",
+            "liveVocals": []
           },
           {
             "id": 7839,
             "title": "恋スルVOC@LOID",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "3",
+            "liveVocals": []
           },
           {
             "id": 295872,
             "title": "初音ミクの消失",
-            "note": "2008–2009年楽曲ヒストリー"
+            "note": "2008–2009年楽曲ヒストリー",
+            "liveVocals": []
           },
           {
             "id": 1032,
-            "title": "ロミオとシンデレラ"
+            "title": "ロミオとシンデレラ",
+            "liveVocals": []
           },
           {
             "id": 1508,
-            "title": "裏表ラバーズ"
+            "title": "裏表ラバーズ",
+            "liveVocals": []
           },
           {
             "id": 2982,
-            "title": "結ンデ開イテ羅刹ト骸"
+            "title": "結ンデ開イテ羅刹ト骸",
+            "liveVocals": []
           },
           {
             "id": 15662,
             "title": "ODDS&ENDS",
-            "note": "メドレー：SEGA project DIVAコーナー"
+            "note": "メドレー：SEGA project DIVAコーナー",
+            "medleyNumber": "8",
+            "liveVocals": []
           },
           {
             "id": 2904,
             "title": "こっち向いて Baby",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "8",
+            "liveVocals": []
           },
           {
             "id": 121112,
             "title": "罪の名前",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "8",
+            "liveVocals": []
           },
           {
             "id": 2913,
-            "title": "Starduster"
+            "title": "Starduster",
+            "liveVocals": [
+              "初音ミク"
+            ]
           },
           {
             "id": 3022,
             "title": "炉心融解",
-            "note": "メドレー：鏡音リン・鏡音レンメドレー"
+            "note": "メドレー：鏡音リン・鏡音レンメドレー",
+            "medleyNumber": "10",
+            "liveVocals": []
           },
           {
             "id": 1357,
             "title": "ココロ",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "10",
+            "liveVocals": []
           },
           {
             "id": 1590,
             "title": "悪ノ娘",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "10",
+            "liveVocals": []
           },
           {
             "id": 1358,
             "title": "悪ノ召使",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "10",
+            "liveVocals": []
           },
           {
             "id": 19094,
             "title": "ロストワンの号哭",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "10",
+            "liveVocals": []
           },
           {
             "id": 5364,
             "title": "FREELY TOMORROW",
-            "note": "メドレー：Mitchie M メドレー"
+            "note": "メドレー：Mitchie M メドレー",
+            "medleyNumber": "11",
+            "liveVocals": [
+              "初音ミク"
+            ]
           },
           {
             "id": 35603,
             "title": "ビバハピ",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "11",
+            "liveVocals": [
+              "初音ミク"
+            ]
           },
           {
             "id": 1363,
             "title": "からくりピエロ",
-            "note": "メドレー：ボカロPピックアップ"
+            "note": "メドレー：ボカロPピックアップ",
+            "medleyNumber": "12",
+            "liveVocals": []
           },
           {
             "id": 8601,
             "title": "ドレミファロンド",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "12",
+            "liveVocals": []
           },
           {
             "id": 49871,
             "title": "ウミユリ海底譚",
-            "note": "メドレー：最新楽曲メドレー"
+            "note": "メドレー：最新楽曲メドレー",
+            "medleyNumber": "13",
+            "liveVocals": []
           },
           {
             "id": 63276,
             "title": "ヒビカセ",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "13",
+            "liveVocals": []
           },
           {
             "id": 112085,
             "title": "ゴーストルール",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "13",
+            "liveVocals": []
           },
           {
             "id": 8394,
-            "title": "千本桜"
+            "title": "千本桜",
+            "liveVocals": [
+              "初音ミク"
+            ]
           },
           {
             "id": 4083,
             "title": "ぽっぴっぽー",
-            "note": "アンコール"
+            "note": "アンコール",
+            "liveVocals": []
           },
           {
-            "id": 399060,
+            "id": 8395,
             "title": "Tell Your World",
-            "note": "アンコール"
+            "note": "アンコール",
+            "liveVocals": []
           },
           {
             "id": 1322,
             "title": "メルト",
-            "note": "アンコール"
+            "note": "アンコール",
+            "liveVocals": []
           }
         ]
       },
@@ -38052,6 +38185,20 @@
           "accessedAt": "2026-11-06",
           "confidence": "medium",
           "note": "逐曲表，含メドレー 拆分；29 行"
+        },
+        {
+          "url": "https://github.com/zhongyun-mikufan/mikuonly-data/pull/40",
+          "title": "初音ミクシンフォニー · 20160826",
+          "accessedAt": "2026-12-26",
+          "confidence": "medium",
+          "note": "逐曲演唱与器乐标记、场次资料"
+        },
+        {
+          "url": "https://books.rakuten.co.jp/rb/14410389/",
+          "title": "Miku Symphony 2016 ライブ CD",
+          "accessedAt": "2026-12-26",
+          "confidence": "high",
+          "note": "Tell Your World 现场版长 4:27，映射完整版 8395。"
         }
       ],
       "note": "歌单来自初音ミク Wiki 的逐曲表（東京公演），29 行"
@@ -38067,136 +38214,208 @@
           {
             "id": 136884,
             "title": "未来序曲",
-            "note": "オープニング"
+            "note": "オープニング / フルver.",
+            "liveVocals": [
+              "初音ミク"
+            ]
           },
           {
             "id": 8395,
-            "title": "Tell Your World"
+            "title": "Tell Your World",
+            "liveVocals": []
           },
           {
             "id": 295872,
             "title": "初音ミクの消失",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "3",
+            "liveVocals": []
           },
           {
             "id": 2927,
             "title": "初音ミクの激唱",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "3",
+            "liveVocals": [
+              "初音ミク"
+            ]
           },
           {
             "id": 3022,
             "title": "炉心融解",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "4",
+            "liveVocals": [
+              "鏡音リン"
+            ]
           },
           {
             "id": 1357,
             "title": "ココロ",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "4",
+            "liveVocals": [
+              "鏡音リン"
+            ]
           },
           {
             "id": 1590,
             "title": "悪ノ娘",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "4",
+            "liveVocals": []
           },
           {
             "id": 1358,
             "title": "悪ノ召使",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "4",
+            "liveVocals": []
           },
           {
             "id": 19094,
             "title": "ロストワンの号哭",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "4",
+            "liveVocals": []
           },
           {
             "id": 35874,
-            "title": "四季折の羽"
+            "title": "四季折の羽",
+            "liveVocals": [
+              "鏡音リン",
+              "鏡音レン"
+            ]
           },
           {
             "id": 6387,
-            "title": "Fire◎Flower"
+            "title": "Fire◎Flower",
+            "liveVocals": [
+              "鏡音レン"
+            ]
           },
           {
             "id": 15662,
             "title": "ODDS&ENDS",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "7",
+            "liveVocals": []
           },
           {
             "id": 1322,
             "title": "メルト",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "7",
+            "liveVocals": []
           },
           {
             "id": 112085,
-            "title": "ゴーストルール"
+            "title": "ゴーストルール",
+            "liveVocals": []
           },
           {
             "id": 1355,
             "title": "みくみくにしてあげる♪【してやんよ】",
-            "note": "メドレー：初音ミク名曲 小編成"
+            "note": "メドレー：初音ミク名曲 小編成",
+            "medleyNumber": "9",
+            "liveVocals": []
           },
           {
             "id": 638,
             "title": "Ievan Polkka",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "9",
+            "liveVocals": []
           },
           {
             "id": 2000000022,
             "title": "Nyan Cat",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "9",
+            "liveVocals": []
           },
           {
             "id": 5635,
             "title": "子猫のパヤパヤ",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "9",
+            "liveVocals": []
           },
           {
             "id": 4230,
             "title": "from Y to Y",
-            "note": "メドレー大阪公演"
+            "note": "メドレー大阪公演",
+            "medleyNumber": "10",
+            "liveVocals": []
           },
           {
             "id": 18841,
             "title": "Reboot",
-            "note": "メドレー大阪公演"
+            "note": "メドレー大阪公演",
+            "medleyNumber": "10",
+            "liveVocals": []
           },
           {
             "id": 2913,
             "title": "Starduster",
-            "note": "メドレー大阪公演"
+            "note": "メドレー大阪公演",
+            "medleyNumber": "10",
+            "liveVocals": []
           },
           {
             "id": 2322,
-            "title": "歌に形はないけれど"
+            "title": "歌に形はないけれど",
+            "liveVocals": []
           },
           {
             "id": 68841,
-            "title": "Connecting"
+            "title": "Connecting",
+            "liveVocals": [
+              "初音ミク",
+              "鏡音リン",
+              "鏡音レン",
+              "巡音ルカ",
+              "KAITO",
+              "MEIKO"
+            ],
+            "note": "合唱団参加"
           },
           {
             "id": 3301,
             "title": "脱げばいいってモンじゃない！",
-            "note": "アンコール"
+            "note": "アンコール",
+            "medleyNumber": "E1",
+            "liveVocals": []
           },
           {
             "id": 4083,
             "title": "ぽっぴっぽー",
-            "note": "アンコール"
+            "note": "アンコール",
+            "medleyNumber": "E1",
+            "liveVocals": []
           },
           {
             "id": 1435,
             "title": "ルカルカ★ナイトフィーバー",
-            "note": "アンコール"
+            "note": "アンコール",
+            "medleyNumber": "E1",
+            "liveVocals": []
           },
           {
             "id": 10951,
             "title": "ハジメテノオト",
-            "note": "アンコール"
+            "note": "アンコール",
+            "liveVocals": [
+              "初音ミク"
+            ]
           },
           {
             "id": 8741,
             "title": "桜ノ雨",
-            "note": "アンコール"
+            "note": "アンコール / 合唱団参加",
+            "liveVocals": [
+              "初音ミク"
+            ]
           }
         ]
       },
@@ -38207,6 +38426,13 @@
           "accessedAt": "2026-11-06",
           "confidence": "medium",
           "note": "逐曲表，含メドレー 拆分；28 行"
+        },
+        {
+          "url": "https://github.com/zhongyun-mikufan/mikuonly-data/pull/41",
+          "title": "初音ミクシンフォニー · 20171117",
+          "accessedAt": "2026-12-26",
+          "confidence": "medium",
+          "note": "逐曲演唱与器乐标记、场次资料"
         }
       ],
       "note": "歌单来自初音ミク Wiki 的逐曲表（大阪公演），28 行"
@@ -38222,141 +38448,216 @@
           {
             "id": 136884,
             "title": "未来序曲",
-            "note": "オープニング"
+            "note": "オープニング / フルver.",
+            "liveVocals": [
+              "初音ミク"
+            ]
           },
           {
             "id": 8394,
-            "title": "千本桜"
+            "title": "千本桜",
+            "liveVocals": [
+              "初音ミク"
+            ]
           },
           {
             "id": 295872,
             "title": "初音ミクの消失",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "3",
+            "liveVocals": []
           },
           {
             "id": 2927,
             "title": "初音ミクの激唱",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "3",
+            "liveVocals": [
+              "初音ミク"
+            ]
           },
           {
             "id": 3022,
             "title": "炉心融解",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "4",
+            "liveVocals": [
+              "鏡音リン"
+            ]
           },
           {
             "id": 1357,
             "title": "ココロ",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "4",
+            "liveVocals": [
+              "鏡音リン"
+            ]
           },
           {
             "id": 1590,
             "title": "悪ノ娘",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "4",
+            "liveVocals": []
           },
           {
             "id": 1358,
             "title": "悪ノ召使",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "4",
+            "liveVocals": []
           },
           {
             "id": 19094,
             "title": "ロストワンの号哭",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "4",
+            "liveVocals": []
           },
           {
             "id": 35874,
-            "title": "四季折の羽"
+            "title": "四季折の羽",
+            "liveVocals": [
+              "鏡音リン",
+              "鏡音レン"
+            ]
           },
           {
             "id": 6387,
-            "title": "Fire◎Flower"
+            "title": "Fire◎Flower",
+            "liveVocals": [
+              "鏡音レン"
+            ]
           },
           {
             "id": 15662,
             "title": "ODDS&ENDS",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "7",
+            "liveVocals": []
           },
           {
             "id": 1322,
             "title": "メルト",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "7",
+            "liveVocals": []
           },
           {
             "id": 112085,
-            "title": "ゴーストルール"
+            "title": "ゴーストルール",
+            "liveVocals": []
           },
           {
             "id": 1355,
             "title": "みくみくにしてあげる♪【してやんよ】",
-            "note": "メドレー：初音ミク名曲 小編成"
+            "note": "メドレー：初音ミク名曲 小編成",
+            "medleyNumber": "9",
+            "liveVocals": []
           },
           {
             "id": 638,
             "title": "Ievan Polkka",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "9",
+            "liveVocals": []
           },
           {
             "id": 2000000022,
             "title": "Nyan Cat",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "9",
+            "liveVocals": []
           },
           {
             "id": 5635,
             "title": "子猫のパヤパヤ",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "9",
+            "liveVocals": []
           },
           {
             "id": 90781,
             "title": "アンドロメダアンドロメダ",
-            "note": "メドレー東京公演"
+            "note": "メドレー東京公演",
+            "medleyNumber": "10",
+            "liveVocals": []
           },
           {
             "id": 141649,
             "title": "ダンスロボットダンス",
-            "note": "メドレー東京公演"
+            "note": "メドレー東京公演",
+            "medleyNumber": "10",
+            "liveVocals": []
           },
           {
             "id": 164110,
             "title": "リバースユニバース",
-            "note": "メドレー東京公演"
+            "note": "メドレー東京公演",
+            "medleyNumber": "10",
+            "liveVocals": []
           },
           {
             "id": 106773,
             "title": "エイリアンエイリアン",
-            "note": "メドレー東京公演"
+            "note": "メドレー東京公演",
+            "medleyNumber": "10",
+            "liveVocals": []
           },
           {
             "id": 2322,
-            "title": "歌に形はないけれど"
+            "title": "歌に形はないけれど",
+            "liveVocals": []
           },
           {
             "id": 68841,
-            "title": "Connecting"
+            "title": "Connecting",
+            "liveVocals": [
+              "初音ミク",
+              "鏡音リン",
+              "鏡音レン",
+              "巡音ルカ",
+              "MEIKO",
+              "KAITO"
+            ]
           },
           {
             "id": 3301,
             "title": "脱げばいいってモンじゃない！",
-            "note": "アンコール"
+            "note": "アンコール",
+            "medleyNumber": "E1",
+            "liveVocals": []
           },
           {
             "id": 4083,
             "title": "ぽっぴっぽー",
-            "note": "アンコール"
+            "note": "アンコール",
+            "medleyNumber": "E1",
+            "liveVocals": []
           },
           {
             "id": 1435,
             "title": "ルカルカ★ナイトフィーバー",
-            "note": "アンコール"
+            "note": "アンコール",
+            "medleyNumber": "E1",
+            "liveVocals": []
           },
           {
             "id": 10951,
             "title": "ハジメテノオト",
-            "note": "アンコール"
+            "note": "アンコール",
+            "liveVocals": [
+              "初音ミク"
+            ]
           },
           {
             "id": 8741,
             "title": "桜ノ雨",
-            "note": "アンコール"
+            "note": "アンコール",
+            "liveVocals": [
+              "初音ミク"
+            ]
           }
         ]
       },
@@ -38367,6 +38668,13 @@
           "accessedAt": "2026-11-06",
           "confidence": "medium",
           "note": "逐曲表，含メドレー 拆分；29 行"
+        },
+        {
+          "url": "https://github.com/zhongyun-mikufan/mikuonly-data/pull/41",
+          "title": "初音ミクシンフォニー · 20171129",
+          "accessedAt": "2026-12-26",
+          "confidence": "medium",
+          "note": "逐曲演唱与器乐标记、场次资料"
         }
       ],
       "note": "歌单来自初音ミク Wiki 的逐曲表（東京公演），29 行"
@@ -38382,125 +38690,192 @@
           {
             "id": 14480,
             "title": "39",
-            "note": "オープニング"
+            "note": "オープニング",
+            "liveVocals": []
           },
           {
             "id": 1032,
             "title": "ロミオとシンデレラ",
-            "note": "メドレー大阪公演"
+            "note": "メドレー大阪公演",
+            "medleyNumber": "2",
+            "liveVocals": []
           },
           {
             "id": 112085,
             "title": "ゴーストルール",
-            "note": "メドレー大阪公演"
+            "note": "メドレー大阪公演",
+            "medleyNumber": "2",
+            "liveVocals": []
           },
           {
             "id": 1360,
             "title": "Just Be Friends",
-            "note": "メドレー：巡音ルカ10周年"
+            "note": "メドレー：巡音ルカ10周年",
+            "medleyNumber": "3",
+            "liveVocals": []
           },
           {
             "id": 3129,
             "title": "ダブルラリアット",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "3",
+            "liveVocals": []
           },
           {
             "id": 1435,
             "title": "ルカルカ★ナイトフィーバー",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "3",
+            "liveVocals": []
           },
           {
             "id": 220960,
-            "title": "メモリ"
+            "title": "メモリ",
+            "liveVocals": [
+              "巡音ルカ"
+            ]
           },
           {
             "id": 35874,
-            "title": "四季折の羽"
+            "title": "四季折の羽",
+            "liveVocals": [
+              "鏡音リン",
+              "鏡音レン"
+            ]
           },
           {
             "id": 6387,
-            "title": "Fire◎Flower"
+            "title": "Fire◎Flower",
+            "liveVocals": [
+              "鏡音レン"
+            ]
           },
           {
             "id": 185363,
-            "title": "ロキ"
+            "title": "ロキ",
+            "liveVocals": []
           },
           {
             "id": 16459,
             "title": "耳のあるロボットの唄",
-            "note": "メドレー：重音テト10周年"
+            "note": "メドレー：重音テト10周年",
+            "medleyNumber": "8",
+            "liveVocals": []
           },
           {
             "id": 14435,
             "title": "吉原ラメント",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "8",
+            "liveVocals": []
           },
           {
             "id": 2000000021,
             "title": "おちゃめ機能",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "8",
+            "liveVocals": [
+              "重音テト"
+            ]
           },
           {
             "id": 3177,
             "title": "ハッピーシンセサイザ",
-            "note": "メドレー：名曲小編成"
+            "note": "メドレー：名曲小編成",
+            "medleyNumber": "9",
+            "liveVocals": []
           },
           {
             "id": 149312,
             "title": "いーあるふぁんくらぶ",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "9",
+            "liveVocals": []
           },
           {
             "id": 140137,
             "title": "ちがう!!!",
-            "note": "メドレー"
+            "note": "メドレー",
+            "medleyNumber": "9",
+            "liveVocals": []
           },
           {
             "id": 178226,
-            "title": "メルティランドナイトメア"
+            "title": "メルティランドナイトメア",
+            "liveVocals": []
           },
           {
             "id": 79094,
             "title": "Snow Fairy Story",
-            "note": "メドレー大阪公演"
+            "note": "メドレー大阪公演",
+            "medleyNumber": "11",
+            "liveVocals": []
           },
           {
             "id": 143132,
             "title": "スターナイトスノウ",
-            "note": "メドレー大阪公演"
+            "note": "メドレー大阪公演",
+            "medleyNumber": "11",
+            "liveVocals": []
           },
           {
             "id": 164110,
             "title": "リバースユニバース",
-            "note": "メドレー大阪公演"
+            "note": "メドレー大阪公演",
+            "medleyNumber": "11",
+            "liveVocals": []
           },
           {
             "id": 106773,
             "title": "エイリアンエイリアン",
-            "note": "メドレー大阪公演"
+            "note": "メドレー大阪公演",
+            "medleyNumber": "11",
+            "liveVocals": []
           },
           {
             "id": 730922,
-            "title": "星のカケラ"
+            "title": "星のカケラ",
+            "liveVocals": [
+              "杉並児童合唱団"
+            ]
           },
           {
             "id": 251477,
-            "title": "ガールズフレンドシップ"
+            "title": "ガールズフレンドシップ",
+            "liveVocals": [
+              "初音ミク",
+              "巡音ルカ"
+            ]
           },
           {
             "id": 588460,
             "title": "卑怯戦隊うろたんだー",
-            "note": "アンコール"
+            "note": "アンコール",
+            "liveVocals": [
+              "KAITO",
+              "MEIKO",
+              "初音ミク"
+            ]
           },
           {
             "id": 50721,
             "title": "ray",
-            "note": "アンコール"
+            "note": "アンコール",
+            "liveVocals": []
           },
           {
             "id": 214844,
             "title": "たいせつなこと",
-            "note": "アンコール"
+            "note": "アンコール",
+            "liveVocals": [
+              "初音ミク",
+              "鏡音リン",
+              "鏡音レン",
+              "巡音ルカ",
+              "MEIKO",
+              "KAITO",
+              "重音テト"
+            ]
           }
         ]
       },
@@ -38511,6 +38886,13 @@
           "accessedAt": "2026-11-06",
           "confidence": "medium",
           "note": "逐曲表，含メドレー 拆分；26 行"
+        },
+        {
+          "url": "https://github.com/zhongyun-mikufan/mikuonly-data/pull/42",
+          "title": "初音ミクシンフォニー · 20190125",
+          "accessedAt": "2026-12-26",
+          "confidence": "medium",
+          "note": "逐曲演唱与器乐标记、场次资料"
         }
       ],
       "note": "歌单来自初音ミク Wiki 的逐曲表（大阪公演），26 行"
@@ -39665,8 +40047,9 @@
         "label": "東京公演",
         "songs": [
           {
-            "id": 399060,
-            "title": "Tell Your World"
+            "id": 8395,
+            "title": "Tell Your World",
+            "liveVocals": []
           },
           {
             "id": 411304,
@@ -39776,6 +40159,13 @@
           "accessedAt": "2026-11-06",
           "confidence": "medium",
           "note": "逐曲表，含メドレー 拆分；22 行"
+        },
+        {
+          "url": "https://books.rakuten.co.jp/rb/17617563/",
+          "title": "Miku Symphony 2023 Live at Suntory Hall",
+          "accessedAt": "2026-12-26",
+          "confidence": "high",
+          "note": "Tell Your World 现场版长 4:44，映射完整版 8395。"
         }
       ],
       "note": "歌单来自初音ミク Wiki 的逐曲表（東京公演），22 行"

@@ -236,6 +236,9 @@ export type PerformanceShowSetlistRow = {
 
 /** One ordered setlist line of one 场次. */
 export type PerformanceShowSetlistItemRow = {
+  /** Actual singers, [] for instrumental, omitted for unverified performances. */
+  liveVocals?: string[]
+  medleyPart?: { id: number; number: string; position: number }
   performance_id: number
   show_key: string
   position: number

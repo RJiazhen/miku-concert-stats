@@ -24,7 +24,9 @@ const props = withDefaults(defineProps<{
   size?: 'xs' | 'sm'
   /** Text shown when no character matched, e.g. an em dash. */
   empty?: string
-}>(), { limit: 3, fold: 'tablet', size: 'xs', empty: '—', items: undefined, names: undefined })
+  /** Optional credit label before the lead chips, styled like the harmony group. */
+  leadLabel?: string
+}>(), { limit: 3, fold: 'tablet', size: 'xs', empty: '—', leadLabel: undefined, items: undefined, names: undefined })
 
 const { t } = useI18n()
 const { localizeCharacter } = useCharacterNames()
@@ -49,14 +51,16 @@ const folded = computed(() => new Set(props.fold === 'never' ? [] : split.value.
 
 /** `+N` count for folded lead chips only. */
 const hiddenCount = computed(() => props.fold === 'never' ? 0 : split.value.hidden.length)
+const creditClass = computed(() => props.size === 'sm' ? 'text-xs text-muted' : 'text-[11px] text-muted')
 </script>
 
 <template>
-  <span v-if="chips.length === 0" class="text-muted">{{ empty }}</span>
+  <span v-if="chips.length === 0 && empty" class="text-muted">{{ empty }}</span>
   <div
-    v-else
+    v-else-if="chips.length > 0"
     class="flex flex-wrap items-center gap-1"
   >
+    <span v-if="leadLabel && leadChips.length" :class="creditClass">{{ leadLabel }}</span>
     <CharacterChip
       v-for="item in leadChips"
       :key="`lead:${item.name}`"
@@ -95,8 +99,8 @@ const hiddenCount = computed(() => props.fold === 'never' ? 0 : split.value.hidd
         :class="size === 'sm' ? 'min-h-4' : 'min-h-3.5'"
       />
       <span
-        class="inline-flex flex-wrap items-center gap-1 text-muted"
-        :class="size === 'sm' ? 'text-xs' : 'text-[11px]'"
+        class="inline-flex flex-wrap items-center gap-1"
+        :class="creditClass"
       >
         <span>{{ t('characters.harmonyLabel') }}</span>
         <CharacterChip

@@ -56,6 +56,10 @@ const SETLIST_SLOT_MATCH = /^(?:\d+:)?(?:morning|day|night|\d{4}-\d{2}-\d{2}(?::
 
 /** One song of a wiki-sourced setlist, already resolved to a catalog song id. */
 export type CuratedSetlistSong = {
+  /** Confirmed singers for this rendition. Empty means instrumental, absent means unverified. */
+  liveVocals?: string[]
+  /** Printed programme number shared by consecutive medley parts, including encores such as E1. */
+  medleyNumber?: string
   id: number
   title: string
   /** Free-text note from the source, e.g. `メドレー：悪ノ交響曲 第2楽章`. */
@@ -323,6 +327,19 @@ const parsePerformanceCuration = (value: unknown, performanceId: number): Perfor
           throw new Error(`Curation for ${performanceId} setlist song note is not text`)
         }
         parsedSong.note = entry.note
+      }
+      if (entry.liveVocals !== undefined) {
+        const names = entry.liveVocals
+        if (!Array.isArray(names) || names.some((n) => typeof n !== 'string' || !n.trim() || n !== n.trim()) || new Set(names).size !== names.length) {
+          throw new Error(`Invalid liveVocals in performance ${performanceId}, song ${entry.id}`)
+        }
+        parsedSong.liveVocals = names
+      }
+      if (entry.medleyNumber !== undefined) {
+        if (typeof entry.medleyNumber !== 'string' || !/^E?[1-9]\d*$/.test(entry.medleyNumber)) {
+          throw new Error(`Invalid medley number in performance ${performanceId}`)
+        }
+        parsedSong.medleyNumber = entry.medleyNumber
       }
       return parsedSong
     })
