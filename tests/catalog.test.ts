@@ -186,6 +186,7 @@ describe('committed catalog', () => {
         12715,
         12739,
         12940,
+        3000000001,
         3000000002,
         3000000003,
         3000000004,
@@ -347,11 +348,13 @@ describe('committed catalog', () => {
       expect(chengdu?.vocadb_status).toBeNull()
       expect((chengdu?.id ?? 0) >= LOCAL_PERFORMANCE_ID_BASE).toBe(true)
       expect(chengdu?.source_url.startsWith('https://vocadb.net/')).toBe(false)
-      // It is listed as not yet played, so the page does not ask for a missing VocaDB setlist.
-      const status = catalog.performanceStatus.find((row) => row.performance_id === chengdu?.id)
-      expect(status?.status).toBe('upcoming')
-      expect(status?.source_url.startsWith('https://')).toBe(true)
-      expect(catalog.performanceSetlists.some((row) => row.performance_id === chengdu?.id)).toBe(false)
+      expect(catalog.performanceStatus.some((row) => row.performance_id === chengdu?.id)).toBe(false)
+      const items = catalog.performanceShowSetlistItems
+      const songs = items.filter((row) => row.performance_id === chengdu?.id)
+      expect(songs).toHaveLength(24)
+      expect(songs.map((row) => row.song_id)).toEqual(
+        items.filter((row) => row.show_key === '13120:2026-10-31:day').map((row) => row.song_id),
+      )
     } finally {
       db.close()
     }
@@ -370,12 +373,12 @@ describe('committed catalog', () => {
       const counts = showCountsByPerformance(catalog, reviewRotations(catalog))
       expect(counts.get(13120)).toBe(4)
       // A 演出 that has no derived rows falls back to its date range.
-      expect(counts.get(3000000001)).toBe(1)
+      expect(counts.get(12740)).toBe(1)
       // A cancelled 演出 has no date at all, so it contributes no 场次.
       expect(counts.get(2886)).toBe(0)
       const withSetlist = setlistPerformanceIds(catalog)
       expect(withSetlist.has(13120)).toBe(true)
-      expect(withSetlist.has(3000000001)).toBe(false)
+      expect(withSetlist.has(12740)).toBe(false)
       // Every 演出 with derived rows is in the set, whatever its VocaDB column says.
       for (const row of catalog.performanceSetlists) expect(withSetlist.has(row.performance_id)).toBe(true)
     } finally {

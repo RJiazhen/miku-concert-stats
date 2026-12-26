@@ -2,7 +2,7 @@
 
 A log of confirmed data gaps and model tensions as of **2026-11-07**, for follow-up fixes (often one agent per item). Each entry covers: what we see, impact, evidence (catalog ids), and suggested direction; resolved items are marked **Resolved** with a verification method.
 
-One-line data snapshot (rechecked **2026-12-18**): the catalog has **234 演出**, of which **215 have setlists**, expanded to **458 场次 / 11,051 song rows**; pending review / conflict / uncertain 场次 are all 0. Among the 演出 still without setlists: the upcoming 未来有你 2026 Chengdu (`3000000001`), three 初音ミクシンフォニー dates (`12740` / `13209` / `13210`), SNOW MIKU LIVE! 2027 (`13226`), MIKU EXPO 2020 Barcelona (`2790`), and the 13 cancelled stops from 1.3.
+Catalog snapshot (2026-12-26) covers **240 performances**, **222 with setlists**, **473 shows** and **11,128 song rows**. No pending reviews or conflicts.
 
 The [MikuOnly comparison](reports/mikuonly.md) tracks external discrepancies separately from internal validation. The schedule includes 469 shows when dates without songs are counted.
 
@@ -352,15 +352,14 @@ VocaDB series 173 only has 2026 Shanghai (13120). Chengdu 2026-12-26 announced a
 
 | id | 演出 | Date | Data |
 | --- | --- | --- | --- |
-| 3000000001 | MIKU WITH YOU 2026 in Chengdu | 2026-12-26 19:00 | Chengdu Financial City Performing Arts Center, single show, no setlist yet |
+| 3000000001 | MIKU WITH YOU 2026 in Chengdu | 2026-12-26 19:00 | Chengdu Financial City Performing Arts Center, one show, same 24 songs in order as Shanghai on October 31 (matinee) |
 
 Conventions:
 
 - **Ids from 3,000,000,000** (`shared/repertoire.ts` `LOCAL_PERFORMANCE_ID_BASE`), disjoint from VocaDB releaseEvent ids; scripts calling `vocadb.net/api/releaseEvents/{id}` must skip this range.
 - `source_url` is schedule/announcement, not `vocadb.net/E/{id}`; `vocadb_status` NULL → UI “演出来源” not “VocaDB 演出.”
 - Seed file `INSERT OR IGNORE` after `0001`; `pnpm collect` drops and rebuilds `performances`.
-- Upcoming: `data/performance-setlists.json` `statuses.<id>` `status: "upcoming"` → `pnpm derive:setlists` writes `performance_status`; page “这场演出尚未举行.”
-- Setlist after show per `.agents/skills/update-concert-data/SKILL.md` → `data/wiki-raw/` + `wiki_raw_spec.py` (`RAW_SPEC` `mwy2026` points at 13120 only; Chengdu table needs new key or add id to `performances`).
+- User confirmation on 2026-12-26 links Chengdu to `13120:2026-10-31:day`. The wiki documents Shanghai. Chengdu retains the encore and language notes but omits Shanghai premiere labels.
 
 **Variant: VocaDB event outside any collected series**. デコミク LIVE starring 初音ミク『Hello』 is event 9401, `seriesId` null, skipped by series loop → `0005-manual-catalog.sql`:
 

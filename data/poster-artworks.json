@@ -79,6 +79,7 @@
     "/posters/miku-with-you-2021.webp": "art-40de71c4629c",
     "/posters/miku-with-you-2024.webp": "art-739ba597fab0",
     "/posters/miku-with-you-2025.webp": "art-8ed72ca0cce4",
+    "/posters/miku-with-you-2026-2.webp": "art-aa4cc0285a9f",
     "/posters/miku-with-you-2026.webp": "art-ab610e5a9f38",
     "/posters/mikunopolis-2011-los-angeles.webp": "art-0a9666a11040",
     "/posters/mikupa-2010-giving-day.webp": "art-06342287b853",
@@ -415,6 +416,10 @@
     "/posters/miku-with-you-2025.webp": {
       "width": 1800,
       "height": 2468
+    },
+    "/posters/miku-with-you-2026-2.webp": {
+      "width": 975,
+      "height": 1288
     },
     "/posters/miku-with-you-2026.webp": {
       "width": 849,

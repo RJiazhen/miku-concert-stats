@@ -306,7 +306,7 @@ When the date is missing, the date field shows only one of two labels, in every 
 - **Cancelled** (`已取消` / `已取消` / `中止` / `취소` / `Cancelled`) — only when `performance_status` has a hand-checked `cancelled` row with a source. The current catalog has 13 such performances: twelve MIKU EXPO 2020 North American stops (ids 2853–2861, 2878–2880) and 初音ミク×鼓童スペシャルライブ２０２０～結～ (2886), each sourced from the official cancellation announcement.
 - **Undetermined** (`尚未确定` / `尚未確定` / `未定` / `미정` / `Date undetermined`) — any other missing date. This is not a cancellation. The current catalog has no such row: every undated 演出 is one of the thirteen sourced cancellations above. 初音ミクシンフォニー 2027 東京 (13210) used to be the one example, but its official 2027-04-10 date is now stored.
 
-The date field never uses `尚未演出`, `这场演出尚未举行`, or any “not yet performed” wording. A dated future show that is marked `upcoming` (for example MIKU WITH YOU 2026 in Chengdu, 3000000001, on 2026-12-26) still shows its real date; the existing show-page status alert may still explain that the performance has not taken place yet.
+The date field never uses `尚未演出`, `这场演出尚未举行`, or any “not yet performed” wording. A dated future show that is marked `upcoming` still shows its real date; the existing show-page status alert may still explain that the performance has not taken place yet.
 
 These labels appear in every user-facing date field: the show header, series lists, search hits, song and producer appearance tables, setlist show labels, and timeline year-detail lists when a date is absent. Sorting, year charts, and 场次 counts continue to treat a missing `start_date` as undated.
 

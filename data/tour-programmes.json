@@ -1439,6 +1439,342 @@
           ]
         }
       ]
+    },
+    "miku-with-you-2026": {
+      "sourceUrl": "https://w.atwiki.jp/hmiku/pages/79886.html",
+      "accessedAt": "2026-11-06",
+      "confidence": "medium",
+      "note": "Shanghai slots from the wiki. User confirmed Chengdu matches the October 31 matinee on 2026-12-26.",
+      "shows": [
+        {
+          "showKey": "13120:2026-10-31:day",
+          "performanceId": 13120,
+          "date": "2026-10-31",
+          "half": "day",
+          "shortName": "上海 Day 1 日场"
+        },
+        {
+          "showKey": "13120:2026-10-31:night",
+          "performanceId": 13120,
+          "date": "2026-10-31",
+          "half": "night",
+          "shortName": "上海 Day 1 夜场"
+        },
+        {
+          "showKey": "13120:2026-11-01:day",
+          "performanceId": 13120,
+          "date": "2026-11-01",
+          "half": "day",
+          "shortName": "上海 Day 2 日场"
+        },
+        {
+          "showKey": "13120:2026-11-01:night",
+          "performanceId": 13120,
+          "date": "2026-11-01",
+          "half": "night",
+          "shortName": "上海 Day 2 夜场"
+        },
+        {
+          "showKey": "3000000001:2026-12-26",
+          "performanceId": 3000000001,
+          "date": "2026-12-26",
+          "half": null,
+          "shortName": "成都"
+        }
+      ],
+      "slots": [
+        {
+          "position": 1,
+          "alts": [
+            {
+              "songId": 1501,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "alts": [
+            {
+              "songId": 293286,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "alts": [
+            {
+              "songId": 373813,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "WITH YOU'21 主题曲"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "alts": [
+            {
+              "songId": 354245,
+              "whenDisplay": "上海 Day 1 日场、成都",
+              "whenShowKeys": [
+                "13120:2026-10-31:day",
+                "3000000001:2026-12-26"
+              ],
+              "notes": null
+            },
+            {
+              "songId": 2922,
+              "whenDisplay": "上海 Day 1 夜场",
+              "whenShowKeys": [
+                "13120:2026-10-31:night"
+              ],
+              "notes": null
+            },
+            {
+              "songId": 445823,
+              "whenDisplay": "上海 Day 2 日场",
+              "whenShowKeys": [
+                "13120:2026-11-01:day"
+              ],
+              "notes": null
+            },
+            {
+              "songId": 321205,
+              "whenDisplay": "上海 Day 2 夜场",
+              "whenShowKeys": [
+                "13120:2026-11-01:night"
+              ],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "alts": [
+            {
+              "songId": 542682,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "alts": [
+            {
+              "songId": 480295,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 7,
+          "alts": [
+            {
+              "songId": 280522,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 8,
+          "alts": [
+            {
+              "songId": 303981,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "乐曲比赛'20 大奖"
+            }
+          ]
+        },
+        {
+          "position": 9,
+          "alts": [
+            {
+              "songId": 31226,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 10,
+          "alts": [
+            {
+              "songId": 3129,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 11,
+          "alts": [
+            {
+              "songId": 642040,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "WITH YOU'24 主题曲"
+            }
+          ]
+        },
+        {
+          "position": 12,
+          "alts": [
+            {
+              "songId": 1054502,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "首次披露"
+            }
+          ]
+        },
+        {
+          "position": 13,
+          "alts": [
+            {
+              "songId": 233962,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 14,
+          "alts": [
+            {
+              "songId": 176937,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 15,
+          "alts": [
+            {
+              "songId": 13086,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 16,
+          "alts": [
+            {
+              "songId": 843579,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "WITH YOU'25 主题曲"
+            }
+          ]
+        },
+        {
+          "position": 17,
+          "alts": [
+            {
+              "songId": 2432,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 18,
+          "alts": [
+            {
+              "songId": 212572,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "乐曲比赛'18 大奖"
+            }
+          ]
+        },
+        {
+          "position": 19,
+          "alts": [
+            {
+              "songId": 215656,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 20,
+          "alts": [
+            {
+              "songId": 1326,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": null
+            }
+          ]
+        },
+        {
+          "position": 21,
+          "alts": [
+            {
+              "songId": 1037976,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "WITH YOU'26 主题曲，首次披露"
+            }
+          ]
+        },
+        {
+          "position": 22,
+          "alts": [
+            {
+              "songId": 2322,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "安可，中文版"
+            }
+          ]
+        },
+        {
+          "position": 23,
+          "alts": [
+            {
+              "songId": 16943,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "安可"
+            }
+          ]
+        },
+        {
+          "position": 24,
+          "alts": [
+            {
+              "songId": 45245,
+              "whenDisplay": null,
+              "whenShowKeys": [],
+              "notes": "安可"
+            }
+          ]
+        }
+      ]
     }
   }
 }

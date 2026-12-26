@@ -46230,6 +46230,132 @@
           }
         ]
       }
+    },
+    "3000000001": {
+      "note": "用户于 2026-12-26 确认成都站与上海站首日日场歌单一致。",
+      "sources": [
+        {
+          "url": "https://w.atwiki.jp/hmiku/pages/79886.html",
+          "title": "初音ミク Wiki：MIKU WITH YOU 2026 in Shanghai（上海）",
+          "accessedAt": "2026-11-06",
+          "confidence": "medium",
+          "note": "上海站首日日场曲序参考，成都站对应关系由用户确认。"
+        }
+      ],
+      "setlist": {
+        "source": "https://w.atwiki.jp/hmiku/pages/79886.html",
+        "title": "初音ミク Wiki：MIKU WITH YOU 2026 in Shanghai（上海）",
+        "accessedAt": "2026-11-06",
+        "confidence": "medium",
+        "label": "成都",
+        "songs": [
+          {
+            "id": 1501,
+            "title": "ローリンガール"
+          },
+          {
+            "id": 293286,
+            "title": "ダーリンダンス"
+          },
+          {
+            "id": 373813,
+            "title": "My Stage With You",
+            "note": "WITH YOU'21 主题曲"
+          },
+          {
+            "id": 354245,
+            "title": "神っぽいな"
+          },
+          {
+            "id": 542682,
+            "title": "夜舞うシルエット"
+          },
+          {
+            "id": 480295,
+            "title": "新人類"
+          },
+          {
+            "id": 280522,
+            "title": "テレキャスタービーボーイ"
+          },
+          {
+            "id": 303981,
+            "title": "踏步, 出发",
+            "note": "乐曲比赛'20 大奖"
+          },
+          {
+            "id": 31226,
+            "title": "みかぼし"
+          },
+          {
+            "id": 3129,
+            "title": "ダブルラリアット"
+          },
+          {
+            "id": 642040,
+            "title": "梦色星球",
+            "note": "WITH YOU'24 主题曲"
+          },
+          {
+            "id": 1054502,
+            "title": "让我们拥抱哭泣"
+          },
+          {
+            "id": 233962,
+            "title": "REALITY"
+          },
+          {
+            "id": 176937,
+            "title": "キミぺディア"
+          },
+          {
+            "id": 13086,
+            "title": "愛Dee"
+          },
+          {
+            "id": 843579,
+            "title": "Mag1c",
+            "note": "WITH YOU'25 主题曲"
+          },
+          {
+            "id": 2432,
+            "title": "Packaged"
+          },
+          {
+            "id": 212572,
+            "title": "Pick Me Up",
+            "note": "乐曲比赛'18 大奖"
+          },
+          {
+            "id": 215656,
+            "title": "アイ"
+          },
+          {
+            "id": 1326,
+            "title": "ワールドイズマイン"
+          },
+          {
+            "id": 1037976,
+            "title": "彩虹游乐园",
+            "note": "WITH YOU'26 主题曲"
+          },
+          {
+            "id": 2322,
+            "title": "歌に形はないけれど（Chinese ver.）",
+            "note": "安可，中文版"
+          },
+          {
+            "id": 16943,
+            "title": "みんなみくみくにしてあげる♪",
+            "note": "安可"
+          },
+          {
+            "id": 45245,
+            "title": "DECORATOR",
+            "note": "安可"
+          }
+        ]
+      }
     }
   },
   "lists": {
@@ -46401,12 +46527,6 @@
       "note": "初音ミク×鼓童スペシャルライブ２０２０～結～ 因 2020 年疫情取消，VocaDB 仍记为 Finished 且没有日期",
       "source": "https://twitter.com/kodo_miku/status/1353583380097507333",
       "accessedAt": "2026-11-05"
-    },
-    "3000000001": {
-      "status": "upcoming",
-      "note": "2026-12-26 19:00 成都金融城演艺中心，上海站收官时公布定档与开票；演出尚未举行，暂无歌单",
-      "source": "https://zh.moegirl.org.cn/初音未来·未来有你2026演唱会",
-      "accessedAt": "2026-11-06"
     }
   }
 }
