@@ -49,13 +49,14 @@ onMounted(startLoad)
 
 const songId = computed(() => Number(route.params.id))
 const canonicalId = computed(() => variants.canonicalSongId(songId.value))
-const song = computed(() => songById(canonicalId.value))
+const canonicalSong = computed(() => songById(canonicalId.value))
+const song = computed(() => songById(songId.value))
 
 /** Title in the current language plus the other names of that language. */
 const title = computed(() => {
   const current = song.value
   if (!current) return null
-  return titleView(canonicalId.value, current.name)
+  return titleView(songId.value, current.name)
 })
 
 /** Title in the current language, matching the `<h1>`; the breadcrumb never shows aliases. */
@@ -92,7 +93,7 @@ const appearanceNoteParts = (versionNote: string, coverage: string | null): Note
 const variantIds = computed(() => variants.variantSongIdsOf(canonicalId.value))
 
 /** Checked note for this song, shown right under the header; null hides the alert. */
-const songNote = computed(() => noteFor(canonicalId.value))
+const songNote = computed(() => noteFor(songId.value))
 
 /** Every song id in the group, canonical first. */
 const groupIds = computed(() => variants.groupSongIds(canonicalId.value))
@@ -127,8 +128,8 @@ const creditViewsOf = (creditSong: SongRow): CreditView[] =>
  * linking it would point at the page the reader is on and the click would do nothing.
  */
 const variantRows = computed(() => {
-  const canonicalCharacters = characterItemsOf(song.value ?? null)
-  return variantIds.value
+  const canonicalCharacters = characterItemsOf(canonicalSong.value ?? null)
+  return groupIds.value
     .filter((id) => id !== songId.value)
     .map((id) => {
       const entry = variants.entries.get(id)
@@ -142,7 +143,7 @@ const variantRows = computed(() => {
         id,
         name: variantSong?.name ?? String(id),
         /** Chinese kind label; the raw `kind` token stays in the lookup file. */
-        kindLabel: entry ? variantKindLabel(entry.kind, t) : t('variant.other'),
+        kindLabel: entry ? variantKindLabel(entry.kind, t) : t('variant.original'),
         /** 制作人 credits, each linked to its producer page and flagged when checked. */
         producerCredits,
         /** 演出角色 of the variant; an empty list hides that half of the line. */
@@ -176,7 +177,7 @@ const appearances = computed(() => {
   const review = reviewRotations(catalog.value)
   const lineByKey = new Map(review.lines.map((line) => [`${line.songListId}:${line.position}`, line]))
   const coverageByPerformance = showCoverage(catalog.value, review, groupIds.value, t)
-  const canonicalName = song.value?.name ?? ''
+  const canonicalName = canonicalSong.value?.name ?? ''
   const showVersion = variantIds.value.length > 0
 
   /** 版本 note of one song id of the group; empty for the canonical version. */
@@ -329,13 +330,16 @@ const videoRows = computed<VideoRow[]>(() =>
   })),
 )
 
-/** 演出角色 for the canonical song, printed as chips in the header. */
-const characters = computed(() => characterItemsOf(song.value ?? null))
+/** 演出角色 for the current song, printed as chips in the header. */
+const characters = computed(() => {
+  const own = characterItemsOf(song.value ?? null)
+  return own.length ? own : characterItemsOf(canonicalSong.value ?? null)
+})
 
-/** 制作人 credits of the canonical song, full roster with label / collaborator badges. */
+/** 制作人 credits of the current song, full roster with label / collaborator badges. */
 const producerCredits = computed<CreditView[]>(() => (song.value === null ? [] : creditViewsOf(song.value)))
 
-/** Muted facts under the title: 投稿日期 and 演出角色 of the canonical song. */
+/** Muted facts under the title: 投稿日期 and 演出角色 of the current song. */
 /** Whether the catalog registered this song from a wiki setlist rather than VocaDB. */
 const outsideVocaDB = computed(() => {
   const current = song.value
@@ -382,7 +386,7 @@ useHead({ title: computed(() => title.value?.primary ?? t('song.breadcrumb')) })
 
       <header class="space-y-3">
         <h1 class="text-3xl font-semibold tracking-tight text-highlighted sm:text-4xl">
-          <SongTitle :song-id="canonicalId" :original="song.name" />
+          <SongTitle :song-id="songId" :original="song.name" />
         </h1>
         <SongTitleAliases v-if="titleAliases.length > 0" :aliases="titleAliases" />
         <div class="flex flex-wrap items-center gap-2 text-xs">

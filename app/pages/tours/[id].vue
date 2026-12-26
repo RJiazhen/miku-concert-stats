@@ -374,9 +374,21 @@ watch(activeStopId, (value, previous) => {
 /** Use the same localized title as the series page and poster wall. */
 const tourTitle = computed(() => localizeTourName(tour.value?.name ?? '', series.value?.name ?? ''))
 
+/** Sum shows by city in tour order for the programme being exported. */
+const exportCityCounts = computed(() => {
+  const counts = new Map<string, number>()
+  const ids = activeSetlistGroup.value?.performanceIds
+  for (const { performance, cityTabLabel, showCount } of stopEntries.value) {
+    if (!tourProgramme.value && !ids?.includes(performance.id)) continue
+    if (showCount > 0) counts.set(cityTabLabel, (counts.get(cityTabLabel) ?? 0) + showCount)
+  }
+  return Array.from(counts, ([city, n]) => city + ' ' + t('tour.timelineShowCount', { n })).join('  ·  ')
+})
+
 /** Capture the visible programme and selected artwork for the exported setlist. */
 const shareInfo = computed(() => ({
   title: tourTitle.value,
+  cityCounts: exportCityCounts.value,
   subtitle: [dateSpan.value, !tourProgramme.value && setlistView.value.useTabs
     ? setlistView.value.tabs.find((tab) => tab.value === activeGroupValue.value)?.label
     : null].filter(Boolean).join('  ·  '),

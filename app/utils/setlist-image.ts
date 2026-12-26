@@ -1,6 +1,7 @@
 export type SetlistShare = {
   title: string
   subtitle: string
+  cityCounts: string
   poster?: { src: string, artistCredit: string | null } | null
   path: string
 }
@@ -37,14 +38,14 @@ export async function outputSetlist(info: SetlistShare, heading: string, rows: T
     import('uqr'), loadImage(info.poster?.src), loadImage('/logo.png'),
   ])
   if (!logo) throw new Error('Site logo unavailable')
-  const site = 'miku-concert-stats.rjiazhen.top'
+  const site = 'mcs.rjiazhen.top'
   const qr = makeQr('https://' + site + info.path, { ecc: 'H', border: 4 })
   const cell = Math.floor(360 / qr.size)
   const qrSize = cell * qr.size
   const canvas = document.createElement('canvas')
   const ctx = canvas.getContext('2d')
   if (!ctx) throw new Error('Canvas unavailable')
-  const artHeight = poster ? Math.min(1350, width * poster.naturalHeight / poster.naturalWidth) : 0
+  const artHeight = poster ? width * poster.naturalHeight / poster.naturalWidth : 0
   let y = artHeight + 48
   const lines: { text: string, font: string, color: string, x: number, y: number }[] = []
   const rules: number[] = []
@@ -107,10 +108,9 @@ export async function outputSetlist(info: SetlistShare, heading: string, rows: T
   ctx.fillStyle = glow
   ctx.fillRect(0, 0, canvas.width / scale, canvas.height / scale)
   if (poster) {
-    const artWidth = artHeight * poster.naturalWidth / poster.naturalHeight
     ctx.fillStyle = ink
     ctx.fillRect(0, 0, width, artHeight)
-    ctx.drawImage(poster, (width - artWidth) / 2, 0, artWidth, artHeight)
+    ctx.drawImage(poster, 0, 0, width, artHeight)
   }
   ctx.fillStyle = '#39c5bb'
   ctx.fillRect(0, artHeight, width, 12)

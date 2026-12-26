@@ -202,6 +202,13 @@ export default {
     ko: '언어',
     en: 'Language',
   },
+  'variant.original': {
+    zh: '原版',
+    'zh-Hant': '原版',
+    ja: '原曲',
+    ko: '원곡',
+    en: 'Original',
+  },
   'variant.other': {
     zh: '其他版本',
     'zh-Hant': '其他版本',
