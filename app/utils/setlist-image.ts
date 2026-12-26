@@ -37,7 +37,7 @@ export async function outputSetlist(info: SetlistShare, heading: string, rows: T
     import('uqr'), loadImage(info.poster?.src), loadImage('/logo.png'),
   ])
   if (!logo) throw new Error('Site logo unavailable')
-  const site = 'miku-concert-stats.rjiazhen.top'
+  const site = 'mcs.rjiazhen.top'
   const qr = makeQr('https://' + site + info.path, { ecc: 'H', border: 4 })
   const cell = Math.floor(360 / qr.size)
   const qrSize = cell * qr.size
