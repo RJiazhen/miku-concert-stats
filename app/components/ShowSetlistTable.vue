@@ -12,6 +12,8 @@ import { isVocaloidSong, songCategoryLabel } from '~~/shared/repertoire.ts'
 import { splitNote } from '~~/shared/rotation.ts'
 import { parseNoteSelectors } from '~~/shared/setlist-slots.ts'
 import { localizeSetlistRemark, parseSetlistRemarks } from '~~/shared/setlist-remarks.ts'
+import { producerNamesFor } from '~~/shared/producer-options.ts'
+import { producerPath } from '~~/shared/producers.ts'
 import rawRemarks from '~~/data/setlist-remarks.json'
 
 const props = defineProps<{
@@ -40,6 +42,7 @@ type SetlistTableRow = {
   slotSize: number
   /** Whether this row owns the merged 序号 cell. */
   startsSlot: boolean
+  producers: string[]
   /** The printed alternative, with the 場次 that played it. */
   entry: ShowSetlistPrintItem
 }
@@ -61,6 +64,7 @@ const data = computed<SetlistTableRow[]>(() =>
       position: row.position,
       slotSize: row.items.length,
       startsSlot: index === 0,
+      producers: producersOf(entry.item),
       entry,
     })),
   ),
@@ -84,7 +88,7 @@ const rowClass = (row: SetlistRow): string =>
 
 /**
  * Columns. A merged table puts the 场次 of each alternative inside 备注 instead of giving it a
- * column of its own, so the table stays the four columns a single 場次 table has.
+ * column of its own, so the table stays the five columns a single 場次 table has.
  */
 const columns = computed<TableColumn<SetlistTableRow>[]>(() => [
   {
@@ -93,6 +97,11 @@ const columns = computed<TableColumn<SetlistTableRow>[]>(() => [
     meta: { rowspan: { td: positionRowSpan }, class: { th: 'w-14', td: positionCellClass } },
   },
   { id: 'song', header: t('col.song') },
+  {
+    id: 'producers',
+    header: t('nav.producers'),
+    meta: { class: { td: 'min-w-28 max-w-44 whitespace-normal break-words text-muted' } },
+  },
   { id: 'characters', header: t('col.characters') },
   {
     id: 'note',
@@ -115,6 +124,16 @@ const songIdsOf = (item: PerformanceShowSetlistItemRow): number[] => derivedItem
 const medleyName = (item: PerformanceShowSetlistItemRow): string | null => {
   if (item.medley_id === null) return null
   return props.catalog.medleys.find((row) => row.id === item.medley_id)?.name ?? t('setlist.medley', { id: item.medley_id })
+}
+
+/** Collect distinct credits in song order, including each medley part's fallback credits. */
+const producersOf = (item: PerformanceShowSetlistItemRow): string[] => {
+  const names = new Set<string>()
+  for (const id of songIdsOf(item)) {
+    const song = songById(id)
+    if (song) for (const name of producerNamesFor(song)) names.add(name)
+  }
+  return [...names]
 }
 
 /** 演出角色 for one printed item, merged without duplicates; lead wins over 和声. */
@@ -259,6 +278,13 @@ const remarkOf = (item: ShowSetlistPrintItem): string => {
           </ULink>
         </template>
       </span>
+    </template>
+    <template #producers-cell="{ row }">
+      <span v-if="!row.original.producers.length">—</span>
+      <template v-for="(name, index) in row.original.producers" :key="name">
+        <span v-if="index">{{ t('setlist.join') }}</span>
+        <NuxtLink :to="producerPath(name)" class="hover:text-primary">{{ name }}</NuxtLink>
+      </template>
     </template>
     <template #characters-cell="{ row }">
       <CharacterChips :items="charactersOf(row.original.entry.item)" />
