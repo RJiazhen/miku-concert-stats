@@ -6,6 +6,34 @@ import type { Locale } from '../../shared/i18n/locale.ts'
  * projects each locale into `i18n/locales/<locale>/tour.json`.
  */
 export default {
+  'tour.exportSetlist': {
+    zh: '导出歌单',
+    'zh-Hant': '匯出歌單',
+    ja: 'セットリストを保存',
+    ko: '세트리스트 저장',
+    en: 'Export setlist',
+  },
+  'tour.shareSetlist': {
+    zh: '分享',
+    'zh-Hant': '分享',
+    ja: '共有',
+    ko: '공유',
+    en: 'Share',
+  },
+  'tour.shareFallback': {
+    zh: '无法直接分享，已改为下载歌单长图',
+    'zh-Hant': '無法直接分享，已改為下載歌單長圖',
+    ja: '直接共有できないため、画像をダウンロードしました',
+    ko: '직접 공유할 수 없어 이미지를 다운로드했습니다',
+    en: 'Direct sharing unavailable. Downloaded the setlist image instead.',
+  },
+  'tour.exportFailed': {
+    zh: '长图导出失败，请重试',
+    'zh-Hant': '長圖匯出失敗，請重試',
+    ja: '画像の保存に失敗しました。もう一度お試しください',
+    ko: '이미지 저장에 실패했습니다. 다시 시도해 주세요',
+    en: 'Could not save image. Please try again.',
+  },
   'tour.notFound': {
     zh: '未找到该巡演',
     'zh-Hant': '未找到該巡演',

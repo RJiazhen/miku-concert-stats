@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { showSlotOrder } from '~~/shared/event-schedule.ts'
+import type { SetlistShare } from '~/utils/setlist-image.ts'
 import { computed } from 'vue'
 import { derivedItemsByShow, mergeShowSetlists, type ShowSetlistPrintRow } from '~~/shared/performance-setlists.ts'
 import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance-date-label.ts'
@@ -7,6 +8,7 @@ import type { Catalog, PerformanceSetlistRow, PerformanceShowSetlistItemRow, Per
 import { useLocale } from '~/composables/useLocale.ts'
 
 const props = defineProps<{
+  share: SetlistShare
   catalog: Catalog
   performanceId: number
 }>()
@@ -85,6 +87,7 @@ const lengthSummary = computed<string>(() => {
       <!-- 场次日期与数量已经写在页头，这里不再重复列出。 -->
       <ShowSetlistTable
         v-if="mergedRows"
+        :share="share"
         :catalog="catalog"
         :rows="mergedRows"
         :shows="shows"
@@ -99,6 +102,7 @@ const lengthSummary = computed<string>(() => {
       <!-- 只有一个场次时，页头已经写明日期，表格标题只写「歌单」。 -->
       <ShowSetlistTable
         v-else-if="singleShow"
+        :share="share"
         :catalog="catalog"
         :rows="singleShowRows"
         :title="t('setlist.title')"
@@ -113,6 +117,7 @@ const lengthSummary = computed<string>(() => {
         <ShowSetlistTable
           v-for="(show, showIndex) in shows"
           :key="show.show_key"
+          :share="share"
           :catalog="catalog"
           :rows="rowsOf(show)"
           :title="showLabel(show)"

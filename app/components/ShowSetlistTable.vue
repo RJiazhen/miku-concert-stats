@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import type { SetlistShare } from '~/utils/setlist-image.ts'
+import { outputSetlist } from '~/utils/setlist-image.ts'
+import { computed, ref } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
+import { producerNamesFor } from '~~/shared/producer-options.ts'
 import { derivedItemSongIds, type ShowSetlistPrintItem, type ShowSetlistPrintRow } from '~~/shared/performance-setlists.ts'
 import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance-date-label.ts'
 import type { Catalog, PerformanceShowSetlistItemRow, PerformanceShowSetlistRow } from '~~/shared/types.ts'
@@ -17,6 +20,7 @@ import { producerPath } from '~~/shared/producers.ts'
 import rawRemarks from '~~/data/setlist-remarks.json'
 
 const props = defineProps<{
+  share: SetlistShare
   catalog: Catalog
   /** Rows to print; a merged 演出 table passes every 场次 that played each row. */
   rows: ShowSetlistPrintRow[]
@@ -229,18 +233,55 @@ const songRemark = (notes: string | null): string => {
   return remarks.join('、')
 }
 
+/** Prefer the curated rotation label over dates inferred from show choices. */
+const rotationLabel = (item: ShowSetlistPrintItem): string => item.whenDisplay || showScopeOf(item)
+
 /**
  * 备注 cell: curated `whenDisplay` when present, else 场次 scope; then category / song remark.
  * Tour programmes must not rebuild notes by joining which shows picked an alt.
  */
 const remarkOf = (item: ShowSetlistPrintItem): string => {
   const category = noteOf(item.item)
-  const scope =
-    item.whenDisplay !== undefined && item.whenDisplay !== null && item.whenDisplay !== ''
-      ? item.whenDisplay
-      : showScopeOf(item)
+  const scope = rotationLabel(item)
   const parts = [scope, category === '—' ? '' : category, songRemark(item.item.notes)].filter((part) => part !== '')
   return parts.length === 0 ? '—' : parts.join(' · ')
+}
+
+const pendingAction = ref<'download' | 'share' | null>(null)
+const toast = useToast()
+const { titleView } = useSongTitle()
+
+/** Snapshot the printed slots before loading the poster so tab changes cannot mix programmes. */
+async function exportImage(action: 'download' | 'share') {
+  if (pendingAction.value) return
+  pendingAction.value = action
+  try {
+    const rows = data.value.map(({ position, startsSlot, slotSize, entry }) => {
+      const songs = songIdsOf(entry.item).map((id) => {
+        const song = songById(id)
+        const original = songName(id).trim()
+        const title = titleView(id, original).primary
+        return {
+          title,
+          original: original === title ? '' : original,
+          producers: song ? producerNamesFor(song).join(' / ') : '',
+        }
+      })
+      return {
+        number: startsSlot ? String(position).padStart(2, '0') : '',
+        rotation: slotSize > 1 ? rotationLabel(entry) : '',
+        medley: medleyName(entry.item),
+        songs,
+      }
+    })
+    const heading = [props.title, props.count].filter(Boolean).join('  ·  ')
+    const result = await outputSetlist(props.share, heading, rows, action)
+    if (result === 'fallback') toast.add({ title: t('tour.shareFallback'), color: 'info' })
+  } catch {
+    toast.add({ title: t('tour.exportFailed'), color: 'error' })
+  } finally {
+    pendingAction.value = null
+  }
 }
 </script>
 
@@ -254,6 +295,28 @@ const remarkOf = (item: ShowSetlistPrintItem): string => {
     :columns="columns"
     :meta="{ class: { tr: rowClass } }"
   >
+    <template v-if="data.length" #actions>
+      <UButton
+        icon="i-lucide-image-down"
+        size="sm"
+        variant="soft"
+        :loading="pendingAction === 'download'"
+        :disabled="pendingAction !== null"
+        @click="exportImage('download')"
+      >
+        {{ t('tour.exportSetlist') }}
+      </UButton>
+      <UButton
+        icon="i-lucide-share-2"
+        size="sm"
+        variant="soft"
+        :loading="pendingAction === 'share'"
+        :disabled="pendingAction !== null"
+        @click="exportImage('share')"
+      >
+        {{ t('tour.shareSetlist') }}
+      </UButton>
+    </template>
     <template v-if="$slots['before-table']" #before-table>
       <slot name="before-table" />
     </template>

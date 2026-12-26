@@ -374,6 +374,16 @@ watch(activeStopId, (value, previous) => {
 /** Use the same localized title as the series page and poster wall. */
 const tourTitle = computed(() => localizeTourName(tour.value?.name ?? '', series.value?.name ?? ''))
 
+/** Capture the visible programme and selected artwork for the exported setlist. */
+const shareInfo = computed(() => ({
+  title: tourTitle.value,
+  subtitle: [dateSpan.value, !tourProgramme.value && setlistView.value.useTabs
+    ? setlistView.value.tabs.find((tab) => tab.value === activeGroupValue.value)?.label
+    : null].filter(Boolean).join('  ·  '),
+  poster: poster.value,
+  path: tourPath(tourId.value),
+}))
+
 /** Show the active stop's encyclopedia references alongside the official tour page. */
 const wikiSources = computed(() => {
   const id = activeEntry.value?.performance.id
@@ -585,6 +595,7 @@ useHead({ title: computed(() => tourTitle.value || t('tour.notFound')) })
           :title="tourNotStarted ? t('tour.notStarted') : t('tour.noSetlistStops')"
         />
         <ShowSetlistTable
+          :share="shareInfo"
           v-else-if="catalog && tourProgramme !== null"
           :catalog="catalog"
           :rows="programmeRows"
@@ -593,6 +604,7 @@ useHead({ title: computed(() => tourTitle.value || t('tour.notFound')) })
           :count="t('setlist.everyShow', { n: tourProgramme.slots.length })"
         />
         <ShowSetlistSection
+          :share="shareInfo"
           v-else-if="catalog && setlistPerformanceId !== null"
           :catalog="catalog"
           :performance-id="setlistPerformanceId"

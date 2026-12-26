@@ -106,3 +106,6 @@ In performance details, shows[].items[].medleyPart groups individually credited 
 On /api/v1/performances/{id}.json, shows[].items[].liveVocals lists confirmed singers for that rendition. An empty array means instrumental. An omitted field means unverified. Never infer live singers from the recording credits. The compact setlist endpoint omits this field. Performance summaries include showtimeLocal (HH:MM) and timezone when known, otherwise null.
 
 Curated song rows in data/performance-setlists.json supply liveVocals through the setlist generator and the nullable live_vocals JSON column. ShowSetlistTable uses original song credits as a fallback for unverified rows. Instrumental rows show original lead singers as labelled chips for reference only. Song rankings still count instrumental appearances.
+
+## Setlist image export
+On demand, ShowSetlistTable snapshots its localized print rows and tour metadata. The browser-only drawing path in app/utils/setlist-image.ts measures text, draws the local poster when available, generates a tour QR code locally with uqr and the site logo, and encodes WebP (quality 0.9, PNG fallback). Web Share receives the image file when supported. Downloads use a short-lived blob URL, also used if sharing is unavailable. Cancelling the share sheet does nothing. No API or persisted image is involved.
