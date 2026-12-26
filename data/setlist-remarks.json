@@ -14,5 +14,187 @@
     "ja": "鼓童メンバーが主唱、初音ミクがコーラス",
     "en": "Kodo members sing, Hatsune Miku on chorus",
     "ko": "코도 멤버가 부르고, 하츠네 미쿠가 코러스"
+  },
+  "フルver.": {
+    "zh": "完整版",
+    "zh-Hant": "完整版",
+    "ja": "フルver.",
+    "en": "Full version",
+    "ko": "풀 버전"
+  },
+  "1番のみ": {
+    "zh": "仅第一段",
+    "zh-Hant": "僅第一段",
+    "ja": "1番のみ",
+    "en": "First verse only",
+    "ko": "1절만"
+  },
+  "合唱団参加": {
+    "zh": "合唱团参与",
+    "zh-Hant": "合唱團參與",
+    "ja": "合唱団参加",
+    "en": "With choir",
+    "ko": "합창단 참여"
+  },
+  "メドレー横浜公演": {
+    "zh": "横滨场串烧",
+    "zh-Hant": "橫濱場組曲",
+    "ja": "メドレー横浜公演",
+    "en": "Yokohama medley",
+    "ko": "요코하마 메들리"
+  },
+  "オープニング": {
+    "zh": "开场",
+    "zh-Hant": "開場",
+    "ja": "オープニング",
+    "en": "Opening",
+    "ko": "오프닝"
+  },
+  "アンコール": {
+    "zh": "安可",
+    "zh-Hant": "安可",
+    "ja": "アンコール",
+    "en": "Encore",
+    "ko": "앙코르"
+  },
+  "メドレー": {
+    "zh": "串烧",
+    "zh-Hant": "組曲",
+    "ja": "メドレー",
+    "en": "Medley",
+    "ko": "메들리"
+  },
+  "アンコール・メドレー": {
+    "zh": "安可串烧",
+    "zh-Hant": "安可組曲",
+    "ja": "アンコール・メドレー",
+    "en": "Encore medley",
+    "ko": "앙코르 메들리"
+  },
+  "メドレー大阪公演": {
+    "zh": "大阪场串烧",
+    "zh-Hant": "大阪場組曲",
+    "ja": "メドレー大阪公演",
+    "en": "Osaka medley",
+    "ko": "오사카 메들리"
+  },
+  "メドレー東京公演": {
+    "zh": "东京场串烧",
+    "zh-Hant": "東京場組曲",
+    "ja": "メドレー東京公演",
+    "en": "Tokyo medley",
+    "ko": "도쿄 메들리"
+  },
+  "メドレー：2007年楽曲ヒストリー": {
+    "zh": "2007 年歌曲回顾串烧",
+    "zh-Hant": "2007 年歌曲回顧組曲",
+    "ja": "メドレー：2007年楽曲ヒストリー",
+    "en": "2007 retrospective medley",
+    "ko": "2007년 곡 회고 메들리"
+  },
+  "2008–2009年楽曲ヒストリー": {
+    "zh": "2008–2009 年歌曲回顾",
+    "zh-Hant": "2008–2009 年歌曲回顧",
+    "ja": "2008–2009年楽曲ヒストリー",
+    "en": "2008–2009 retrospective",
+    "ko": "2008–2009년 곡 회고"
+  },
+  "メドレー：Mitchie M メドレー": {
+    "zh": "Mitchie M 串烧",
+    "zh-Hant": "Mitchie M 組曲",
+    "ja": "メドレー：Mitchie M メドレー",
+    "en": "Mitchie M medley",
+    "ko": "Mitchie M 메들리"
+  },
+  "メドレー：SEGA project DIVAコーナー": {
+    "zh": "SEGA Project DIVA 环节串烧",
+    "zh-Hant": "SEGA Project DIVA 單元組曲",
+    "ja": "メドレー：SEGA project DIVAコーナー",
+    "en": "SEGA Project DIVA medley",
+    "ko": "SEGA Project DIVA 코너 메들리"
+  },
+  "メドレー：ボカロPピックアップ": {
+    "zh": "V 家制作人精选串烧",
+    "zh-Hant": "VOCALOID 製作人精選組曲",
+    "ja": "メドレー：ボカロPピックアップ",
+    "en": "Vocaloid producer spotlight medley",
+    "ko": "보카로P 특집 메들리"
+  },
+  "メドレー：初音ミク名曲 小編成": {
+    "zh": "初音未来名曲串烧（小编制）",
+    "zh-Hant": "初音未來名曲組曲（小編制）",
+    "ja": "メドレー：初音ミク名曲 小編成",
+    "en": "Hatsune Miku classics medley (small ensemble)",
+    "ko": "하츠네 미쿠 명곡 메들리 (소편성)"
+  },
+  "メドレー：名曲小編成": {
+    "zh": "名曲串烧（小编制）",
+    "zh-Hant": "名曲組曲（小編制）",
+    "ja": "メドレー：名曲小編成",
+    "en": "Classics medley (small ensemble)",
+    "ko": "명곡 메들리 (소편성)"
+  },
+  "メドレー：巡音ルカ10周年": {
+    "zh": "巡音流歌 10 周年串烧",
+    "zh-Hant": "巡音流歌 10 週年組曲",
+    "ja": "メドレー：巡音ルカ10周年",
+    "en": "Megurine Luka 10th anniversary medley",
+    "ko": "메구리네 루카 10주년 메들리"
+  },
+  "メドレー：最新楽曲メドレー": {
+    "zh": "新曲串烧",
+    "zh-Hant": "新曲組曲",
+    "ja": "メドレー：最新楽曲メドレー",
+    "en": "New songs medley",
+    "ko": "신곡 메들리"
+  },
+  "メドレー：重音テト10周年": {
+    "zh": "重音Teto 10 周年串烧",
+    "zh-Hant": "重音Teto 10 週年組曲",
+    "ja": "メドレー：重音テト10周年",
+    "en": "Kasane Teto 10th anniversary medley",
+    "ko": "카사네 테토 10주년 메들리"
+  },
+  "メドレー：鏡音リン・鏡音レンメドレー": {
+    "zh": "镜音铃、镜音连串烧",
+    "zh-Hant": "鏡音鈴、鏡音連組曲",
+    "ja": "メドレー：鏡音リン・鏡音レンメドレー",
+    "en": "Kagamine Rin and Len medley",
+    "ko": "카가미네 린·렌 메들리"
+  },
+  "メドレー：悪ノ交響曲 第1楽章": {
+    "zh": "串烧：《恶之交响曲》第一乐章",
+    "zh-Hant": "組曲：《惡之交響曲》第一樂章",
+    "ja": "メドレー：悪ノ交響曲 第1楽章",
+    "en": "Medley: Symphony of Evil, first movement",
+    "ko": "메들리: 악의 교향곡 제1악장"
+  },
+  "メドレー：第2楽章": {
+    "zh": "串烧：第二乐章",
+    "zh-Hant": "組曲：第二樂章",
+    "ja": "メドレー：第2楽章",
+    "en": "Medley: movement 2",
+    "ko": "메들리: 제2악장"
+  },
+  "メドレー：第3楽章": {
+    "zh": "串烧：第三乐章",
+    "zh-Hant": "組曲：第三樂章",
+    "ja": "メドレー：第3楽章",
+    "en": "Medley: movement 3",
+    "ko": "메들리: 제3악장"
+  },
+  "メドレー：第4楽章": {
+    "zh": "串烧：第四乐章",
+    "zh-Hant": "組曲：第四樂章",
+    "ja": "メドレー：第4楽章",
+    "en": "Medley: movement 4",
+    "ko": "메들리: 제4악장"
+  },
+  "メドレー：第5楽章": {
+    "zh": "串烧：第五乐章",
+    "zh-Hant": "組曲：第五樂章",
+    "ja": "メドレー：第5楽章",
+    "en": "Medley: movement 5",
+    "ko": "메들리: 제5악장"
   }
 }

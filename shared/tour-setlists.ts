@@ -3,9 +3,9 @@
  * city-named tabs only when programmes differ.
  * A curated tour programme (`tour_setlists`) forces a single group for every stop.
  */
-import { derivedItemsByShow } from './performance-setlist-query.ts'
+import { derivedItemsByShow, setlistRowKey } from './performance-setlist-query.ts'
 import { tourProgrammeOf } from './tour-programme.ts'
-import type { Catalog, PerformanceRow, PerformanceShowSetlistItemRow } from './types.ts'
+import type { Catalog, PerformanceRow } from './types.ts'
 
 /** One stop candidate for tour setlist grouping / tabs. */
 export type TourSetlistStopInput = {
@@ -45,10 +45,6 @@ const shortDateLabel = (startDate: string | null): string | null => {
   if (!Number.isFinite(month) || !Number.isFinite(day)) return null
   return `${month}/${day}`
 }
-
-/** Identity of one printed row: a single song, or a medley. */
-const setlistRowKey = (item: PerformanceShowSetlistItemRow): string =>
-  item.medley_id === null ? `song:${item.song_id}` : `medley:${item.medley_id}`
 
 /**
  * Stable fingerprint of one 演出's derived programme.

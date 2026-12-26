@@ -149,9 +149,11 @@ export type MergedShowSetlist = {
   mergeable: boolean
 }
 
-/** Identity of one printed row: a single song, or a medley that expands to its parts. */
-const setlistRowKey = (item: PerformanceShowSetlistItemRow): string =>
-  item.medley_id === null ? `song:${item.song_id}` : `medley:${item.medley_id}`
+/** Keep distinct live arrangements separate when merging shows or grouping tour stops. */
+export const setlistRowKey = (item: PerformanceShowSetlistItemRow): string => {
+  const key = item.medley_id === null ? `song:${item.song_id}` : `medley:${item.medley_id}`
+  return item.liveVocals === undefined ? key : `${key}:${JSON.stringify([...item.liveVocals].sort())}`
+}
 
 /**
  * Merges the 场次 setlists of one 演出 into one programme.

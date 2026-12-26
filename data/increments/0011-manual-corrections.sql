@@ -137,4 +137,20 @@ INSERT OR IGNORE INTO song_producers (song_id, artist_id, name, roles) VALUES
 (683964, 5658, 'びび', 'producer, voicemanipulator'),
 (839298, 445, 'かめりあ', 'producer'),
 (1036302, 179, 'emon(Tes.)', 'producer');
+-- Symphony schedules, local opening times of the performances (not doors).
+UPDATE performances SET name = '初音ミクシンフォニー 2018-2019 横浜市',
+  name_ja = '初音ミクシンフォニー 2018-2019 横浜市' WHERE id = 2504;
+UPDATE performances SET showtime_local = '19:00', timezone = 'Asia/Tokyo',
+  time_evidence = 'https://x.com/mikusymphony/status/1960300856122716609' WHERE id = 2957;
+UPDATE performances SET showtime_local = '19:00', timezone = 'Asia/Tokyo',
+  time_evidence = 'https://wmg.jp/hatsune-miku-symphony/news/79165' WHERE id = 2958;
+UPDATE performances SET showtime_local = '19:00', timezone = 'Asia/Tokyo',
+  time_evidence = 'https://x.com/mikusymphony/status/935693687937384448' WHERE id = 2959;
+UPDATE performances SET showtime_local = '18:00', timezone = 'Asia/Tokyo',
+  time_evidence = 'https://x.com/mikusymphony/status/1066122486708764672' WHERE id = 2504;
+UPDATE performances SET showtime_local = '19:00', timezone = 'Asia/Tokyo',
+  time_evidence = 'https://x.com/mikusymphony/status/1039821495172624384' WHERE id = 2960;
+UPDATE edition_premieres SET premiere_showtime_local =
+  (SELECT showtime_local FROM performances WHERE id = premiere_performance_id)
+WHERE premiere_performance_id IN (2957, 2958, 2959, 2504, 2960);
 COMMIT;

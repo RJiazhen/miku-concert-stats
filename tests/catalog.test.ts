@@ -11,6 +11,26 @@ import type { SqlRow } from '../shared/types.ts'
 import { applyCatalogSql } from '../scripts/build-catalog.ts'
 
 describe('committed catalog', () => {
+  it('keeps show-specific singers and instrumental renditions separate from song credits', () => {
+    const db = new Database(':memory:')
+    try {
+      applyCatalogSql(db)
+      const catalog = loadCatalog({ all: (sql: string) => db.prepare(sql).all() as SqlRow[] })
+      const items = catalog.performanceShowSetlistItems
+      const symphony = items.filter((item) => [2957, 2958, 2959, 2504, 2960].includes(item.performance_id))
+      expect(symphony).toHaveLength(137)
+      expect(symphony.every((item) => item.liveVocals !== undefined)).toBe(true)
+      expect(symphony.find((item) => item.performance_id === 2957 && item.position === 5)?.liveVocals).toEqual([])
+      expect(symphony.find((item) => item.performance_id === 2958 && item.position === 6)?.liveVocals).toEqual(['鏡音リン'])
+      expect(items.filter((item) => item.song_id === 399060)).toHaveLength(0)
+      expect(catalog.performances.find((row) => row.id === 2504)).toMatchObject({
+        name: '初音ミクシンフォニー 2018-2019 横浜市', showtime_local: '18:00',
+      })
+    } finally {
+      db.close()
+    }
+  })
+
   it('registers the non-VOCALOID repertoire so a 場次 shows its full programme', () => {
     const db = new Database(':memory:')
     try {
@@ -285,9 +305,24 @@ describe('committed catalog', () => {
           (row) => /^https?:\/\//.test(row.url) && /^\d{4}-\d{2}-\d{2}$/.test(row.accessed_at),
         ),
       ).toBe(true)
-      // Medleys stay empty until a source line splits into verifiable songs.
-      expect(catalog.medleys).toHaveLength(0)
-      expect(catalog.medleySongs).toHaveLength(0)
+      const parts = catalog.performanceShowSetlistItems.filter((row) => row.medleyPart)
+      expect(catalog.medleys).toHaveLength(28)
+      expect(catalog.medleySongs).toHaveLength(86)
+      expect(parts).toHaveLength(86)
+      for (const group of catalog.medleys) {
+        const rows = parts.filter((row) => row.medleyPart?.id === group.id)
+        expect(rows.length).toBeGreaterThan(1)
+        expect(new Set(rows.map((row) => row.show_key)).size).toBe(1)
+        expect(catalog.medleySongs.filter((row) => row.medley_id === group.id)).toEqual(
+          rows.map((row, i) => ({ medley_id: group.id, position: i + 1, song_id: row.song_id })),
+        )
+        expect(rows.map((row) => row.medleyPart?.position)).toEqual(rows.map((_, i) => i + 1))
+      }
+      for (const id of [2958, 2959]) {
+        const numbers = parts.filter((row) => row.performance_id === id).map((row) => row.medleyPart?.number)
+        expect(numbers.filter((number) => number === '10')).toHaveLength(id === 2958 ? 3 : 4)
+        expect(numbers.slice(-3)).toEqual(['E1', 'E1', 'E1'])
+      }
     } finally {
       db.close()
     }

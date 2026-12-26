@@ -160,6 +160,8 @@ type PerformanceSummary = {
   countryCode: string | null
   startDate: string | null
   endDate: string | null
+  showtimeLocal: string | null
+  timezone: string | null
   role: PerformanceRow['role']
   broadcast: boolean
   showCount: number
@@ -197,6 +199,8 @@ export const performanceSummary = (input: {
     countryCode: performance.country_code,
     startDate: performance.start_date,
     endDate: performance.end_date,
+    showtimeLocal: performance.showtime_local,
+    timezone: performance.timezone,
     role: performance.role,
     broadcast: isBroadcastAppearance(performance),
     showCount,
@@ -216,7 +220,7 @@ export const setlistItemPayload = (
   titlesZh: SongTitleFile,
   aliases: SongAliasFile = {},
 ): Record<string, unknown> => {
-  const base = { position: item.position, evidence: item.evidence, notes: item.notes }
+  const base = { position: item.position, evidence: item.evidence, notes: item.notes, liveVocals: item.liveVocals, medleyPart: item.medleyPart }
   /** Titles in the three languages, with a plain id string only when the song row is missing. */
   const namesOf = (songId: number): SongNameFields => {
     const song = songsById.get(songId)

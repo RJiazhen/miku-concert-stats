@@ -69,6 +69,13 @@ export default {
     ko: '메들리 {id}',
     en: 'Medley {id}',
   },
+  'setlist.instrumentalOriginal': {
+    zh: '原唱：',
+    'zh-Hant': '原唱：',
+    ja: '原曲の歌唱：',
+    ko: '원곡 가창: ',
+    en: 'original vocals: ',
+  },
   'setlist.medleyParts': {
     zh: '（串烧：{songs}）',
     'zh-Hant': '（串燒：{songs}）',

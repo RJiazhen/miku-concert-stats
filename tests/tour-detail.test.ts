@@ -158,6 +158,14 @@ const item = (
 })
 
 describe('fingerprintPerformanceSetlist', () => {
+  it('separates instrumental and sung arrangements of the same song', () => {
+    const catalog = catalogWithItems([
+      { ...item(1, '1:a', 1, 10), liveVocals: [] },
+      { ...item(2, '2:a', 1, 10), liveVocals: ['初音ミク'] },
+    ])
+    expect(fingerprintPerformanceSetlist(catalog, 1)).not.toBe(fingerprintPerformanceSetlist(catalog, 2))
+  })
+
   it('collapses identical 场次 sequences inside one 演出', () => {
     const catalog = catalogWithItems([
       item(1, '1:2023-01-01:day', 1, 10),

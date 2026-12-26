@@ -98,3 +98,11 @@ See [local-development.md](local-development.md) and [cloudflare.md](cloudflare.
 ## Maintainer workflow (optional)
 
 This repo often develops in git worktrees under `~/projects/full-stack/miku-concert-stats.worktrees/<branch>`. Contributors can use any normal clone/branch workflow. Parallel task setup, status, ship, and leftover cleanup are driven by `vp run task` (`scripts/task.ts`: `start`, `status`, `dev-url`, `dev-stop`, `ship`, `clean`); `/continue` only decides the phase and implements the feature. Ship cleanup retries a forced worktree remove when leftover ignored files block a normal remove; agents should run `vp run task -- clean <branch>` for interrupted cleanup and fix `scripts/task/` when the helper itself is wrong, not hand-roll git/workspace commands.
+
+## Live setlist credits
+
+In performance details, shows[].items[].medleyPart groups individually credited songs. Its id identifies the group, number is the printed programme number (including E1), and position starts at 1 inside each group. Count each song row once.
+
+On /api/v1/performances/{id}.json, shows[].items[].liveVocals lists confirmed singers for that rendition. An empty array means instrumental. An omitted field means unverified. Never infer live singers from the recording credits. The compact setlist endpoint omits this field. Performance summaries include showtimeLocal (HH:MM) and timezone when known, otherwise null.
+
+Curated song rows in data/performance-setlists.json supply liveVocals through the setlist generator and the nullable live_vocals JSON column. ShowSetlistTable uses original song credits as a fallback for unverified rows. Instrumental rows show original lead singers as labelled chips for reference only. Song rankings still count instrumental appearances.

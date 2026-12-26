@@ -277,3 +277,9 @@ Every song, 演出, 系列, and producer payload carries a site `url`. When an a
 - [ ] Took year-by-year totals from `/api/v1/timeline` instead of adding up per-show numbers, and said whether 配信 / 线上 / VR 演出 were counted.
 - [ ] Included the relevant `url` (`/songs/{id}`, `/tours/{tourId}#p-{id}`, `/series/{id}`, `/producers/{name}`) under a final `参考链接` list, with any outside source listed separately.
 - [ ] Answered the two demo questions when no question was asked, and added the install command only if the skill was not installed locally.
+
+## Live setlist credits
+
+In performance details, shows[].items[].medleyPart groups individually credited songs. Its id identifies the group, number is the printed programme number (including E1), and position starts at 1 inside each group. Count each song row once.
+
+On /api/v1/performances/{id}.json, shows[].items[].liveVocals lists confirmed singers for that rendition. An empty array means instrumental. An omitted field means unverified. Never infer live singers from the recording credits. The compact setlist endpoint omits this field. Performance summaries include showtimeLocal (HH:MM) and timezone when known, otherwise null.

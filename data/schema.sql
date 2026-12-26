@@ -215,6 +215,8 @@ CREATE TABLE performance_show_setlist_items (
   medley_id INTEGER,
   evidence TEXT NOT NULL,
   notes TEXT,
+  medley_part TEXT CHECK (medley_part IS NULL OR (song_id IS NOT NULL AND json_type(medley_part) = 'object')),
+  live_vocals TEXT CHECK (live_vocals IS NULL OR json_type(live_vocals) = 'array'),
   PRIMARY KEY (performance_id, show_key, position),
   CHECK ((song_id IS NULL) <> (medley_id IS NULL))
 );
@@ -231,7 +233,7 @@ CREATE TABLE performance_status (
   accessed_at TEXT NOT NULL
 );
 
--- One complete medley entry. Empty until a source line splits into several verifiable songs.
+-- One complete medley entry. Includes groups of individually credited song rows.
 CREATE TABLE medleys (
   id INTEGER PRIMARY KEY,
   name TEXT NOT NULL,

@@ -26,6 +26,8 @@ import { modeOf, parseReasons } from './performance-setlist-query.ts'
 
 /** One derived row before it is numbered inside its 场次. */
 type PendingItem = {
+  liveVocals?: string[]
+  medleyPart?: PerformanceShowSetlistItemRow['medleyPart']
   sourcePosition: number | null
   songId: number | null
   medleyId: number | null
@@ -124,6 +126,7 @@ export const buildPerformanceSetlists = (
   // Medley ids must be stable: number them in (song list, position) order.
   const medleyByKey = new Map<string, number>()
   const medleyNames = new Map<number, { name: string; url: string }>()
+  const curatedParts: MedleySongRow[] = []
   let nextMedleyId = 1
 
   for (const performance of catalog.performances) {
@@ -182,13 +185,32 @@ export const buildPerformanceSetlists = (
       curated = true
       wikiSourced.add(performance.id)
       for (const show of showsOfRun) {
+        const groups = new Map<string, number>()
+        let previous: string | undefined
+        let part = 0
         for (const song of curatedSetlistSongs(curatedSetlist, show)) {
+          const number = song.medleyNumber
+          let medleyPart: PendingItem['medleyPart']
+          if (number !== undefined) {
+            if (number !== previous) {
+              if (groups.has(number)) throw new Error(`Non-consecutive medley ${number} in ${show.key}`)
+              groups.set(number, nextMedleyId++)
+              part = 0
+            }
+            const id = groups.get(number)!
+            medleyNames.set(id, { name: `${curatedSetlist.title} #${number}`, url: curatedSetlist.source })
+            medleyPart = { id, number, position: ++part }
+            curatedParts.push({ medley_id: id, position: part, song_id: song.id })
+          }
+          previous = number
           addItem(show.key, {
             sourcePosition: null,
             songId: song.id,
             medleyId: null,
             evidence: 'wiki',
             notes: song.note ?? null,
+            liveVocals: song.liveVocals,
+            medleyPart,
           })
         }
       }
@@ -404,6 +426,8 @@ export const buildPerformanceSetlists = (
           medley_id: item.medleyId,
           evidence: item.evidence,
           notes: item.notes,
+          liveVocals: item.liveVocals,
+          medleyPart: item.medleyPart,
         })
         stats.items += 1
       })
@@ -462,6 +486,8 @@ export const buildPerformanceSetlists = (
     })
     .sort((left, right) => left.id - right.id)
     .flatMap((entry) => entry.songIds.map((songId, index) => ({ medley_id: entry.id, position: index + 1, song_id: songId })))
+
+  medleySongs.push(...curatedParts)
 
   const statusRows = [...curation.statuses.entries()]
     .sort((left, right) => left[0] - right[0])

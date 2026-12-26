@@ -137,7 +137,7 @@ const producersOf = (item: PerformanceShowSetlistItemRow): string[] => {
 }
 
 /** 演出角色 for one printed item, merged without duplicates; lead wins over 和声. */
-const charactersOf = (item: PerformanceShowSetlistItemRow): SongCharacterItem[] => {
+const originalCharactersOf = (item: PerformanceShowSetlistItemRow): SongCharacterItem[] => {
   const byName = new Map<string, SongCharacterItem>()
   for (const songId of songIdsOf(item)) {
     const song = songById(songId)
@@ -149,6 +149,10 @@ const charactersOf = (item: PerformanceShowSetlistItemRow): SongCharacterItem[] 
   }
   return [...byName.values()]
 }
+
+/// Show the recorded lead singers as context only, never as live credits.
+const originalLeadsOf = (item: PerformanceShowSetlistItemRow) =>
+  originalCharactersOf(item).filter((chip) => chip.role === 'lead')
 
 /** 备注 cell of one printed item: the repertoire category for a non-VOCALOID row, `—` otherwise. */
 const noteOf = (item: PerformanceShowSetlistItemRow): string => {
@@ -287,7 +291,17 @@ const remarkOf = (item: ShowSetlistPrintItem): string => {
       </template>
     </template>
     <template #characters-cell="{ row }">
-      <CharacterChips :items="charactersOf(row.original.entry.item)" />
+      <div v-if="row.original.entry.item.liveVocals?.length === 0" class="flex flex-wrap items-center gap-2">
+        <CharacterChip :name="t('category.instrumental')" />
+        <CharacterChips
+          :items="originalLeadsOf(row.original.entry.item)"
+          :lead-label="t('setlist.instrumentalOriginal')"
+          class="text-muted"
+          empty=""
+        />
+      </div>
+      <CharacterChips v-else-if="row.original.entry.item.liveVocals" :names="row.original.entry.item.liveVocals" />
+      <CharacterChips v-else :items="originalCharactersOf(row.original.entry.item)" />
     </template>
     <template #note-cell="{ row }">
       <span class="block text-xs break-words">{{ remarkOf(row.original.entry) }}</span>
