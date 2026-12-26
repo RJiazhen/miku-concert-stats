@@ -273,7 +273,8 @@ async function exportImage(action: 'download' | 'share') {
         songs,
       }
     })
-    const heading = [props.title, props.count].filter(Boolean).join('  ·  ')
+    const label = props.shows ? props.share.cityCounts : props.title
+    const heading = [label, props.count].filter(Boolean).join('  ·  ')
     const result = await outputSetlist(props.share, heading, rows, action)
     if (result === 'fallback') toast.add({ title: t('tour.shareFallback'), color: 'info' })
   } catch {

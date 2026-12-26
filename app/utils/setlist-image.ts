@@ -1,6 +1,7 @@
 export type SetlistShare = {
   title: string
   subtitle: string
+  cityCounts: string
   poster?: { src: string, artistCredit: string | null } | null
   path: string
 }
