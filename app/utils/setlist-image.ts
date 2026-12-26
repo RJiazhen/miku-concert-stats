@@ -44,7 +44,7 @@ export async function outputSetlist(info: SetlistShare, heading: string, rows: T
   const canvas = document.createElement('canvas')
   const ctx = canvas.getContext('2d')
   if (!ctx) throw new Error('Canvas unavailable')
-  const artHeight = poster ? Math.min(1350, width * poster.naturalHeight / poster.naturalWidth) : 0
+  const artHeight = poster ? width * poster.naturalHeight / poster.naturalWidth : 0
   let y = artHeight + 48
   const lines: { text: string, font: string, color: string, x: number, y: number }[] = []
   const rules: number[] = []
@@ -107,10 +107,9 @@ export async function outputSetlist(info: SetlistShare, heading: string, rows: T
   ctx.fillStyle = glow
   ctx.fillRect(0, 0, canvas.width / scale, canvas.height / scale)
   if (poster) {
-    const artWidth = artHeight * poster.naturalWidth / poster.naturalHeight
     ctx.fillStyle = ink
     ctx.fillRect(0, 0, width, artHeight)
-    ctx.drawImage(poster, (width - artWidth) / 2, 0, artWidth, artHeight)
+    ctx.drawImage(poster, 0, 0, width, artHeight)
   }
   ctx.fillStyle = '#39c5bb'
   ctx.fillRect(0, artHeight, width, 12)
