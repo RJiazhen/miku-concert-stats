@@ -64,6 +64,7 @@
 - 初音未来 LAWSON 50周年特别演唱会
 - 宝可梦 feat. 初音未来 VOLTAGE Live！
 - 初音未来×TOUCH！WOWOW2014 特别演唱会
+- 初音未来 夜空计划
 
 ## 参与贡献
 
