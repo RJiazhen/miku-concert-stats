@@ -109,3 +109,11 @@ Curated song rows in data/performance-setlists.json supply liveVocals through th
 
 ## Setlist image export
 On demand, ShowSetlistTable snapshots its localized print rows and tour metadata. The browser-only drawing path in app/utils/setlist-image.ts measures text, draws the local poster when available, generates a tour QR code locally with uqr and the site logo, and encodes WebP (quality 0.9, PNG fallback). Web Share receives the image file when supported. Downloads use a short-lived blob URL, also used if sharing is unavailable. Cancelling the share sheet does nothing. No API or persisted image is involved.
+
+## Production hostname
+
+`shared/site.json` supplies the canonical host and trusted aliases. Runtime links, API
+generation, chat prompts, export QR codes and release reporting use the canonical host.
+Both Analytics Engine dashboards filter on the same exact host list before aggregation.
+Edit [the site configuration](cloudflare.md#change-the-public-domain) to keep static
+Markdown and poster metadata aligned with the runtime configuration.

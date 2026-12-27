@@ -5,7 +5,7 @@ description: Read the catalogue's own data-quality report and setlist-difference
 
 # Reports
 
-Base URL: `https://miku-concert-stats.rjiazhen.top`
+Base URL: `https://mcs.rjiazhen.top`
 
 ## `GET /api/v1/reports/quality.json`
 

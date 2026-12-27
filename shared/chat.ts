@@ -1,3 +1,4 @@
+import { SITE_URL } from './site.ts'
 /** Largest number of user turns one conversation keeps (one question plus its reply). */
 export const CHAT_MAX_ROUNDS = 39
 
@@ -81,11 +82,11 @@ export const normalizeNavigationPath = (raw: unknown): string | null => {
   if (text === '' || !text.startsWith('/') || text.startsWith('//')) return null
   let parsed: URL
   try {
-    parsed = new URL(text, 'https://miku-concert-stats.rjiazhen.top')
+    parsed = new URL(text, SITE_URL)
   } catch {
     return null
   }
-  if (parsed.origin !== 'https://miku-concert-stats.rjiazhen.top') return null
+  if (parsed.origin !== SITE_URL) return null
   if (parsed.pathname.startsWith('/admin') || parsed.pathname.startsWith('/api')) return null
   if (!isAllowedPathname(parsed.pathname)) return null
   return `${parsed.pathname}${parsed.search}${parsed.hash}`

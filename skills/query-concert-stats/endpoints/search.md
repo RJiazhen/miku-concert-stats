@@ -5,7 +5,7 @@ description: Resolve song, producer, series, and character names to catalogue en
 
 # Search and id resolution
 
-Base URL: `https://miku-concert-stats.rjiazhen.top`
+Base URL: `https://mcs.rjiazhen.top`
 
 ## `GET /api/v1/filters.json`
 
@@ -19,7 +19,7 @@ Valid series ids, character names, producer names, and the catalogue year range.
 
 `q` is 1–80 characters. Song titles match the original, Japanese, English, and Chinese names; producers match their name as a case-insensitive substring; series match `name` as well as `nameEn` / `nameZh`, so a question that says 魔法未来 or Magical Mirai finds the same series row. Optional `type=songs|producers|series` (default `all`) and `limit` (default 10, maximum 25).
 
-Encode `q` before sending it. Raw Japanese or Chinese in the query string gets **400 with an empty body** from the CDN, before this endpoint runs — that is an encoding failure, not "no match". Use `?q=%E3%83%A1%E3%83%AB%E3%83%88`, `curl -G --data-urlencode 'q=メルト' https://miku-concert-stats.rjiazhen.top/api/v1/search`, or an ASCII title (`?q=Melt`; the encoded Chinese title works the same way). The row that comes back tells you which title matched through `name` / `nameEn` / `nameZh`.
+Encode `q` before sending it. Raw Japanese or Chinese in the query string gets **400 with an empty body** from the CDN, before this endpoint runs — that is an encoding failure, not "no match". Use `?q=%E3%83%A1%E3%83%AB%E3%83%88`, `curl -G --data-urlencode 'q=メルト' https://mcs.rjiazhen.top/api/v1/search`, or an ASCII title (`?q=Melt`; the encoded Chinese title works the same way). The row that comes back tells you which title matched through `name` / `nameEn` / `nameZh`.
 
 ```json
 {
@@ -39,7 +39,7 @@ Encode `q` before sending it. Raw Japanese or Chinese in the query string gets *
       "eventCount": 61,
       "firstYear": 2010,
       "approximate": false,
-      "url": "https://miku-concert-stats.rjiazhen.top/songs/1322"
+      "url": "https://mcs.rjiazhen.top/songs/1322"
     }
   ],
   "producers": [],

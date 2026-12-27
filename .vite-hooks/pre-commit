@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+if ! git diff --cached --quiet -- shared/site.json; then
+  node --input-type=module -e "import { syncSiteLinks, syncStagedLinks } from './scripts/site-domain.ts'; syncSiteLinks(process.cwd()); syncStagedLinks()"
+fi

@@ -112,9 +112,7 @@ onMounted(async () => {
           访问统计
         </h1>
         <p class="max-w-3xl text-sm leading-relaxed text-muted">
-          「访客统计」来自站内第一方脚本：每个浏览器一个随机访客 ID，因此独立访客、新访客与回访访客都是真实去重计数。
-          只统计
-          <code class="rounded bg-elevated px-1 py-0.5">requestHost = CF_ANALYTICS_HOST</code> 这一个 host，账户里其它站点不会混入。
+          访客统计汇总白名单内的域名。访客 ID 按浏览器和域名分别保存，同一浏览器访问不同域名时可能重复计数。
         </p>
       </div>
       <div class="flex items-center gap-2">

@@ -1,3 +1,4 @@
+import { SITE_HOSTS } from '../../shared/site.ts'
 /**
  * Analytics settings shared by first-party visitor analytics.
  *
@@ -13,7 +14,7 @@ export type AnalyticsSettings = {
   apiToken: string
   /** 32-hex account tag from the Cloudflare dashboard. */
   accountTag: string
-  /** Hostname the page is scoped to; no other host in the account may contribute rows. */
+  /** Comma-separated exact hostnames included in this overview. */
   host: string
 }
 
@@ -45,7 +46,14 @@ export const analyticsSettingsOf = (event: H3Event): AnalyticsSettings | null =>
   const bindings = analyticsBindingsOf(event)
   const apiToken = (bindings.CF_ANALYTICS_API_TOKEN ?? '').trim()
   const accountTag = (bindings.CF_ACCOUNT_TAG ?? '').trim()
-  const host = (bindings.CF_ANALYTICS_HOST ?? '').trim()
+  const configured = (bindings.CF_ANALYTICS_HOST ?? '').toLowerCase()
+    .split(',')
+    .map(value => value.trim())
+    .filter(Boolean)
+  // A legacy single production binding follows the site through domain migrations.
+  const host = configured.length === 1 && SITE_HOSTS.includes(configured[0]!)
+    ? SITE_HOSTS.join(',')
+    : [...new Set(configured)].join(',')
   if (apiToken === '' || accountTag === '' || host === '') return null
   return { apiToken, accountTag, host }
 }

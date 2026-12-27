@@ -5,7 +5,7 @@ description: List official tours and their stop counts with GET /api/v1/tours.js
 
 # Tours
 
-Base URL: `https://miku-concert-stats.rjiazhen.top`
+Base URL: `https://mcs.rjiazhen.top`
 
 Tours are a hand registry on top of the catalogue (`data/tours.json`), not a VocaDB entity. Every 演出 belongs to exactly one tour; a one-city or one-off event is a tour of a single stop. Prefer these endpoints when the user asks about a named run / tour as a whole; use `series` when they mean the whole franchise across years, and `performances` when they need one stop's setlist.
 
@@ -28,7 +28,7 @@ Tours are a hand registry on top of the catalogue (`data/tours.json`), not a Voc
       "showCount": 16,
       "firstDate": "2024-08-17",
       "lastDate": "2024-10-12",
-      "url": "https://miku-concert-stats.rjiazhen.top/tours/magical-mirai-2024"
+      "url": "https://mcs.rjiazhen.top/tours/magical-mirai-2024"
     }
   ]
 }

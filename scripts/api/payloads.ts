@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../shared/site.ts'
 import toursFile from '../../data/tours.json'
 import { albumIdFromSongListId, albumPageUrl, albumSetlistNotice } from '../../shared/album-setlists.ts'
 import type { LocalizedText } from '../../shared/localized-names.ts'
@@ -14,7 +15,7 @@ import type { Catalog, PerformanceRow, PerformanceShowSetlistItemRow, SongRow } 
 import { charactersOf, producersOf, type AppearanceSummary } from './appearances.ts'
 
 /** Public origin used in every link the API returns. */
-export const BASE_URL = 'https://miku-concert-stats.rjiazhen.top'
+export const BASE_URL = SITE_URL
 
 /** Tour registry for site URLs on performance payloads. */
 const tours = parseTours(toursFile)

@@ -14,7 +14,7 @@ import type {
 } from '../../shared/admin.ts'
 import { weightedDistinct } from '../../shared/admin.ts'
 import type { PageviewPayload } from '../../shared/visitor-tracking.ts'
-import { numberValue, rangeClause, runSql, sqlString, type SqlRow } from './analytics-sql.ts'
+import { numberValue, rangeClause, runSql, hostClause, type SqlRow } from './analytics-sql.ts'
 import type { AnalyticsRange, AnalyticsSettings } from './analytics-settings.ts'
 
 /** Dataset name; it must match the `[[analytics_engine_datasets]]` entry in `wrangler.toml`. */
@@ -92,9 +92,9 @@ export const recordPageview = (
   return true
 }
 
-/** Shared `WHERE` clause: the window plus this site's host. */
+/** Shared `WHERE` clause: the window plus the site's allowed hosts. */
 const whereClause = (settings: AnalyticsSettings, range: AnalyticsRange): string => {
-  return [rangeClause(range), `${COLUMNS.host} = ${sqlString(settings.host)}`].join(' AND ')
+  return [rangeClause(range), hostClause(COLUMNS.host, settings)].join(' AND ')
 }
 
 /** Selects `rows`, sample weight and distinct visitors for one grouped query. */

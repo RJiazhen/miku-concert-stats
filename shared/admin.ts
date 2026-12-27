@@ -76,7 +76,7 @@ export type AdminVisitorsConfigured = {
   from: string
   /** Last calendar day of the window, `YYYY-MM-DD` (UTC). */
   to: string
-  /** Host whose rows are counted; page views recorded on any other host are excluded. */
+  /** Comma-separated hosts whose rows are counted; page views recorded on any other host are excluded. */
   host: string
   /** Page views in the window. */
   pageviews: number
@@ -188,7 +188,7 @@ export type AdminAnomaliesConfigured = {
   from: string
   /** Last calendar day of the window, `YYYY-MM-DD` (UTC). */
   to: string
-  /** Host whose rows are counted; other hosts in the account are excluded. */
+  /** Comma-separated hosts whose rows are counted; other hosts in the account are excluded. */
   host: string
   /** Total anomalies in the window. */
   total: number

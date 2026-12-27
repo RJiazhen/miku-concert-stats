@@ -1,6 +1,6 @@
 ---
 name: query-concert-stats
-description: Answer Hatsune Miku concert setlist, song, producer, city, series, and annual-timeline questions from the public JSON API at https://miku-concert-stats.rjiazhen.top, in the language the user asked in — the API returns song titles, performance names, series, venues, cities, and characters in Chinese, Japanese, and English. Use by default for any question about how many times a song was performed, a show's setlist, top songs, debut years, a producer's concert record, city totals, or how 场次 / 演出 / characters / new songs / cities changed year by year (the timeline); when the API cannot answer, other tools or sources may fill the gap. This file is the front door: each endpoint has its own reference file under endpoints/ (served at /skill/endpoints/<name>.md) with its parameters, response fields, and answer recipe. When loaded with no question, it answers two demo questions, links to the site pages, and prints the local install command if the skill is not installed. No local files or database downloads are needed.
+description: Answer Hatsune Miku concert setlist, song, producer, city, series, and annual-timeline questions from the public JSON API at https://mcs.rjiazhen.top, in the language the user asked in — the API returns song titles, performance names, series, venues, cities, and characters in Chinese, Japanese, and English. Use by default for any question about how many times a song was performed, a show's setlist, top songs, debut years, a producer's concert record, city totals, or how 场次 / 演出 / characters / new songs / cities changed year by year (the timeline); when the API cannot answer, other tools or sources may fill the gap. This file is the front door: each endpoint has its own reference file under endpoints/ (served at /skill/endpoints/<name>.md) with its parameters, response fields, and answer recipe. When loaded with no question, it answers two demo questions, links to the site pages, and prints the local install command if the skill is not installed. No local files or database downloads are needed.
 ---
 
 # Query Hatsune Miku concert statistics
@@ -18,7 +18,7 @@ Infer the answer language from the language of the user's prompt itself (the que
 
 If the user gave no question yet, answer the two demo questions in "First call with no question" right away.
 
-Base URL: `https://miku-concert-stats.rjiazhen.top`
+Base URL: `https://mcs.rjiazhen.top`
 
 The site exposes a public, read-only JSON API. There is no key, account, or auth: send an HTTPS `GET` and parse the JSON. This file is also served at `/skill.md` as plain text.
 
@@ -33,11 +33,11 @@ Send a normal `User-Agent` header. The CDN blocks a few default library agents: 
 Percent-encode the query value before the request leaves your tool. A raw `?q=メルト` is not a valid URI, so the CDN answers **400 with an empty body** before the API ever runs — it looks like an outage when only the encoding is wrong.
 
 ```http
-GET https://miku-concert-stats.rjiazhen.top/api/v1/search?q=%E3%83%A1%E3%83%AB%E3%83%88
-GET https://miku-concert-stats.rjiazhen.top/api/v1/search?q=Melt
+GET https://mcs.rjiazhen.top/api/v1/search?q=%E3%83%A1%E3%83%AB%E3%83%88
+GET https://mcs.rjiazhen.top/api/v1/search?q=Melt
 ```
 
-- `curl -G --data-urlencode 'q=メルト' https://miku-concert-stats.rjiazhen.top/api/v1/search` encodes it for you, and most HTTP clients and fetch tools do the same when handed a structured query. Do not assemble a URL with raw Japanese or Chinese in it.
+- `curl -G --data-urlencode 'q=メルト' https://mcs.rjiazhen.top/api/v1/search` encodes it for you, and most HTTP clients and fetch tools do the same when handed a structured query. Do not assemble a URL with raw Japanese or Chinese in it.
 - Songs carry `nameEn` and usually `nameZh`, so `?q=Melt` finds メルト and `?q=%E8%9E%8D%E5%8C%96` finds the same song by its Chinese title. When the encoder is out of reach, search the English title instead of the Japanese one.
 - Paths and ids are ASCII: `/songs/1322.json`, `/performances/7215.json`, `/series/81.json`, `/tours/magical-mirai-2024.json` never need encoding.
 - If no query can be encoded at all, use `/api/v1/performances.json` (about 100 KB) and filter locally: every name carries the ASCII year and city (`2024`, `TOKYO`), which is enough to find a setlist question's 演出.
@@ -117,9 +117,9 @@ When you are first loaded — for example the user only sent the skill, pasted `
 Run these requests, then present the answers:
 
 ```http
-GET https://miku-concert-stats.rjiazhen.top/api/v1/search?q=Melt
-GET https://miku-concert-stats.rjiazhen.top/api/v1/songs/1322.json
-GET https://miku-concert-stats.rjiazhen.top/api/v1/performances/7215.json
+GET https://mcs.rjiazhen.top/api/v1/search?q=Melt
+GET https://mcs.rjiazhen.top/api/v1/songs/1322.json
+GET https://mcs.rjiazhen.top/api/v1/performances/7215.json
 ```
 
 - `?q=Melt` is the ASCII-safe way to ask for メルト; the encoded Japanese form is `?q=%E3%83%A1%E3%83%AB%E3%83%88`. Never send raw Japanese in the URL.
@@ -134,10 +134,10 @@ GET https://miku-concert-stats.rjiazhen.top/api/v1/performances/7215.json
 
 End the reply by telling the user what else they can ask, and put these links on their own line so they can click through:
 
-- Site: <https://miku-concert-stats.rjiazhen.top/>
-- Song page of 融化 / Melt / メルト: <https://miku-concert-stats.rjiazhen.top/songs/1322>
-- Tour/performance page of 魔法未来 2024 东京场 / Magical Mirai 2024 in Tokyo / マジカルミライ 2024 東京公演: <https://miku-concert-stats.rjiazhen.top/tours/magical-mirai-2024#p-7215>
-- Series page of 魔法未来 / Magical Mirai / マジカルミライ: <https://miku-concert-stats.rjiazhen.top/series/81>
+- Site: <https://mcs.rjiazhen.top/>
+- Song page of 融化 / Melt / メルト: <https://mcs.rjiazhen.top/songs/1322>
+- Tour/performance page of 魔法未来 2024 东京场 / Magical Mirai 2024 in Tokyo / マジカルミライ 2024 東京公演: <https://mcs.rjiazhen.top/tours/magical-mirai-2024#p-7215>
+- Series page of 魔法未来 / Magical Mirai / マジカルミライ: <https://mcs.rjiazhen.top/series/81>
 
 Write the whole demo answer in the user's language: the two counts, the 場次 setlist, the song titles, and every link label come from `nameZh` / `nameEn` / `nameJa` (`?q=Melt` returns `nameZh` 融化 and `nameEn` Melt, the 演出 carries all three names, and each setlist item carries them too). The three spellings above are a key for you, not text to print — print the one language the user is using. Label each link with the work's name, not with the id or the URL, and let the id live only in the link target.
 
@@ -158,7 +158,7 @@ After the demo, answer follow-up questions normally using the endpoint reference
 
 `GET /api/v1/index.json` is a machine-readable table of contents: counts, counting modes, supported filters, and every endpoint path.
 
-Each endpoint has its own reference file. Read only the ones a question needs: when the skill is installed locally they sit next to this file under `endpoints/`; when this document was fetched as text, get the same file at `https://miku-concert-stats.rjiazhen.top/skill/endpoints/<name>.md`. Every reference lists the request, its parameters and defaults, the response fields, how to phrase the answer, and the mistakes to avoid.
+Each endpoint has its own reference file. Read only the ones a question needs: when the skill is installed locally they sit next to this file under `endpoints/`; when this document was fetched as text, get the same file at `https://mcs.rjiazhen.top/skill/endpoints/<name>.md`. Every reference lists the request, its parameters and defaults, the response fields, how to phrase the answer, and the mistakes to avoid.
 
 | Request | Reference | What it returns |
 | --- | --- | --- |
@@ -241,10 +241,10 @@ Every song, 演出, 系列, and producer payload carries a site `url`. When an a
 
 | The answer mentions | Append |
 | --- | --- |
-| a song | `https://miku-concert-stats.rjiazhen.top/songs/{id}` |
-| a 演出 / tour stop | payload `url` → `https://miku-concert-stats.rjiazhen.top/tours/{tourId}#p-{id}` |
-| a tour / run | `https://miku-concert-stats.rjiazhen.top/tours/{id}` |
-| a 系列 | `https://miku-concert-stats.rjiazhen.top/series/{id}` |
+| a song | `https://mcs.rjiazhen.top/songs/{id}` |
+| a 演出 / tour stop | payload `url` → `https://mcs.rjiazhen.top/tours/{tourId}#p-{id}` |
+| a tour / run | `https://mcs.rjiazhen.top/tours/{id}` |
+| a 系列 | `https://mcs.rjiazhen.top/series/{id}` |
 | a producer | the producer's `url` (`/producers/{name}`) |
 | the ranking, cities, timeline | `/`, `/cities`, `/timeline` |
 

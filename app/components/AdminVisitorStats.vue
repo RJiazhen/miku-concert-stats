@@ -122,9 +122,9 @@ const pathPageviews = (row: AdminVisitorPath): string => formatNumber(row.pagevi
           访客统计（第一方）
         </h2>
         <p class="mt-1 max-w-2xl text-xs leading-relaxed text-muted">
-          站内脚本给每个浏览器生成一个随机访客 ID（localStorage），每次页面加载记一条事件，按
-          <code class="rounded bg-elevated px-1 py-0.5">requestHost = {{ overview.host }}</code>
-          写入 Cloudflare Analytics Engine。访问者、新访客与回访访客都是按访客 ID 去重的真实计数。
+          每次页面加载向 Cloudflare Analytics Engine 写入一条事件。统计范围为
+          <code class="rounded bg-elevated px-1 py-0.5">{{ overview.host.split(',').join('、') }}</code>。
+          访客按各域名 localStorage 中的随机 ID 去重。
         </p>
       </div>
       <UBadge color="neutral" variant="subtle" size="sm">

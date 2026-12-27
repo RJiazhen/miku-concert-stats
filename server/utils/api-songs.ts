@@ -1,9 +1,10 @@
+import { SITE_URL } from '../../shared/site.ts'
 import { createError } from 'h3'
 import { useStorage } from 'nitropack/runtime'
 import type { ApiRankFile, ApiSongRow } from '../../shared/api-types.ts'
 
 /** Public origin shown in links returned by the API. */
-export const API_BASE_URL = 'https://miku-concert-stats.rjiazhen.top'
+export const API_BASE_URL = SITE_URL
 
 /** Fields every song result shares, so the three routes answer with one shape. */
 export type ApiSongSummary = {

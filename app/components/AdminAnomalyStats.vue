@@ -122,8 +122,8 @@ const sampleHeadline = (sample: AdminAnomalySample): string => {
         </h2>
         <p class="mt-1 max-w-3xl text-xs leading-relaxed text-muted">
           来自 Worker 的异常记录与浏览器上报：服务端异常、4xx / 5xx 响应、JS / CSS 分片加载失败和前端渲染错误。
-          所有行按 <code class="rounded bg-elevated px-1 py-0.5">host = {{ overview.host }}</code>
-          过滤，扫描器探测与 <code class="rounded bg-elevated px-1 py-0.5">/api/analytics/*</code>
+          统计范围为 <code class="rounded bg-elevated px-1 py-0.5">{{ overview.host.split(',').join('、') }}</code>。
+          扫描器探测与 <code class="rounded bg-elevated px-1 py-0.5">/api/analytics/*</code>
           已写入前剔除。
         </p>
       </div>

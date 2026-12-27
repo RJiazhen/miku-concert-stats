@@ -5,7 +5,7 @@ description: List songs whose first recorded performance was a given year, or a 
 
 # Debuts
 
-Base URL: `https://miku-concert-stats.rjiazhen.top`
+Base URL: `https://mcs.rjiazhen.top`
 
 Songs whose first recorded appearance was that year. "Debut" here means the first performance recorded in this catalogue, not the song's release date.
 

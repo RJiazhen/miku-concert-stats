@@ -5,7 +5,7 @@ description: List concert series and their year span with GET /api/v1/series.jso
 
 # Series
 
-Base URL: `https://miku-concert-stats.rjiazhen.top`
+Base URL: `https://mcs.rjiazhen.top`
 
 - `series.json` lists series with `performanceCount`, `showCount`, and the year range.
 - `series/{id}.json` adds its `performances` (same shape as the flat index).

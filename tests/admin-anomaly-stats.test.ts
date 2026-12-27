@@ -27,7 +27,7 @@ const overviewOf = (overrides: Partial<AdminAnomaliesConfigured> = {}): AdminAno
     days: 7,
     from: '2026-11-26',
     to: '2026-12-02',
-    host: 'miku-concert-stats.rjiazhen.top',
+    host: 'one.example,two.example',
     total: 7,
     kinds,
     statuses: [

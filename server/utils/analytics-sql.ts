@@ -13,6 +13,10 @@ export type SqlRow = Record<string, unknown>
 /** Escapes a string for a single-quoted SQL literal; values come from config or validated input. */
 export const sqlString = (value: string): string => `'${value.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`
 
+/** Restricts both dashboards to exact hostnames, including historical aliases. */
+export const hostClause = (column: string, settings: AnalyticsSettings): string =>
+  '(' + settings.host.split(',').map(host => `${column} = ${sqlString(host)}`).join(' OR ') + ')'
+
 /** Coerces an untrusted SQL value to a finite non-negative number. */
 export const numberValue = (value: unknown): number => {
   const parsed = typeof value === 'string' ? Number(value) : value

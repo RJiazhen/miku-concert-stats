@@ -1,3 +1,4 @@
+import { syncSiteLinks } from './site-domain.ts'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -103,6 +104,7 @@ const producerIdOf = (row: { name: string; artistId: number | null }): string =>
 
 /** Writes the complete read-only JSON API under `public/api/v1` plus the Worker's rank file. */
 export const buildApiFiles = (root = repoRoot()): void => {
+  syncSiteLinks(root)
   const catalogFile = path.join(root, 'public', 'data', 'catalog.sqlite')
   if (!existsSync(catalogFile)) throw new Error(`Missing ${catalogFile}; run pnpm build:catalog first`)
 

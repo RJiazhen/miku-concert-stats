@@ -112,3 +112,24 @@ Official overview: [Worker Previews](https://developers.cloudflare.com/workers/p
 ## Local expectation
 
 `nuxt dev` does not attach the FEEDBACK KV binding. Admin shell skips Access redirect in development. See [local-development.md](local-development.md).
+
+## Change the public domain
+
+Edit only `host` in `shared/site.json`. The running development server watches saves and
+refreshes static API files, multilingual READMEs, public skill references and poster links.
+API generation also synchronizes links on startup and deployment. With local Git hooks
+enabled, committing the JSON alone updates the staged links even without a running server.
+Reinstall existing external skill copies to pick up the new links.
+
+Keep the previous hostname in `aliases` for historical analytics and internal referrals.
+Remove aliases when you no longer control them. A single `CF_ANALYTICS_HOST` matching
+the primary host or an alias includes the entire configured group. A comma-separated
+list selects those exact hosts instead. An unrelated single host stays isolated.
+Visitor IDs are origin-local, so one person may have multiple historical IDs.
+
+Cloudflare configuration is separate. Attach the new Worker custom domain and cover
+the admin pages and APIs with Access before redirecting traffic. Keep the old hostname
+proxied. Under Rules → Redirect Rules, create a Single Redirect matching only the old
+hostname. Set the dynamic target to `concat("https://example.com", http.request.uri.path)`,
+preserve the query string and use 308 to preserve HTTP methods. Test with 307 first.
+Replace example.com with the configured host and remove any reverse redirect.

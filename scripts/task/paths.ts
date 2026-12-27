@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../shared/site.ts'
 import os from 'node:os'
 import path from 'node:path'
 
@@ -5,7 +6,7 @@ import path from 'node:path'
 export const REPO = 'RJiazhen/miku-concert-stats'
 
 /** Production site URL after a successful Workers Builds deploy. */
-export const PRODUCTION_URL = 'https://miku-concert-stats.rjiazhen.top'
+export const PRODUCTION_URL = SITE_URL
 
 /** Workers Builds check-run name substring used when polling deploy status. */
 export const WORKERS_BUILDS_NAME = 'Workers Builds: miku-concert-stats'

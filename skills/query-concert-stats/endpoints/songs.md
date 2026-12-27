@@ -5,7 +5,7 @@ description: Read one song's performance counts, per-series and per-year breakdo
 
 # Songs
 
-Base URL: `https://miku-concert-stats.rjiazhen.top`
+Base URL: `https://mcs.rjiazhen.top`
 
 ## `GET /api/v1/songs/{id}.json`
 
@@ -46,7 +46,7 @@ Base URL: `https://miku-concert-stats.rjiazhen.top`
       "latestSnapshot": null
     }
   ],
-  "url": "https://miku-concert-stats.rjiazhen.top/songs/1322"
+  "url": "https://mcs.rjiazhen.top/songs/1322"
 }
 ```
 

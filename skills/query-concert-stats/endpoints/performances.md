@@ -5,7 +5,7 @@ description: Read one 演出's ordered setlist per 場次, its attribution quali
 
 # 演出 and setlists
 
-Base URL: `https://miku-concert-stats.rjiazhen.top`
+Base URL: `https://mcs.rjiazhen.top`
 
 `GET /api/v1/performances.json` is a flat index of every 演出, newest first — the fastest way to turn "2024 Tokyo show" into an id.
 

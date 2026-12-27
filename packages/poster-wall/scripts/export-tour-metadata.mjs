@@ -9,6 +9,7 @@
  *   node --experimental-strip-types scripts/export-tour-metadata.mjs ../../main
  * The argument is the `miku-concert-stats` checkout; `MIKU_PARENT` works too.
  */
+import site from '../../../shared/site.json' with { type: 'json' }
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import console from 'node:console'
 import process from 'node:process'
@@ -130,7 +131,7 @@ for (const stem of stems) {
   }
   tours[stem] = {
     tourId,
-    href: loaded.url ?? `https://miku-concert-stats.rjiazhen.top/tours/${tourId}`,
+    href: loaded.url ?? `https://${site.host}/tours/${tourId}`,
     shows: loaded.showCount ?? performances.length,
     hasSetlist: performances.some((performance) => performance.hasSetlist === true),
     cancelled: performances.length > 0 && performances.every((performance) => performance.status === 'cancelled'),

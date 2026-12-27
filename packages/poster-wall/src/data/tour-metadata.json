@@ -3,7 +3,7 @@
   "tours": {
     "end-of-summer-39-2012": {
       "tourId": "end-of-summer-39-2012",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/end-of-summer-39-2012",
+      "href": "https://mcs.rjiazhen.top/tours/end-of-summer-39-2012",
       "shows": 1,
       "hasSetlist": true,
       "cancelled": false,
@@ -42,7 +42,7 @@
     },
     "galaxy-live-2020": {
       "tourId": "galaxy-live-2020",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/galaxy-live-2020",
+      "href": "https://mcs.rjiazhen.top/tours/galaxy-live-2020",
       "shows": 2,
       "hasSetlist": true,
       "cancelled": false,
@@ -81,7 +81,7 @@
     },
     "galaxy-live-2021": {
       "tourId": "galaxy-live-2021",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/galaxy-live-2021",
+      "href": "https://mcs.rjiazhen.top/tours/galaxy-live-2021",
       "shows": 2,
       "hasSetlist": true,
       "cancelled": false,
@@ -120,7 +120,7 @@
     },
     "hatsune-miku-symphony-2016": {
       "tourId": "hatsune-miku-symphony-2016",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/hatsune-miku-symphony-2016",
+      "href": "https://mcs.rjiazhen.top/tours/hatsune-miku-symphony-2016",
       "shows": 1,
       "hasSetlist": true,
       "cancelled": false,
@@ -159,7 +159,7 @@
     },
     "hatsune-miku-symphony-2021": {
       "tourId": "hatsune-miku-symphony-2021",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/hatsune-miku-symphony-2021",
+      "href": "https://mcs.rjiazhen.top/tours/hatsune-miku-symphony-2021",
       "shows": 2,
       "hasSetlist": true,
       "cancelled": false,
@@ -203,7 +203,7 @@
     },
     "hatsune-miku-symphony-2022": {
       "tourId": "hatsune-miku-symphony-2022",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/hatsune-miku-symphony-2022",
+      "href": "https://mcs.rjiazhen.top/tours/hatsune-miku-symphony-2022",
       "shows": 3,
       "hasSetlist": true,
       "cancelled": false,
@@ -252,7 +252,7 @@
     },
     "hatsune-miku-symphony-2024": {
       "tourId": "hatsune-miku-symphony-2024",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/hatsune-miku-symphony-2024",
+      "href": "https://mcs.rjiazhen.top/tours/hatsune-miku-symphony-2024",
       "shows": 3,
       "hasSetlist": true,
       "cancelled": false,
@@ -301,7 +301,7 @@
     },
     "hatsune-miku-symphony-2025": {
       "tourId": "hatsune-miku-symphony-2025",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/hatsune-miku-symphony-2025",
+      "href": "https://mcs.rjiazhen.top/tours/hatsune-miku-symphony-2025",
       "shows": 5,
       "hasSetlist": true,
       "cancelled": false,
@@ -360,7 +360,7 @@
     },
     "hatsune-miku-symphony-2026": {
       "tourId": "hatsune-miku-symphony-2026",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/hatsune-miku-symphony-2026",
+      "href": "https://mcs.rjiazhen.top/tours/hatsune-miku-symphony-2026",
       "shows": 2,
       "hasSetlist": true,
       "cancelled": false,
@@ -404,7 +404,7 @@
     },
     "hatsune-miku-symphony-2026-2027": {
       "tourId": "hatsune-miku-symphony-2026-2027",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/hatsune-miku-symphony-2026-2027",
+      "href": "https://mcs.rjiazhen.top/tours/hatsune-miku-symphony-2026-2027",
       "shows": 2,
       "hasSetlist": true,
       "cancelled": false,
@@ -448,7 +448,7 @@
     },
     "magical-mirai-10th-anniversary": {
       "tourId": "magical-mirai-10th-anniversary",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/magical-mirai-10th-anniversary",
+      "href": "https://mcs.rjiazhen.top/tours/magical-mirai-10th-anniversary",
       "shows": 15,
       "hasSetlist": true,
       "cancelled": false,
@@ -497,7 +497,7 @@
     },
     "magical-mirai-2015": {
       "tourId": "magical-mirai-2015",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/magical-mirai-2015",
+      "href": "https://mcs.rjiazhen.top/tours/magical-mirai-2015",
       "shows": 3,
       "hasSetlist": true,
       "cancelled": false,
@@ -536,7 +536,7 @@
     },
     "magical-mirai-2016": {
       "tourId": "magical-mirai-2016",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/magical-mirai-2016",
+      "href": "https://mcs.rjiazhen.top/tours/magical-mirai-2016",
       "shows": 4,
       "hasSetlist": true,
       "cancelled": false,
@@ -575,7 +575,7 @@
     },
     "magical-mirai-2019": {
       "tourId": "magical-mirai-2019",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/magical-mirai-2019",
+      "href": "https://mcs.rjiazhen.top/tours/magical-mirai-2019",
       "shows": 9,
       "hasSetlist": true,
       "cancelled": false,
@@ -619,7 +619,7 @@
     },
     "magical-mirai-2024": {
       "tourId": "magical-mirai-2024",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/magical-mirai-2024",
+      "href": "https://mcs.rjiazhen.top/tours/magical-mirai-2024",
       "shows": 16,
       "hasSetlist": true,
       "cancelled": false,
@@ -668,7 +668,7 @@
     },
     "miku-expo-2014-los-angeles": {
       "tourId": "miku-expo-2014-los-angeles",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-expo-2014-los-angeles",
+      "href": "https://mcs.rjiazhen.top/tours/miku-expo-2014-los-angeles",
       "shows": 2,
       "hasSetlist": true,
       "cancelled": false,
@@ -707,7 +707,7 @@
     },
     "miku-expo-2016-china": {
       "tourId": "miku-expo-2016-china",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-expo-2016-china",
+      "href": "https://mcs.rjiazhen.top/tours/miku-expo-2016-china",
       "shows": 8,
       "hasSetlist": true,
       "cancelled": false,
@@ -751,7 +751,7 @@
     },
     "miku-expo-2020-europe": {
       "tourId": "miku-expo-2020-europe",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-expo-2020-europe",
+      "href": "https://mcs.rjiazhen.top/tours/miku-expo-2020-europe",
       "shows": 5,
       "hasSetlist": true,
       "cancelled": false,
@@ -810,7 +810,7 @@
     },
     "miku-expo-2022-rewind": {
       "tourId": "miku-expo-2022-rewind",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-expo-2022-rewind",
+      "href": "https://mcs.rjiazhen.top/tours/miku-expo-2022-rewind",
       "shows": 1,
       "hasSetlist": true,
       "cancelled": false,
@@ -849,7 +849,7 @@
     },
     "miku-expo-2024-europe": {
       "tourId": "miku-expo-2024-europe",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-expo-2024-europe",
+      "href": "https://mcs.rjiazhen.top/tours/miku-expo-2024-europe",
       "shows": 6,
       "hasSetlist": true,
       "cancelled": false,
@@ -913,7 +913,7 @@
     },
     "miku-expo-2024-new-zealand-australia": {
       "tourId": "miku-expo-2024-new-zealand-australia",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-expo-2024-new-zealand-australia",
+      "href": "https://mcs.rjiazhen.top/tours/miku-expo-2024-new-zealand-australia",
       "shows": 5,
       "hasSetlist": true,
       "cancelled": false,
@@ -972,7 +972,7 @@
     },
     "miku-expo-2025-asia": {
       "tourId": "miku-expo-2025-asia",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-expo-2025-asia",
+      "href": "https://mcs.rjiazhen.top/tours/miku-expo-2025-asia",
       "shows": 9,
       "hasSetlist": true,
       "cancelled": false,
@@ -1046,7 +1046,7 @@
     },
     "miku-expo-2026-north-america": {
       "tourId": "miku-expo-2026-north-america",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-expo-2026-north-america",
+      "href": "https://mcs.rjiazhen.top/tours/miku-expo-2026-north-america",
       "shows": 19,
       "hasSetlist": true,
       "cancelled": false,
@@ -1155,7 +1155,7 @@
     },
     "miku-with-you-2017": {
       "tourId": "miku-with-you-2017",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-with-you-2017",
+      "href": "https://mcs.rjiazhen.top/tours/miku-with-you-2017",
       "shows": 2,
       "hasSetlist": true,
       "cancelled": false,
@@ -1194,7 +1194,7 @@
     },
     "miku-with-you-2019-2": {
       "tourId": "miku-with-you-2019",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-with-you-2019",
+      "href": "https://mcs.rjiazhen.top/tours/miku-with-you-2019",
       "shows": 10,
       "hasSetlist": true,
       "cancelled": false,
@@ -1248,7 +1248,7 @@
     },
     "miku-with-you-2019-4": {
       "tourId": "miku-with-you-2019",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-with-you-2019",
+      "href": "https://mcs.rjiazhen.top/tours/miku-with-you-2019",
       "shows": 10,
       "hasSetlist": true,
       "cancelled": false,
@@ -1302,7 +1302,7 @@
     },
     "miku-with-you-2020": {
       "tourId": "miku-with-you-2020",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-with-you-2020",
+      "href": "https://mcs.rjiazhen.top/tours/miku-with-you-2020",
       "shows": 1,
       "hasSetlist": true,
       "cancelled": false,
@@ -1341,7 +1341,7 @@
     },
     "miku-with-you-2026": {
       "tourId": "miku-with-you-2026",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/miku-with-you-2026",
+      "href": "https://mcs.rjiazhen.top/tours/miku-with-you-2026",
       "shows": 5,
       "hasSetlist": true,
       "cancelled": false,
@@ -1385,7 +1385,7 @@
     },
     "mikupa-2010-giving-day": {
       "tourId": "mikupa-2010-giving-day",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/mikupa-2010-giving-day",
+      "href": "https://mcs.rjiazhen.top/tours/mikupa-2010-giving-day",
       "shows": 2,
       "hasSetlist": true,
       "cancelled": false,
@@ -1424,7 +1424,7 @@
     },
     "mikupa-2011-tokyo": {
       "tourId": "mikupa-2011-tokyo",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/mikupa-2011-tokyo",
+      "href": "https://mcs.rjiazhen.top/tours/mikupa-2011-tokyo",
       "shows": 1,
       "hasSetlist": true,
       "cancelled": false,
@@ -1463,7 +1463,7 @@
     },
     "mikupa-2012-tokyo": {
       "tourId": "mikupa-2012-tokyo",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/mikupa-2012-tokyo",
+      "href": "https://mcs.rjiazhen.top/tours/mikupa-2012-tokyo",
       "shows": 2,
       "hasSetlist": true,
       "cancelled": false,
@@ -1502,7 +1502,7 @@
     },
     "snow-miku-live-2015": {
       "tourId": "snow-miku-live-2015",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/snow-miku-live-2015",
+      "href": "https://mcs.rjiazhen.top/tours/snow-miku-live-2015",
       "shows": 4,
       "hasSetlist": true,
       "cancelled": false,
@@ -1541,7 +1541,7 @@
     },
     "snow-miku-live-2018-2": {
       "tourId": "snow-miku-live-2018",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/snow-miku-live-2018",
+      "href": "https://mcs.rjiazhen.top/tours/snow-miku-live-2018",
       "shows": 4,
       "hasSetlist": true,
       "cancelled": false,
@@ -1580,7 +1580,7 @@
     },
     "snow-miku-live-2027": {
       "tourId": "snow-miku-live-2027",
-      "href": "https://miku-concert-stats.rjiazhen.top/tours/snow-miku-live-2027",
+      "href": "https://mcs.rjiazhen.top/tours/snow-miku-live-2027",
       "shows": 3,
       "hasSetlist": false,
       "cancelled": false,

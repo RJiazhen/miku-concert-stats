@@ -5,7 +5,7 @@ description: Read a producer's catalogue record — credited songs, performed so
 
 # Producers
 
-Base URL: `https://miku-concert-stats.rjiazhen.top`
+Base URL: `https://mcs.rjiazhen.top`
 
 Producer pages (and these two endpoints) list **only the songs this catalogue has recorded**, i.e. songs credited to that producer that appear in this site's concert setlists, with their merged variants. They are **not** the producer's complete discography: a producer with a long career may show a handful of songs here, and one of their well-known works can be absent because no recorded setlist includes it. Say that plainly instead of implying the producer's other songs do not exist, and use outside sources for the full works list.
 
@@ -27,7 +27,7 @@ Producer pages (and these two endpoints) list **only the songs this catalogue ha
       "firstYear": 2010,
       "lastYear": 2026,
       "topSongs": [{ "id": 14480, "name": "39", "nameJa": "39", "nameEn": "39", "nameZh": "39" }],
-      "url": "https://miku-concert-stats.rjiazhen.top/producers/DECO*27"
+      "url": "https://mcs.rjiazhen.top/producers/DECO*27"
     }
   ]
 }

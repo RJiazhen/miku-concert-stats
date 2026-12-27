@@ -5,9 +5,9 @@ description: Read the year-by-year series behind the timeline page with GET /api
 
 # Timeline
 
-Base URL: `https://miku-concert-stats.rjiazhen.top`
+Base URL: `https://mcs.rjiazhen.top`
 
-The annual series drawn by <https://miku-concert-stats.rjiazhen.top/timeline>: 場次 and 演出 totals per year, per-series stacking, character song counts and shares, new vs returning songs, series activity spans, and city coverage. The endpoint runs the page's own aggregation, so one request with the page's filters returns the page's numbers.
+The annual series drawn by <https://mcs.rjiazhen.top/timeline>: 場次 and 演出 totals per year, per-series stacking, character song counts and shares, new vs returning songs, series activity spans, and city coverage. The endpoint runs the page's own aggregation, so one request with the page's filters returns the page's numbers.
 
 | Parameter | Values | Default |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ Shape, abridged — numbers change with every data update, so always quote the l
   "songByYear": [{ "year": 2024, "newSongs": 31, "returning": 70, "distinctSongs": 101, "newRatio": 0.3069 }],
   "excluded": { "undated": 0, "byYear": 12, "unknownCityPerformances": 3, "unknownCityShows": 4 },
   "totals": { "shows": 301, "performances": 120 },
-  "url": "https://miku-concert-stats.rjiazhen.top/timeline"
+  "url": "https://mcs.rjiazhen.top/timeline"
 }
 ```
 

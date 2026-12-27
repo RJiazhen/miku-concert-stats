@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://miku-concert-stats.rjiazhen.top"><strong>開啟網站</strong></a>
+  <a href="https://mcs.rjiazhen.top"><strong>開啟網站</strong></a>
 </p>
 
 <table>

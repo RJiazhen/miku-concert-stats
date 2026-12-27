@@ -35,11 +35,11 @@ export default {
     en: 'Copy failed; ask the AI to read /skill.md',
   },
   'ai.promptIntro': {
-    zh: '读取 https://miku-concert-stats.rjiazhen.top/skill.md，回答以下问题：',
-    'zh-Hant': '讀取 https://miku-concert-stats.rjiazhen.top/skill.md，回答以下問題：',
-    ja: 'https://miku-concert-stats.rjiazhen.top/skill.md を読んで、次の質問に答えてください：',
-    ko: 'https://miku-concert-stats.rjiazhen.top/skill.md를 읽고 다음 질문에 답하세요:',
-    en: 'Read https://miku-concert-stats.rjiazhen.top/skill.md and answer the following questions:',
+    zh: '读取 {site}/skill.md，回答以下问题：',
+    'zh-Hant': '讀取 {site}/skill.md，回答以下問題：',
+    ja: '{site}/skill.md を読んで、次の質問に答えてください：',
+    ko: '{site}/skill.md를 읽고 다음 질문에 답하세요:',
+    en: 'Read {site}/skill.md and answer the following questions:',
   },
   'ai.promptQ1': {
     zh: '1. 融化按场次、按演出各演了多少次？',

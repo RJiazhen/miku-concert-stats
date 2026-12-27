@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-BASE_URL="${1:-https://miku-concert-stats.rjiazhen.top}"
+BASE_URL="${1:-https://$(node -p "require(process.argv[1]).host" "$ROOT/shared/site.json")}"
 MESSAGE="${2:-魔法未来2026东京场的歌单是什么？}"
 OUT_FILE="$ROOT/temp/chat-prod.txt"
 mkdir -p "$ROOT/temp"

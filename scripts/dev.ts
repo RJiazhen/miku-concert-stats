@@ -1,4 +1,4 @@
-import { spawn, type ChildProcess } from 'node:child_process'
+import { execFileSync, spawn, type ChildProcess } from 'node:child_process'
 import { watch } from 'node:fs'
 import path from 'node:path'
 import { buildCatalog, repoRoot } from './build-catalog.ts'
@@ -49,6 +49,20 @@ watch(originals, { persistent: false }, (_, name) => {
 })
 watch(path.join(repoRoot(), 'data'), { persistent: false }, (_, name) => {
   if (name === 'tour-posters.json') schedulePosters(path.join(repoRoot(), 'data', name))
+})
+
+// Use a fresh process so the API generator reads the saved JSON instead of the module cache.
+let siteTimer: ReturnType<typeof setTimeout> | undefined
+watch(path.join(repoRoot(), 'shared'), { persistent: false }, (_, name) => {
+  if (name !== 'site.json') return
+  clearTimeout(siteTimer)
+  siteTimer = setTimeout(() => {
+    try {
+      execFileSync(process.execPath, ['--import', 'tsx', 'scripts/build-api.ts'], { stdio: 'inherit' })
+    } catch (error) {
+      console.error('Site link refresh failed', error)
+    }
+  }, 250)
 })
 
 const nuxt = path.join(repoRoot(), 'node_modules', 'nuxt', 'bin', 'nuxt.mjs')

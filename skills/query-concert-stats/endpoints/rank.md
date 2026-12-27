@@ -5,7 +5,7 @@ description: Rank the most performed songs with GET /api/v1/rank, filtered by se
 
 # Song ranking
 
-Base URL: `https://miku-concert-stats.rjiazhen.top`
+Base URL: `https://mcs.rjiazhen.top`
 
 Most performed songs, with the same filters as the site's ranking page.
 

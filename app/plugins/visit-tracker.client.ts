@@ -1,3 +1,4 @@
+import { SITE_HOSTS } from '../../shared/site.ts'
 /**
  * First-party page-view tracker.
  *
@@ -57,7 +58,9 @@ const externalReferrerOf = (): string => {
   if (document.referrer === '') return 'direct'
   try {
     const url = new URL(document.referrer)
-    return url.hostname === location.hostname ? 'internal' : url.hostname.slice(0, 120)
+    const internal = url.hostname === location.hostname
+      || (SITE_HOSTS.includes(location.hostname) && SITE_HOSTS.includes(url.hostname))
+    return internal ? 'internal' : url.hostname.slice(0, 120)
   } catch {
     return 'direct'
   }
