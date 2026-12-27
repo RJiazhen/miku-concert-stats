@@ -229,7 +229,7 @@ export const setlistItemPayload = (
     return songNameFields(song, titlesZh, aliases)
   }
   if (item.song_id !== null) {
-    return { ...base, songId: item.song_id, ...namesOf(item.song_id) }
+    return { ...base, performedTitle: item.performed_title ?? undefined, songId: item.song_id, ...namesOf(item.song_id) }
   }
   const songIds = catalog.medleySongs
     .filter((row) => row.medley_id === item.medley_id)

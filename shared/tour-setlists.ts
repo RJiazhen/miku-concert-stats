@@ -3,9 +3,41 @@
  * city-named tabs only when programmes differ.
  * A curated tour programme (`tour_setlists`) forces a single group for every stop.
  */
-import { derivedItemsByShow, setlistRowKey } from './performance-setlist-query.ts'
+import { derivedItemsByShow, setlistRowKey, type ShowSetlistPrintItem, type ShowSetlistPrintRow } from './performance-setlist-query.ts'
 import { tourProgrammeOf } from './tour-programme.ts'
-import type { Catalog, PerformanceRow } from './types.ts'
+import type { Catalog, PerformanceRow, PerformanceShowSetlistRow } from './types.ts'
+
+/** Align expanded tracks by programme slot and part, retaining each show's actual running order. */
+export const reviewedProgrammeRows = (
+  catalog: Catalog,
+  shows: readonly PerformanceShowSetlistRow[],
+  label: (show: PerformanceShowSetlistRow) => string,
+): ShowSetlistPrintRow[] => {
+  const slots = new Map<string, Map<string, ShowSetlistPrintItem>>()
+  for (const show of shows) {
+    const tracks = derivedItemsByShow(catalog, show.performance_id).get(show.show_key) ?? []
+    let programme = 0
+    for (const item of tracks) {
+      // A one-song slot and a three-part medley both advance the programme once.
+      const part = item.medleyPart?.position ?? 1
+      if (part === 1) programme++
+      const position = `${item.source_position ?? programme}:${part}`
+      const variants = slots.get(position) ?? new Map<string, ShowSetlistPrintItem>()
+      const key = JSON.stringify([setlistRowKey(item), item.notes, item.performed_title])
+      const existing = variants.get(key)
+      variants.set(key, { item: existing?.item ?? item, shows: [...(existing?.shows ?? []), show] })
+      slots.set(position, variants)
+    }
+  }
+  const order = new Intl.Collator('en', { numeric: true })
+  return [...slots].sort(([a], [b]) => order.compare(a, b)).map(([, variants], index) => ({
+    position: index + 1,
+    items: [...variants.values()].map((entry) => ({
+      ...entry,
+      whenDisplay: entry.shows?.length === shows.length ? null : entry.shows?.map(label).join(' / '),
+    })),
+  }))
+}
 
 /** One stop candidate for tour setlist grouping / tabs. */
 export type TourSetlistStopInput = {
@@ -15,6 +47,7 @@ export type TourSetlistStopInput = {
   /** Concert start date `YYYY-MM-DD`, used when two stops share a city name. */
   startDate: string | null
   hasSetlist: boolean
+  halfLabel?: (half: PerformanceShowSetlistRow['half']) => string
 }
 
 /** One Nuxt UI tab item for a distinct programme group. */
@@ -31,11 +64,16 @@ export type TourSetlistTab = {
 /** One group of tour stops that share an identical derived programme. */
 export type TourSetlistGroup = {
   fingerprint: string
+  showKeys?: readonly string[]
   representativeId: number
   performanceIds: readonly number[]
   cityLabels: readonly string[]
   label: string
 }
+
+/* Exclude withdrawn stops even when an earlier import supplied a planned setlist. */
+const cancelled = (catalog: Catalog, id: number): boolean =>
+  catalog.performanceStatus?.some((row) => row.performance_id === id && row.status === 'cancelled') ?? false
 
 /** Compact `M/D` from an ISO date, or null when the date is missing. */
 const shortDateLabel = (startDate: string | null): string | null => {
@@ -82,34 +120,37 @@ export const groupTourSetlists = (
   catalog: Catalog,
   stops: readonly TourSetlistStopInput[],
 ): TourSetlistGroup[] => {
-  const withSetlist = stops.filter((stop) => stop.hasSetlist)
+  const eligible = stops.filter((stop) => stop.hasSetlist && !cancelled(catalog, stop.performanceId))
   const cityCounts = new Map<string, number>()
-  for (const stop of withSetlist) {
-    cityCounts.set(stop.cityLabel, (cityCounts.get(stop.cityLabel) ?? 0) + 1)
-  }
+  for (const stop of eligible) cityCounts.set(stop.cityLabel, (cityCounts.get(stop.cityLabel) ?? 0) + 1)
 
   const groups = new Map<string, TourSetlistGroup>()
-  for (const stop of withSetlist) {
-    const fingerprint = fingerprintPerformanceSetlist(catalog, stop.performanceId)
-    if (fingerprint === null) continue
-    const label = cityTabLabel(stop, cityCounts)
-    const existing = groups.get(fingerprint)
-    if (existing === undefined) {
+  for (const stop of eligible) {
+    const id = stop.performanceId
+    const rows = catalog.performanceShowSetlists?.filter((row) => row.performance_id === id) ?? []
+    const bound = rows.filter((row) => row.programme_id && row.item_count > 0)
+    if (rows.length && !rows.some((row) => row.item_count > 0)) continue
+    // Legacy imports only have resolved sequences. Never infer membership for a bound show.
+    const keys = bound.length
+      ? new Set(bound.map((row) => `programme:${row.programme_id}`))
+      : new Set([fingerprintPerformanceSetlist(catalog, id)])
+    for (const fingerprint of keys) {
+      if (fingerprint === null) continue
+      const matching = bound.filter((row) => `programme:${row.programme_id}` === fingerprint)
+      const existing = groups.get(fingerprint)
+      const cityLabels = [...(existing?.cityLabels ?? []), cityTabLabel(stop, cityCounts)]
+      const labels = [...(existing?.label ? [existing.label] : []), keys.size > 1
+        ? matching.map((row) => [stop.cityLabel, shortDateLabel(row.date), stop.halfLabel?.(row.half) ?? row.half].filter(Boolean).join(' ')).join(' / ')
+        : cityTabLabel(stop, cityCounts)]
       groups.set(fingerprint, {
         fingerprint,
-        representativeId: stop.performanceId,
-        performanceIds: [stop.performanceId],
-        cityLabels: [label],
-        label,
+        ...(matching.length ? { showKeys: [...(existing?.showKeys ?? []), ...matching.map((row) => row.show_key)] } : {}),
+        representativeId: existing?.representativeId ?? id,
+        performanceIds: [...(existing?.performanceIds ?? []), id],
+        cityLabels,
+        label: labels.join(' / '),
       })
-      continue
     }
-    groups.set(fingerprint, {
-      ...existing,
-      performanceIds: [...existing.performanceIds, stop.performanceId],
-      cityLabels: [...existing.cityLabels, label],
-      label: [...existing.cityLabels, label].join(' / '),
-    })
   }
   return [...groups.values()]
 }
@@ -125,8 +166,10 @@ export const buildTourSetlistTabs = (
   stops: readonly TourSetlistStopInput[],
   tourId?: string,
 ): { groups: TourSetlistGroup[]; tabs: TourSetlistTab[]; useTabs: boolean } => {
-  if (tourId !== undefined && tourProgrammeOf(catalog, tourId) !== null) {
-    const withSetlist = stops.filter((stop) => stop.hasSetlist)
+  const programme = tourId === undefined ? null : tourProgrammeOf(catalog, tourId)
+  if (programme) {
+    const members = new Set(programme.shows.map((show) => show.performanceId))
+    const withSetlist = stops.filter((stop) => stop.hasSetlist && members.has(stop.performanceId) && !cancelled(catalog, stop.performanceId))
     const cityCounts = new Map<string, number>()
     for (const stop of withSetlist) {
       cityCounts.set(stop.cityLabel, (cityCounts.get(stop.cityLabel) ?? 0) + 1)

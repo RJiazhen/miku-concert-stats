@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { reviewedProgrammeRows, type TourSetlistGroup } from '~~/shared/tour-setlists.ts'
 import { showSlotOrder } from '~~/shared/event-schedule.ts'
 import type { SetlistShare } from '~/utils/setlist-image.ts'
 import { computed } from 'vue'
@@ -11,6 +12,7 @@ const props = defineProps<{
   share: SetlistShare
   catalog: Catalog
   performanceId: number
+  reviewedGroup?: TourSetlistGroup
 }>()
 
 const { t } = useLocale()
@@ -23,7 +25,7 @@ const setlist = computed<PerformanceSetlistRow | null>(
 /** 场次 of this 演出, in calendar order. */
 const shows = computed<PerformanceShowSetlistRow[]>(() =>
   props.catalog.performanceShowSetlists
-    .filter((row) => row.performance_id === props.performanceId)
+    .filter((row) => props.reviewedGroup?.showKeys?.includes(row.show_key) ?? (row.performance_id === props.performanceId))
     .sort((left, right) => (left.date ?? '9999').localeCompare(right.date ?? '9999') || showSlotOrder(left.half) - showSlotOrder(right.half)),
 )
 
@@ -57,9 +59,24 @@ const singleShow = computed<PerformanceShowSetlistRow | null>(() => {
 /** Printed rows of that 場次. */
 const singleShowRows = computed<ShowSetlistPrintRow[]>(() => (singleShow.value === null ? [] : rowsOf(singleShow.value)))
 
+/** City and half distinguish alternatives across a reviewed programme. */
+const stopLabel = (row: PerformanceShowSetlistRow): string => {
+  const group = props.reviewedGroup
+  const city = group?.cityLabels[group.performanceIds.indexOf(row.performance_id)]
+  const half = row.half === 'day' ? t('common.dayShow') : row.half === 'night' ? t('common.nightShow') : ''
+  return [city, half].filter(Boolean).join(' ')
+}
+
+/** Local show start times for the active programme, including both halves of split stops. */
+const startTimes = computed(() => shows.value.map((show) => {
+  const time = show.showtime_local ?? props.catalog.performances.find((p) => p.id === show.performance_id)?.showtime_local
+  return time ? [stopLabel(show), time].filter(Boolean).join(' ') : ''
+}).filter(Boolean).join(' · '))
+
 /** One merged programme for the whole 演出, or null when the shows must stay separate. */
 const mergedRows = computed<ShowSetlistPrintRow[] | null>(() => {
   if (shows.value.length < 2) return null
+  if (props.reviewedGroup) return reviewedProgrammeRows(props.catalog, shows.value, stopLabel)
   const merged = mergeShowSetlists(shows.value, derivedItemsByShow(props.catalog, props.performanceId))
   return merged?.mergeable === true ? merged.rows : null
 })
@@ -93,6 +110,7 @@ const lengthSummary = computed<string>(() => {
         :shows="shows"
         :title="t('setlist.mergedTitle')"
         :count="lengthSummary"
+        :note="reviewedGroup ? startTimes : undefined"
       >
         <template v-if="$slots['before-table']" #before-table>
           <slot name="before-table" />

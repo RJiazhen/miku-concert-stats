@@ -2,7 +2,7 @@
 
 A log of confirmed data gaps and model tensions as of **2026-11-07**, for follow-up fixes (often one agent per item). Each entry covers: what we see, impact, evidence (catalog ids), and suggested direction; resolved items are marked **Resolved** with a verification method.
 
-Catalog snapshot (2026-12-26) covers **240 performances**, **222 with setlists**, **473 shows** and **11,128 song rows**. No pending reviews or conflicts.
+Catalog snapshot (2026-12-27) covers **240 performances**, **222 with setlists**, **475 shows** and **11,160 song rows**. No pending reviews or conflicts.
 
 The [MikuOnly comparison](reports/mikuonly.md) tracks external discrepancies separately from internal validation. The schedule includes 469 shows when dates without songs are counted.
 
@@ -433,3 +433,8 @@ Conventions:
 - External verification must record `source` and `accessedAt`; do not treat VocaDB free-text blurbs as schedule facts (2023 Osaka example in 2.3).
 - After changes: `pnpm lint`, `pnpm test`, `pnpm typecheck`, `pnpm build`, and `pnpm report:setlist` (if needed) + `pnpm report:setlist --check`.
 - Doc comments on new/changed `shared/` functions; testable data logic, not hidden in templates.
+See [Symphony 2019 and 2020](symphony-2019-2020.md) for the show-level source records and Osaka date correction.
+
+### Symphony 2021
+
+The reviewed mikuonly-data records EVT-SYMPHONY-20210920-N and EVT-SYMPHONY-20211120 confirm a single 18:00 JST show in [Yokohama](https://vocadb.net/E/3710) and [Kobe](https://vocadb.net/E/3869) respectively. No additional Yokohama matinee was confirmed. See [初音ミク Wiki](https://w.atwiki.jp/hmiku/pages/80422.html) and [Fandom](https://vocaloid.fandom.com/wiki/Hatsune_Miku_Symphony_2021_~KAITO_15th_Anniversary~) for programme context. The two 20-track lists share medleys 6 and 7 and the same encore order. Only expanded track 11 differs (Reboot / 39). The reviewed credits place Miku on Last Night, Good Night and Luka with Miku on magnet.

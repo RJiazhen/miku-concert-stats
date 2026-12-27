@@ -130,6 +130,11 @@ export const renderPerformanceSetlists = (build: PerformanceSetlistBuild, retrie
       ]),
     ),
   )
+  for (const row of build.shows) {
+    if (row.programme_id) {
+      append(`UPDATE performance_show_setlists SET programme_id = ${sqlLiteral(row.programme_id)} WHERE show_key = ${sqlLiteral(row.show_key)};`)
+    }
+  }
   append(
     chunkInserts(
       'performance_show_setlist_items',

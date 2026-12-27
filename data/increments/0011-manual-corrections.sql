@@ -153,4 +153,35 @@ UPDATE performances SET showtime_local = '19:00', timezone = 'Asia/Tokyo',
 UPDATE edition_premieres SET premiere_showtime_local =
   (SELECT showtime_local FROM performances WHERE id = premiere_performance_id)
 WHERE premiere_performance_id IN (2957, 2958, 2959, 2504, 2960);
+-- The 2019 programme lists Nostalogic without a mix suffix. Keep the existing catalog link.
+UPDATE performance_show_setlist_items SET performed_title = 'Nostalogic'
+WHERE performance_id IN (2870, 2871) AND song_id = 63663;
+-- Miku Symphony 2019 and 2020. See docs/symphony-2019-2020.md for discrepancies.
+UPDATE performances SET timezone = 'Asia/Tokyo',
+  time_evidence = 'https://github.com/zhongyun-mikufan/mikuonly-data/pull/43',
+  showtime_local = CASE id WHEN 2870 THEN '18:00' ELSE '19:00' END
+WHERE id IN (2870, 2871);
+UPDATE performances SET timezone = 'Asia/Tokyo',
+  time_evidence = 'https://github.com/zhongyun-mikufan/mikuonly-data/pull/44',
+  showtime_local = CASE WHEN id = 2956 THEN '19:00' END
+WHERE id IN (2954, 2955, 2956);
+UPDATE performances SET start_date = '2020-11-27' WHERE id = 2956;
+UPDATE performance_show_setlists SET showtime_local = CASE
+  WHEN half = 'night' THEN '18:00'
+  WHEN performance_id = 2954 THEN '13:30'
+  ELSE '14:00' END
+WHERE performance_id IN (2954, 2955) AND half IN ('day', 'night');
+UPDATE edition_premieres SET premiere_showtime_local = CASE premiere_performance_id
+  WHEN 2870 THEN '18:00' WHEN 2954 THEN '13:30' END
+WHERE premiere_performance_id IN (2870, 2954);
+-- Symphony 2021. One 18:00 show per city, confirmed against the reviewed event records.
+UPDATE performances SET showtime_local = '18:00', timezone = 'Asia/Tokyo',
+  time_evidence = 'mikuonly-data: ' || CASE id
+    WHEN 3710 THEN 'EVT-SYMPHONY-20210920-N' ELSE 'EVT-SYMPHONY-20211120' END
+WHERE id IN (3710, 3869);
+UPDATE edition_premieres SET premiere_showtime_local = '18:00'
+WHERE premiere_performance_id IN (3710, 3869);
+-- The upload label describes the video. Use the song title from mikuonly-data SONG-0571.
+UPDATE songs SET name = '怪人', name_ja = '怪人', name_en = 'The Phantom'
+WHERE id = 381464;
 COMMIT;

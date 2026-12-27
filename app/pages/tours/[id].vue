@@ -204,7 +204,9 @@ const timelineStops = computed<TourTimelineStop[]>(() =>
     performanceId: entry.performance.id,
     cityLabel: entry.cityTabLabel,
     dates: shortStopDate(entry.performance.start_date, entry.performance.end_date),
-    detailDates: [entry.dates, entry.performance.showtime_local].filter(Boolean).join(' '),
+    detailDates: [entry.dates, entry.performance.showtime_local ?? catalog.value?.performanceShowSetlists
+      .filter((show) => show.performance_id === entry.performance.id && show.showtime_local)
+      .map((show) => show.showtime_local).join(' / ')].filter(Boolean).join(' '),
     venue: entry.venue,
     showCount: entry.showCount,
     hasSetlist: entry.hasSetlist,
@@ -274,6 +276,7 @@ const setlistView = computed(() => {
       cityLabel: entry.cityTabLabel,
       startDate: entry.performance.start_date,
       hasSetlist: entry.hasSetlist,
+      halfLabel: (half) => half === 'day' ? t('common.dayShow') : half === 'night' ? t('common.nightShow') : half === 'morning' ? t('common.morningShow') : '',
     })),
     tourId.value,
   )
@@ -320,15 +323,15 @@ const activeEntry = computed(
     null,
 )
 
+const selectedProgramme = ref('')
+
 /** Programme group for the active stop (shared setlist). */
 const activeSetlistGroup = computed(() => {
   const entry = activeEntry.value
   if (entry === null) return setlistView.value.groups[0] ?? null
-  return (
-    tourSetlistGroupForPerformance(setlistView.value.groups, entry.performance.id) ??
-    setlistView.value.groups[0] ??
-    null
-  )
+  const groups = setlistView.value.groups
+  return groups.find((group) => group.fingerprint === selectedProgramme.value && group.performanceIds.includes(entry.performance.id))
+    ?? tourSetlistGroupForPerformance(groups, entry.performance.id)
 })
 
 /** Performance id fed to `ShowSetlistSection` (representative of the active programme). */
@@ -341,7 +344,7 @@ const activeGroupValue = computed({
   get: () => activeSetlistGroup.value?.fingerprint ?? '',
   set: (fingerprint: string) => {
     const group = setlistView.value.groups.find((entry) => entry.fingerprint === fingerprint)
-    if (group !== undefined) selectStop(group.representativeId)
+    if (group !== undefined) selectStop(group.representativeId, fingerprint)
   },
 })
 
@@ -359,7 +362,9 @@ const replaceStopHash = (performanceId: string): void => {
   )
 }
 
-const selectStop = (performanceId: string | number): void => {
+/* A stop can host more than one programme. */
+const selectStop = (performanceId: string | number, fingerprint = ''): void => {
+  selectedProgramme.value = fingerprint
   const value = String(performanceId)
   if (!value) return
   activeStopId.value = value
@@ -380,7 +385,8 @@ const exportCityCounts = computed(() => {
   const ids = activeSetlistGroup.value?.performanceIds
   for (const { performance, cityTabLabel, showCount } of stopEntries.value) {
     if (!tourProgramme.value && !ids?.includes(performance.id)) continue
-    if (showCount > 0) counts.set(cityTabLabel, (counts.get(cityTabLabel) ?? 0) + showCount)
+    const count = activeSetlistGroup.value?.showKeys?.filter((key) => key.startsWith(`${performance.id}:`)).length ?? showCount
+    if (count > 0) counts.set(cityTabLabel, (counts.get(cityTabLabel) ?? 0) + count)
   }
   return Array.from(counts, ([city, n]) => city + ' ' + t('tour.timelineShowCount', { n })).join('  ·  ')
 })
@@ -599,8 +605,23 @@ useHead({ title: computed(() => tourTitle.value || t('tour.notFound')) })
           :description="activeEntry.statusNote.note ?? undefined"
         />
 
+        <UTabs
+          v-if="setlistView.useTabs"
+          v-model="activeGroupValue"
+          :items="setlistView.tabs"
+          class="w-full"
+          :content="false"
+          :ui="{
+            // Separate bordered chips (no shared pill tray) so programmes read as distinct choices.
+            list: 'flex-wrap h-auto items-stretch gap-2 bg-transparent p-0 rounded-none',
+            indicator: 'hidden',
+            trigger:
+              'grow-0 max-w-full border border-default bg-elevated px-2.5 py-1.5 shadow-none data-[state=inactive]:hover:border-muted data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-inverted data-[state=active]:shadow-xs',
+            label: 'whitespace-normal text-start',
+          }"
+        />
         <UAlert
-          v-if="setlistView.tabs.length === 0 && tourProgramme === null"
+          v-if="activeSetlistGroup === null"
           :color="tourNotStarted ? 'info' : 'warning'"
           variant="subtle"
           icon="i-lucide-info"
@@ -620,24 +641,8 @@ useHead({ title: computed(() => tourTitle.value || t('tour.notFound')) })
           v-else-if="catalog && setlistPerformanceId !== null"
           :catalog="catalog"
           :performance-id="setlistPerformanceId"
-        >
-          <template v-if="setlistView.useTabs" #before-table>
-            <UTabs
-              v-model="activeGroupValue"
-              :items="setlistView.tabs"
-              class="w-full"
-              :content="false"
-              :ui="{
-                // Separate bordered chips (no shared pill tray) so programmes read as distinct choices.
-                list: 'flex-wrap h-auto items-stretch gap-2 bg-transparent p-0 rounded-none',
-                indicator: 'hidden',
-                trigger:
-                  'grow-0 max-w-full border border-default bg-elevated px-2.5 py-1.5 shadow-none data-[state=inactive]:hover:border-muted data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-inverted data-[state=active]:shadow-xs',
-                label: 'whitespace-normal text-start',
-              }"
-            />
-          </template>
-        </ShowSetlistSection>
+          :reviewed-group="activeSetlistGroup?.showKeys ? activeSetlistGroup : undefined"
+        />
       </section>
 
       <TourAdjacentNav

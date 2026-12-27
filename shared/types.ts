@@ -223,6 +223,8 @@ export type PerformanceSetlistSourceRow = {
 
 /** One 场次 of the derived layer; parser facts only. */
 export type PerformanceShowSetlistRow = {
+  programme_id?: string | null
+  showtime_local?: string | null
   performance_id: number
   show_key: string
   date: string | null
@@ -238,6 +240,7 @@ export type PerformanceShowSetlistRow = {
 export type PerformanceShowSetlistItemRow = {
   /** Actual singers, [] for instrumental, omitted for unverified performances. */
   liveVocals?: string[]
+  performed_title?: string | null
   medleyPart?: { id: number; number: string; position: number }
   performance_id: number
   show_key: string

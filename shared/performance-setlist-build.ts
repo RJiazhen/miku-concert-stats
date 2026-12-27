@@ -21,7 +21,7 @@ import type {
   PerformanceCuration,
   PerformanceSetlistCurationIndex,
 } from './performance-setlist-curation.ts'
-import { emptyCurationIndex } from './performance-setlist-curation.ts'
+import { curatedSongLists, emptyCurationIndex } from './performance-setlist-curation.ts'
 import { modeOf, parseReasons } from './performance-setlist-query.ts'
 
 /** One derived row before it is numbered inside its 场次. */
@@ -130,6 +130,7 @@ export const buildPerformanceSetlists = (
   let nextMedleyId = 1
 
   for (const performance of catalog.performances) {
+    if (curation.statuses.get(performance.id)?.status === 'cancelled') continue
     const listId = performance.song_list_id
     const performanceCuration = curation.performances.get(performance.id)
     const orders = performanceCuration?.orderByShow
@@ -159,6 +160,9 @@ export const buildPerformanceSetlists = (
     const ownLines = lines.filter((line) => line.performanceIds.includes(performance.id) || assignedHere.has(line.position))
     /** A wiki setlist replaces the whole row set for this 演出. */
     const curatedSetlist = performanceCuration?.setlist
+    for (const key of Object.keys(curatedSetlist?.bindings ?? {})) {
+      if (!runKeys.has(key)) throw new Error(`Unknown programme show ${key}`)
+    }
     // Without any source row the 演出 contributes nothing, unless a wiki supplied the whole list.
     if (ownLines.length === 0 && curatedSetlist === undefined) continue
 
@@ -204,7 +208,7 @@ export const buildPerformanceSetlists = (
           }
           previous = number
           addItem(show.key, {
-            sourcePosition: null,
+            sourcePosition: song.programmePosition ?? null,
             songId: song.id,
             medleyId: null,
             evidence: 'wiki',
@@ -343,7 +347,7 @@ export const buildPerformanceSetlists = (
       source_row_count:
         curatedSetlist === undefined
           ? lines.length
-          : Math.max(...[curatedSetlist.songs, ...(curatedSetlist.slots ?? []).map((slot) => slot.songs)].map((songs) => songs.length)),
+          : Math.max(...curatedSongLists(curatedSetlist).map((songs) => songs.length)),
       day_night_dates: curation.dayNight.has(performance.id) ? JSON.stringify(curation.dayNight.get(performance.id)) : null,
       no_show_dates: curation.noShowDates.has(performance.id) ? JSON.stringify(curation.noShowDates.get(performance.id)) : null,
       single_show_dates: performanceCuration?.singleShowDates === undefined ? null : JSON.stringify(performanceCuration.singleShowDates),
@@ -410,6 +414,7 @@ export const buildPerformanceSetlists = (
         show_key: show.key,
         date: show.date === '' ? null : show.date,
         half: show.half,
+        programme_id: ordered.length ? curatedSetlist?.bindings?.[show.key]?.programmeId ?? null : null,
         item_count: ordered.length,
         omitted_count: Math.max(lines.length - ownLines.length, 0),
         uncertain: reasons.size > 0 || pendingReview ? 1 : 0,
@@ -547,6 +552,7 @@ const resolveAttribution = (
  */
 /** Songs a 場次 played, preferring the most specific wiki slot that matches it. */
 const curatedSetlistSongs = (setlist: CuratedSetlist, show: PerformanceShow): CuratedSetlistSong[] => {
+  if (setlist.bindings) return setlist.bindings[show.key]?.songs ?? []
   if (setlist.slots === undefined || setlist.slots.length === 0) return setlist.songs
   const half = show.half ?? ''
   const candidates = [

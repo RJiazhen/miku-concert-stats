@@ -1,3 +1,4 @@
+import { parsePerformanceSetlistCuration } from '../shared/performance-setlist-curation.ts'
 import { describe, expect, it } from 'vitest'
 import {
   buildTourSetlistTabs,
@@ -231,5 +232,44 @@ describe('groupTourSetlists / buildTourSetlistTabs', () => {
       { performanceId: 2, cityLabel: 'Tokyo', startDate: '2023-03-19', hasSetlist: true },
     ])
     expect(result.tabs.map((tab) => tab.label).sort()).toEqual(['Tokyo 3/18', 'Tokyo 3/19'].sort())
+  })
+})
+
+describe('show programme bindings', () => {
+  it('splits a single stop across programmes and ignores empty and cancelled shows', () => {
+    const catalog = {
+      performanceStatus: [{ performance_id: 3, status: 'cancelled' }],
+      performanceShowSetlists: [
+        { performance_id: 1, show_key: '1:day', programme_id: 'a', half: 'day', item_count: 1 },
+        { performance_id: 1, show_key: '1:night', programme_id: 'b', half: 'night', item_count: 1 },
+        { performance_id: 2, show_key: '2:x', programme_id: 'b', item_count: 1 },
+        { performance_id: 3, show_key: '3:x', programme_id: 'a', item_count: 1 },
+        { performance_id: 4, show_key: '4:x', programme_id: null, item_count: 0 },
+      ].map((row) => ({ ...row, date: '2021-01-01' })),
+    } as unknown as Catalog
+    const view = buildTourSetlistTabs(catalog, [1, 2, 3, 4].map((performanceId) => ({
+      performanceId, cityLabel: performanceId === 1 ? 'Tokyo' : 'Osaka', hasSetlist: true, startDate: null,
+    })))
+    expect(view.groups.map((g) => g.showKeys)).toEqual([['1:day'], ['1:night', '2:x']])
+    expect(view.tabs.map((tab) => tab.label)).toEqual(['Tokyo 1/1 day', 'Tokyo 1/1 night / Osaka'])
+  })
+
+  it('keeps base positions across omitted and added tracks and allows an unbound show', () => {
+    const song = { id: 1, title: 'A' }
+    const input = {
+      programmes: { base: [[song], [], [song]] },
+      performances: { 1: { setlist: {
+        title: 'Example', source: 'https://example.org', accessedAt: '2021-01-01', confidence: 'high',
+        bindings: {
+          '1:day': { programmeId: 'base', overrides: { 1: [], 2: [{ id: 2, title: 'B' }] } },
+          '1:night': null,
+        },
+      } } },
+    }
+    const bindings = parsePerformanceSetlistCuration(input).performances.get(1)?.setlist?.bindings
+    expect(bindings?.['1:day']?.songs.map((s) => [s.id, s.programmePosition])).toEqual([[2, 2], [1, 3]])
+    expect(bindings?.['1:night']).toBeNull()
+    expect(() => parsePerformanceSetlistCuration({ ...input, programmes: { base: [[song]] } })).toThrow(/overrides/)
+    expect(() => parsePerformanceSetlistCuration({ ...input, programmes: {} })).toThrow(/Unknown programme/)
   })
 })

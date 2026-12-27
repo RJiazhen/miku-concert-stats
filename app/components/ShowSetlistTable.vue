@@ -43,6 +43,7 @@ type SetlistTableRow = {
   position: number
   /** Alternatives printed under the 序号; 1 for an ordinary row. */
   slotSize: number
+  replacement: boolean
   /** Whether this row owns the merged 序号 cell. */
   startsSlot: boolean
   producers: string[]
@@ -66,6 +67,9 @@ const data = computed<SetlistTableRow[]>(() =>
     row.items.map((entry, index) => ({
       position: row.position,
       slotSize: row.items.length,
+      // Different credits and remarks for the same work still share its place in the programme.
+      replacement: row.items.some(({ item }) =>
+        item.song_id !== entry.item.song_id || item.medley_id !== entry.item.medley_id),
       startsSlot: index === 0,
       producers: producersOf(entry.item),
       entry,
@@ -79,15 +83,15 @@ const positionRowSpan = (cell: SetlistCell): string =>
 
 /** Hides the 序号 cell of an absorbed row, whose space the slot's `rowspan` already covers. */
 const positionCellClass = (cell: SetlistCell): string => {
-  const { startsSlot, slotSize } = cell.row.original
+  const { startsSlot, replacement } = cell.row.original
   if (!startsSlot) return 'hidden'
   // A shared 序号 is emphasized the way merged setlist slots share one index cell.
-  return slotSize > 1 ? 'align-top font-mono text-base text-highlighted' : 'font-mono text-muted'
+  return replacement ? 'align-top font-mono text-base text-highlighted' : 'font-mono text-muted'
 }
 
 /** Outlines every row of a slot, so a substitution reads as one block rather than two songs. */
 const rowClass = (row: SetlistRow): string =>
-  row.original.slotSize > 1 ? 'border-t border-miku-500/30' : ''
+  row.original.replacement ? 'border-t border-miku-500/30' : ''
 
 /**
  * Columns. A merged table puts the 场次 of each alternative inside 备注 instead of giving it a
@@ -255,11 +259,11 @@ async function exportImage(action: 'download' | 'share') {
   if (pendingAction.value) return
   pendingAction.value = action
   try {
-    const rows = data.value.map(({ position, startsSlot, slotSize, entry }) => {
+    const rows = data.value.map(({ position, startsSlot, replacement, entry }) => {
       const songs = songIdsOf(entry.item).map((id) => {
         const song = songById(id)
-        const original = songName(id).trim()
-        const title = titleView(id, original).primary
+        const original = entry.item.performed_title ?? songName(id).trim()
+        const title = entry.item.performed_title ?? titleView(id, original).primary
         return {
           title,
           original: original === title ? '' : original,
@@ -268,7 +272,7 @@ async function exportImage(action: 'download' | 'share') {
       })
       return {
         number: startsSlot ? String(position).padStart(2, '0') : '',
-        rotation: slotSize > 1 ? rotationLabel(entry) : '',
+        rotation: replacement ? rotationLabel(entry) : '',
         medley: medleyName(entry.item),
         songs,
       }
@@ -336,7 +340,8 @@ async function exportImage(action: 'download' | 'share') {
         <template v-for="(songId, index) in songIdsOf(row.original.entry.item)" :key="songId">
           <span v-if="index > 0" class="text-muted">/</span>
           <ULink :to="songHref(songId)" class="text-highlighted hover:text-primary">
-            <SongTitle :song-id="songId" :original="songName(songId)" />
+            <template v-if="row.original.entry.item.performed_title">{{ row.original.entry.item.performed_title }}</template>
+            <SongTitle v-else :song-id="songId" :original="songName(songId)" />
           </ULink>
           <ULink
             v-if="vocadbSongUrl(songId)"

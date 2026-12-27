@@ -37336,140 +37336,11 @@
         "accessedAt": "2026-11-06",
         "confidence": "medium",
         "label": "横浜公演",
-        "songs": [
-          {
-            "id": 8246,
-            "title": "1/6 -out of the gravity-",
-            "note": "オープニング"
-          },
-          {
-            "id": 14480,
-            "title": "39"
-          },
-          {
-            "id": 20,
-            "title": "ワールズエンド・ダンスホール",
-            "note": "メドレー：巡音ルカメドレー"
-          },
-          {
-            "id": 1435,
-            "title": "ルカルカ★ナイトフィーバー",
-            "note": "メドレー"
-          },
-          {
-            "id": 220960,
-            "title": "メモリ"
-          },
-          {
-            "id": 185363,
-            "title": "ロキ",
-            "note": "メドレー：鏡音リン・鏡音レン"
-          },
-          {
-            "id": 1949,
-            "title": "右肩の蝶",
-            "note": "メドレー"
-          },
-          {
-            "id": 212802,
-            "title": "ねぇ、どろどろさん"
-          },
-          {
-            "id": 63663,
-            "title": "Nostalogic",
-            "note": "MEIKO 15th Anniversary"
-          },
-          {
-            "id": 203921,
-            "title": "on the rocks",
-            "note": "MEIKO 15th Anniversary"
-          },
-          {
-            "id": 9035,
-            "title": "ピアノ×フォルテ×スキャンダル",
-            "note": "MEIKO 15th Anniversary"
-          },
-          {
-            "id": 3177,
-            "title": "ハッピーシンセサイザ",
-            "note": "メドレー横浜公演：ピアノ五重奏"
-          },
-          {
-            "id": 149312,
-            "title": "いーあるふぁんくらぶ",
-            "note": "メドレー横浜公演"
-          },
-          {
-            "id": 2000000019,
-            "title": "スーパートルコ行進曲",
-            "note": "メドレー横浜公演"
-          },
-          {
-            "id": 2000000020,
-            "title": "嗚呼、素晴らしきニャン生",
-            "note": "メドレー横浜公演"
-          },
-          {
-            "id": 251481,
-            "title": "Catch the Wave"
-          },
-          {
-            "id": 15662,
-            "title": "ODDS&ENDS"
-          },
-          {
-            "id": 121112,
-            "title": "罪の名前"
-          },
-          {
-            "id": 8682,
-            "title": "Bad ∞ End ∞ Night",
-            "note": "メドレー"
-          },
-          {
-            "id": 13724,
-            "title": "Crazy ∞ nighT",
-            "note": "メドレー"
-          },
-          {
-            "id": 22102,
-            "title": "Twilight ∞ nighT",
-            "note": "メドレー"
-          },
-          {
-            "id": 63660,
-            "title": "EveR ∞ LastinG ∞ NighT",
-            "note": "メドレー"
-          },
-          {
-            "id": 730922,
-            "title": "星のカケラ"
-          },
-          {
-            "id": 214844,
-            "title": "たいせつなこと"
-          },
-          {
-            "id": 341383,
-            "title": "カンタレラ",
-            "note": "アンコール"
-          },
-          {
-            "id": 7238,
-            "title": "サンドリヨン",
-            "note": "アンコール"
-          },
-          {
-            "id": 588460,
-            "title": "卑怯戦隊うろたんだー",
-            "note": "アンコール"
-          },
-          {
-            "id": 1516,
-            "title": "SPiCa",
-            "note": "アンコール"
+        "bindings": {
+          "2870:2019-10-14": {
+            "programmeId": "symphony-2019"
           }
-        ]
+        }
       },
       "sources": [
         {
@@ -37478,6 +37349,13 @@
           "accessedAt": "2026-11-06",
           "confidence": "medium",
           "note": "逐曲表，含メドレー 拆分；28 行"
+        },
+        {
+          "url": "https://github.com/zhongyun-mikufan/mikuonly-data/pull/43",
+          "title": "初音ミクシンフォニー · 20191014",
+          "accessedAt": "2026-12-27",
+          "confidence": "medium",
+          "note": "逐场曲序、联奏分组、演唱与器乐标记、开演时间"
         }
       ],
       "note": "歌单来自初音ミク Wiki 的逐曲表（横浜公演），28 行"
@@ -37489,140 +37367,48 @@
         "accessedAt": "2026-11-06",
         "confidence": "medium",
         "label": "大阪公演",
-        "songs": [
-          {
-            "id": 8246,
-            "title": "1/6 -out of the gravity-",
-            "note": "オープニング"
-          },
-          {
-            "id": 50721,
-            "title": "ray"
-          },
-          {
-            "id": 20,
-            "title": "ワールズエンド・ダンスホール",
-            "note": "メドレー：巡音ルカメドレー"
-          },
-          {
-            "id": 1435,
-            "title": "ルカルカ★ナイトフィーバー",
-            "note": "メドレー"
-          },
-          {
-            "id": 220960,
-            "title": "メモリ"
-          },
-          {
-            "id": 185363,
-            "title": "ロキ",
-            "note": "メドレー：鏡音リン・鏡音レン"
-          },
-          {
-            "id": 1949,
-            "title": "右肩の蝶",
-            "note": "メドレー"
-          },
-          {
-            "id": 212802,
-            "title": "ねぇ、どろどろさん"
-          },
-          {
-            "id": 63663,
-            "title": "Nostalogic",
-            "note": "MEIKO 15th Anniversary"
-          },
-          {
-            "id": 203921,
-            "title": "on the rocks",
-            "note": "MEIKO 15th Anniversary"
-          },
-          {
-            "id": 9035,
-            "title": "ピアノ×フォルテ×スキャンダル",
-            "note": "MEIKO 15th Anniversary"
-          },
-          {
-            "id": 2000000005,
-            "title": "そりすべり",
-            "note": "メドレー大阪公演：Christmas special（管弦乐小品）"
-          },
-          {
-            "id": 2000000006,
-            "title": "White Christmas",
-            "note": "メドレー大阪公演（圣诞歌曲）"
-          },
-          {
-            "id": 2000000007,
-            "title": "ジングルベル",
-            "note": "メドレー大阪公演（圣诞歌曲）"
-          },
-          {
-            "id": 18306,
-            "title": "Snow Song Show",
-            "note": "メドレー大阪公演"
-          },
-          {
-            "id": 251481,
-            "title": "Catch the Wave"
-          },
-          {
-            "id": 15662,
-            "title": "ODDS&ENDS"
-          },
-          {
-            "id": 121112,
-            "title": "罪の名前"
-          },
-          {
-            "id": 8682,
-            "title": "Bad ∞ End ∞ Night",
-            "note": "メドレー"
-          },
-          {
-            "id": 13724,
-            "title": "Crazy ∞ nighT",
-            "note": "メドレー"
-          },
-          {
-            "id": 22102,
-            "title": "Twilight ∞ nighT",
-            "note": "メドレー"
-          },
-          {
-            "id": 63660,
-            "title": "EveR ∞ LastinG ∞ NighT",
-            "note": "メドレー"
-          },
-          {
-            "id": 730922,
-            "title": "星のカケラ"
-          },
-          {
-            "id": 214844,
-            "title": "たいせつなこと"
-          },
-          {
-            "id": 341383,
-            "title": "カンタレラ",
-            "note": "アンコール"
-          },
-          {
-            "id": 7238,
-            "title": "サンドリヨン",
-            "note": "アンコール"
-          },
-          {
-            "id": 588460,
-            "title": "卑怯戦隊うろたんだー",
-            "note": "アンコール"
-          },
-          {
-            "id": 1516,
-            "title": "SPiCa",
-            "note": "アンコール"
+        "bindings": {
+          "2871:2019-12-23": {
+            "programmeId": "symphony-2019",
+            "overrides": {
+              "2": [
+                {
+                  "id": 50721,
+                  "title": "ray",
+                  "liveVocals": []
+                }
+              ],
+              "10": [
+                {
+                  "id": 2000000005,
+                  "title": "そりすべり",
+                  "note": "メドレー大阪公演：Christmas special（管弦乐小品）",
+                  "medleyNumber": "10",
+                  "liveVocals": []
+                },
+                {
+                  "id": 2000000006,
+                  "title": "White Christmas",
+                  "note": "メドレー大阪公演（圣诞歌曲） / 歌唱未確認",
+                  "medleyNumber": "10"
+                },
+                {
+                  "id": 2000000007,
+                  "title": "ジングルベル",
+                  "note": "メドレー大阪公演（圣诞歌曲） / 歌唱未確認",
+                  "medleyNumber": "10"
+                },
+                {
+                  "id": 18306,
+                  "title": "Snow Song Show",
+                  "note": "メドレー大阪公演",
+                  "medleyNumber": "10",
+                  "liveVocals": []
+                }
+              ]
+            }
           }
-        ]
+        }
       },
       "sources": [
         {
@@ -37631,9 +37417,16 @@
           "accessedAt": "2026-11-06",
           "confidence": "medium",
           "note": "逐曲表，含メドレー 拆分；28 行"
+        },
+        {
+          "url": "https://github.com/zhongyun-mikufan/mikuonly-data/pull/43",
+          "title": "初音ミクシンフォニー · 20191223",
+          "accessedAt": "2026-12-27",
+          "confidence": "medium",
+          "note": "逐场曲序、联奏分组、演唱与器乐标记、开演时间"
         }
       ],
-      "note": "歌单来自初音ミク Wiki 的逐曲表（大阪公演），28 行；其中 3 首不是 VOCALOID 歌曲（古典・管弦乐曲、民谣・传统曲），按普通曲目登记、没有对应歌手"
+      "note": "大阪场 28 首。《White Christmas》《ジングルベル》的歌唱情况未确认。"
     },
     "2954": {
       "setlist": {
@@ -37642,118 +37435,54 @@
         "accessedAt": "2026-11-06",
         "confidence": "medium",
         "label": "東京公演",
-        "songs": [
-          {
-            "id": 136884,
-            "title": "未来序曲",
-            "note": "オープニング"
+        "bindings": {
+          "2954:2020-09-21:day": {
+            "programmeId": "symphony-2020-a"
           },
-          {
-            "id": 8395,
-            "title": "Tell Your World"
-          },
-          {
-            "id": 178226,
-            "title": "メルティランドナイトメア",
-            "note": "昼公演"
-          },
-          {
-            "id": 49871,
-            "title": "ウミユリ海底譚",
-            "note": "メドレー夜公演"
-          },
-          {
-            "id": 63276,
-            "title": "ヒビカセ",
-            "note": "メドレー夜公演"
-          },
-          {
-            "id": 112085,
-            "title": "ゴーストルール",
-            "note": "メドレー夜公演"
-          },
-          {
-            "id": 1590,
-            "title": "悪ノ娘",
-            "note": "メドレー：5th Anniversary ver."
-          },
-          {
-            "id": 1358,
-            "title": "悪ノ召使",
-            "note": "メドレー"
-          },
-          {
-            "id": 12283,
-            "title": "Alice in Musicland"
-          },
-          {
-            "id": 8734,
-            "title": "紅一葉",
-            "note": "メドレー：和楽器とオーケストラ"
-          },
-          {
-            "id": 8241,
-            "title": "番凩",
-            "note": "メドレー"
-          },
-          {
-            "id": 3155,
-            "title": "千年の独奏歌",
-            "note": "メドレー"
-          },
-          {
-            "id": 251481,
-            "title": "Catch the Wave"
-          },
-          {
-            "id": 341383,
-            "title": "カンタレラ",
-            "note": "メドレー"
-          },
-          {
-            "id": 7238,
-            "title": "サンドリヨン",
-            "note": "メドレー"
-          },
-          {
-            "id": 4230,
-            "title": "from Y to Y",
-            "note": "昼公演"
-          },
-          {
-            "id": 2322,
-            "title": "歌に形はないけれど",
-            "note": "夜公演"
-          },
-          {
-            "id": 295872,
-            "title": "初音ミクの消失"
-          },
-          {
-            "id": 293595,
-            "title": "舞台"
-          },
-          {
-            "id": 1323,
-            "title": "ブラック★ロックシューター",
-            "note": "アンコール"
-          },
-          {
-            "id": 10951,
-            "title": "ハジメテノオト",
-            "note": "アンコール・昼公演"
-          },
-          {
-            "id": 214844,
-            "title": "たいせつなこと",
-            "note": "アンコール・夜公演"
-          },
-          {
-            "id": 1322,
-            "title": "メルト",
-            "note": "アンコール"
+          "2954:2020-09-21:night": {
+            "programmeId": "symphony-2020-a",
+            "overrides": {
+              "3": [
+                {
+                  "id": 49871,
+                  "title": "ウミユリ海底譚",
+                  "note": "メドレー",
+                  "medleyNumber": "3",
+                  "liveVocals": []
+                },
+                {
+                  "id": 63276,
+                  "title": "ヒビカセ",
+                  "note": "メドレー",
+                  "medleyNumber": "3",
+                  "liveVocals": []
+                },
+                {
+                  "id": 112085,
+                  "title": "ゴーストルール",
+                  "note": "メドレー",
+                  "medleyNumber": "3",
+                  "liveVocals": []
+                }
+              ],
+              "9": [
+                {
+                  "id": 2322,
+                  "title": "歌に形はないけれど",
+                  "liveVocals": []
+                }
+              ],
+              "13": [
+                {
+                  "id": 214844,
+                  "title": "たいせつなこと",
+                  "note": "アンコール",
+                  "liveVocals": []
+                }
+              ]
+            }
           }
-        ]
+        }
       },
       "sources": [
         {
@@ -37761,10 +37490,20 @@
           "title": "初音ミク Wiki：初音ミクシンフォニー 2020 〜5th Anniversary〜 東京都（東京公演）",
           "accessedAt": "2026-11-06",
           "confidence": "medium",
-          "note": "逐曲表，含メドレー 拆分；23 行"
+          "note": "昼场 18 首，夜场 20 首。按场次拆分联奏。"
+        },
+        {
+          "url": "https://github.com/zhongyun-mikufan/mikuonly-data/pull/44",
+          "title": "初音ミクシンフォニー · 20200921",
+          "accessedAt": "2026-12-27",
+          "confidence": "medium",
+          "note": "逐场曲序、联奏分组、演唱与器乐标记、开演时间"
         }
       ],
-      "note": "歌单来自初音ミク Wiki 的逐曲表（東京公演），23 行"
+      "note": "昼场 18 首，夜场 20 首。按场次拆分联奏。",
+      "dayNight": [
+        "2020-09-21"
+      ]
     },
     "2955": {
       "setlist": {
@@ -37773,92 +37512,25 @@
         "accessedAt": "2026-11-06",
         "confidence": "medium",
         "label": "横浜公演",
-        "songs": [
-          {
-            "id": 293595,
-            "title": "舞台",
-            "note": "オープニング"
+        "bindings": {
+          "2955:2020-10-17:day": {
+            "programmeId": "symphony-2020-b"
           },
-          {
-            "id": 1322,
-            "title": "メルト"
-          },
-          {
-            "id": 3312,
-            "title": "白い雪のプリンセスは"
-          },
-          {
-            "id": 8735,
-            "title": "深海少女"
-          },
-          {
-            "id": 4129,
-            "title": "メランコリック"
-          },
-          {
-            "id": 192291,
-            "title": "劣等上等"
-          },
-          {
-            "id": 12283,
-            "title": "Alice in Musicland"
-          },
-          {
-            "id": 90017,
-            "title": "ドクター＝ファンクビート",
-            "note": "メドレー：KAITO 15th Anniversary"
-          },
-          {
-            "id": 8241,
-            "title": "番凩",
-            "note": "メドレー"
-          },
-          {
-            "id": 3155,
-            "title": "千年の独奏歌",
-            "note": "メドレー"
-          },
-          {
-            "id": 1513,
-            "title": "No Logic"
-          },
-          {
-            "id": 295872,
-            "title": "初音ミクの消失"
-          },
-          {
-            "id": 290577,
-            "title": "ワーワーワールド"
-          },
-          {
-            "id": 300419,
-            "title": "依存香炉"
-          },
-          {
-            "id": 10951,
-            "title": "ハジメテノオト",
-            "note": "横浜 昼"
-          },
-          {
-            "id": 1516,
-            "title": "SPiCa",
-            "note": "横浜 夜"
-          },
-          {
-            "id": 1797,
-            "title": "glow"
-          },
-          {
-            "id": 1323,
-            "title": "ブラック★ロックシューター",
-            "note": "アンコール"
-          },
-          {
-            "id": 2443,
-            "title": "Last Night, Good Night",
-            "note": "アンコール"
+          "2955:2020-10-17:night": {
+            "programmeId": "symphony-2020-b",
+            "overrides": {
+              "13": [
+                {
+                  "id": 1516,
+                  "title": "SPiCa",
+                  "liveVocals": [
+                    "初音ミク"
+                  ]
+                }
+              ]
+            }
           }
-        ]
+        }
       },
       "sources": [
         {
@@ -37866,10 +37538,20 @@
           "title": "初音ミク Wiki：初音ミクシンフォニー 2020 〜5th Anniversary〜 横浜市（横浜公演）",
           "accessedAt": "2026-11-06",
           "confidence": "medium",
-          "note": "逐曲表，含メドレー 拆分；19 行"
+          "note": "昼场 18 首，夜场 18 首。按场次拆分联奏。"
+        },
+        {
+          "url": "https://github.com/zhongyun-mikufan/mikuonly-data/pull/44",
+          "title": "初音ミクシンフォニー · 20201017",
+          "accessedAt": "2026-12-27",
+          "confidence": "medium",
+          "note": "逐场曲序、联奏分组、演唱与器乐标记、开演时间"
         }
       ],
-      "note": "歌单来自初音ミク Wiki 的逐曲表（横浜公演），19 行"
+      "note": "昼场 18 首，夜场 18 首。按场次拆分联奏。",
+      "dayNight": [
+        "2020-10-17"
+      ]
     },
     "2956": {
       "setlist": {
@@ -37878,86 +37560,27 @@
         "accessedAt": "2026-11-06",
         "confidence": "medium",
         "label": "大阪公演",
-        "songs": [
-          {
-            "id": 293595,
-            "title": "舞台",
-            "note": "オープニング"
-          },
-          {
-            "id": 1322,
-            "title": "メルト"
-          },
-          {
-            "id": 3312,
-            "title": "白い雪のプリンセスは"
-          },
-          {
-            "id": 8735,
-            "title": "深海少女"
-          },
-          {
-            "id": 4129,
-            "title": "メランコリック"
-          },
-          {
-            "id": 192291,
-            "title": "劣等上等"
-          },
-          {
-            "id": 12283,
-            "title": "Alice in Musicland"
-          },
-          {
-            "id": 90017,
-            "title": "ドクター＝ファンクビート",
-            "note": "メドレー：KAITO 15th Anniversary"
-          },
-          {
-            "id": 8241,
-            "title": "番凩",
-            "note": "メドレー"
-          },
-          {
-            "id": 3155,
-            "title": "千年の独奏歌",
-            "note": "メドレー"
-          },
-          {
-            "id": 1513,
-            "title": "No Logic"
-          },
-          {
-            "id": 295872,
-            "title": "初音ミクの消失"
-          },
-          {
-            "id": 290577,
-            "title": "ワーワーワールド"
-          },
-          {
-            "id": 300419,
-            "title": "依存香炉"
-          },
-          {
-            "id": 68841,
-            "title": "Connecting"
-          },
-          {
-            "id": 1797,
-            "title": "glow"
-          },
-          {
-            "id": 1323,
-            "title": "ブラック★ロックシューター",
-            "note": "アンコール"
-          },
-          {
-            "id": 2443,
-            "title": "Last Night, Good Night",
-            "note": "アンコール"
+        "bindings": {
+          "2956:2020-11-27": {
+            "programmeId": "symphony-2020-b",
+            "overrides": {
+              "13": [
+                {
+                  "id": 68841,
+                  "title": "Connecting",
+                  "liveVocals": [
+                    "初音ミク",
+                    "鏡音リン",
+                    "鏡音レン",
+                    "巡音ルカ",
+                    "KAITO",
+                    "MEIKO"
+                  ]
+                }
+              ]
+            }
           }
-        ]
+        }
       },
       "sources": [
         {
@@ -37966,6 +37589,13 @@
           "accessedAt": "2026-11-06",
           "confidence": "medium",
           "note": "逐曲表，含メドレー 拆分；18 行"
+        },
+        {
+          "url": "https://github.com/zhongyun-mikufan/mikuonly-data/pull/44",
+          "title": "初音ミクシンフォニー · 20201127",
+          "accessedAt": "2026-12-27",
+          "confidence": "medium",
+          "note": "逐场曲序、联奏分组、演唱与器乐标记、开演时间"
         }
       ],
       "note": "歌单来自初音ミク Wiki 的逐曲表（大阪公演），18 行"
@@ -39095,95 +38725,11 @@
         "accessedAt": "2026-11-06",
         "confidence": "medium",
         "label": "横浜公演",
-        "songs": [
-          {
-            "id": 341383,
-            "title": "カンタレラ"
-          },
-          {
-            "id": 7238,
-            "title": "サンドリヨン"
-          },
-          {
-            "id": 1326,
-            "title": "ワールドイズマイン"
-          },
-          {
-            "id": 8394,
-            "title": "千本桜"
-          },
-          {
-            "id": 22869,
-            "title": "上弦の月"
-          },
-          {
-            "id": 3387,
-            "title": "リモコン",
-            "note": "メドレー：鏡音リン・鏡音レン"
-          },
-          {
-            "id": 192291,
-            "title": "劣等上等",
-            "note": "メドレー"
-          },
-          {
-            "id": 20,
-            "title": "ワールズエンド・ダンスホール",
-            "note": "メドレー：巡音ルカ"
-          },
-          {
-            "id": 1435,
-            "title": "ルカルカ★ナイトフィーバー",
-            "note": "メドレー"
-          },
-          {
-            "id": 1354,
-            "title": "タイムマシン"
-          },
-          {
-            "id": 18841,
-            "title": "Reboot"
-          },
-          {
-            "id": 107188,
-            "title": "あったかいと"
-          },
-          {
-            "id": 90017,
-            "title": "ドクター＝ファンクビート"
-          },
-          {
-            "id": 9035,
-            "title": "ピアノ×フォルテ×スキャンダル"
-          },
-          {
-            "id": 307658,
-            "title": "ニジイロストーリーズ"
-          },
-          {
-            "id": 333025,
-            "title": "シネマ"
-          },
-          {
-            "id": 340035,
-            "title": "トンデモワンダーズ"
-          },
-          {
-            "id": 2443,
-            "title": "Last Night, Good Night",
-            "note": "アンコール"
-          },
-          {
-            "id": 5166,
-            "title": "magnet",
-            "note": "アンコール"
-          },
-          {
-            "id": 381464,
-            "title": "怪人",
-            "note": "アンコール"
+        "bindings": {
+          "3710:2021-09-20": {
+            "programmeId": "symphony-2021"
           }
-        ]
+        }
       },
       "sources": [
         {
@@ -39194,7 +38740,10 @@
           "note": "逐曲表，含メドレー 拆分；20 行"
         }
       ],
-      "note": "歌单来自初音ミク Wiki 的逐曲表（横浜公演），20 行"
+      "note": "歌单来自初音ミク Wiki 的逐曲表（横浜公演），20 行",
+      "singleShowDates": [
+        "2021-09-20"
+      ]
     },
     "3869": {
       "setlist": {
@@ -39203,95 +38752,20 @@
         "accessedAt": "2026-11-06",
         "confidence": "medium",
         "label": "神戸公演",
-        "songs": [
-          {
-            "id": 341383,
-            "title": "カンタレラ"
-          },
-          {
-            "id": 7238,
-            "title": "サンドリヨン"
-          },
-          {
-            "id": 1326,
-            "title": "ワールドイズマイン"
-          },
-          {
-            "id": 8394,
-            "title": "千本桜"
-          },
-          {
-            "id": 22869,
-            "title": "上弦の月"
-          },
-          {
-            "id": 3387,
-            "title": "リモコン",
-            "note": "メドレー：鏡音リン・鏡音レン"
-          },
-          {
-            "id": 192291,
-            "title": "劣等上等",
-            "note": "メドレー"
-          },
-          {
-            "id": 20,
-            "title": "ワールズエンド・ダンスホール",
-            "note": "メドレー：巡音ルカ"
-          },
-          {
-            "id": 1435,
-            "title": "ルカルカ★ナイトフィーバー",
-            "note": "メドレー"
-          },
-          {
-            "id": 1354,
-            "title": "タイムマシン"
-          },
-          {
-            "id": 14480,
-            "title": "39"
-          },
-          {
-            "id": 107188,
-            "title": "あったかいと"
-          },
-          {
-            "id": 90017,
-            "title": "ドクター＝ファンクビート"
-          },
-          {
-            "id": 9035,
-            "title": "ピアノ×フォルテ×スキャンダル"
-          },
-          {
-            "id": 307658,
-            "title": "ニジイロストーリーズ"
-          },
-          {
-            "id": 333025,
-            "title": "シネマ"
-          },
-          {
-            "id": 340035,
-            "title": "トンデモワンダーズ"
-          },
-          {
-            "id": 2443,
-            "title": "Last Night, Good Night",
-            "note": "アンコール"
-          },
-          {
-            "id": 5166,
-            "title": "magnet",
-            "note": "アンコール"
-          },
-          {
-            "id": 381464,
-            "title": "怪人",
-            "note": "アンコール"
+        "bindings": {
+          "3869:2021-11-20": {
+            "programmeId": "symphony-2021",
+            "overrides": {
+              "9": [
+                {
+                  "id": 14480,
+                  "title": "39",
+                  "liveVocals": []
+                }
+              ]
+            }
           }
-        ]
+        }
       },
       "sources": [
         {
@@ -39302,7 +38776,10 @@
           "note": "逐曲表，含メドレー 拆分；20 行"
         }
       ],
-      "note": "歌单来自初音ミク Wiki 的逐曲表（神戸公演），20 行"
+      "note": "歌单来自初音ミク Wiki 的逐曲表（神戸公演），20 行",
+      "singleShowDates": [
+        "2021-11-20"
+      ]
     },
     "4058": {
       "setlist": {
@@ -46528,5 +46005,736 @@
       "source": "https://twitter.com/kodo_miku/status/1353583380097507333",
       "accessedAt": "2026-11-05"
     }
+  },
+  "programmes": {
+    "symphony-2019": [
+      [
+        {
+          "id": 8246,
+          "title": "1/6 -out of the gravity-",
+          "note": "オープニング / NHK東京児童合唱団（コーラス）",
+          "liveVocals": [
+            "初音ミク"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 14480,
+          "title": "39",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 20,
+          "title": "ワールズエンド・ダンスホール",
+          "note": "メドレー：巡音ルカメドレー",
+          "medleyNumber": "3",
+          "liveVocals": []
+        },
+        {
+          "id": 1435,
+          "title": "ルカルカ★ナイトフィーバー",
+          "note": "メドレー",
+          "medleyNumber": "3",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 220960,
+          "title": "メモリ",
+          "liveVocals": [
+            "巡音ルカ"
+          ],
+          "note": "NHK東京児童合唱団（コーラス）"
+        }
+      ],
+      [
+        {
+          "id": 185363,
+          "title": "ロキ",
+          "note": "メドレー：鏡音リン・鏡音レン",
+          "medleyNumber": "5",
+          "liveVocals": []
+        },
+        {
+          "id": 1949,
+          "title": "右肩の蝶",
+          "note": "メドレー",
+          "medleyNumber": "5",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 212802,
+          "title": "ねぇ、どろどろさん",
+          "liveVocals": [
+            "鏡音リン"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 63663,
+          "title": "Nostalogic",
+          "note": "MEIKO 15th Anniversary",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 203921,
+          "title": "on the rocks",
+          "note": "MEIKO 15th Anniversary",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 9035,
+          "title": "ピアノ×フォルテ×スキャンダル",
+          "note": "MEIKO 15th Anniversary",
+          "liveVocals": [
+            "MEIKO"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 3177,
+          "title": "ハッピーシンセサイザ",
+          "note": "メドレー横浜公演：ピアノ五重奏",
+          "medleyNumber": "10",
+          "liveVocals": []
+        },
+        {
+          "id": 149312,
+          "title": "いーあるふぁんくらぶ",
+          "note": "メドレー横浜公演",
+          "medleyNumber": "10",
+          "liveVocals": []
+        },
+        {
+          "id": 2000000019,
+          "title": "スーパートルコ行進曲",
+          "note": "メドレー横浜公演",
+          "medleyNumber": "10",
+          "liveVocals": []
+        },
+        {
+          "id": 2000000020,
+          "title": "嗚呼、素晴らしきニャン生",
+          "note": "メドレー横浜公演",
+          "medleyNumber": "10",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 251481,
+          "title": "Catch the Wave",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 15662,
+          "title": "ODDS&ENDS",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 121112,
+          "title": "罪の名前",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 8682,
+          "title": "Bad ∞ End ∞ Night",
+          "note": "メドレー",
+          "medleyNumber": "14",
+          "liveVocals": []
+        },
+        {
+          "id": 13724,
+          "title": "Crazy ∞ nighT",
+          "note": "メドレー",
+          "medleyNumber": "14",
+          "liveVocals": []
+        },
+        {
+          "id": 22102,
+          "title": "Twilight ∞ nighT",
+          "note": "メドレー",
+          "medleyNumber": "14",
+          "liveVocals": []
+        },
+        {
+          "id": 63660,
+          "title": "EveR ∞ LastinG ∞ NighT",
+          "note": "メドレー",
+          "medleyNumber": "14",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 730922,
+          "title": "星のカケラ",
+          "liveVocals": [
+            "初音ミク",
+            "NHK東京児童合唱団"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 214844,
+          "title": "たいせつなこと",
+          "liveVocals": [
+            "初音ミク",
+            "鏡音リン",
+            "鏡音レン",
+            "巡音ルカ",
+            "KAITO",
+            "MEIKO",
+            "重音テト"
+          ],
+          "note": "NHK東京児童合唱団（コーラス）"
+        }
+      ],
+      [
+        {
+          "id": 341383,
+          "title": "カンタレラ",
+          "note": "アンコール",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 7238,
+          "title": "サンドリヨン",
+          "note": "アンコール / NHK東京児童合唱団（コーラス）",
+          "liveVocals": [
+            "初音ミク",
+            "KAITO"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 588460,
+          "title": "卑怯戦隊うろたんだー",
+          "note": "アンコール / NHK東京児童合唱団（コーラス）",
+          "liveVocals": [
+            "KAITO",
+            "MEIKO",
+            "初音ミク"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 1516,
+          "title": "SPiCa",
+          "note": "アンコール / NHK東京児童合唱団（コーラス）",
+          "liveVocals": [
+            "初音ミク"
+          ]
+        }
+      ]
+    ],
+    "symphony-2020-a": [
+      [
+        {
+          "id": 136884,
+          "title": "未来序曲",
+          "note": "オープニング",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 8395,
+          "title": "Tell Your World",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 178226,
+          "title": "メルティランドナイトメア",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 1590,
+          "title": "悪ノ娘",
+          "note": "メドレー：5th Anniversary ver.",
+          "medleyNumber": "4",
+          "liveVocals": []
+        },
+        {
+          "id": 1358,
+          "title": "悪ノ召使",
+          "note": "メドレー / 5th Anniversary ver.",
+          "medleyNumber": "4",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 12283,
+          "title": "Alice in Musicland",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 8734,
+          "title": "紅一葉",
+          "note": "メドレー：和楽器とオーケストラ",
+          "medleyNumber": "6",
+          "liveVocals": []
+        },
+        {
+          "id": 8241,
+          "title": "番凩",
+          "note": "メドレー",
+          "medleyNumber": "6",
+          "liveVocals": []
+        },
+        {
+          "id": 3155,
+          "title": "千年の独奏歌",
+          "note": "メドレー",
+          "medleyNumber": "6",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 251481,
+          "title": "Catch the Wave",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 341383,
+          "title": "カンタレラ",
+          "note": "メドレー",
+          "medleyNumber": "8",
+          "liveVocals": []
+        },
+        {
+          "id": 7238,
+          "title": "サンドリヨン",
+          "note": "メドレー",
+          "medleyNumber": "8",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 4230,
+          "title": "from Y to Y",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 295872,
+          "title": "初音ミクの消失",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 293595,
+          "title": "舞台",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 1323,
+          "title": "ブラック★ロックシューター",
+          "note": "アンコール",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 10951,
+          "title": "ハジメテノオト",
+          "note": "アンコール / 5th Anniversary ver.",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 1322,
+          "title": "メルト",
+          "note": "アンコール / 5th Anniversary ver.",
+          "liveVocals": []
+        }
+      ]
+    ],
+    "symphony-2020-b": [
+      [
+        {
+          "id": 293595,
+          "title": "舞台",
+          "note": "オープニング",
+          "liveVocals": [
+            "初音ミク"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 1322,
+          "title": "メルト",
+          "liveVocals": [],
+          "note": "5th Anniversary ver."
+        }
+      ],
+      [
+        {
+          "id": 3312,
+          "title": "白い雪のプリンセスは",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 8735,
+          "title": "深海少女",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 4129,
+          "title": "メランコリック",
+          "liveVocals": [
+            "鏡音リン"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 192291,
+          "title": "劣等上等",
+          "liveVocals": [
+            "鏡音リン",
+            "鏡音レン"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 12283,
+          "title": "Alice in Musicland",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 90017,
+          "title": "ドクター＝ファンクビート",
+          "note": "メドレー：KAITO 15th Anniversary",
+          "medleyNumber": "8",
+          "liveVocals": []
+        },
+        {
+          "id": 8241,
+          "title": "番凩",
+          "note": "メドレー",
+          "medleyNumber": "8",
+          "liveVocals": []
+        },
+        {
+          "id": 3155,
+          "title": "千年の独奏歌",
+          "note": "メドレー",
+          "medleyNumber": "8",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 1513,
+          "title": "No Logic",
+          "liveVocals": [
+            "巡音ルカ",
+            "MEIKO"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 295872,
+          "title": "初音ミクの消失",
+          "liveVocals": [],
+          "note": "5th Anniversary ver."
+        }
+      ],
+      [
+        {
+          "id": 290577,
+          "title": "ワーワーワールド",
+          "liveVocals": [
+            "初音ミク",
+            "鏡音リン"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 300419,
+          "title": "依存香炉",
+          "liveVocals": [
+            "初音ミク"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 10951,
+          "title": "ハジメテノオト",
+          "liveVocals": [],
+          "note": "5th Anniversary ver."
+        }
+      ],
+      [
+        {
+          "id": 1797,
+          "title": "glow",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 1323,
+          "title": "ブラック★ロックシューター",
+          "note": "アンコール",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 2443,
+          "title": "Last Night, Good Night",
+          "note": "アンコール",
+          "liveVocals": [
+            "初音ミク"
+          ]
+        }
+      ]
+    ],
+    "symphony-2021": [
+      [
+        {
+          "id": 341383,
+          "title": "カンタレラ",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 7238,
+          "title": "サンドリヨン",
+          "liveVocals": [
+            "初音ミク",
+            "KAITO"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 1326,
+          "title": "ワールドイズマイン",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 8394,
+          "title": "千本桜",
+          "note": "10th Anniversary ver.",
+          "liveVocals": [
+            "初音ミク",
+            "鏡音リン",
+            "鏡音レン",
+            "巡音ルカ",
+            "MEIKO",
+            "KAITO"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 22869,
+          "title": "上弦の月",
+          "liveVocals": [
+            "KAITO"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 3387,
+          "title": "リモコン",
+          "note": "メドレー：鏡音リン・鏡音レン",
+          "medleyNumber": "6",
+          "liveVocals": [
+            "鏡音リン",
+            "鏡音レン"
+          ]
+        },
+        {
+          "id": 192291,
+          "title": "劣等上等",
+          "note": "メドレー",
+          "medleyNumber": "6",
+          "liveVocals": [
+            "鏡音リン",
+            "鏡音レン"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 20,
+          "title": "ワールズエンド・ダンスホール",
+          "note": "メドレー：巡音ルカメドレー",
+          "medleyNumber": "7",
+          "liveVocals": []
+        },
+        {
+          "id": 1435,
+          "title": "ルカルカ★ナイトフィーバー",
+          "note": "メドレー",
+          "medleyNumber": "7",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 1354,
+          "title": "タイムマシン",
+          "liveVocals": [
+            "初音ミク",
+            "巡音ルカ",
+            "MEIKO"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 18841,
+          "title": "Reboot",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 107188,
+          "title": "あったかいと",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 90017,
+          "title": "ドクター＝ファンクビート",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 9035,
+          "title": "ピアノ×フォルテ×スキャンダル",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 307658,
+          "title": "ニジイロストーリーズ",
+          "liveVocals": []
+        }
+      ],
+      [
+        {
+          "id": 333025,
+          "title": "シネマ",
+          "liveVocals": [
+            "初音ミク",
+            "KAITO"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 340035,
+          "title": "トンデモワンダーズ",
+          "liveVocals": [
+            "初音ミク",
+            "鏡音リン",
+            "鏡音レン",
+            "巡音ルカ",
+            "MEIKO",
+            "KAITO"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 2443,
+          "title": "Last Night, Good Night",
+          "note": "アンコール",
+          "liveVocals": [
+            "初音ミク"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 5166,
+          "title": "magnet",
+          "note": "アンコール",
+          "liveVocals": [
+            "巡音ルカ",
+            "初音ミク"
+          ]
+        }
+      ],
+      [
+        {
+          "id": 381464,
+          "title": "怪人",
+          "note": "アンコール",
+          "liveVocals": [
+            "初音ミク",
+            "鏡音リン",
+            "鏡音レン",
+            "巡音ルカ",
+            "MEIKO",
+            "KAITO"
+          ]
+        }
+      ]
+    ]
   }
 }

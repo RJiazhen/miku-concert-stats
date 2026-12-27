@@ -56,6 +56,7 @@ const SETLIST_SLOT_MATCH = /^(?:\d+:)?(?:morning|day|night|\d{4}-\d{2}-\d{2}(?::
 
 /** One song of a wiki-sourced setlist, already resolved to a catalog song id. */
 export type CuratedSetlistSong = {
+  programmePosition?: number
   /** Confirmed singers for this rendition. Empty means instrumental, absent means unverified. */
   liveVocals?: string[]
   /** Printed programme number shared by consecutive medley parts, including encores such as E1. */
@@ -75,6 +76,7 @@ export type CuratedSetlistSlot = {
 
 /** A complete setlist taken from an outside source. */
 export type CuratedSetlist = {
+  bindings?: Record<string, { programmeId: string; songs: CuratedSetlistSong[] } | null>
   source: string
   title: string
   accessedAt: string
@@ -214,7 +216,7 @@ const parseSourceEntry = (value: unknown, performanceId: number): SetlistSourceE
 }
 
 /** Validates one 演出 entry. */
-const parsePerformanceCuration = (value: unknown, performanceId: number): PerformanceCuration => {
+const parsePerformanceCuration = (value: unknown, performanceId: number, programmes: unknown): PerformanceCuration => {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) {
     throw new Error(`Curation for ${performanceId} is not an object`)
   }
@@ -307,10 +309,11 @@ const parsePerformanceCuration = (value: unknown, performanceId: number): Perfor
     if (list.confidence !== 'high' && list.confidence !== 'medium' && list.confidence !== 'low') {
       throw new Error(`Curation for ${performanceId} setlist has an unknown confidence`)
     }
-    if (!Array.isArray(list.songs) || list.songs.length === 0) {
+    if (list.bindings === undefined && (!Array.isArray(list.songs) || list.songs.length === 0)) {
       throw new Error(`Curation for ${performanceId} setlist has no songs`)
     }
-    const songs = list.songs.map((song) => {
+    /** Parse default and slot songs identically so overrides retain vocals and medley numbers. */
+    const parseSong = (song: unknown): CuratedSetlistSong => {
       if (song === null || typeof song !== 'object' || Array.isArray(song)) {
         throw new Error(`Curation for ${performanceId} setlist has a non-object song`)
       }
@@ -342,7 +345,8 @@ const parsePerformanceCuration = (value: unknown, performanceId: number): Perfor
         parsedSong.medleyNumber = entry.medleyNumber
       }
       return parsedSong
-    })
+    }
+    const songs = Array.isArray(list.songs) ? list.songs.map(parseSong) : []
     const setlist: CuratedSetlist = {
       source: list.source,
       title: list.title.trim(),
@@ -351,6 +355,40 @@ const parsePerformanceCuration = (value: unknown, performanceId: number): Perfor
       songs,
     }
     if (typeof list.label === 'string' && list.label.trim() !== '') setlist.label = list.label.trim()
+    if (list.bindings !== undefined) {
+      if (!isRecord(list.bindings) || list.songs !== undefined || list.slots !== undefined) {
+        throw new Error(`Invalid or mixed setlist bindings for ${performanceId}`)
+      }
+      setlist.bindings = {}
+      for (const [key, binding] of Object.entries(list.bindings)) {
+        if (!key.startsWith(`${performanceId}:`)) throw new Error(`Invalid show key ${key}`)
+        if (binding === null) {
+          setlist.bindings[key] = null
+          continue
+        }
+        if (!isRecord(binding) || typeof binding.programmeId !== 'string' || !isRecord(programmes)) {
+          throw new Error(`Invalid programme binding for ${key}`)
+        }
+        const programmeId = binding.programmeId
+        const base = programmes[programmeId]
+        if (!programmeId.trim() || !Array.isArray(base) || !base.length) throw new Error(`Unknown programme for ${key}`)
+        const overrides = binding.overrides === undefined ? {} : binding.overrides
+        if (!isRecord(overrides) || Object.keys(overrides).some((n) => !/^[1-9][0-9]*$/.test(n) || Number(n) > base.length)) {
+          throw new Error(`Invalid programme overrides for ${key}`)
+        }
+        const tracks = base.flatMap((slot: unknown, index): CuratedSetlistSong[] => {
+          const position = index + 1
+          const row = Object.hasOwn(overrides, position) ? overrides[position] : slot
+          if (!Array.isArray(row)) throw new Error(`Invalid slot ${position} for ${key}`)
+          const parts = row.map(parseSong)
+          if (parts.length > 1 && parts.some((part) => !part.medleyNumber || part.medleyNumber !== parts[0]?.medleyNumber)) {
+            throw new Error(`Invalid medley in slot ${position} for ${key}`)
+          }
+          return parts.map((song) => ({ ...song, programmePosition: position }))
+        })
+        setlist.bindings[key] = { programmeId, songs: tracks }
+      }
+    }
     if (list.slots !== undefined) {
       const rawSlots = list.slots
       if (!Array.isArray(rawSlots) || rawSlots.length === 0) {
@@ -369,25 +407,7 @@ const parsePerformanceCuration = (value: unknown, performanceId: number): Perfor
         if (!Array.isArray(slotSongs) || slotSongs.length === 0) {
           throw new Error(`Curation for ${performanceId} setlist slot ${match} has no songs`)
         }
-        for (const song of slotSongs) {
-          if (typeof song !== 'object' || song === null) {
-            throw new Error(`Curation for ${performanceId} setlist slot ${match} song is not an object`)
-          }
-          const id = (song as { id?: unknown }).id
-          if (typeof id !== 'number') {
-            throw new Error(`Curation for ${performanceId} setlist slot ${match} song has no id`)
-          }
-        }
-        slots.push({
-          match,
-          songs: slotSongs.map((song) => ({
-            id: (song as { id: number }).id,
-            title: String((song as { title?: unknown }).title ?? ''),
-            ...(typeof (song as { note?: unknown }).note === 'string'
-              ? { note: (song as { note: string }).note }
-              : {}),
-          })),
-        })
+        slots.push({ match, songs: slotSongs.map(parseSong) })
       }
       setlist.slots = slots
     }
@@ -570,7 +590,7 @@ export const parsePerformanceSetlistCuration = (value: unknown): PerformanceSetl
     }
     for (const [key, entry] of Object.entries(file.performances as Record<string, unknown>)) {
       const performanceId = readId(key, 'Performance')
-      const parsed = parsePerformanceCuration(entry, performanceId)
+      const parsed = parsePerformanceCuration(entry, performanceId, file.programmes)
       performances.set(performanceId, parsed)
       if (parsed.dayNight !== undefined) dayNight.set(performanceId, parsed.dayNight)
       if (parsed.noShowDates !== undefined) noShowDates.set(performanceId, parsed.noShowDates)
@@ -677,7 +697,7 @@ export const validateCurationAgainstCatalog = (
     if (!performances.has(performanceId)) throw new Error(`Status cites unknown performance ${performanceId}`)
   }
   for (const [performanceId, entry] of curation.performances) {
-    for (const song of entry.setlist?.songs ?? []) {
+    for (const song of entry.setlist ? curatedSongLists(entry.setlist).flat() : []) {
       if (!songs.has(song.id)) {
         throw new Error(`Curation for ${performanceId} setlist cites unknown song ${song.id}`)
       }
@@ -740,3 +760,14 @@ export const performanceShowKeys = (
   return keys
 }
 
+
+/** Narrow JSON objects before reading programme references. */
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  value !== null && typeof value === 'object' && !Array.isArray(value)
+
+/** Include all resolved shows when checking song references and reporting lengths. */
+export const curatedSongLists = (list: CuratedSetlist): CuratedSetlistSong[][] => [
+  list.songs,
+  ...(list.slots ?? []).map((slot) => slot.songs),
+  ...Object.values(list.bindings ?? {}).map((binding) => binding?.songs ?? []),
+]

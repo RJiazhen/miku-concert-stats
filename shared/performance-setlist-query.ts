@@ -65,6 +65,15 @@ export const setlistPerformanceIds = (catalog: Catalog): Set<number> => {
     if (row.song_list_id !== null) ids.add(row.id)
   }
   for (const row of catalog.performanceSetlists) ids.add(row.performance_id)
+  const populated = new Set<number>()
+  for (const show of catalog.performanceShowSetlists ?? []) {
+    if (show.item_count > 0) populated.add(show.performance_id)
+    else ids.delete(show.performance_id)
+  }
+  for (const id of populated) ids.add(id)
+  for (const row of catalog.performanceStatus ?? []) {
+    if (row.status === 'cancelled') ids.delete(row.performance_id)
+  }
   return ids
 }
 

@@ -454,7 +454,7 @@ export const buildApiFiles = (root = repoRoot()): void => {
         'missing translation: use the reader language, else nameEn when the Japanese title is katakana-only, ' +
         'else the Japanese title (nameJa, then name); series, venue, city, and character names keep the catalog spelling',
     },
-    showtimeLocal: 'Local start time (HH:MM) with timezone on performance summaries, null when unknown.',
+    showtimeLocal: 'Local start time (HH:MM) on performance summaries and individual shows, using the performance timezone, null when unknown.',
     medleyPart: 'Grouped song rows include a medley id, printed programme number and one-based position within the medley.',
     liveVocals: 'Performance setlist items: singer names for this rendition, [] for instrumental, omitted when unverified.',
     endpoints: {
@@ -557,6 +557,8 @@ export const buildApiFiles = (root = repoRoot()): void => {
         showKey: show.key,
         date: show.date === '' ? null : show.date,
         half: show.half,
+        programmeId: row?.programme_id ?? null,
+        showtimeLocal: row?.showtime_local ?? performance.showtime_local,
         label: show.label,
         itemCount: row?.item_count ?? 0,
         uncertain: row?.uncertain === 1,

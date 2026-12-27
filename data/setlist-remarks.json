@@ -196,5 +196,96 @@
     "ja": "メドレー：第5楽章",
     "en": "Medley: movement 5",
     "ko": "메들리: 제5악장"
+  },
+  "NHK東京児童合唱団（コーラス）": {
+    "zh": "NHK 东京儿童合唱团（和声）",
+    "zh-Hant": "NHK 東京兒童合唱團（和聲）",
+    "ja": "NHK東京児童合唱団（コーラス）",
+    "en": "NHK Tokyo Children’s Choir (backing vocals)",
+    "ko": "NHK 도쿄 어린이 합창단 (코러스)"
+  },
+  "歌唱未確認": {
+    "zh": "歌唱情况未确认",
+    "zh-Hant": "歌唱情況未確認",
+    "ja": "歌唱未確認",
+    "en": "Vocals unconfirmed",
+    "ko": "가창 여부 미확인"
+  },
+  "5th Anniversary ver.": {
+    "zh": "五周年版",
+    "zh-Hant": "五週年版",
+    "ja": "5th Anniversary ver.",
+    "en": "5th anniversary version",
+    "ko": "5주년 버전"
+  },
+  "メドレー：5th Anniversary ver.": {
+    "zh": "五周年版串烧",
+    "zh-Hant": "五週年版組曲",
+    "ja": "メドレー：5th Anniversary ver.",
+    "en": "5th anniversary medley",
+    "ko": "5주년 메들리"
+  },
+  "メドレー：和楽器とオーケストラ": {
+    "zh": "和乐器与管弦乐串烧",
+    "zh-Hant": "和樂器與管弦樂組曲",
+    "ja": "メドレー：和楽器とオーケストラ",
+    "en": "Japanese instruments and orchestra medley",
+    "ko": "일본 전통 악기와 오케스트라 메들리"
+  },
+  "メドレー：KAITO 15th Anniversary": {
+    "zh": "KAITO 15 周年串烧",
+    "zh-Hant": "KAITO 15 週年組曲",
+    "ja": "メドレー：KAITO 15th Anniversary",
+    "en": "KAITO 15th anniversary medley",
+    "ko": "KAITO 15주년 메들리"
+  },
+  "メドレー：巡音ルカメドレー": {
+    "zh": "巡音流歌串烧",
+    "zh-Hant": "巡音流歌組曲",
+    "ja": "メドレー：巡音ルカメドレー",
+    "en": "Megurine Luka medley",
+    "ko": "메구리네 루카 메들리"
+  },
+  "メドレー：鏡音リン・鏡音レン": {
+    "zh": "镜音铃、镜音连串烧",
+    "zh-Hant": "鏡音鈴、鏡音連組曲",
+    "ja": "メドレー：鏡音リン・鏡音レン",
+    "en": "Kagamine Rin and Len medley",
+    "ko": "카가미네 린·렌 메들리"
+  },
+  "メドレー横浜公演：ピアノ五重奏": {
+    "zh": "横滨场钢琴五重奏串烧",
+    "zh-Hant": "橫濱場鋼琴五重奏組曲",
+    "ja": "メドレー横浜公演：ピアノ五重奏",
+    "en": "Yokohama piano quintet medley",
+    "ko": "요코하마 피아노 오중주 메들리"
+  },
+  "メドレー大阪公演：Christmas special（管弦乐小品）": {
+    "zh": "大阪场圣诞联奏",
+    "zh-Hant": "大阪場聖誕組曲",
+    "ja": "大阪公演クリスマスメドレー",
+    "en": "Osaka Christmas medley",
+    "ko": "오사카 크리스마스 메들리"
+  },
+  "メドレー大阪公演（圣诞歌曲）": {
+    "zh": "大阪场圣诞联奏",
+    "zh-Hant": "大阪場聖誕組曲",
+    "ja": "大阪公演クリスマスメドレー",
+    "en": "Osaka Christmas medley",
+    "ko": "오사카 크리스마스 메들리"
+  },
+  "MEIKO 15th Anniversary": {
+    "zh": "MEIKO 15 周年",
+    "zh-Hant": "MEIKO 15 週年",
+    "ja": "MEIKO 15th Anniversary",
+    "en": "MEIKO 15th anniversary",
+    "ko": "MEIKO 15주년"
+  },
+  "10th Anniversary ver.": {
+    "zh": "十周年版",
+    "zh-Hant": "十週年版",
+    "ja": "10th Anniversary ver.",
+    "en": "10th anniversary version",
+    "ko": "10주년 버전"
   }
 }
