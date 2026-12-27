@@ -1,7 +1,6 @@
 import { spawn, type ChildProcess } from 'node:child_process'
 import { watch } from 'node:fs'
 import path from 'node:path'
-import { buildApiFiles } from './build-api.ts'
 import { buildCatalog, repoRoot } from './build-catalog.ts'
 import { packageAllPosters } from './package-posters.ts'
 
@@ -24,10 +23,8 @@ const run = (file: string, args: string[]): Promise<number> =>
 
 /** Packages poster previews, rebuilds the catalog and the API assets, then runs `nuxt dev`. */
 await packageAllPosters()
+// buildCatalog also writes the static API assets.
 buildCatalog()
-// `/api/v1/*` routes and the chat tools read these generated assets, so a fresh
-// checkout answers them in dev without a separate `vp run build:api`.
-buildApiFiles()
 
 // Watch source directories only. Generated WebP and artwork writes trigger Vite
 // reloads, but must never schedule another packaging pass.

@@ -26,6 +26,9 @@ const catalogVersion = (): string => {
 /** Production builds drop the local-only `/raw` browser and its filesystem write APIs. */
 const isProdBuild = process.env.NODE_ENV === 'production'
 
+/** Release the site wall warm-up after Nitro compiles the development server. */
+const devServerReady = Promise.withResolvers<void>()
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-10-06',
   // `@nuxt/cli` 4.0.1 crashes in `#syncAllowedHosts` when `devServer.host`
@@ -35,6 +38,14 @@ export default defineNuxtConfig({
     port: 3939,
   },
   hooks: {
+    /** Keep poster encoding off the initial server build path. */
+    'nitro:init': (nitro) => {
+      if (!nitro.options.dev) return
+      /** Let Nitro finish its readiness callbacks before starting image work. */
+      nitro.hooks.hookOnce('compiled', () => {
+        setImmediate(devServerReady.resolve)
+      })
+    },
     /** Print a scannable address even when a task runner pipes the CLI output. */
     listen: (server, listener) => {
       printDevAccess(server.address(), Boolean(listener.https))
@@ -81,7 +92,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   vite: {
     // Share the portrait slot map and compiled flight frames with the animation lab.
-    plugins: [posterWall()],
+    plugins: [posterWall(devServerReady.promise)],
     optimizeDeps: {
       include: ['bezier-easing', 'sql.js'],
       exclude: ['@napi-rs/canvas'],

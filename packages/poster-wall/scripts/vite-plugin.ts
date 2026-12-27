@@ -416,7 +416,8 @@ const fromPortableText = (text: string): string => text.replaceAll(PACKAGE_ROOT_
  * Shared by `vite.config.ts` and `vitest.config.ts`: the test runner serves the app through the
  * same pipeline, so the modules must exist there too.
  */
-export const posterWall = (): Plugin => {
+export const posterWall = (devReady?: Promise<void>): Plugin => {
+  let deferEncodes = false
   /** In-flight or finished poster manifest for the current asset set. */
   let posters: Promise<PosterEntry[]> | null = null
   /** In-flight or finished plan plus assets for the current asset set. */
@@ -439,19 +440,33 @@ export const posterWall = (): Plugin => {
   const keys = (): ReturnType<typeof createPosterWallCacheKeys> =>
     (cacheKeys ??= createPosterWallCacheKeys(PACKAGE_ROOT, REPO_ROOT))
 
-  /** Encodes the artwork once per asset set; concurrent callers share the same promise. */
-  const ensurePosters = (): Promise<PosterEntry[]> => (posters ??= generatePosters(PACKAGE_ROOT).then(async (entries) => {
-    await generateMosaicPosters(PACKAGE_ROOT)
-    await snapshotGeneratedCache()
-    return entries
-  }))
+  /** Share cache restoration and encoding between warm-up and early wall requests. */
+  const ensurePosters = (): Promise<PosterEntry[]> => {
+    if (posters) return posters
+    const pending = restoreGeneratedCache().then(async () => {
+      const entries = await generatePosters(PACKAGE_ROOT)
+      await generateMosaicPosters(PACKAGE_ROOT)
+      await snapshotGeneratedCache()
+      return entries
+    })
+    posters = pending
+    // Allow retries without clearing a newer request after artwork invalidation.
+    void pending.catch(() => {
+      if (posters === pending) posters = null
+    })
+    return pending
+  }
 
-  /**
-   * Plans the portrait and renders its assets once per asset set.
-   *
-   * Awaits the encodes first: the plan samples `posters-source/` and the renderer reads
-   * `src/generated/`, so neither may run before the encodes exist.
-   */
+  // Nuxt configures client and SSR servers. Register only once per plugin instance.
+  void devReady?.then(async () => {
+    const started = Date.now()
+    console.info('[poster-wall] Warming poster encodes')
+    await ensurePosters()
+    console.info(`[poster-wall] Encodes ready in ${Date.now() - started}ms`)
+  }).catch((error) => {
+    console.warn('[poster-wall] Warm-up failed', error)
+  })
+
   /**
    * Builds tile descriptors that match `generatePortraitAssets` without re-encoding.
    *
@@ -677,14 +692,11 @@ export const posterWall = (): Plugin => {
         fs: { allow: [PACKAGE_ROOT, REPO_ROOT] },
       },
     }),
-    /**
-     * Encodes the poster artwork up front, because the wall paints on load.
-     *
-     * The portrait is deliberately *not* built here: rendering its tiles and animations takes tens
-     * of seconds on the real artwork, and the app only imports `virtual:mosaic` when someone
-     * presses the button. Building it lazily keeps `vp run dev` fast; a production build loads it
-     * as part of the bundle, and reuses the content-keyed caches when nothing changed.
-     */
+    /** Only the Nuxt development server supplies a readiness signal. */
+    configResolved: (config) => {
+      deferEncodes = config.command === 'serve' && devReady !== undefined
+    },
+    /** Keep builds and standalone lab startup eager. */
     buildStart: async () => {
       posters = null
       mosaic = null
@@ -695,8 +707,7 @@ export const posterWall = (): Plugin => {
       planPromise = null
       assemblyCacheText = null
       cacheKeys = null
-      await restoreGeneratedCache()
-      await ensurePosters()
+      if (!deferEncodes) await ensurePosters()
     },
     resolveId: (id) => {
       if (id === POSTERS_ID) return POSTERS_RESOLVED
