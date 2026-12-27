@@ -84,11 +84,11 @@ const userMessageProps = {
   ui: { content: 'whitespace-pre-wrap leading-6', actions: 'hidden' },
 }
 
-/** Message props shared by the assistant side, marked with the AI glyph. */
+/** Message props shared by the assistant side, marked with the Q&A icon. */
 const assistantMessageProps = {
   side: 'left' as const,
   variant: 'naked' as const,
-  icon: 'i-tabler:ai',
+  icon: 'i-tabler:message-question',
   ui: {
     content: 'leading-6',
     leadingIcon: 'text-primary',
@@ -481,7 +481,7 @@ watch(() => route.fullPath, async () => {
           :style="{ height: headerHeight }"
         >
           <span class="flex min-w-0 flex-1 items-center gap-2">
-            <UIcon name="i-tabler:ai" class="size-5 shrink-0 text-primary" />
+            <UIcon name="i-tabler:message-question" class="size-5 shrink-0 text-primary" />
             <h2 class="truncate text-base font-medium">{{ t('chat.title') }}</h2>
           </span>
           <div class="flex shrink-0 items-center gap-0.5">

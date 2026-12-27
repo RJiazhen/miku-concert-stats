@@ -8,12 +8,9 @@ const { open, togglePanel } = useAiChatPanel()
 
 <template>
   <UTooltip :text="t('chat.shortcutHint')">
-    <!-- Icon-only: `tabler:ai` is the AI mark itself, so no text label is needed. -->
-    <!-- 28px square button (same as `size="sm"`) with a 28px glyph box; `justify-center`
-         centers it horizontally, since the base theme only centers vertically. -->
     <UButton
       id="ai-chat-toggle"
-      icon="i-tabler:ai"
+      icon="i-tabler:message-question"
       color="neutral"
       variant="ghost"
       :ui="{ base: 'size-11 justify-center p-0', leadingIcon: 'size-5' }"

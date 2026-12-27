@@ -566,7 +566,7 @@ onBeforeUnmount(() => {
           <!-- AI inspector on its own full-width row, then GitHub, X, and Bilibili icons centred below. -->
           <div class="mt-1 flex flex-col gap-0.5 border-t border-default pt-1">
             <UButton
-              icon="i-tabler:ai"
+              icon="i-tabler:message-question"
               :label="t('chat.open')"
               color="neutral"
               variant="ghost"
