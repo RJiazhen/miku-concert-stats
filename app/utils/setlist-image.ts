@@ -1,4 +1,4 @@
-import { SITE_HOST } from '../../shared/site.ts'
+import { SITE_HOST } from '~~/shared/site.ts'
 export type SetlistShare = {
   title: string
   subtitle: string

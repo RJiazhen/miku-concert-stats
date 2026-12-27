@@ -1,4 +1,4 @@
-import { SITE_HOSTS } from '../../shared/site.ts'
+import { SITE_HOSTS } from '~~/shared/site.ts'
 /**
  * First-party page-view tracker.
  *

@@ -1,4 +1,4 @@
-import { SITE_URL } from '../../shared/site.ts'
+import { SITE_URL } from '~~/shared/site.ts'
 import { computed } from 'vue'
 import { useLocale } from './useLocale.ts'
 
