@@ -29,20 +29,6 @@
     "en": "First verse only",
     "ko": "1절만"
   },
-  "合唱団参加": {
-    "zh": "合唱团参与",
-    "zh-Hant": "合唱團參與",
-    "ja": "合唱団参加",
-    "en": "With choir",
-    "ko": "합창단 참여"
-  },
-  "メドレー横浜公演": {
-    "zh": "横滨场串烧",
-    "zh-Hant": "橫濱場組曲",
-    "ja": "メドレー横浜公演",
-    "en": "Yokohama medley",
-    "ko": "요코하마 메들리"
-  },
   "オープニング": {
     "zh": "开场",
     "zh-Hant": "開場",
@@ -70,20 +56,6 @@
     "ja": "アンコール・メドレー",
     "en": "Encore medley",
     "ko": "앙코르 메들리"
-  },
-  "メドレー大阪公演": {
-    "zh": "大阪场串烧",
-    "zh-Hant": "大阪場組曲",
-    "ja": "メドレー大阪公演",
-    "en": "Osaka medley",
-    "ko": "오사카 메들리"
-  },
-  "メドレー東京公演": {
-    "zh": "东京场串烧",
-    "zh-Hant": "東京場組曲",
-    "ja": "メドレー東京公演",
-    "en": "Tokyo medley",
-    "ko": "도쿄 메들리"
   },
   "メドレー：2007年楽曲ヒストリー": {
     "zh": "2007 年歌曲回顾串烧",
@@ -197,13 +169,6 @@
     "en": "Medley: movement 5",
     "ko": "메들리: 제5악장"
   },
-  "NHK東京児童合唱団（コーラス）": {
-    "zh": "NHK 东京儿童合唱团（和声）",
-    "zh-Hant": "NHK 東京兒童合唱團（和聲）",
-    "ja": "NHK東京児童合唱団（コーラス）",
-    "en": "NHK Tokyo Children’s Choir (backing vocals)",
-    "ko": "NHK 도쿄 어린이 합창단 (코러스)"
-  },
   "歌唱未確認": {
     "zh": "歌唱情况未确认",
     "zh-Hant": "歌唱情況未確認",
@@ -253,27 +218,6 @@
     "en": "Kagamine Rin and Len medley",
     "ko": "카가미네 린·렌 메들리"
   },
-  "メドレー横浜公演：ピアノ五重奏": {
-    "zh": "横滨场钢琴五重奏串烧",
-    "zh-Hant": "橫濱場鋼琴五重奏組曲",
-    "ja": "メドレー横浜公演：ピアノ五重奏",
-    "en": "Yokohama piano quintet medley",
-    "ko": "요코하마 피아노 오중주 메들리"
-  },
-  "メドレー大阪公演：Christmas special（管弦乐小品）": {
-    "zh": "大阪场圣诞联奏",
-    "zh-Hant": "大阪場聖誕組曲",
-    "ja": "大阪公演クリスマスメドレー",
-    "en": "Osaka Christmas medley",
-    "ko": "오사카 크리스마스 메들리"
-  },
-  "メドレー大阪公演（圣诞歌曲）": {
-    "zh": "大阪场圣诞联奏",
-    "zh-Hant": "大阪場聖誕組曲",
-    "ja": "大阪公演クリスマスメドレー",
-    "en": "Osaka Christmas medley",
-    "ko": "오사카 크리스마스 메들리"
-  },
   "MEIKO 15th Anniversary": {
     "zh": "MEIKO 15 周年",
     "zh-Hant": "MEIKO 15 週年",
@@ -287,5 +231,47 @@
     "ja": "10th Anniversary ver.",
     "en": "10th anniversary version",
     "ko": "10주년 버전"
+  },
+  "ダブルアンコール": {
+    "zh": "二次安可",
+    "zh-Hant": "二次安可",
+    "ja": "ダブルアンコール",
+    "en": "Second encore",
+    "ko": "두 번째 앙코르"
+  },
+  "歌唱者未確認": {
+    "zh": "演唱者未确认",
+    "zh-Hant": "演唱者未確認",
+    "ja": "歌唱者未確認",
+    "en": "Singer unconfirmed",
+    "ko": "가창자 미확인"
+  },
+  "合唱団（コーラス）": {
+    "zh": "合唱团和声",
+    "zh-Hant": "合唱團和聲",
+    "ja": "合唱団コーラス",
+    "en": "Choir backing vocals",
+    "ko": "합창단 코러스"
+  },
+  "メドレー：Christmas special（管弦乐小品）": {
+    "zh": "圣诞串烧",
+    "zh-Hant": "聖誕組曲",
+    "ja": "クリスマスメドレー",
+    "en": "Christmas medley",
+    "ko": "크리스마스 메들리"
+  },
+  "メドレー（圣诞歌曲）": {
+    "zh": "圣诞串烧",
+    "zh-Hant": "聖誕組曲",
+    "ja": "クリスマスメドレー",
+    "en": "Christmas medley",
+    "ko": "크리스마스 메들리"
+  },
+  "メドレー：ピアノ五重奏": {
+    "zh": "钢琴五重奏串烧",
+    "zh-Hant": "鋼琴五重奏組曲",
+    "ja": "ピアノ五重奏メドレー",
+    "en": "Piano quintet medley",
+    "ko": "피아노 오중주 메들리"
   }
 }

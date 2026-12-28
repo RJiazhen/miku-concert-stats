@@ -210,8 +210,9 @@ describe('Official schedule corrections and WOWOW 2014 metadata (issue #66)', ()
       )
       // YOZORA adds four fireworks shows and one looping VRChat programme.
       // Symphony 2020 has separate day and night programmes in Tokyo and Yokohama.
-      expect(derivedShowRows).toBe(475)
-      expect(siteWideShows).toBe(485)
+      // Tokyo 2022 and 2024 and Sapporo 2025 each add a second Symphony show.
+      expect(derivedShowRows).toBe(478)
+      expect(siteWideShows).toBe(488)
       for (const [id, date] of [[2489, '2019-05-11'], [2490, '2019-07-27']] as const) {
         const day = songIdsForShow(catalog, `${id}:${date}:day`)
         expect(day).toHaveLength(25)

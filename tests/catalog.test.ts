@@ -4,7 +4,7 @@ import { albumSongListId } from '../shared/album-setlists.ts'
 import { buildTourSetlistTabs, reviewedProgrammeRows } from '../shared/tour-setlists.ts'
 import { loadCatalog } from '../shared/catalog.ts'
 import { producerCredit } from '../shared/credit.ts'
-import { setlistPerformanceIds, showCountsByPerformance } from '../shared/performance-setlists.ts'
+import { groupSlotCredits, setlistPerformanceIds, showCountsByPerformance } from '../shared/performance-setlists.ts'
 import { producerNamesFor } from '../shared/producer-options.ts'
 import { LOCAL_PERFORMANCE_ID_BASE } from '../shared/repertoire.ts'
 import { reviewRotations } from '../shared/rotation.ts'
@@ -18,6 +18,36 @@ describe('committed catalog', () => {
       applyCatalogSql(db)
       const catalog = loadCatalog({ all: (sql: string) => db.prepare(sql).all() as SqlRow[] })
       const items = catalog.performanceShowSetlistItems
+      for (const id of [4322, 12709, 8037]) {
+        const shows = catalog.performanceShowSetlists.filter((show) => show.performance_id === id)
+        expect(shows.map((show) => show.showtime_local)).toEqual(['14:00', '18:30'])
+      }
+      for (const id of [9267, 9276]) {
+        const finale = items.filter((item) => item.performance_id === id)
+        expect(finale).toHaveLength(31)
+        expect(finale[28]?.song_id).toBe(finale[15]?.song_id)
+        expect(finale[28]?.performed_title).toBe('ぽっぴっぽー（Grand Finale）')
+        expect(finale[28]?.liveVocals).toEqual([])
+      }
+      for (const [id, positions] of [
+        [2871, [1, 5, 24, 26, 27, 28]],
+        [8035, [1, 4, 6, 18, 19, 20, 22]],
+        [9276, [1, 7, 12, 13, 30]],
+      ] as const) {
+        const choir = items.filter((item) => item.performance_id === id && item.notes?.includes('コーラス'))
+        expect(choir.map((item) => item.position)).toEqual(positions)
+      }
+      for (const [yokohama, kobe, positions] of [
+        [8033, 8035, [5, 8, 13]],
+        [9267, 9276, [2, 3, 4, 6, 8, 9, 10, 11]],
+      ] as const) {
+        for (const position of positions) {
+          const track = (id: number) => items.find((item) => item.performance_id === id && item.position === position)
+          const reference = track(yokohama)
+          expect(reference?.liveVocals?.length).toBeGreaterThan(0)
+          expect(track(kobe)).toMatchObject({ song_id: reference?.song_id, liveVocals: reference?.liveVocals })
+        }
+      }
       const symphony = items.filter((item) => [2957, 2958, 2959, 2504, 2960].includes(item.performance_id))
       expect(symphony).toHaveLength(137)
       expect(symphony.every((item) => item.liveVocals !== undefined)).toBe(true)
@@ -37,6 +67,13 @@ describe('committed catalog', () => {
     try {
       applyCatalogSql(db)
       const catalog = loadCatalog({ all: (sql: string) => db.prepare(sql).all() as SqlRow[] })
+      const stops2023 = catalog.performanceShowSetlists.filter((show) => [4878, 4879].includes(show.performance_id))
+      const city = (show: typeof stops2023[number]) => show.performance_id === 4879 ? '神户' : '横滨'
+      const programme = reviewedProgrammeRows(catalog, stops2023, city, (played) => '仅' + played.map(city).join(' / ') + '场')
+      expect(programme[25]?.items[0]).toMatchObject({
+        whenDisplay: '仅神户场', item: { song_id: 3312, notes: 'ダブルアンコール' },
+      })
+      expect(programme.slice(0, 25).flatMap((row) => row.items).some((entry) => entry.whenDisplay?.startsWith('仅'))).toBe(false)
       const ids = [2870, 2871, 2954, 2955, 2956]
       const rows = catalog.performanceShowSetlists.filter((row) => ids.includes(row.performance_id))
       expect(rows.map((row) => [
@@ -66,9 +103,17 @@ describe('committed catalog', () => {
             )
           }
           if (group.representativeId === 2870) {
-            expect(merged.filter((row) => row.items.length > 1).map((row) => row.position)).toEqual([2, 12, 13, 14, 15])
+            const opening = groupSlotCredits(merged[0]!)
+            expect(opening).toHaveLength(1)
+            expect(opening[0]?.[0]?.item.notes).toBe('合唱団（コーラス）')
+            expect(opening[0]?.map(({ item }) => item.song_id)).toEqual([8246])
+            const replacements = merged.filter((row) => groupSlotCredits(row).length > 1)
+            expect(replacements.map((row) => row.position)).toEqual([2, 12, 13, 14, 15])
+            const osaka = items.filter((item) => item.performance_id === 2871)
+            expect(osaka.some((item) => item.notes?.includes('NHK'))).toBe(false)
+            expect(osaka.find((item) => item.position === 23)?.liveVocals).toEqual(['初音ミク', '大阪すみよし少年少女合唱団'])
             expect(merged[10]?.items[0]?.item.liveVocals).toEqual(['MEIKO'])
-            expect(merged.filter((row) => row.items[0]?.item.notes?.includes('NHK東京児童合唱団'))
+            expect(merged.filter((row) => row.items[0]?.item.notes?.includes('合唱団（コーラス）'))
               .map((row) => row.position)).toEqual([1, 5, 24, 26, 27, 28])
           }
           if (group.representativeId === 2954) {
@@ -394,9 +439,9 @@ describe('committed catalog', () => {
         ),
       ).toBe(true)
       const parts = catalog.performanceShowSetlistItems.filter((row) => row.medleyPart)
-      expect(catalog.medleys).toHaveLength(50)
-      expect(catalog.medleySongs).toHaveLength(144)
-      expect(parts).toHaveLength(144)
+      expect(catalog.medleys).toHaveLength(109)
+      expect(catalog.medleySongs).toHaveLength(352)
+      expect(parts).toHaveLength(352)
       for (const group of catalog.medleys) {
         const rows = parts.filter((row) => row.medleyPart?.id === group.id)
         expect(rows.length).toBeGreaterThan(1)

@@ -164,6 +164,19 @@ export const setlistRowKey = (item: PerformanceShowSetlistItemRow): string => {
   return item.liveVocals === undefined ? key : `${key}:${JSON.stringify([...item.liveVocals].sort())}`
 }
 
+/** Keep show-specific credits together under a single printed song at this position. */
+export const groupSlotCredits = (row: ShowSetlistPrintRow): ShowSetlistPrintItem[][] => {
+  const groups = new Map<string, ShowSetlistPrintItem[]>()
+  for (const entry of row.items) {
+    const { song_id, medley_id, performed_title } = entry.item
+    const key = JSON.stringify([song_id, medley_id, performed_title])
+    const group = groups.get(key)
+    if (group) group.push(entry)
+    else groups.set(key, [entry])
+  }
+  return [...groups.values()]
+}
+
 /**
  * Merges the 场次 setlists of one 演出 into one programme.
  *

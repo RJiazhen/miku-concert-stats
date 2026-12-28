@@ -97,12 +97,12 @@ export default {
     ko: '공식 페이지',
     en: 'Official page',
   },
-  'tour.notStarted': {
-    zh: '本巡演尚未开始，敬请期待',
-    'zh-Hant': '本巡演尚未開始，敬請期待',
-    ja: 'このツアーはまだ始まっていません。開幕をお楽しみに！',
-    ko: '아직 투어가 시작되지 않았습니다. 기대해 주세요!',
-    en: 'This tour hasn’t started yet. Stay tuned!',
+  'tour.stopNotStarted': {
+    zh: '本场演出尚未开始，敬请期待',
+    'zh-Hant': '本場演出尚未開始，敬請期待',
+    ja: 'この公演はまだ始まっていません。開演をお楽しみに！',
+    ko: '이 공연은 아직 시작되지 않았습니다. 기대해 주세요!',
+    en: 'This performance hasn’t started yet. Stay tuned!',
   },
   'tour.noSetlistStops': {
     zh: '本巡演暂无歌单',

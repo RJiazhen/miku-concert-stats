@@ -3,23 +3,25 @@ import type { SetlistShare } from '~/utils/setlist-image.ts'
 import { outputSetlist } from '~/utils/setlist-image.ts'
 import { computed, ref } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
-import { derivedItemSongIds, type ShowSetlistPrintItem, type ShowSetlistPrintRow } from '~~/shared/performance-setlists.ts'
+import { groupSlotCredits, setlistRowKey, derivedItemSongIds, type ShowSetlistPrintItem, type ShowSetlistPrintRow } from '~~/shared/performance-setlists.ts'
 import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance-date-label.ts'
 import type { Catalog, PerformanceShowSetlistItemRow, PerformanceShowSetlistRow } from '~~/shared/types.ts'
 import { songCharacterItems } from '~/composables/useCharacters.ts'
 import type { SongCharacterItem } from '~~/shared/characters.ts'
 import { useSongLookup } from '~/composables/useSongLookup.ts'
+import { alternateChoirs } from '~~/shared/ensemble-names.ts'
 import { useLocale } from '~/composables/useLocale.ts'
 import { isVocaloidSong, songCategoryLabel } from '~~/shared/repertoire.ts'
 import { splitNote } from '~~/shared/rotation.ts'
 import { parseNoteSelectors } from '~~/shared/setlist-slots.ts'
-import { localizeSetlistRemark, parseSetlistRemarks } from '~~/shared/setlist-remarks.ts'
+import { setlistRemarkLines, localizeSetlistRemark, parseSetlistRemarks } from '~~/shared/setlist-remarks.ts'
 import { producerNamesFor } from '~~/shared/producer-options.ts'
 import { producerPath } from '~~/shared/producers.ts'
 import rawRemarks from '~~/data/setlist-remarks.json'
 
 const props = defineProps<{
   share: SetlistShare
+  ensembles?: { id: number, city: string, orchestra?: string, choir?: string | null }[]
   catalog: Catalog
   /** Rows to print; a merged 演出 table passes every 场次 that played each row. */
   rows: ShowSetlistPrintRow[]
@@ -49,6 +51,9 @@ type SetlistTableRow = {
   producers: string[]
   /** The printed alternative, with the 場次 that played it. */
   entry: ShowSetlistPrintItem
+  credits: ShowSetlistPrintItem[]
+  choirGroup: ReturnType<typeof alternateChoirs>
+  singers: ShowSetlistPrintItem[]
 }
 
 /** The part of a `UTable` cell the span callbacks read. */
@@ -63,18 +68,25 @@ type SetlistRow = { original: SetlistTableRow }
  * span them and the numbering stays equal to the song count of one 場次.
  */
 const data = computed<SetlistTableRow[]>(() =>
-  props.rows.flatMap((row) =>
-    row.items.map((entry, index) => ({
-      position: row.position,
-      slotSize: row.items.length,
-      // Different credits and remarks for the same work still share its place in the programme.
-      replacement: row.items.some(({ item }) =>
-        item.song_id !== entry.item.song_id || item.medley_id !== entry.item.medley_id),
-      startsSlot: index === 0,
-      producers: producersOf(entry.item),
-      entry,
-    })),
-  ),
+  props.rows.flatMap((row) => {
+    const groups = groupSlotCredits(row)
+    return groups.map((credits, index) => {
+      const entry = credits[0]!
+      const sameVocals = credits.every(({ item }) => setlistRowKey(item) === setlistRowKey(entry.item))
+      return {
+        position: row.position,
+        slotSize: groups.length,
+        replacement: row.items.some(({ item }) =>
+          item.song_id !== entry.item.song_id || item.medley_id !== entry.item.medley_id),
+        startsSlot: index === 0,
+        producers: producersOf(entry.item),
+        entry,
+        credits,
+        choirGroup: alternateChoirs(credits.map(({ item }) => item.liveVocals)),
+        singers: sameVocals ? [entry] : credits,
+      }
+    })
+  }),
 )
 
 /** `rowspan` of the 序号 cell: the slot size on its first row, 1 on the absorbed rows. */
@@ -228,26 +240,25 @@ const showScopeOf = (item: ShowSetlistPrintItem): string => {
  * Drops fragments that only name a 场次 (those already appear as 仅日场 / 仅 8/11) and a bare
  * wiki footnote marker. A fragment with no translation keeps its stored text.
  */
-const songRemark = (notes: string | null): string => {
-  if (notes === null || notes.trim() === '') return ''
-  const remarks = splitNote(notes)
-    .filter((segment) => segment !== '※' && parseNoteSelectors(segment).length === 0)
+const songRemarks = (notes: string | null): string[] => {
+  if (notes === null || notes.trim() === '') return []
+  return splitNote(notes)
+    .filter((segment) => segment !== '※' && (Object.hasOwn(remarkTranslations, segment) || parseNoteSelectors(segment).length === 0))
     .map((segment) => localizeSetlistRemark(remarkTranslations, segment, locale.value))
-  return remarks.join('、')
 }
 
 /** Prefer the curated rotation label over dates inferred from show choices. */
 const rotationLabel = (item: ShowSetlistPrintItem): string => item.whenDisplay || showScopeOf(item)
 
-/**
- * 备注 cell: curated `whenDisplay` when present, else 场次 scope; then category / song remark.
- * Tour programmes must not rebuild notes by joining which shows picked an alt.
- */
-const remarkOf = (item: ShowSetlistPrintItem): string => {
-  const category = noteOf(item.item)
-  const scope = rotationLabel(item)
-  const parts = [scope, category === '—' ? '' : category, songRemark(item.item.notes)].filter((part) => part !== '')
-  return parts.length === 0 ? '—' : parts.join(' · ')
+const remarksOf = (credits: ShowSetlistPrintItem[]): string[] => {
+  const played = new Set(credits.flatMap((credit) => credit.shows?.map((show) => show.show_key) ?? []))
+  const coversAll = !!props.shows?.length && props.shows.every((show) => played.has(show.show_key))
+  return setlistRemarkLines(credits.map((credit) => {
+    const category = noteOf(credit.item)
+    const details = songRemarks(credit.item.notes)
+    if (category !== '—') details.unshift(category)
+    return { scope: rotationLabel(credit), details }
+  }), coversAll)
 }
 
 const pendingAction = ref<'download' | 'share' | null>(null)
@@ -259,7 +270,7 @@ async function exportImage(action: 'download' | 'share') {
   if (pendingAction.value) return
   pendingAction.value = action
   try {
-    const rows = data.value.map(({ position, startsSlot, replacement, entry }) => {
+    const rows = data.value.map(({ position, startsSlot, replacement, entry, credits }) => {
       const songs = songIdsOf(entry.item).map((id) => {
         const song = songById(id)
         const original = entry.item.performed_title ?? songName(id).trim()
@@ -272,7 +283,7 @@ async function exportImage(action: 'download' | 'share') {
       })
       return {
         number: startsSlot ? String(position).padStart(2, '0') : '',
-        rotation: replacement ? rotationLabel(entry) : '',
+        rotation: replacement ? credits.map(rotationLabel).join(' / ') : '',
         medley: medleyName(entry.item),
         songs,
       }
@@ -325,6 +336,17 @@ async function exportImage(action: 'download' | 'share') {
         {{ t('tour.shareSetlist') }}
       </UButton>
     </template>
+    <template v-if="ensembles?.length" #note>
+      <div class="space-y-1 text-sm">
+        <p v-for="credit in ensembles" :key="credit.id" class="flex flex-wrap gap-x-4 gap-y-1">
+          <span v-if="credit.city">{{ credit.city }}</span>
+          <span v-if="credit.orchestra"><strong>{{ t('setlist.orchestra') }}</strong>{{ credit.orchestra }}</span>
+          <span v-if="credit.choir !== undefined">
+            <strong>{{ t('setlist.choir') }}</strong>{{ credit.choir ?? t('setlist.ensembleUnknown') }}
+          </span>
+        </p>
+      </div>
+    </template>
     <template v-if="$slots['before-table']" #before-table>
       <slot name="before-table" />
     </template>
@@ -363,20 +385,34 @@ async function exportImage(action: 'download' | 'share') {
       </template>
     </template>
     <template #characters-cell="{ row }">
-      <div v-if="row.original.entry.item.liveVocals?.length === 0" class="flex flex-wrap items-center gap-2">
-        <CharacterChip :name="t('category.instrumental')" />
-        <CharacterChips
-          :items="originalLeadsOf(row.original.entry.item)"
-          :lead-label="t('setlist.instrumentalOriginal')"
-          class="text-muted"
-          empty=""
-        />
+      <div v-if="row.original.choirGroup" class="flex flex-wrap items-center gap-1">
+        <CharacterChips :names="row.original.choirGroup.leads" empty="" />
+        <template v-for="(choir, index) in row.original.choirGroup.choirs" :key="choir">
+          <span v-if="index" class="text-muted">/</span>
+          <CharacterChips :names="[choir]" />
+        </template>
       </div>
-      <CharacterChips v-else-if="row.original.entry.item.liveVocals" :names="row.original.entry.item.liveVocals" />
-      <CharacterChips v-else :items="originalCharactersOf(row.original.entry.item)" />
+      <template v-else>
+        <div v-for="(credit, index) in row.original.singers" :key="index">
+          <span v-if="row.original.singers.length > 1" class="text-muted">{{ rotationLabel(credit) }}</span>
+          <div v-if="credit.item.liveVocals?.length === 0" class="flex flex-wrap items-center gap-2">
+            <CharacterChip :name="t('category.instrumental')" />
+            <CharacterChips
+              :items="originalLeadsOf(credit.item)"
+              :lead-label="t('setlist.instrumentalOriginal')"
+              class="text-muted"
+              empty=""
+            />
+          </div>
+          <CharacterChips v-else-if="credit.item.liveVocals" :names="credit.item.liveVocals" />
+          <CharacterChips v-else :items="originalCharactersOf(credit.item)" />
+        </div>
+      </template>
     </template>
     <template #note-cell="{ row }">
-      <span class="block text-xs break-words">{{ remarkOf(row.original.entry) }}</span>
+      <span v-for="(line, index) in remarksOf(row.original.credits)" :key="index" class="block text-xs break-words">
+        {{ line }}
+      </span>
     </template>
   </TableSection>
 </template>

@@ -6,6 +6,8 @@ import { computed } from 'vue'
 import { derivedItemsByShow, mergeShowSetlists, type ShowSetlistPrintRow } from '~~/shared/performance-setlists.ts'
 import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance-date-label.ts'
 import type { Catalog, PerformanceSetlistRow, PerformanceShowSetlistItemRow, PerformanceShowSetlistRow } from '~~/shared/types.ts'
+import ensembleData from '~~/data/performance-ensembles.json'
+import { ensembleName } from '~~/shared/ensemble-names.ts'
 import { useLocale } from '~/composables/useLocale.ts'
 
 const props = defineProps<{
@@ -13,9 +15,10 @@ const props = defineProps<{
   catalog: Catalog
   performanceId: number
   reviewedGroup?: TourSetlistGroup
+  showEnsembleCities: boolean
 }>()
 
-const { t } = useLocale()
+const { t, locale } = useLocale()
 
 /** Derived 演出 row, or null when the catalog has no derived layer for this 演出. */
 const setlist = computed<PerformanceSetlistRow | null>(
@@ -28,6 +31,24 @@ const shows = computed<PerformanceShowSetlistRow[]>(() =>
     .filter((row) => props.reviewedGroup?.showKeys?.includes(row.show_key) ?? (row.performance_id === props.performanceId))
     .sort((left, right) => (left.date ?? '9999').localeCompare(right.date ?? '9999') || showSlotOrder(left.half) - showSlotOrder(right.half)),
 )
+
+// A missing choir field means no credit. A null name means the choir is unnamed.
+const ensembles: Partial<Record<number, { orchestra?: string, choir?: string | null }>> = ensembleData
+const ensembleCredits = computed(() => {
+  const group = props.reviewedGroup
+  const ids = new Set(shows.value.map((show) => show.performance_id))
+  return [...ids].flatMap((id) => {
+    const credit = ensembles[id]
+    const city = props.showEnsembleCities && group ? group.cityLabels[group.performanceIds.indexOf(id)] ?? '' : ''
+    if (!credit) return []
+    const { orchestra, choir } = credit
+    return [{
+      id, city,
+      orchestra: orchestra && ensembleName(orchestra, locale.value),
+      choir: choir && ensembleName(choir, locale.value),
+    }]
+  })
+})
 
 /** Ordered rows of one 场次. */
 const itemsOf = (showKey: string): PerformanceShowSetlistItemRow[] =>
@@ -67,16 +88,15 @@ const stopLabel = (row: PerformanceShowSetlistRow): string => {
   return [city, half].filter(Boolean).join(' ')
 }
 
-/** Local show start times for the active programme, including both halves of split stops. */
-const startTimes = computed(() => shows.value.map((show) => {
-  const time = show.showtime_local ?? props.catalog.performances.find((p) => p.id === show.performance_id)?.showtime_local
-  return time ? [stopLabel(show), time].filter(Boolean).join(' ') : ''
-}).filter(Boolean).join(' · '))
-
 /** One merged programme for the whole 演出, or null when the shows must stay separate. */
 const mergedRows = computed<ShowSetlistPrintRow[] | null>(() => {
   if (shows.value.length < 2) return null
-  if (props.reviewedGroup) return reviewedProgrammeRows(props.catalog, shows.value, stopLabel)
+  if (props.reviewedGroup) return reviewedProgrammeRows(props.catalog, shows.value, stopLabel, (played) => {
+    const labels = played.map(stopLabel).join(' / ')
+    return played.some((show) => show.half)
+      ? t('setlist.onlyShows', { shows: labels })
+      : t('setlist.onlyCity', { city: labels })
+  })
   const merged = mergeShowSetlists(shows.value, derivedItemsByShow(props.catalog, props.performanceId))
   return merged?.mergeable === true ? merged.rows : null
 })
@@ -105,12 +125,12 @@ const lengthSummary = computed<string>(() => {
       <ShowSetlistTable
         v-if="mergedRows"
         :share="share"
+        :ensembles="ensembleCredits"
         :catalog="catalog"
         :rows="mergedRows"
         :shows="shows"
         :title="t('setlist.mergedTitle')"
         :count="lengthSummary"
-        :note="reviewedGroup ? startTimes : undefined"
       >
         <template v-if="$slots['before-table']" #before-table>
           <slot name="before-table" />
@@ -121,6 +141,7 @@ const lengthSummary = computed<string>(() => {
       <ShowSetlistTable
         v-else-if="singleShow"
         :share="share"
+        :ensembles="ensembleCredits"
         :catalog="catalog"
         :rows="singleShowRows"
         :title="t('setlist.title')"
@@ -136,6 +157,7 @@ const lengthSummary = computed<string>(() => {
           v-for="(show, showIndex) in shows"
           :key="show.show_key"
           :share="share"
+          :ensembles="ensembleCredits.filter((credit) => credit.id === show.performance_id)"
           :catalog="catalog"
           :rows="rowsOf(show)"
           :title="showLabel(show)"

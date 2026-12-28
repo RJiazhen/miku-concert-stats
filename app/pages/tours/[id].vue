@@ -178,17 +178,6 @@ const stopEntries = computed(() =>
   }),
 )
 
-/** Only announce a future tour when every scheduled stop is still ahead. */
-const tourNotStarted = computed(() => {
-  const scheduled = stopEntries.value.filter(({ statusNote }) =>
-    statusNote === null || statusNote.status === 'upcoming',
-  )
-  const now = new Date()
-  return scheduled.length > 0 && scheduled.every(({ performance }) =>
-    performance.start_date !== null && !concertHasStarted(performance, now),
-  )
-})
-
 /** Compact `M/D` (or range) for snake nodes. */
 const shortStopDate = (startDate: string | null, endDate: string | null): string => {
   if (startDate === null || startDate.length < 10) return '—'
@@ -323,6 +312,13 @@ const activeEntry = computed(
     null,
 )
 
+const stopNotStarted = computed(() => {
+  const entry = activeEntry.value
+  if (!entry) return false
+  if (entry.statusNote) return entry.statusNote.status === 'upcoming'
+  return !!entry.performance.start_date && !concertHasStarted(entry.performance, new Date())
+})
+
 const selectedProgramme = ref('')
 
 /** Programme group for the active stop (shared setlist). */
@@ -380,7 +376,7 @@ watch(activeStopId, (value, previous) => {
 const tourTitle = computed(() => localizeTourName(tour.value?.name ?? '', series.value?.name ?? ''))
 
 /** Sum shows by city in tour order for the programme being exported. */
-const exportCityCounts = computed(() => {
+const programmeCityCounts = computed(() => {
   const counts = new Map<string, number>()
   const ids = activeSetlistGroup.value?.performanceIds
   for (const { performance, cityTabLabel, showCount } of stopEntries.value) {
@@ -388,8 +384,12 @@ const exportCityCounts = computed(() => {
     const count = activeSetlistGroup.value?.showKeys?.filter((key) => key.startsWith(`${performance.id}:`)).length ?? showCount
     if (count > 0) counts.set(cityTabLabel, (counts.get(cityTabLabel) ?? 0) + count)
   }
-  return Array.from(counts, ([city, n]) => city + ' ' + t('tour.timelineShowCount', { n })).join('  ·  ')
+  return counts
 })
+
+const exportCityCounts = computed(() =>
+  Array.from(programmeCityCounts.value, ([city, n]) => city + ' ' + t('tour.timelineShowCount', { n })).join('  ·  '),
+)
 
 /** Capture the visible programme and selected artwork for the exported setlist. */
 const shareInfo = computed(() => ({
@@ -591,7 +591,7 @@ useHead({ title: computed(() => tourTitle.value || t('tour.notFound')) })
         <h2 class="sr-only">{{ t('tour.setlistHeading') }}</h2>
 
         <UAlert
-          v-if="activeEntry?.statusNote"
+          v-if="activeEntry?.statusNote && !(stopNotStarted && activeSetlistGroup === null)"
           :color="activeEntry.statusNote.status === 'cancelled' ? 'error' : 'warning'"
           variant="subtle"
           icon="i-lucide-calendar-x"
@@ -622,10 +622,11 @@ useHead({ title: computed(() => tourTitle.value || t('tour.notFound')) })
         />
         <UAlert
           v-if="activeSetlistGroup === null"
-          :color="tourNotStarted ? 'info' : 'warning'"
+          :color="stopNotStarted ? 'info' : 'warning'"
           variant="subtle"
           icon="i-lucide-info"
-          :title="tourNotStarted ? t('tour.notStarted') : t('tour.noSetlistStops')"
+          :title="stopNotStarted ? t('tour.stopNotStarted') : t('tour.noSetlistStops')"
+          :description="stopNotStarted ? activeEntry?.statusNote?.note ?? undefined : undefined"
         />
         <ShowSetlistTable
           :share="shareInfo"
@@ -641,6 +642,7 @@ useHead({ title: computed(() => tourTitle.value || t('tour.notFound')) })
           v-else-if="catalog && setlistPerformanceId !== null"
           :catalog="catalog"
           :performance-id="setlistPerformanceId"
+          :show-ensemble-cities="programmeCityCounts.size > 1"
           :reviewed-group="activeSetlistGroup?.showKeys ? activeSetlistGroup : undefined"
         />
       </section>

@@ -12,6 +12,7 @@ export const reviewedProgrammeRows = (
   catalog: Catalog,
   shows: readonly PerformanceShowSetlistRow[],
   label: (show: PerformanceShowSetlistRow) => string,
+  exclusiveLabel?: (played: PerformanceShowSetlistRow[]) => string,
 ): ShowSetlistPrintRow[] => {
   const slots = new Map<string, Map<string, ShowSetlistPrintItem>>()
   for (const show of shows) {
@@ -30,13 +31,19 @@ export const reviewedProgrammeRows = (
     }
   }
   const order = new Intl.Collator('en', { numeric: true })
-  return [...slots].sort(([a], [b]) => order.compare(a, b)).map(([, variants], index) => ({
-    position: index + 1,
-    items: [...variants.values()].map((entry) => ({
-      ...entry,
-      whenDisplay: entry.shows?.length === shows.length ? null : entry.shows?.map(label).join(' / '),
-    })),
-  }))
+  return [...slots].sort(([a], [b]) => order.compare(a, b)).map(([, variants], index) => {
+    const entries = [...variants.values()]
+    // A replacement still fills this position. Only an absent part makes the slot exclusive.
+    const partial = entries.reduce((count, entry) => count + (entry.shows?.length ?? 0), 0) < shows.length
+    return {
+      position: index + 1,
+      items: entries.map((entry) => {
+        const played = entry.shows ?? []
+        const scope = partial && exclusiveLabel ? exclusiveLabel(played) : played.map(label).join(' / ')
+        return { ...entry, whenDisplay: played.length === shows.length ? null : scope }
+      }),
+    }
+  })
 }
 
 /** One stop candidate for tour setlist grouping / tabs. */

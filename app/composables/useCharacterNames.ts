@@ -8,6 +8,7 @@ import {
   parseCharacterNames,
   type CharacterNameFile,
 } from '~~/shared/character-names.ts'
+import { ensembleName } from '~~/shared/ensemble-names.ts'
 import { useLocale } from './useLocale.ts'
 
 /** Parsed once: the character list is static build-time data. */
@@ -21,7 +22,8 @@ export const useCharacterNames = () => {
   const { locale } = useLocale()
 
   /** Chinese, English, or sourced Korean name when that language is active, otherwise the canonical name. */
-  const localizeCharacter = (name: string): string => localizeCharacterName(characterNameFile, name, locale.value)
+  const localizeCharacter = (name: string): string =>
+    ensembleName(localizeCharacterName(characterNameFile, name, locale.value), locale.value)
 
   /** Compares two canonical names by the label each shows in the active language. */
   const compareCharacters = (left: string, right: string): number =>

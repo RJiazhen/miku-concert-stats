@@ -83,6 +83,27 @@ export default {
     ko: ' (메들리: {songs})',
     en: ' (medley: {songs})',
   },
+  'setlist.orchestra': {
+    zh: '演奏乐团：',
+    'zh-Hant': '演奏樂團：',
+    ja: '演奏：',
+    ko: '연주 단체: ',
+    en: 'Orchestra: ',
+  },
+  'setlist.choir': {
+    zh: '合唱团：',
+    'zh-Hant': '合唱團：',
+    ja: '合唱：',
+    ko: '합창단: ',
+    en: 'Choir: ',
+  },
+  'setlist.ensembleUnknown': {
+    zh: '名称不详',
+    'zh-Hant': '名稱不詳',
+    ja: '名称不明',
+    ko: '명칭 미상',
+    en: 'Name unknown',
+  },
   'setlist.mergedTitle': {
     zh: '合并歌单',
     'zh-Hant': '合併歌單',
@@ -124,6 +145,13 @@ export default {
     ja: '夜公演のみ',
     ko: '밤 공연만',
     en: 'Night shows only',
+  },
+  'setlist.onlyCity': {
+    zh: '仅{city}场',
+    'zh-Hant': '僅{city}場',
+    ja: '{city}公演のみ',
+    ko: '{city} 공연만',
+    en: '{city} only',
   },
   'setlist.onlyShows': {
     zh: '仅 {shows}',

@@ -63,3 +63,21 @@ export const localizeSetlistRemark = (file: SetlistRemarkFile, source: string, l
   }
   return source
 }
+
+/** Print shared details once. Keep show labels for exceptions and partial appearances. */
+export const setlistRemarkLines = (
+  credits: { scope: string, details: string[] }[],
+  coversAllShows: boolean,
+): string[] => {
+  const common = coversAllShows && credits.length > 1
+    ? credits[0]!.details.filter((detail) => credits.every(({ details }) => details.includes(detail)))
+    : []
+  const lines = common.length ? [common.join('、')] : []
+  for (const { scope, details } of credits) {
+    const remaining = details.filter((detail) => !common.includes(detail))
+    if (coversAllShows && credits.length > 1 && !remaining.length) continue
+    const line = [scope, remaining.join('、')].filter(Boolean).join(' · ')
+    if (line) lines.push(line)
+  }
+  return lines.length ? lines : ['—']
+}
