@@ -104,6 +104,7 @@ Optimize toward a small, meaningful suite — see [.agents/rules/testing.md](.ag
 - Cover behavior that can regress; skip duplicates of the same assertion path.
 - When editing tests, remove obsolete or unnecessary cases in the same change when safe.
 - Do not add tests that only mirror implementation details with no failure signal.
+- Omit passing test, typecheck, or lint results from replies; report checks only on failure or unresolved issues.
 
 ## Visual design plan (GUI)
 

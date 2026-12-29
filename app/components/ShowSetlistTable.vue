@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { SetlistShare } from '~/utils/setlist-image.ts'
-import { outputSetlist } from '~/utils/setlist-image.ts'
+import { buildSetlistExportTracks, outputSetlist } from '~/utils/setlist-image.ts'
 import { computed, ref } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
-import { groupSlotCredits, setlistRowKey, derivedItemSongIds, type ShowSetlistPrintItem, type ShowSetlistPrintRow } from '~~/shared/performance-setlists.ts'
+import { describeSetlistProgrammes, formatSetlistNumber, groupSlotCredits, medleyRemarkSpans, setlistRowKey, derivedItemSongIds, type ShowSetlistPrintItem, type ShowSetlistPrintRow, type SetlistProgrammeRow } from '~~/shared/performance-setlists.ts'
 import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance-date-label.ts'
 import type { Catalog, PerformanceShowSetlistItemRow, PerformanceShowSetlistRow } from '~~/shared/types.ts'
 import { songCharacterItems } from '~/composables/useCharacters.ts'
@@ -12,9 +12,8 @@ import { useSongLookup } from '~/composables/useSongLookup.ts'
 import { alternateChoirs } from '~~/shared/ensemble-names.ts'
 import { useLocale } from '~/composables/useLocale.ts'
 import { isVocaloidSong, songCategoryLabel } from '~~/shared/repertoire.ts'
-import { splitNote } from '~~/shared/rotation.ts'
 import { parseNoteSelectors } from '~~/shared/setlist-slots.ts'
-import { setlistRemarkLines, localizeSetlistRemark, parseSetlistRemarks } from '~~/shared/setlist-remarks.ts'
+import { setlistRemarkLines, splitMedleyRemark, localizeSetlistRemark, normalizeSetlistRemark, parseSetlistRemarks } from '~~/shared/setlist-remarks.ts'
 import { producerNamesFor } from '~~/shared/producer-options.ts'
 import { producerPath } from '~~/shared/producers.ts'
 import rawRemarks from '~~/data/setlist-remarks.json'
@@ -35,20 +34,42 @@ const props = defineProps<{
   note?: string | null
 }>()
 
-const { songById, songName, songHref, vocadbSongUrl } = useSongLookup()
+const { songById, songName, songHref } = useSongLookup()
 const { locale, t } = useLocale()
 const remarkTranslations = parseSetlistRemarks(rawRemarks)
 
-/** One table row: a single song or medley of a printed 序号. */
+/** One table row: a single song or a medley part of a printed 序号. */
 type SetlistTableRow = {
   /** 序号 shared by every alternative at this slot. */
   position: number
-  /** Alternatives printed under the 序号; 1 for an ordinary row. */
-  slotSize: number
+  /** Plain numeric programme ordinal, printed once per group, e.g. `3`, `10`, `16`. */
+  programmeNumber: string
+  /** Display-only zero-padded programme number, e.g. `03`, `10`, `16`. */
+  displayNumber: string
+  /** Real programme metadata from this row's own medleyPart data. */
+  programme: SetlistProgrammeRow
   replacement: boolean
   /** Whether this row owns the merged 序号 cell. */
-  startsSlot: boolean
+  startsProgramme: boolean
+  /** Whether this row is the first visual row of a medley part. */
+  startsPart: boolean
+  /** Whether this row is the last visual row of its programme group. */
+  endsProgramme: boolean
+  /** Whether the printed alternative itself carries medleyPart data. */
+  medleyPart: boolean
+  /** Group-internal order of this medley part, 1-based. */
+  part: number
+  /** Accessible label of the medley part, e.g. `第 2 首`. */
+  partLabel: string | null
+  /** Compact medley tag printed next to the spanning 序号, only on the group's first row. */
+  medleyTag: string | null
   producers: string[]
+  /** Displayed 备注 lines in the active locale. */
+  remarks: string[]
+  /** `rowspan` of this row's 备注 cell after merging repeated medley remarks. */
+  remarkRowSpan: number
+  /** Whether this row prints the 备注 cell; false when an earlier medley row's span covers it. */
+  startsRemark: boolean
   /** The printed alternative, with the 場次 that played it. */
   entry: ShowSetlistPrintItem
   credits: ShowSetlistPrintItem[]
@@ -66,44 +87,97 @@ type SetlistRow = { original: SetlistTableRow }
  * Flattens the printed rows into one table row per song or medley.
  * A slot of alternatives becomes several rows with the same `position`, so the 序号 cell can
  * span them and the numbering stays equal to the song count of one 場次.
+ * Programme and medley metadata always come from each printed row's own `medleyPart` entries,
+ * never from an assumed shared medley length across shows.
  */
-const data = computed<SetlistTableRow[]>(() =>
-  props.rows.flatMap((row) => {
+const data = computed<SetlistTableRow[]>(() => {
+  const programmes = describeSetlistProgrammes(props.rows)
+  const rows = props.rows.flatMap((row, rowIndex) => {
     const groups = groupSlotCredits(row)
+    const programme = programmes[rowIndex]!
+    // The first medley alternative in the row owns the `#n` badge even when a non-medley
+    // replacement alternative for another show occupies an earlier group on the same printed row.
+    const firstMedleyIndex = groups.findIndex((credits) => credits[0]?.item.medleyPart !== undefined)
     return groups.map((credits, index) => {
       const entry = credits[0]!
       const sameVocals = credits.every(({ item }) => setlistRowKey(item) === setlistRowKey(entry.item))
+      const startsProgramme = programme.startsGroup && index === 0
+      const medleyPart = entry.item.medleyPart !== undefined
+      // Only the first medley alternative of a medley part prints its `#n` badge.
+      const startsPart = programme.startsPart && medleyPart && index === firstMedleyIndex
       return {
         position: row.position,
-        slotSize: groups.length,
+        programmeNumber: programme.number,
+        displayNumber: formatSetlistNumber(programme.number),
+        programme,
         replacement: row.items.some(({ item }) =>
           item.song_id !== entry.item.song_id || item.medley_id !== entry.item.medley_id),
-        startsSlot: index === 0,
+        startsProgramme,
+        startsPart,
+        endsProgramme: programme.endsGroup && index === groups.length - 1,
+        medleyPart,
+        part: programme.part,
+        partLabel: medleyPart ? t('setlist.medleyPartLabel', { n: programme.part }) : null,
+        medleyTag: startsProgramme && programme.medley ? t('setlist.medleyTag') : null,
         producers: producersOf(entry.item),
+        remarks: remarksOf(credits),
+        remarkRowSpan: 1,
+        startsRemark: true,
         entry,
         credits,
         choirGroup: alternateChoirs(credits.map(({ item }) => item.liveVocals)),
         singers: sameVocals ? [entry] : credits,
       }
     })
-  }),
-)
+  })
+  const spans = medleyRemarkSpans(rows.map((row) => ({
+    medleyPart: row.entry.item.medleyPart !== undefined,
+    programmeNumber: row.programme.number,
+    medleyId: row.entry.item.medleyPart?.id ?? null,
+    remarks: row.remarks,
+  })))
+  return rows.map((row, index) => ({
+    ...row,
+    remarkRowSpan: spans[index]!.rowSpan,
+    startsRemark: spans[index]!.starts,
+  }))
+})
 
-/** `rowspan` of the 序号 cell: the slot size on its first row, 1 on the absorbed rows. */
+/** `rowspan` of the 序号 cell: the whole printed group on its first row, 1 elsewhere. */
 const positionRowSpan = (cell: SetlistCell): string =>
-  cell.row.original.startsSlot ? String(cell.row.original.slotSize) : '1'
+  cell.row.original.startsProgramme ? String(cell.row.original.programme.rowSpan) : '1'
 
 /** Hides the 序号 cell of an absorbed row, whose space the slot's `rowspan` already covers. */
 const positionCellClass = (cell: SetlistCell): string => {
-  const { startsSlot, replacement } = cell.row.original
-  if (!startsSlot) return 'hidden'
-  // A shared 序号 is emphasized the way merged setlist slots share one index cell.
-  return replacement ? 'align-top font-mono text-base text-highlighted' : 'font-mono text-muted'
+  if (!cell.row.original.startsProgramme) return 'hidden'
+  return 'align-top font-mono tabular-nums text-muted'
 }
 
-/** Outlines every row of a slot, so a substitution reads as one block rather than two songs. */
-const rowClass = (row: SetlistRow): string =>
-  row.original.replacement ? 'border-t border-miku-500/30' : ''
+/** `rowspan` of the 备注 cell: consecutive medley rows with the same wording on the first, 1 elsewhere. */
+const noteRowSpan = (cell: SetlistCell): string =>
+  cell.row.original.startsRemark ? String(cell.row.original.remarkRowSpan) : '1'
+
+/** Hides the 备注 cell of an absorbed medley row, whose space the first row's `rowspan` covers. */
+const noteCellClass = (cell: SetlistCell): string => {
+  if (!cell.row.original.startsRemark) return 'hidden'
+  return 'w-56 min-w-56 max-w-56 align-top whitespace-normal break-words pe-5'
+}
+
+/**
+ * Whether a printed row belongs to a medley programme group, including a one-song alternative
+ * whose own item has no `medleyPart` or a legacy row pointing at a `medley_id`.
+ */
+const belongsToMedley = (row: Pick<SetlistTableRow, 'programme' | 'entry'>): boolean =>
+  row.programme.medley || row.entry.item.medley_id !== null
+
+/**
+ * Tints every row of a medley programme group without extra frame lines.
+ * Non-medley replacement rows keep their top outline.
+ */
+const rowClass = (row: SetlistRow): string => {
+  if (belongsToMedley(row.original)) return 'bg-miku-500/5 dark:bg-miku-500/10'
+  return row.original.replacement ? 'border-t! border-t-miku-500/30' : ''
+}
 
 /**
  * Columns. A merged table puts the 场次 of each alternative inside 备注 instead of giving it a
@@ -113,24 +187,33 @@ const columns = computed<TableColumn<SetlistTableRow>[]>(() => [
   {
     id: 'position',
     header: t('col.position'),
-    meta: { rowspan: { td: positionRowSpan }, class: { th: 'w-14', td: positionCellClass } },
+    meta: { rowspan: { td: positionRowSpan }, class: { th: 'w-14 align-top', td: positionCellClass } },
   },
-  { id: 'song', header: t('col.song') },
+  {
+    id: 'song',
+    header: t('col.song'),
+    meta: { class: { th: 'align-top', td: 'align-top' } },
+  },
   {
     id: 'producers',
     header: t('nav.producers'),
-    meta: { class: { td: 'min-w-28 max-w-44 whitespace-normal break-words text-muted' } },
+    meta: { class: { th: 'align-top', td: 'min-w-28 max-w-44 align-top whitespace-normal break-words text-muted' } },
   },
-  { id: 'characters', header: t('col.characters') },
+  {
+    id: 'characters',
+    header: t('col.characters'),
+    meta: { class: { th: 'align-top', td: 'align-top' } },
+  },
   {
     id: 'note',
     header: t('col.note'),
     // Fixed width so city-tab switches do not reflow the whole table.
     // Override UTable’s whitespace-nowrap and keep pe room so long remarks wrap, not clip.
     meta: {
+      rowspan: { td: noteRowSpan },
       class: {
-        th: 'w-56 min-w-56 max-w-56 pe-5',
-        td: 'w-56 min-w-56 max-w-56 align-top whitespace-normal break-words pe-5',
+        th: 'w-56 min-w-56 max-w-56 pe-5 align-top',
+        td: noteCellClass,
       },
     },
   },
@@ -238,24 +321,31 @@ const showScopeOf = (item: ShowSetlistPrintItem): string => {
 /**
  * Song-specific remark for the 备注 cell, in the active language.
  * Drops fragments that only name a 场次 (those already appear as 仅日场 / 仅 8/11) and a bare
- * wiki footnote marker. A fragment with no translation keeps its stored text.
+ * wiki footnote marker. A specific medley title is printed only on its group's first part, so
+ * repeated per-part notes do not duplicate the title. A fragment with no translation keeps its
+ * stored text.
  */
-const songRemarks = (notes: string | null): string[] => {
+const songRemarks = (item: PerformanceShowSetlistItemRow): string[] => {
+  const notes = item.notes
   if (notes === null || notes.trim() === '') return []
-  return splitNote(notes)
+  const { titles, details } = splitMedleyRemark(notes)
+  const shownTitles = item.medleyPart === undefined || item.medleyPart.position === 1 ? titles : []
+  return [...shownTitles, ...details]
     .filter((segment) => segment !== '※' && (Object.hasOwn(remarkTranslations, segment) || parseNoteSelectors(segment).length === 0))
-    .map((segment) => localizeSetlistRemark(remarkTranslations, segment, locale.value))
+    .map((segment) => normalizeSetlistRemark(localizeSetlistRemark(remarkTranslations, segment, locale.value)))
+    .filter((segment) => segment !== '')
 }
 
-/** Prefer the curated rotation label over dates inferred from show choices. */
-const rotationLabel = (item: ShowSetlistPrintItem): string => item.whenDisplay || showScopeOf(item)
+/** Prefer the curated rotation label over dates inferred from show choices, normalized alike. */
+const rotationLabel = (item: ShowSetlistPrintItem): string =>
+  normalizeSetlistRemark(item.whenDisplay || showScopeOf(item))
 
 const remarksOf = (credits: ShowSetlistPrintItem[]): string[] => {
   const played = new Set(credits.flatMap((credit) => credit.shows?.map((show) => show.show_key) ?? []))
   const coversAll = !!props.shows?.length && props.shows.every((show) => played.has(show.show_key))
   return setlistRemarkLines(credits.map((credit) => {
     const category = noteOf(credit.item)
-    const details = songRemarks(credit.item.notes)
+    const details = songRemarks(credit.item)
     if (category !== '—') details.unshift(category)
     return { scope: rotationLabel(credit), details }
   }), coversAll)
@@ -270,23 +360,19 @@ async function exportImage(action: 'download' | 'share') {
   if (pendingAction.value) return
   pendingAction.value = action
   try {
-    const rows = data.value.map(({ position, startsSlot, replacement, entry, credits }) => {
-      const songs = songIdsOf(entry.item).map((id) => {
+    const rows = buildSetlistExportTracks(props.rows, {
+      medleyTag: t('setlist.medleyTag'),
+      rotationOf: (credit) => rotationLabel(credit),
+      songsOf: ({ item }) => songIdsOf(item).map((id) => {
         const song = songById(id)
-        const original = entry.item.performed_title ?? songName(id).trim()
-        const title = entry.item.performed_title ?? titleView(id, original).primary
+        const original = item.performed_title ?? songName(id).trim()
+        const title = item.performed_title ?? titleView(id, original).primary
         return {
           title,
           original: original === title ? '' : original,
           producers: song ? producerNamesFor(song).join(' / ') : '',
         }
-      })
-      return {
-        number: startsSlot ? String(position).padStart(2, '0') : '',
-        rotation: replacement ? credits.map(rotationLabel).join(' / ') : '',
-        medley: medleyName(entry.item),
-        songs,
-      }
+      }),
     })
     const label = props.shows ? props.share.cityCounts : props.title
     const first = props.shows?.[0]
@@ -351,31 +437,45 @@ async function exportImage(action: 'download' | 'share') {
       <slot name="before-table" />
     </template>
     <template #position-cell="{ row }">
-      {{ row.original.position }}
+      <span class="flex flex-col items-center gap-0.5 leading-tight">
+        <span>{{ row.original.displayNumber }}</span>
+        <span
+          v-if="row.original.medleyTag"
+          class="text-[9px] font-normal leading-none tracking-[0.06em] text-muted/45"
+        >{{ row.original.medleyTag }}</span>
+      </span>
     </template>
     <template #song-cell="{ row }">
-      <template v-if="row.original.entry.item.medley_id !== null">
-        <span class="text-highlighted">{{ medleyName(row.original.entry.item) }}</span>
-        <span class="text-muted">{{ t('setlist.medleyParts', { songs: songIdsOf(row.original.entry.item).map((id) => songName(id)).join(' / ') }) }}</span>
-      </template>
-      <span v-else class="inline-flex flex-wrap items-center gap-x-1">
-        <template v-for="(songId, index) in songIdsOf(row.original.entry.item)" :key="songId">
-          <span v-if="index > 0" class="text-muted">/</span>
-          <ULink :to="songHref(songId)" class="text-highlighted hover:text-primary">
-            <template v-if="row.original.entry.item.performed_title">{{ row.original.entry.item.performed_title }}</template>
-            <SongTitle v-else :song-id="songId" :original="songName(songId)" />
-          </ULink>
-          <ULink
-            v-if="vocadbSongUrl(songId)"
-            :to="vocadbSongUrl(songId) ?? ''"
-            target="_blank"
-            class="shrink-0 text-dimmed hover:text-primary"
-            aria-label="VocaDB"
-          >
-            <UIcon name="i-lucide-external-link" class="size-3" />
-          </ULink>
+      <div
+        class="flex items-start"
+        :class="row.original.medleyPart ? 'gap-0.5 -ms-3' : ''"
+      >
+        <span
+          v-if="row.original.medleyPart && row.original.startsPart"
+          class="mt-px inline-flex w-2.5 shrink-0 items-baseline justify-end font-mono text-[9px] leading-5 tabular-nums text-muted/60"
+          :aria-label="row.original.partLabel ?? undefined"
+        ><span class="text-[7px] text-muted/40">#</span>{{ row.original.part }}</span>
+        <span
+          v-else-if="row.original.medleyPart"
+          class="mt-px inline-flex w-2.5 shrink-0"
+          aria-hidden="true"
+        />
+        <template v-if="row.original.entry.item.medley_id !== null">
+          <span>
+            <span class="block text-highlighted">{{ medleyName(row.original.entry.item) }}</span>
+            <span class="block text-muted">{{ t('setlist.medleyParts', { songs: songIdsOf(row.original.entry.item).map((id) => songName(id)).join(' / ') }) }}</span>
+          </span>
         </template>
-      </span>
+        <span v-else class="inline-flex flex-wrap items-baseline gap-x-1">
+          <template v-for="(songId, index) in songIdsOf(row.original.entry.item)" :key="songId">
+            <span v-if="index > 0" class="text-muted">/</span>
+            <ULink :to="songHref(songId)" class="text-highlighted hover:text-primary">
+              <template v-if="row.original.entry.item.performed_title">{{ row.original.entry.item.performed_title }}</template>
+              <SongTitle v-else :song-id="songId" :original="songName(songId)" />
+            </ULink>
+          </template>
+        </span>
+      </div>
     </template>
     <template #producers-cell="{ row }">
       <span v-if="!row.original.producers.length">—</span>
@@ -385,7 +485,7 @@ async function exportImage(action: 'download' | 'share') {
       </template>
     </template>
     <template #characters-cell="{ row }">
-      <div v-if="row.original.choirGroup" class="flex flex-wrap items-center gap-1">
+      <div v-if="row.original.choirGroup" class="flex flex-wrap items-start gap-1">
         <CharacterChips :names="row.original.choirGroup.leads" empty="" />
         <template v-for="(choir, index) in row.original.choirGroup.choirs" :key="choir">
           <span v-if="index" class="text-muted">/</span>
@@ -395,10 +495,12 @@ async function exportImage(action: 'download' | 'share') {
       <template v-else>
         <div v-for="(credit, index) in row.original.singers" :key="index">
           <span v-if="row.original.singers.length > 1" class="text-muted">{{ rotationLabel(credit) }}</span>
-          <div v-if="credit.item.liveVocals?.length === 0" class="flex flex-wrap items-center gap-2">
+          <div v-if="credit.item.liveVocals?.length === 0" class="flex flex-wrap items-start gap-2">
             <CharacterChip :name="t('category.instrumental')" />
             <CharacterChips
               :items="originalLeadsOf(credit.item)"
+              :limit="2"
+              :desktop-limit="7"
               :lead-label="t('setlist.instrumentalOriginal')"
               class="text-muted"
               empty=""
@@ -410,7 +512,7 @@ async function exportImage(action: 'download' | 'share') {
       </template>
     </template>
     <template #note-cell="{ row }">
-      <span v-for="(line, index) in remarksOf(row.original.credits)" :key="index" class="block text-xs break-words">
+      <span v-for="(line, index) in row.original.remarks" :key="index" class="block text-xs break-words">
         {{ line }}
       </span>
     </template>

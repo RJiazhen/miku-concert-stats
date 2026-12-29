@@ -5,45 +5,103 @@
  */
 import { derivedItemsByShow, setlistRowKey, type ShowSetlistPrintItem, type ShowSetlistPrintRow } from './performance-setlist-query.ts'
 import { tourProgrammeOf } from './tour-programme.ts'
-import type { Catalog, PerformanceRow, PerformanceShowSetlistRow } from './types.ts'
+import type { Catalog, PerformanceRow, PerformanceShowSetlistItemRow, PerformanceShowSetlistRow } from './types.ts'
 
-/** Align expanded tracks by programme slot and part, retaining each show's actual running order. */
+/** One track of one show placed at its reviewed programme base slot. */
+type ReviewedTrack = {
+  item: PerformanceShowSetlistItemRow
+  show: PerformanceShowSetlistRow
+  base: string
+  part: number
+}
+
+/**
+ * Signature of one show's medley sequence at a base slot, to tell shared from show-specific medleys.
+ * Singers are ignored: a choir substitution on the same medley parts stays an alternative at the
+ * real part number, while a different medley or a different part count keeps separate shows apart.
+ */
+const medleySignatureOf = (tracks: readonly ReviewedTrack[]): string =>
+  tracks.map(({ item, part }) => JSON.stringify([
+    part,
+    item.song_id,
+    item.notes,
+    item.performed_title,
+  ])).join('|')
+
+/**
+ * Align expanded tracks by programme slot and part, retaining each show's actual running order.
+ * A medley slot whose sequence differs between shows prints each show's complete medley in turn
+ * instead of interleaving alternatives part by part; shared medleys keep merged alternatives.
+ */
 export const reviewedProgrammeRows = (
   catalog: Catalog,
   shows: readonly PerformanceShowSetlistRow[],
   label: (show: PerformanceShowSetlistRow) => string,
   exclusiveLabel?: (played: PerformanceShowSetlistRow[]) => string,
 ): ShowSetlistPrintRow[] => {
-  const slots = new Map<string, Map<string, ShowSetlistPrintItem>>()
-  for (const show of shows) {
+  const entriesByShow: ReviewedTrack[][] = shows.map((show) => {
     const tracks = derivedItemsByShow(catalog, show.performance_id).get(show.show_key) ?? []
     let programme = 0
-    for (const item of tracks) {
+    return tracks.map((item) => {
       // A one-song slot and a three-part medley both advance the programme once.
       const part = item.medleyPart?.position ?? 1
       if (part === 1) programme++
-      const position = `${item.source_position ?? programme}:${part}`
-      const variants = slots.get(position) ?? new Map<string, ShowSetlistPrintItem>()
-      const key = JSON.stringify([setlistRowKey(item), item.notes, item.performed_title])
-      const existing = variants.get(key)
-      variants.set(key, { item: existing?.item ?? item, shows: [...(existing?.shows ?? []), show] })
-      slots.set(position, variants)
+      return { item, show, base: String(item.source_position ?? programme), part }
+    })
+  })
+  const order = new Intl.Collator('en', { numeric: true })
+  const bases = [...new Set(entriesByShow.flatMap((entries) => entries.map((entry) => entry.base)))]
+    .sort((left, right) => order.compare(left, right))
+  const rows: ShowSetlistPrintRow[] = []
+  let position = 0
+  for (const base of bases) {
+    const atBase = entriesByShow.map((entries) => entries.filter((entry) => entry.base === base))
+    const allEntries = atBase.flat()
+    if (allEntries.length === 0) continue
+    const allMedley = allEntries.every((entry) => entry.item.medleyPart !== undefined)
+    const signatures = new Set(atBase.filter((entries) => entries.length > 0).map(medleySignatureOf))
+    if (allMedley && signatures.size > 1 && atBase.every((entries) => entries.length > 0)) {
+      // Show-specific medley: finish one show's whole medley, then print the next show's.
+      for (const [showIndex, entries] of atBase.entries()) {
+        const show = shows[showIndex]!
+        for (const entry of [...entries].sort((left, right) => left.part - right.part)) {
+          rows.push({
+            position: ++position,
+            items: [{
+              item: entry.item,
+              shows: [show],
+              whenDisplay: shows.length > 1 ? label(show) : null,
+            }],
+          })
+        }
+      }
+      continue
+    }
+    const byPart = new Map<number, Map<string, ShowSetlistPrintItem>>()
+    for (const entries of atBase) {
+      for (const entry of entries) {
+        const variants = byPart.get(entry.part) ?? new Map<string, ShowSetlistPrintItem>()
+        const key = JSON.stringify([setlistRowKey(entry.item), entry.item.notes, entry.item.performed_title])
+        const existing = variants.get(key)
+        variants.set(key, { item: existing?.item ?? entry.item, shows: [...(existing?.shows ?? []), entry.show] })
+        byPart.set(entry.part, variants)
+      }
+    }
+    for (const part of [...byPart.keys()].sort((left, right) => left - right)) {
+      const entries = [...byPart.get(part)!.values()]
+      // A replacement still fills this position. Only an absent part makes the slot exclusive.
+      const partial = entries.reduce((count, entry) => count + (entry.shows?.length ?? 0), 0) < shows.length
+      rows.push({
+        position: ++position,
+        items: entries.map((entry) => {
+          const played = entry.shows ?? []
+          const scope = partial && exclusiveLabel ? exclusiveLabel(played) : played.map(label).join(' / ')
+          return { ...entry, whenDisplay: played.length === shows.length ? null : scope }
+        }),
+      })
     }
   }
-  const order = new Intl.Collator('en', { numeric: true })
-  return [...slots].sort(([a], [b]) => order.compare(a, b)).map(([, variants], index) => {
-    const entries = [...variants.values()]
-    // A replacement still fills this position. Only an absent part makes the slot exclusive.
-    const partial = entries.reduce((count, entry) => count + (entry.shows?.length ?? 0), 0) < shows.length
-    return {
-      position: index + 1,
-      items: entries.map((entry) => {
-        const played = entry.shows ?? []
-        const scope = partial && exclusiveLabel ? exclusiveLabel(played) : played.map(label).join(' / ')
-        return { ...entry, whenDisplay: played.length === shows.length ? null : scope }
-      }),
-    }
-  })
+  return rows
 }
 
 /** One stop candidate for tour setlist grouping / tabs. */

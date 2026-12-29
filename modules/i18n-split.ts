@@ -17,7 +17,7 @@ export default defineNuxtModule({
     const modulesDir = resolve(root, 'i18n/modules')
     const localesDir = resolve(root, 'i18n/locales')
 
-    /** Writes locale JSON from the multi-locale module sources. */
+    /** Writes locale JSON from the multi-locale module sources, reloading edited files from disk. */
     const runSplit = (): void => {
       splitI18nModules(modulesDir, localesDir)
     }

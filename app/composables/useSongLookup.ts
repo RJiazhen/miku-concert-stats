@@ -1,6 +1,5 @@
 import { useCatalog } from './useCatalog.ts'
 import { useSongAliases } from './useSongAliases.ts'
-import { fromVocaDB } from '~~/shared/repertoire.ts'
 import type { Catalog, SongRow } from '~~/shared/types.ts'
 
 /**
@@ -39,15 +38,5 @@ export const useSongLookup = () => {
   /** Where a song id links: always the site page, same as the home ranking. */
   const songHref = (songId: number): string => `/songs/${songId}`
 
-  /**
-   * VocaDB page of a song, shown next to the title as a separate external link,
-   * or null for repertoire VocaDB does not list.
-   */
-  const vocadbSongUrl = (songId: number): string | null => {
-    const song = songById(songId)
-    if (song === null || !fromVocaDB(song)) return null
-    return song.source_url
-  }
-
-  return { catalog, songById, songName, songHref, vocadbSongUrl }
+  return { catalog, songById, songName, songHref }
 }

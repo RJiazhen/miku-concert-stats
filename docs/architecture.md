@@ -56,7 +56,7 @@ Static files under `public/api/v1` (copied into the Worker). Built by `scripts/b
 | `reports/*.json` | Quality / setlist-difference reports |
 | `server/assets/api/rank.json`, `timeline.json`, `setlists.json` | Inputs for dynamic `/api/v1/rank`, `/debuts`, `/timeline`, and the trimmed `/api/v1/setlist` (`shared/setlist-api.ts`) |
 
-UI languages: `zh` / `zh-Hant` / `ja` / `en` (`i18n/modules/` → split JSON for `@nuxtjs/i18n`).
+UI languages: `zh` / `zh-Hant` / `ja` / `ko` / `en` (`i18n/modules/` → split JSON for `@nuxtjs/i18n`; the dev watcher reloads edited module files fresh from disk).
 
 ## Data flow
 
@@ -102,7 +102,7 @@ This repo often develops in git worktrees under `~/projects/full-stack/miku-conc
 
 ## Live setlist credits
 
-In performance details, shows[].items[].medleyPart groups individually credited songs. Its id identifies the group, number is the printed programme number (including E1), and position starts at 1 inside each group. Count each song row once.
+In performance details, shows[].items[].medleyPart groups individually credited songs. Its id identifies the group, number is the printed programme number (including E1), and position starts at 1 inside each group. Count each song row once. `describeSetlistProgrammes` (`shared/performance-setlist-query.ts`) derives each printed row's programme group, part order, part count, group span and display serial number from that row's own `medleyPart` entries, so shows with different medley lengths keep independent boundaries. The displayed serial number is the 1-based group ordinal (plain digits, never the source `E1` prefix), preserving continuous numbering across encores; `formatSetlistNumber` pads numeric labels to two digits (`01`, `09`, `10`) for display only and leaves prefixed labels unchanged. `splitMedleyRemark` (`shared/setlist-remarks.ts`) extracts specific medley titles for the 备注 column and removes bare `メドレー` markers; `normalizeSetlistRemark` strips leading `仅`/`僅` scopes and redundant medley words (`串烧`/`組曲`/`メドレー`) before display and comparison. `ShowSetlistTable` merges 备注 cells vertically only across consecutive rows of the same medley sequence whose displayed remark text matches and is not the empty `—` placeholder; non-medley alternatives and other shows' medleys stay separate.
 
 On /api/v1/performances/{id}.json, shows[].items[].liveVocals lists confirmed singers for that rendition. An empty array means instrumental. An omitted field means unverified. Never infer live singers from the recording credits. The compact setlist endpoint omits this field. Use shows[].showtimeLocal (HH:MM) with the performance timezone. A performance with multiple start times has a null summary showtimeLocal.
 
@@ -111,7 +111,7 @@ Curated song rows in data/performance-setlists.json supply liveVocals through th
 ## Setlist image export
 The AI chat widget can also trigger the same browser-side export directly: assistant answers may include the inline marker `[[setlist-download:performanceId]]` (or `[[setlist-download:performanceId|label]]`), which `shared/chat-markdown.ts` renders as a download button. The system prompt tells the model to proactively append that marker whenever its answer presents a concrete performance's setlist, not only when the visitor asks for an image or export, and only with a `performanceId` returned by a tool for a performance whose setlist was retrieved; the live chat path has no server-side keyword matching; only the dev-only `vp dev` preview (`shared/chat-preview.ts`, exact preset prompt match) returns fixed test replies, including one with the marker. Clicking the button loads the catalog if needed and calls `exportSetlistForPerformance` in `app/utils/setlist-image.ts`, which reconstructs the tour programme or 场次 print rows and delegates to the existing `outputSetlist` canvas download path; the `AiChatWidget` handles the delegated click and localizes the marker default label. Client chat row ids use `shared/random-id.ts`, which falls back to `crypto.getRandomValues` when `crypto.randomUUID` is unavailable on plain-HTTP LAN dev origins.
 
-On demand, ShowSetlistTable snapshots its localized print rows and tour metadata. The browser-only drawing path in app/utils/setlist-image.ts measures text, draws the local poster when available, generates a tour QR code locally with uqr and the site logo, and encodes WebP (quality 0.9, PNG fallback). Web Share receives the image file when supported. Downloads use a short-lived blob URL, also used if sharing is unavailable. Cancelling the share sheet does nothing. No API or persisted image is involved.
+On demand, ShowSetlistTable snapshots its localized print rows and tour metadata. The browser-only drawing path in app/utils/setlist-image.ts measures text, draws medley group labels and bands plus part badges (not the first medley song's remark/title text), draws the local poster when available, generates a tour QR code locally with uqr and the site logo, and encodes WebP (quality 0.9, PNG fallback). Remarks stay on the page, so the image has no 备注 column to merge. Web Share receives the image file when supported. Downloads use a short-lived blob URL, also used if sharing is unavailable. Cancelling the share sheet does nothing. No API or persisted image is involved.
 
 ## Production hostname
 

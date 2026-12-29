@@ -4,7 +4,7 @@ import { albumSongListId } from '../shared/album-setlists.ts'
 import { buildTourSetlistTabs, reviewedProgrammeRows } from '../shared/tour-setlists.ts'
 import { loadCatalog } from '../shared/catalog.ts'
 import { producerCredit } from '../shared/credit.ts'
-import { groupSlotCredits, setlistPerformanceIds, showCountsByPerformance } from '../shared/performance-setlists.ts'
+import { describeSetlistProgrammes, groupSlotCredits, setlistPerformanceIds, showCountsByPerformance } from '../shared/performance-setlists.ts'
 import { producerNamesFor } from '../shared/producer-options.ts'
 import { LOCAL_PERFORMANCE_ID_BASE } from '../shared/repertoire.ts'
 import { reviewRotations } from '../shared/rotation.ts'
@@ -95,7 +95,11 @@ describe('committed catalog', () => {
         for (const group of view.groups) {
           const shows = rows.filter((row) => group.showKeys?.includes(row.show_key))
           const merged = reviewedProgrammeRows(catalog, shows, (row) => row.show_key)
-          expect(merged).toHaveLength(Math.max(...shows.map((row) => row.item_count)))
+          // 2019 prints each show's whole #10 medley in turn, so its 4+4 parts occupy 8 rows.
+          const expectedRows = group.representativeId === 2870
+            ? Math.max(...shows.map((row) => row.item_count)) + 4
+            : Math.max(...shows.map((row) => row.item_count))
+          expect(merged).toHaveLength(expectedRows)
           for (const show of shows) {
             const restored = merged.flatMap((slot) => slot.items.filter((alt) => alt.shows?.includes(show)))
             expect(restored.map(({ item }) => [item.song_id, item.liveVocals, item.notes])).toEqual(
@@ -108,13 +112,14 @@ describe('committed catalog', () => {
             expect(opening[0]?.[0]?.item.notes).toBe('合唱団（コーラス）')
             expect(opening[0]?.map(({ item }) => item.song_id)).toEqual([8246])
             const replacements = merged.filter((row) => groupSlotCredits(row).length > 1)
-            expect(replacements.map((row) => row.position)).toEqual([2, 12, 13, 14, 15])
+            // #10 is a show-specific medley and prints sequentially; #2 stays a shared replacement slot.
+            expect(replacements.map((row) => row.position)).toEqual([2])
             const osaka = items.filter((item) => item.performance_id === 2871)
             expect(osaka.some((item) => item.notes?.includes('NHK'))).toBe(false)
             expect(osaka.find((item) => item.position === 23)?.liveVocals).toEqual(['初音ミク', '大阪すみよし少年少女合唱団'])
             expect(merged[10]?.items[0]?.item.liveVocals).toEqual(['MEIKO'])
             expect(merged.filter((row) => row.items[0]?.item.notes?.includes('合唱団（コーラス）'))
-              .map((row) => row.position)).toEqual([1, 5, 24, 26, 27, 28])
+              .map((row) => row.position)).toEqual([1, 5, 28, 30, 31, 32])
           }
           if (group.representativeId === 2954) {
             expect(merged[14]?.items.map((alt) => alt.item.song_id)).toEqual([4230, 2322])
@@ -132,6 +137,72 @@ describe('committed catalog', () => {
         .map((row) => [row.song_id, row.liveVocals])).toEqual([
         [10951, []], [1516, ['初音ミク']], [68841, ['初音ミク', '鏡音リン', '鏡音レン', '巡音ルカ', 'KAITO', 'MEIKO']],
       ])
+    } finally {
+      db.close()
+    }
+  })
+
+  it('groups the 2019 Symphony medleys by each show’s own medleyPart data', () => {
+    const db = new Database(':memory:')
+    try {
+      applyCatalogSql(db)
+      const catalog = loadCatalog({ all: (sql: string) => db.prepare(sql).all() as SqlRow[] })
+      const shows = catalog.performanceShowSetlists.filter((row) => [2870, 2871].includes(row.performance_id))
+      const rows = reviewedProgrammeRows(catalog, shows, (row) => row.performance_id === 2870 ? '横滨' : '大阪')
+      const described = describeSetlistProgrammes(rows)
+      const summary = described.map(({ number, part, partCount, rowSpan, startsGroup, endsGroup, startsPart, medley }) => ({
+        number, part, partCount, rowSpan, startsGroup, endsGroup, startsPart, medley,
+      }))
+      // #3, #5, #14 are shared 2/2/4-part medleys; #10 is replaced whole by 4 parts per show.
+      expect(summary.filter((entry) => entry.number === '3')).toEqual([
+        { number: '3', part: 1, partCount: 2, rowSpan: 2, startsGroup: true, endsGroup: false, startsPart: true, medley: true },
+        { number: '3', part: 2, partCount: 2, rowSpan: 2, startsGroup: false, endsGroup: true, startsPart: true, medley: true },
+      ])
+      expect(summary.filter((entry) => entry.number === '5').map((entry) => entry.part)).toEqual([1, 2])
+      expect(summary.filter((entry) => entry.number === '14').map((entry) => entry.part)).toEqual([1, 2, 3, 4])
+      const slot10 = summary.filter((entry) => entry.number === '10')
+      // Yokohama's complete 4-part medley prints first, then Osaka's complete 4-part medley.
+      expect(slot10).toHaveLength(8)
+      expect(slot10.every((entry) => entry.rowSpan === 8 && entry.medley && entry.partCount === 4 && entry.startsPart)).toBe(true)
+      expect(slot10.map((entry) => entry.part)).toEqual([1, 2, 3, 4, 1, 2, 3, 4])
+      expect(slot10.map((entry) => [entry.startsGroup, entry.endsGroup])).toEqual([
+        [true, false], [false, false], [false, false], [false, false],
+        [false, false], [false, false], [false, false], [false, true],
+      ])
+      expect(rows.slice(11, 15).flatMap((row) => row.items).map(({ item, whenDisplay }) => [item.song_id, whenDisplay])).toEqual([
+        [3177, '横滨'], [149312, '横滨'], [2000000019, '横滨'], [2000000020, '横滨'],
+      ])
+      expect(rows.slice(15, 19).flatMap((row) => row.items).map(({ item, whenDisplay }) => [item.song_id, whenDisplay])).toEqual([
+        [2000000005, '大阪'], [2000000006, '大阪'], [2000000007, '大阪'], [18306, '大阪'],
+      ])
+      // Non-medley substitutions keep their printed programme number and span their alternatives.
+      expect(summary[1]).toMatchObject({ number: '2', rowSpan: 2, medley: false, startsGroup: true })
+      expect(summary[26]).toMatchObject({ number: '15', rowSpan: 1, medley: false })
+      expect(summary.at(-1)).toMatchObject({ number: '20', rowSpan: 1, medley: false })
+    } finally {
+      db.close()
+    }
+  })
+
+  it('keeps unequal medley lengths per show instead of borrowing the longest show’s count', () => {
+    const db = new Database(':memory:')
+    try {
+      applyCatalogSql(db)
+      const catalog = loadCatalog({ all: (sql: string) => db.prepare(sql).all() as SqlRow[] })
+      const shows = catalog.performanceShowSetlists.filter((row) => [2958, 2959].includes(row.performance_id))
+      const rows = reviewedProgrammeRows(catalog, shows, (row) => row.show_key)
+      const described = describeSetlistProgrammes(rows)
+      // Osaka 2017 #10 has 3 parts, Tokyo 2017 #10 has 4; each show's medley prints in full.
+      const slot10 = described.filter((entry) => entry.number === '10' && entry.medley)
+      expect(slot10.map((entry) => entry.part)).toEqual([1, 2, 3, 1, 2, 3, 4])
+      expect(slot10.every((entry) => entry.rowSpan === 7 && entry.partCount === 4)).toBe(true)
+      expect(rows[24]!.items.map(({ item }) => item.song_id)).toEqual([106773])
+      expect(slot10[6]).toMatchObject({ part: 4, startsPart: true, startsGroup: false, endsGroup: true, rowSpan: 7 })
+      // Encore medleys keep a plain numeric ordinal (13th programme here), never an E-prefix.
+      expect(described.filter((entry) => entry.startsGroup).map((entry) => entry.number))
+        .toEqual(Array.from({ length: 15 }, (_, index) => String(index + 1)))
+      expect(described.filter((entry) => entry.number === '13' && entry.medley).map((entry) => entry.part))
+        .toEqual([1, 2, 3])
     } finally {
       db.close()
     }

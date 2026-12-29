@@ -34,7 +34,7 @@ const { catalog, error, pending, load } = useCatalog()
 const variants = useSongVariants()
 const flags = useProducerFlags()
 const { noteFor } = useSongNotes()
-const { songById, songHref, vocadbSongUrl } = useSongLookup()
+const { songById, songHref } = useSongLookup()
 const { localizePlace } = usePlaceNames()
 const { localizeSeries, localizePerformanceSeries } = useSeriesTitles()
 const { titleView } = useSongTitle()
@@ -435,15 +435,6 @@ useHead({ title: computed(() => title.value?.primary ?? t('song.breadcrumb')) })
             <div class="flex flex-wrap items-baseline gap-2">
               <UBadge color="secondary" variant="subtle" size="sm">{{ row.kindLabel }}</UBadge>
               <ULink :to="songHref(row.id)" class="text-highlighted">{{ row.name }}</ULink>
-              <ULink
-                v-if="vocadbSongUrl(row.id)"
-                :to="vocadbSongUrl(row.id) ?? ''"
-                target="_blank"
-                class="text-dimmed hover:text-primary"
-                aria-label="VocaDB"
-              >
-                <UIcon name="i-lucide-external-link" class="size-3" />
-              </ULink>
             </div>
             <p v-if="row.producerCredits.length > 0" class="text-xs text-muted">
               {{ t('song.producer') }}

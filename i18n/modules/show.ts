@@ -63,8 +63,8 @@ export default {
     en: ', ',
   },
   'setlist.medley': {
-    zh: '串烧 {id}',
-    'zh-Hant': '串燒 {id}',
+    zh: '组曲 {id}',
+    'zh-Hant': '組曲 {id}',
     ja: 'メドレー {id}',
     ko: '메들리 {id}',
     en: 'Medley {id}',
@@ -77,11 +77,25 @@ export default {
     en: 'original vocals: ',
   },
   'setlist.medleyParts': {
-    zh: '（串烧：{songs}）',
-    'zh-Hant': '（串燒：{songs}）',
+    zh: '（组曲：{songs}）',
+    'zh-Hant': '（組曲：{songs}）',
     ja: '（メドレー：{songs}）',
     ko: ' (메들리: {songs})',
     en: ' (medley: {songs})',
+  },
+  'setlist.medleyPartLabel': {
+    zh: '组曲第 {n} 首',
+    'zh-Hant': '組曲第 {n} 首',
+    ja: 'メドレー {n} 曲目',
+    ko: '메들리 {n}번째 곡',
+    en: 'Medley track {n}',
+  },
+  'setlist.medleyTag': {
+    zh: '组曲',
+    'zh-Hant': '組曲',
+    ja: 'メドレー',
+    ko: '메들리',
+    en: 'Medley',
   },
   'setlist.orchestra': {
     zh: '演奏乐团：',

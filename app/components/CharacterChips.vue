@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { splitCharacterChips } from '~~/shared/character-chips.ts'
+import { splitCharacterChips, splitCharacterChipsWithCounter } from '~~/shared/character-chips.ts'
 import type { SongCharacterItem } from '~~/shared/characters.ts'
 import { useCharacterNames } from '~/composables/useCharacterNames.ts'
 
@@ -15,6 +15,12 @@ const props = withDefaults(defineProps<{
   /** Chips kept inline while folded, i.e. on tablet widths. */
   limit?: number
   /**
+   * Desktop width (`lg`+) cap on visible lead-chip slots including the `+N` counter button.
+   * Up to this many lead chips show in full; when more exist, one slot is reserved for `+N`
+   * and the rest fold into it. Leave undefined to keep the tablet-only fold.
+   */
+  desktopLimit?: number
+  /**
    * `tablet` collapses the names past `limit` into `+N` only on tablet widths (`md`..`lg`), so
    * cramped tables stay readable; `never` prints them all and drops the counter, for page headers
    * and cards that have room to wrap at every width.
@@ -26,7 +32,7 @@ const props = withDefaults(defineProps<{
   empty?: string
   /** Optional credit label before the lead chips, styled like the harmony group. */
   leadLabel?: string
-}>(), { limit: 3, fold: 'tablet', size: 'xs', empty: '—', leadLabel: undefined, items: undefined, names: undefined })
+}>(), { limit: 3, desktopLimit: undefined, fold: 'tablet', size: 'xs', empty: '—', leadLabel: undefined, items: undefined, names: undefined })
 
 const { t } = useI18n()
 const { localizeCharacter } = useCharacterNames()
@@ -43,14 +49,37 @@ const leadChips = computed(() => chips.value.filter((item) => item.role === 'lea
 /** Harmony singers after a vertical rule as `和声： …`. */
 const harmonyChips = computed(() => chips.value.filter((item) => item.role === 'harmony'))
 
-/** Lead names used for tablet fold; the 和声 group stays intact beside them. */
-const split = computed(() => splitCharacterChips(leadChips.value.map((item) => item.name), props.limit))
+/** Lead names used for tablet and desktop folding. */
+const leadNames = computed(() => leadChips.value.map((item) => item.name))
 
-/** Lead names hidden on tablet only. */
-const folded = computed(() => new Set(props.fold === 'never' ? [] : split.value.hidden))
+/** Tablet fold (`md`..`lg`): names past `limit` collapse into the tablet `+N`. */
+const tabletSplit = computed(() => props.fold === 'never'
+  ? { visible: [...leadNames.value], hidden: [] }
+  : splitCharacterChips(leadNames.value, props.limit))
 
-/** `+N` count for folded lead chips only. */
-const hiddenCount = computed(() => props.fold === 'never' ? 0 : split.value.hidden.length)
+/** Desktop fold (`lg`+): names past `desktopLimit` stay inline while `desktopLimit - 1` fit. */
+const desktopSplit = computed(() => {
+  if (props.fold === 'never' || props.desktopLimit === undefined) return null
+  return splitCharacterChipsWithCounter(leadNames.value, props.desktopLimit)
+})
+
+/** Tablet `+N` count for folded lead chips only. */
+const tabletHiddenCount = computed(() => tabletSplit.value.hidden.length)
+
+/** Desktop `+N` count for folded lead chips only. */
+const desktopHidden = computed(() => desktopSplit.value?.hidden ?? [])
+const desktopHiddenCount = computed(() => desktopHidden.value.length)
+
+/** Responsive visibility class for one lead chip across phone, tablet, and desktop widths. */
+const chipVisibilityClass = (index: number): string => {
+  const hiddenTablet = index >= tabletSplit.value.visible.length
+  const hiddenDesktop = desktopSplit.value !== null && index >= desktopSplit.value.visible.length
+  if (hiddenTablet && hiddenDesktop) return 'md:hidden'
+  if (hiddenTablet) return 'md:hidden lg:inline'
+  if (hiddenDesktop) return 'lg:hidden'
+  return ''
+}
+
 const creditClass = computed(() => props.size === 'sm' ? 'text-xs text-muted' : 'text-[11px] text-muted')
 </script>
 
@@ -62,15 +91,15 @@ const creditClass = computed(() => props.size === 'sm' ? 'text-xs text-muted' : 
   >
     <span v-if="leadLabel && leadChips.length" :class="creditClass">{{ leadLabel }}</span>
     <CharacterChip
-      v-for="item in leadChips"
+      v-for="(item, index) in leadChips"
       :key="`lead:${item.name}`"
       :name="item.name"
       :label="localizeCharacter(item.name)"
       :size="size"
-      :class="folded.has(item.name) ? 'md:hidden lg:inline' : ''"
+      :class="chipVisibilityClass(index)"
     />
     <UTooltip
-      v-if="hiddenCount > 0"
+      v-if="tabletHiddenCount > 0"
       :content="{ side: 'top' }"
     >
       <UButton
@@ -78,12 +107,35 @@ const creditClass = computed(() => props.size === 'sm' ? 'text-xs text-muted' : 
         variant="subtle"
         size="xs"
         class="shrink-0 rounded border px-1 py-0.5 text-[11px] font-normal max-md:hidden lg:hidden"
-        :label="`+${hiddenCount}`"
+        :label="`+${tabletHiddenCount}`"
       />
       <template #content>
         <div class="flex max-w-60 flex-wrap items-center gap-1">
           <CharacterChip
-            v-for="name in split.hidden"
+            v-for="name in tabletSplit.hidden"
+            :key="name"
+            :name="name"
+            :label="localizeCharacter(name)"
+            :size="size"
+          />
+        </div>
+      </template>
+    </UTooltip>
+    <UTooltip
+      v-if="desktopHiddenCount > 0"
+      :content="{ side: 'top' }"
+    >
+      <UButton
+        color="neutral"
+        variant="subtle"
+        size="xs"
+        class="shrink-0 rounded border px-1 py-0.5 text-[11px] font-normal max-lg:hidden"
+        :label="`+${desktopHiddenCount}`"
+      />
+      <template #content>
+        <div class="flex max-w-60 flex-wrap items-center gap-1">
+          <CharacterChip
+            v-for="name in desktopHidden"
             :key="name"
             :name="name"
             :label="localizeCharacter(name)"

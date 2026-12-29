@@ -178,6 +178,179 @@ export const groupSlotCredits = (row: ShowSetlistPrintRow): ShowSetlistPrintItem
 }
 
 /**
+ * Programme and medley metadata for one printed setlist row.
+ * Derived from that row's own medleyPart data instead of assuming every show shares one medley
+ * length, so a show with four parts and a show with three each keep their own boundaries.
+ */
+export type SetlistProgrammeRow = {
+  /** 1-based numeric programme ordinal printed once in the 序号 column, e.g. `3`, `10`, `16`. */
+  number: string
+  /** 1-based order inside a medley group from the row's own data; 1 for an ordinary row. */
+  part: number
+  /** Table rows covered by this programme group, counting each show alternative separately. */
+  rowSpan: number
+  /** True for the first printed row of its programme group. */
+  startsGroup: boolean
+  /** True for the last printed row of its programme group. */
+  endsGroup: boolean
+  /** True when this printed row starts a new medley part inside its group. */
+  startsPart: boolean
+  /** Number of distinct medley parts in this group, counted from its own rows. */
+  partCount: number
+  /** True when the group carries medleyPart data. */
+  medley: boolean
+}
+
+/** Medley numbers present on one printed row, in first-seen order. */
+const rowMedleyNumbers = (row: ShowSetlistPrintRow): string[] => {
+  const numbers: string[] = []
+  for (const entry of row.items) {
+    const number = entry.item.medleyPart?.number
+    if (number !== undefined && !numbers.includes(number)) numbers.push(number)
+  }
+  return numbers
+}
+
+/**
+ * Formats a track or programme number for display with at least two digits.
+ * Pure numeric labels are left-padded (`1` → `01`, `12` → `12`); labels carrying prefixes
+ * or other non-numeric text (`E1`, `EN1`, `A`) are returned unchanged so they stay readable.
+ * Sorting, keys, and comparisons must keep using the underlying unformatted value.
+ */
+export const formatSetlistNumber = (value: string | number): string => {
+  const text = String(value)
+  return /^\d+$/.test(text) ? text.padStart(2, '0') : text
+}
+
+/**
+ * Describes every printed row with its programme serial number and medley group.
+ * Consecutive rows sharing a medley number (from each row's own medleyPart entries) form one
+ * group. A row with a medleyPart in any show keeps that group inclusive of the extra part rows
+ * that only the longer show has, without borrowing another show's part count.
+ * The 序号 column always prints a plain 1-based group ordinal so numbering stays continuous and
+ * numeric, including encore medleys whose source `medleyPart.number` uses an `E1` prefix.
+ */
+export const describeSetlistProgrammes = (
+  rows: readonly ShowSetlistPrintRow[],
+): SetlistProgrammeRow[] => {
+  type PendingGroup = { medleyNumbers: string[]; rowIndexes: number[] }
+  const groups: PendingGroup[] = []
+  for (const [index, row] of rows.entries()) {
+    const numbers = rowMedleyNumbers(row)
+    const current = groups.at(-1)
+    if (
+      numbers.length > 0 &&
+      current !== undefined &&
+      current.medleyNumbers.length > 0 &&
+      numbers.some((number) => current.medleyNumbers.includes(number))
+    ) {
+      current.rowIndexes.push(index)
+      for (const number of numbers) {
+        if (!current.medleyNumbers.includes(number)) current.medleyNumbers.push(number)
+      }
+      continue
+    }
+    groups.push({ medleyNumbers: numbers, rowIndexes: [index] })
+  }
+  const described: SetlistProgrammeRow[] = []
+  for (const [groupIndex, group] of groups.entries()) {
+    const medley = group.medleyNumbers.length > 0
+    const number = String(groupIndex + 1)
+    const rowSpan = group.rowIndexes.reduce(
+      (total, rowIndex) => total + groupSlotCredits(rows[rowIndex]!).length,
+      0,
+    )
+    const parts = new Set<number>()
+    const partByRow = new Map<number, number>()
+    group.rowIndexes.forEach((rowIndex, offset) => {
+      const row = rows[rowIndex]!
+      const positions = new Set<number>()
+      for (const entry of row.items) {
+        const position = entry.item.medleyPart?.position
+        if (position !== undefined) positions.add(position)
+      }
+      const part = medley ? (positions.size === 1 ? [...positions][0]! : offset + 1) : 1
+      if (medley) parts.add(part)
+      partByRow.set(rowIndex, part)
+    })
+    const partCount = medley ? parts.size : 1
+    group.rowIndexes.forEach((rowIndex, offset) => {
+      const part = partByRow.get(rowIndex) ?? 1
+      const previousPart = offset === 0 ? null : partByRow.get(group.rowIndexes[offset - 1]!) ?? null
+      described[rowIndex] = {
+        number,
+        part,
+        partCount,
+        rowSpan,
+        startsGroup: offset === 0,
+        endsGroup: offset === group.rowIndexes.length - 1,
+        startsPart: medley && previousPart !== part,
+        medley,
+      }
+    })
+  }
+  return described
+}
+
+/** One printed row's inputs for merging the 备注 cell with following medley rows. */
+export type RemarkSpanInput = {
+  /** True when this row's printed item carries `medleyPart` data. */
+  medleyPart: boolean
+  /** Printed programme number shared by the medley group. */
+  programmeNumber: string
+  /** Identity of the medley sequence (`medleyPart.id`), or null outside a medley. */
+  medleyId: number | null
+  /** Displayed 备注 lines in the active locale. */
+  remarks: readonly string[]
+}
+
+/** `rowspan` and visibility of one 备注 cell after merging repeated medley remarks. */
+export type RemarkSpan = {
+  /** Number of rows this cell covers, 1 when it stays on its own row. */
+  rowSpan: number
+  /** Whether this row prints the 备注 cell; false when an earlier row's span absorbs it. */
+  starts: boolean
+}
+
+/**
+ * Computes 备注 cell spans for printed rows.
+ * Consecutive rows merge only when they belong to the same medley sequence and programme group
+ * and show identical non-placeholder remark lines; medley boundaries, other shows' medleys,
+ * ordinary rows, and empty `—` placeholders stay separate cells.
+ */
+export const medleyRemarkSpans = (rows: readonly RemarkSpanInput[]): RemarkSpan[] => {
+  const spans: RemarkSpan[] = rows.map(() => ({ rowSpan: 1, starts: true }))
+  const mergeable = (row: RemarkSpanInput): boolean =>
+    row.medleyPart &&
+    row.medleyId !== null &&
+    row.remarks.length > 0 &&
+    !(row.remarks.length === 1 && row.remarks[0] === '—')
+  const sameCell = (left: RemarkSpanInput, right: RemarkSpanInput): boolean =>
+    left.programmeNumber === right.programmeNumber &&
+    left.medleyId === right.medleyId &&
+    left.remarks.length === right.remarks.length &&
+    left.remarks.every((line, index) => line === right.remarks[index])
+  let start = 0
+  while (start < rows.length) {
+    const first = rows[start]!
+    if (!mergeable(first)) {
+      start += 1
+      continue
+    }
+    let end = start + 1
+    while (end < rows.length && mergeable(rows[end]!) && sameCell(first, rows[end]!)) end += 1
+    if (end - start > 1) {
+      spans[start] = { rowSpan: end - start, starts: true }
+      for (let index = start + 1; index < end; index += 1) {
+        spans[index] = { rowSpan: 1, starts: false }
+      }
+    }
+    start = end
+  }
+  return spans
+}
+
+/**
  * Merges the 场次 setlists of one 演出 into one programme.
  *
  * The longest 场次 (earliest on a tie) gives the printed order. A row only other 场次 played

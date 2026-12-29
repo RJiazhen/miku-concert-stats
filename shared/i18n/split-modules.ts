@@ -1,5 +1,6 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { basename, join } from 'node:path'
+import { createRequire } from 'node:module'
+import { basename, join, resolve } from 'node:path'
 import cities from '../../i18n/modules/cities.ts'
 import chat from '../../i18n/modules/chat.ts'
 import col from '../../i18n/modules/col.ts'
@@ -45,29 +46,54 @@ const MODULES: Record<I18nModuleName, MessageModule> = {
   raw,
 }
 
+/** Node require used to reload edited i18n module files without the ESM cache. */
+const requireFresh = createRequire(import.meta.url)
+
+/**
+ * Checks that `modulesDir` contains exactly the modules listed in `I18N_MODULE_NAMES`.
+ */
+const assertModuleFiles = (modulesDir: string): void => {
+  const onDisk = readdirSync(modulesDir)
+    .filter((entry) => entry.endsWith('.ts'))
+    .map((entry) => basename(entry, '.ts'))
+  const unexpected = onDisk.filter((name) => !I18N_MODULE_NAMES.includes(name as I18nModuleName))
+  if (unexpected.length > 0) {
+    throw new Error(`Unknown i18n modules on disk (add them to I18N_MODULE_NAMES): ${unexpected.join(', ')}`)
+  }
+  for (const name of I18N_MODULE_NAMES) {
+    if (!onDisk.includes(name)) {
+      throw new Error(`Missing i18n module file: ${name}.ts`)
+    }
+  }
+}
+
+/**
+ * Loads every message module from `modulesDir`, clearing each file's require cache first
+ * so dev watchers pick up edits without a server restart.
+ */
+const loadFreshMessageModules = (modulesDir: string): Record<I18nModuleName, MessageModule> => {
+  assertModuleFiles(modulesDir)
+  const modules = {} as Record<I18nModuleName, MessageModule>
+  for (const name of I18N_MODULE_NAMES) {
+    const filePath = resolve(modulesDir, `${name}.ts`)
+    delete requireFresh.cache[filePath]
+    const loaded = requireFresh(filePath) as { default: MessageModule }
+    modules[name] = loaded.default
+  }
+  return modules
+}
+
 /**
  * Returns every multi-locale feature module after checking each key has all locales.
+ * When `modulesDir` is given, reads the files fresh from disk; otherwise uses the static imports.
  * Used by the Nuxt split module and by Node-side translators for scripts/tests.
  */
 export const loadMessageModules = (modulesDir?: string): Record<I18nModuleName, MessageModule> => {
-  if (modulesDir !== undefined) {
-    const onDisk = readdirSync(modulesDir)
-      .filter((entry) => entry.endsWith('.ts'))
-      .map((entry) => basename(entry, '.ts'))
-    const unexpected = onDisk.filter((name) => !I18N_MODULE_NAMES.includes(name as I18nModuleName))
-    if (unexpected.length > 0) {
-      throw new Error(`Unknown i18n modules on disk (add them to I18N_MODULE_NAMES): ${unexpected.join(', ')}`)
-    }
-    for (const name of I18N_MODULE_NAMES) {
-      if (!onDisk.includes(name)) {
-        throw new Error(`Missing i18n module file: ${name}.ts`)
-      }
-    }
-  }
+  const modules = modulesDir === undefined ? MODULES : loadFreshMessageModules(modulesDir)
   for (const name of I18N_MODULE_NAMES) {
-    assertCompleteModule(name, MODULES[name])
+    assertCompleteModule(name, modules[name])
   }
-  return MODULES
+  return modules
 }
 
 /**

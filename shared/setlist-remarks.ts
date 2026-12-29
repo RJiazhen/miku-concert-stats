@@ -1,4 +1,5 @@
 import { LOCALES, type Locale } from './i18n/locale.ts'
+import { splitNote } from './rotation.ts'
 
 /** Stored remark text to the translations that exist for it. A missing locale is not a blank. */
 export type SetlistRemarkFile = Record<string, Partial<Record<Locale, string>>>
@@ -62,6 +63,54 @@ export const localizeSetlistRemark = (file: SetlistRemarkFile, source: string, l
     if (text !== undefined && text !== '') return text
   }
   return source
+}
+
+/**
+ * Normalizes a localized remark or show-scope label for display and comparison.
+ * Drops a leading `仅` / `僅` (with surrounding spaces), drops medley words such as `串烧` /
+ * `組曲` / `メドレー` and their redundant wrapping punctuation, then trims leftover separators.
+ * Returns an empty string when the fragment only said “this is a medley”.
+ */
+export const normalizeSetlistRemark = (text: string): string => {
+  let normalized = text.trim().replace(/^[仅僅]\s*/u, '')
+  normalized = normalized
+    .replace(/^[（(]\s*(?:串烧|串燒|组曲|組曲|メドレー)\s*[）)]/u, '')
+    .replace(/[（(]\s*(?:串烧|串燒|组曲|組曲|メドレー)\s*[）)]/gu, '')
+    .replace(/^\s*(?:串烧|串燒|组曲|組曲|メドレー)\s*[：:]\s*/u, '')
+    .replace(/(?:串烧|串燒|组曲|組曲|メドレー)/gu, '')
+  return normalized.replace(/^[：:、・·\s]+|[：:、・·\s]+$/gu, '').trim()
+}
+
+/**
+ * Splits one stored setlist remark into medley descriptors and ordinary remark fragments.
+ * Handles the 2019 baseline shapes (`メドレー`, `メドレー：...`, `メドレー（...）`), removes the bare
+ * marker from the remark list, and keeps specific medley titles as the group label candidate.
+ * Any other fragment (e.g. `歌唱未確認`, `アンコール`, `合唱団（コーラス）`) stays ordinary.
+ */
+export const splitMedleyRemark = (notes: string | null): {
+  /** Bare marker fragments that only say “this is a medley”. */
+  marker: boolean
+  /** Specific medley titles, e.g. `メドレー：巡音ルカメドレー` or `メドレー（圣诞歌曲）`. */
+  titles: string[]
+  /** Ordinary remark fragments kept for the 备注 column. */
+  details: string[]
+} => {
+  if (notes === null || notes.trim() === '') return { marker: false, titles: [], details: [] }
+  let marker = false
+  const titles: string[] = []
+  const details: string[] = []
+  for (const segment of splitNote(notes)) {
+    if (segment === 'メドレー') {
+      marker = true
+      continue
+    }
+    if (segment.startsWith('メドレー：') || segment.startsWith('メドレー（')) {
+      titles.push(segment)
+      continue
+    }
+    details.push(segment)
+  }
+  return { marker, titles, details }
 }
 
 /** Print shared details once. Keep show labels for exceptions and partial appearances. */

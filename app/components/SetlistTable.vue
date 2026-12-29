@@ -22,7 +22,7 @@ const props = defineProps<{
   seriesNumber?: number | null
 }>()
 
-const { songById, songName, songHref, vocadbSongUrl } = useSongLookup()
+const { songById, songName, songHref } = useSongLookup()
 const { locale, t } = useLocale()
 const { localizePlace } = usePlaceNames()
 
@@ -134,15 +134,6 @@ const columns = computed<TableColumn<SetlistTableRow>[]>(() => [
           <span v-if="songIndex > 0" class="text-muted">/</span>
           <ULink :to="songHref(songId)" class="text-highlighted hover:text-primary">
             <SongTitle :song-id="songId" :original="songName(songId)" />
-          </ULink>
-          <ULink
-            v-if="vocadbSongUrl(songId)"
-            :to="vocadbSongUrl(songId) ?? ''"
-            target="_blank"
-            class="shrink-0 text-dimmed hover:text-primary"
-            aria-label="VocaDB"
-          >
-            <UIcon name="i-lucide-external-link" class="size-3" />
           </ULink>
         </template>
       </div>

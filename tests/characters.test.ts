@@ -10,6 +10,7 @@ import {
   vocalistNames,
 } from '../shared/characters.ts'
 import { loadCatalog } from '../shared/catalog.ts'
+import { splitCharacterChipsWithCounter } from '../shared/character-chips.ts'
 import type { SqlRow } from '../shared/types.ts'
 
 const rules = parseCharacterConfig(JSON.parse(readFileSync(new URL('../data/characters.json', import.meta.url), 'utf8')) as unknown)
@@ -76,6 +77,14 @@ describe('character names', () => {
       vocalists: [],
       artistString: 'halyosy feat. various',
     }).unmatched).toEqual(['various'])
+  })
+
+  it('reserves the +N slot when desktop caps lead chips at seven', () => {
+    const names = (count: number): string[] => Array.from({ length: count }, (_, index) => String.fromCharCode(65 + index))
+    expect(splitCharacterChipsWithCounter(names(6), 7)).toEqual({ visible: names(6), hidden: [] })
+    expect(splitCharacterChipsWithCounter(names(7), 7)).toEqual({ visible: names(7), hidden: [] })
+    expect(splitCharacterChipsWithCounter(names(8), 7)).toEqual({ visible: names(6), hidden: ['G', 'H'] })
+    expect(splitCharacterChipsWithCounter(names(9), 7)).toEqual({ visible: names(6), hidden: ['G', 'H', 'I'] })
   })
 
   it('rejects a config entry that cannot match anything', () => {

@@ -6,7 +6,6 @@ import { songCharacterItems } from '~/composables/useCharacters.ts'
 import { useSeriesTitles } from '~/composables/useSeriesTitles.ts'
 import { usePlaceNames } from '~/composables/usePlaceNames.ts'
 import { useSongVariants } from '~/composables/useSongVariants.ts'
-import { useSongLookup } from '~/composables/useSongLookup.ts'
 import { useProducerFlags } from '~/composables/useProducerFlags.ts'
 import { useSongTitle } from '~/composables/useSongTitle.ts'
 import { useLocale } from '~/composables/useLocale.ts'
@@ -30,7 +29,6 @@ import {
 const { catalog, error, pending, load } = useCatalog()
 const variants = useSongVariants()
 const flags = useProducerFlags()
-const { vocadbSongUrl } = useSongLookup()
 const { localizeSeries, localizePerformanceSeries } = useSeriesTitles()
 const { localizePlace } = usePlaceNames()
 const { spellings, titleView } = useSongTitle()
@@ -589,15 +587,6 @@ useHead({ title: computed(() => t('rank.title')) })
                 {{ t('rank.versionsBadge', { n: row.original.versionCount }) }}
               </UBadge>
             </UTooltip>
-            <ULink
-              v-if="vocadbSongUrl(row.original.songId)"
-              :to="vocadbSongUrl(row.original.songId) ?? ''"
-              target="_blank"
-              class="shrink-0 text-dimmed hover:text-primary"
-              aria-label="VocaDB"
-            >
-              <UIcon name="i-lucide-external-link" class="size-3" />
-            </ULink>
           </div>
         </template>
         <template #artists-cell="{ row }">

@@ -18,7 +18,7 @@ import {
 
 const { catalog, error, pending, load } = useCatalog()
 const merges = useSetlistMerges()
-const { songName, songHref, vocadbSongUrl } = useSongLookup()
+const { songName, songHref } = useSongLookup()
 const { jaTitle } = useSongAliases()
 const { localizeSeries } = useSeriesTitles()
 const { t } = useLocale()
@@ -185,7 +185,6 @@ useHead({ title: computed(() => t('report.title')) })
             <template v-for="(songId, index) in differencesOf(pair).onlyLeft" :key="songId">
               <span v-if="index > 0"> / </span>
               <ULink :to="songHref(songId)" class="text-primary">{{ songName(songId) }}</ULink>
-              <ULink v-if="vocadbSongUrl(songId)" :to="vocadbSongUrl(songId) ?? ''" target="_blank" class="ml-1 text-dimmed hover:text-primary" aria-label="VocaDB"><UIcon name="i-lucide-external-link" class="size-3" /></ULink>
             </template>
           </p>
           <p v-if="differencesOf(pair).onlyRight.length > 0" class="text-muted">
@@ -193,7 +192,6 @@ useHead({ title: computed(() => t('report.title')) })
             <template v-for="(songId, index) in differencesOf(pair).onlyRight" :key="songId">
               <span v-if="index > 0"> / </span>
               <ULink :to="songHref(songId)" class="text-primary">{{ songName(songId) }}</ULink>
-              <ULink v-if="vocadbSongUrl(songId)" :to="vocadbSongUrl(songId) ?? ''" target="_blank" class="ml-1 text-dimmed hover:text-primary" aria-label="VocaDB"><UIcon name="i-lucide-external-link" class="size-3" /></ULink>
             </template>
           </p>
         </div>

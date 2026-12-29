@@ -26,3 +26,4 @@ Tests in this project guard counting semantics and data-processing rules, not ev
 
 - Run `vp test` (or `vp test <file>`) when the change touches the pure logic or data rules above.
 - Skip tests for copy-only, style-only, or docs-only changes.
+- Omit passing check results from your reply: when tests, typecheck, or lint pass normally, stay silent about them (no counts or pass summaries). Report checks only on failure or unresolved issues.

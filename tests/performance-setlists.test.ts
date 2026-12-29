@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
   buildPerformanceSetlists,
+  formatSetlistNumber,
   parsePerformanceSetlistCuration,
+  medleyRemarkSpans,
   mergeShowSetlists,
   validateCurationAgainstCatalog,
 } from '../shared/performance-setlists.ts'
@@ -688,5 +690,55 @@ describe('mergeShowSetlists', () => {
 
   it('returns null for a single 场次', () => {
     expect(mergeShowSetlists([showRow('1:a', '2023-08-11', null, 1)], new Map())).toBeNull()
+  })
+})
+
+describe('formatSetlistNumber', () => {
+  it('zero-pads numeric labels to two digits and leaves prefixed labels intact', () => {
+    expect(formatSetlistNumber('1')).toBe('01')
+    expect(formatSetlistNumber('9')).toBe('09')
+    expect(formatSetlistNumber('10')).toBe('10')
+    expect(formatSetlistNumber(3)).toBe('03')
+    expect(formatSetlistNumber('E1')).toBe('E1')
+    expect(formatSetlistNumber('EN1')).toBe('EN1')
+    expect(formatSetlistNumber('A')).toBe('A')
+    expect(formatSetlistNumber('')).toBe('')
+  })
+})
+
+describe('medleyRemarkSpans', () => {
+  it('merges only consecutive identical medley remarks inside one medley sequence', () => {
+    const row = (
+      programmeNumber: string,
+      medleyId: number | null,
+      remarks: string[],
+      medleyPart = medleyId !== null,
+    ) => ({ medleyPart, programmeNumber, medleyId, remarks })
+    const spans = medleyRemarkSpans([
+      row('9', 81, ['合唱团和声']),
+      row('9', 81, ['合唱团和声']),
+      row('9', 81, ['合唱团和声']),
+      row('9', 81, ['伴奏']),
+      row('9', 81, ['合唱团和声']),
+      row('9', 82, ['合唱团和声']),
+      row('10', 81, ['合唱团和声']),
+      row('11', 81, ['—']),
+      row('11', 81, ['—']),
+      row('12', null, ['合唱团和声'], false),
+      row('12', null, ['合唱团和声'], false),
+    ])
+    expect(spans).toEqual([
+      { rowSpan: 3, starts: true },
+      { rowSpan: 1, starts: false },
+      { rowSpan: 1, starts: false },
+      { rowSpan: 1, starts: true },
+      { rowSpan: 1, starts: true },
+      { rowSpan: 1, starts: true },
+      { rowSpan: 1, starts: true },
+      { rowSpan: 1, starts: true },
+      { rowSpan: 1, starts: true },
+      { rowSpan: 1, starts: true },
+      { rowSpan: 1, starts: true },
+    ])
   })
 })

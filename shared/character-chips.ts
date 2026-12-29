@@ -16,3 +16,13 @@ export const splitCharacterChips = (names: readonly string[], limit = VISIBLE_CH
   if (names.length <= limit) return { visible: [...names], hidden: [] }
   return { visible: names.slice(0, limit), hidden: names.slice(limit) }
 }
+
+/**
+ * Splits character names for a width whose visible slots include the `+N` counter button.
+ * Up to `slots` names show in full; with more names than `slots`, only `slots - 1` stay inline
+ * so the counter itself occupies the final slot (8 names in 7 slots → 6 chips + `+2`).
+ */
+export const splitCharacterChipsWithCounter = (names: readonly string[], slots: number): CharacterChipSplit => {
+  if (names.length <= slots) return { visible: [...names], hidden: [] }
+  return splitCharacterChips(names, slots - 1)
+}
