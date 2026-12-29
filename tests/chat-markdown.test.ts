@@ -53,6 +53,7 @@ describe('renderChatMarkdown', () => {
   it('turns setlist download markers into buttons, with optional labels', () => {
     const html = renderChatMarkdown('下载：[[setlist-download:7215]]\n\n[[setlist-download:7215|导出这张歌单]]')
     expect(html).toContain('<button type="button" class="chat-setlist-download-btn" data-setlist-download="7215">')
+    expect(html).toContain('chat-setlist-download-btn__icon')
     expect(html).toContain('>导出这张歌单</button>')
     expect(html).not.toContain('[[setlist-download:')
   })

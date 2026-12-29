@@ -802,19 +802,29 @@ watch(() => route.fullPath, async () => {
   gap: 0.3rem;
   margin-block: 0.25rem;
   border: 1px solid var(--ui-border-accented);
-  border-radius: 0.3rem;
+  border-radius: 0.35rem;
   background-color: var(--ui-bg-elevated);
-  padding: 0.05rem 0.5rem;
+  padding: 0.12rem 0.55rem;
   font: inherit;
   font-weight: 500;
   line-height: inherit;
   color: var(--ui-primary);
+  white-space: nowrap;
   cursor: pointer;
   transition: border-color 150ms ease, background-color 150ms ease;
+}
+.chat-md :deep(.chat-setlist-download-btn__icon) {
+  flex: none;
+  width: 1em;
+  height: 1em;
 }
 .chat-md :deep(.chat-setlist-download-btn:hover) {
   border-color: var(--ui-primary);
   background-color: var(--ui-bg-muted);
+}
+.chat-md :deep(.chat-setlist-download-btn:focus-visible) {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 2px;
 }
 .chat-md :deep(.chat-setlist-download-btn[aria-busy='true']) {
   opacity: 0.6;

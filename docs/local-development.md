@@ -60,7 +60,7 @@ Wiki curation helpers under `.agents/skills/` may need `uv` / Python; they are o
 | `POST /api/feedback` | **503** (no KV binding in `nuxt dev`) |
 | `POST /api/chat` | Streamed fixed preview reply in `vp dev`; the real Workers AI model in `vp run dev:ai` |
 
-In the `vp dev` preview, the "试着这样问" chips (plus three dev-only chips) trigger each fixed reply type by exact prompt match — see `shared/chat-preview.ts`: ordinary Markdown, the setlist download marker (`[[setlist-download:7215]]`), the custom-label marker, navigation to the tour page, the unanswerable sentinel `0`, and a simulated `error` frame. Other prompts fall back to the plain demo Markdown. Production (`dev:ai`) never uses these triggers: the model decides whether to emit the marker.
+In the `vp dev` preview, the "试着这样问" chips (plus three dev-only chips) trigger each fixed reply type by exact prompt match — see `shared/chat-preview.ts`: ordinary Markdown, the setlist download marker (`[[setlist-download:7215]]`), the custom-label marker, navigation to the tour page, the unanswerable sentinel `0`, and a simulated `error` frame. Other prompts fall back to the plain demo Markdown. Production (`dev:ai`) never uses these triggers: the model proactively emits the marker whenever its answer presents a concrete performance's setlist.
 | `POST /api/analytics/pageview` | **204** no-op |
 | `/admin/*` | Shell renders; Access redirect skipped in `import.meta.dev`; no real KV data |
 
@@ -119,8 +119,9 @@ Failure modes:
 ### Verify the chat end to end
 
 `scripts/verify-chat-live.ts` drives real conversations through `/api/chat` and asserts the
-answers: counts (102 / 67), the ambiguous-city clarification, a single-場次 setlist, a
-follow-up that keeps the tour context, and the `0` sentinel for out-of-scope questions.
+answers: counts (102 / 67), the ambiguous-city clarification (with no download marker), a
+single-場次 setlist with a proactive download marker, a follow-up that keeps the tour context,
+and the `0` sentinel for out-of-scope questions.
 Each scenario fails on the quota fallback, so a `4006` is never mistaken for a pass.
 
 ```bash

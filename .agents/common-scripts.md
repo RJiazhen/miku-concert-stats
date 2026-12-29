@@ -105,8 +105,8 @@ When: after changing the prompt, tools, or model, or when the Workers AI quota h
 
 Run: `vp run verify:chat -- --base http://127.0.0.1:3939` or `vp run verify:chat -- --base http://127.0.0.1:3939 --wait --max-hours 48`.
 
-Runs five real conversations (counts, ambiguous city, single-場次 setlist, follow-up context,
-out-of-scope sentinel), marks each `PASS` / `FAIL` / `BLOCKED`, exits `0` only when all pass,
+Runs five real conversations (counts, ambiguous city, single-場次 setlist with a proactive
+download marker, follow-up context, out-of-scope sentinel), marks each `PASS` / `FAIL` / `BLOCKED`, exits `0` only when all pass,
 and writes `temp/chat-verify.md`. Every linked page in an answer is also checked: a link outside the
 site's real page shapes (`/songs/{id}`, `/tours/{id}`, `/shows/{id}`, `/series/{id}`,
 `/producers/{name}`, `/rank`, `/timeline`, `/cities`) or one whose id does not resolve fails the

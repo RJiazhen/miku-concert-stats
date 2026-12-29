@@ -35,8 +35,12 @@ const SETLIST_DOWNLOAD_PREFIX = '[[setlist-download:'
 /** Matches `[[setlist-download:123]]` and the optional custom label form `[[setlist-download:123|Label]]`. */
 const SETLIST_DOWNLOAD_PATTERN = /^\[\[setlist-download:(\d+)(?:\|([^\n\]]+))?\]\]/
 
+/** Inline Lucide `image-down` icon rendered inside every setlist download button. */
+const SETLIST_DOWNLOAD_ICON =
+  '<svg class="chat-setlist-download-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"/><path d="m14 19l3 3v-5.5m0 5.5l3-3"/><circle cx="9" cy="9" r="2"/></g></svg>'
+
 /** Label used when the marker carries no custom text; updated per synchronous render. */
-let defaultDownloadLabel = '下载歌单长图'
+let defaultDownloadLabel = '导出歌单'
 
 /** Turns a setlist download marker into a button whose click the chat widget handles. */
 renderer.use({
@@ -62,7 +66,7 @@ renderer.use({
         const label = typeof token.label === 'string' && token.label !== ''
           ? token.label
           : defaultDownloadLabel
-        return `<button type="button" class="chat-setlist-download-btn" data-setlist-download="${escapeHtml(performanceId)}">${escapeHtml(label)}</button>`
+        return `<button type="button" class="chat-setlist-download-btn" data-setlist-download="${escapeHtml(performanceId)}">${SETLIST_DOWNLOAD_ICON}${escapeHtml(label)}</button>`
       },
     },
   ],

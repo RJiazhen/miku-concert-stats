@@ -98,6 +98,9 @@ const linkedPaths = (answer: string): string[] => {
   return [...paths]
 }
 
+/** Matches the inline setlist download marker the assistant emits, with or without a custom label. */
+const SETLIST_DOWNLOAD_MARKER = /\[\[setlist-download:\d+(?:\|[^\n\]]+)?\]\]/
+
 /** Returns null when every linked page exists, or a reason naming the first bad link. */
 const checkLinks = async (answer: string): Promise<string | null> => {
   for (const path of linkedPaths(answer)) {
@@ -139,6 +142,7 @@ const scenarios: Scenario[] = [
     check: (answer) => {
       if (!/哪|哪个|哪场|[?？]/.test(answer)) return 'did not ask a clarifying question'
       if ((answer.match(/^\s*\d+\.\s/gm) ?? []).length > 3) return 'listed a setlist instead of asking'
+      if (SETLIST_DOWNLOAD_MARKER.test(answer)) return 'emitted a download marker before resolving the performance'
       return null
     },
   },
@@ -148,6 +152,7 @@ const scenarios: Scenario[] = [
     check: (answer) => {
       const songs = (answer.match(/^\s*\d+\.\s/gm) ?? []).length
       if (songs < 10) return `expected a full setlist, got ${songs} numbered songs`
+      if (!SETLIST_DOWNLOAD_MARKER.test(answer)) return 'missing the proactive setlist download marker'
       return null
     },
   },

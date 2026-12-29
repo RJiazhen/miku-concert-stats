@@ -131,12 +131,12 @@ Automated checks stay welcome for non-visual correctness: `vp test`, `vp exec ts
 
 ## AI chat setlist download marker
 
-Assistant answers may offer a browser-side setlist image download with an inline marker:
+Assistant answers proactively offer a browser-side setlist image download with an inline marker whenever the answer presents a concrete performance's setlist:
 
-- `[[setlist-download:performanceId]]` renders the localized export label.
+- `[[setlist-download:performanceId]]` renders the download icon and localized export label.
 - `[[setlist-download:performanceId|Custom label]]` renders a custom label.
 
-`shared/chat-markdown.ts` converts the marker into `<button type="button" class="chat-setlist-download-btn" data-setlist-download="...">`, and `app/components/AiChatWidget.vue` handles its click by loading the catalog and calling `exportSetlistForPerformance` in `app/utils/setlist-image.ts` (the existing browser canvas render and download path). The marker is only valid in assistant Markdown outside code spans; malformed markers stay plain text. Document any prompt or tool change that emits this marker in the same change.
+`shared/chat-markdown.ts` converts the marker into `<button type="button" class="chat-setlist-download-btn" data-setlist-download="...">`, and `app/components/AiChatWidget.vue` handles its click by loading the catalog and calling `exportSetlistForPerformance` in `app/utils/setlist-image.ts` (the existing browser canvas render and download path). The system prompt in `server/utils/chat.ts` (section 9) tells the model to append the marker by default for a resolved setlist, not only when the visitor asks for an image or export, and to omit it for ambiguous or no-setlist cases. The marker is only valid in assistant Markdown outside code spans; malformed markers stay plain text. Document any prompt or tool change that emits this marker in the same change.
 
 ## Conventions
 
