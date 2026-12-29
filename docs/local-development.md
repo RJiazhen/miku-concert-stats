@@ -58,7 +58,9 @@ Wiki curation helpers under `.agents/skills/` may need `uv` / Python; they are o
 | Endpoint / feature | Local behavior |
 | --- | --- |
 | `POST /api/feedback` | **503** (no KV binding in `nuxt dev`) |
-| `POST /api/chat` | Streamed preview reply in `vp dev`; the real Workers AI model in `vp run dev:ai` |
+| `POST /api/chat` | Streamed fixed preview reply in `vp dev`; the real Workers AI model in `vp run dev:ai` |
+
+In the `vp dev` preview, the "试着这样问" chips (plus three dev-only chips) trigger each fixed reply type by exact prompt match — see `shared/chat-preview.ts`: ordinary Markdown, the setlist download marker (`[[setlist-download:7215]]`), the custom-label marker, navigation to the tour page, the unanswerable sentinel `0`, and a simulated `error` frame. Other prompts fall back to the plain demo Markdown. Production (`dev:ai`) never uses these triggers: the model decides whether to emit the marker.
 | `POST /api/analytics/pageview` | **204** no-op |
 | `/admin/*` | Shell renders; Access redirect skipped in `import.meta.dev`; no real KV data |
 

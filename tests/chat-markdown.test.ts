@@ -50,6 +50,25 @@ describe('renderChatMarkdown', () => {
     expect(renderChatMarkdown('```js\nconst a = 1')).toContain('<pre><code')
   })
 
+  it('turns setlist download markers into buttons, with optional labels', () => {
+    const html = renderChatMarkdown('下载：[[setlist-download:7215]]\n\n[[setlist-download:7215|导出这张歌单]]')
+    expect(html).toContain('<button type="button" class="chat-setlist-download-btn" data-setlist-download="7215">')
+    expect(html).toContain('>导出这张歌单</button>')
+    expect(html).not.toContain('[[setlist-download:')
+  })
+
+  it('escapes a custom marker label instead of rendering raw HTML', () => {
+    const html = renderChatMarkdown('[[setlist-download:9|<img src=x>]]')
+    expect(html).toContain('data-setlist-download="9"')
+    expect(html).toContain('&lt;img src=x&gt;')
+    expect(html).not.toContain('<img')
+  })
+
+  it('leaves malformed download markers as plain text', () => {
+    expect(renderChatMarkdown('[[setlist-download:]]')).not.toContain('data-setlist-download')
+    expect(renderChatMarkdown('`[[setlist-download:1]]`')).not.toContain('data-setlist-download')
+  })
+
   it('returns an empty string for empty input', () => {
     expect(renderChatMarkdown('')).toBe('')
   })

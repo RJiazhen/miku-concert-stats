@@ -2,6 +2,7 @@ import { computed } from 'vue'
 import { navigateTo, useState } from '#imports'
 import { useLocale } from './useLocale.ts'
 import { CHAT_MAX_ROUNDS, type ChatAction, type ChatMessage } from '~~/shared/chat.ts'
+import { randomId } from '~~/shared/random-id.ts'
 import {
   CHAT_SESSION_STORAGE_KEY,
   parseStoredChatSession,
@@ -166,7 +167,7 @@ export const useAiChatSession = () => {
 
   /** Creates one deterministic message row with a single text part. */
   const messageRow = (role: 'user' | 'assistant', content: string): ChatUiMessage => {
-    return { id: crypto.randomUUID(), role, parts: content === '' ? [] : [{ type: 'text', text: content }] }
+    return { id: randomId(), role, parts: content === '' ? [] : [{ type: 'text', text: content }] }
   }
 
   /** Flattens the transcript into the payload `/api/chat` accepts, dropping empty rows. */
@@ -299,7 +300,7 @@ export const useAiChatSession = () => {
     errorMessage.value = ''
     const controller = new AbortController()
     activeController = controller
-    const rowId = crypto.randomUUID()
+    const rowId = randomId()
     items.value.push({ id: rowId, role: 'assistant', parts: [] })
     status.value = 'streaming'
 

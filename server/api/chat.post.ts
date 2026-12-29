@@ -1,5 +1,6 @@
 import { createError, defineEventHandler, readBody, type H3Event } from 'h3'
-import { parseChatRequest, type ChatAction, type ChatMessage } from '../../shared/chat.ts'
+import { parseChatRequest } from '../../shared/chat.ts'
+import { buildChatPreviewReply, type ChatPreviewReply } from '../../shared/chat-preview.ts'
 import { runChatWithTools } from '../utils/chat.ts'
 
 /** Chinese error raised for invalid client payloads. */
@@ -8,56 +9,20 @@ const badRequest = (message: string) => {
 }
 
 /** One complete reply the route assembles before it starts streaming. */
-type ChatReply = { message: string; actions: ChatAction[]; model: string }
+type ChatReply = ChatPreviewReply
 
-/** Delay between preview characters, so local dev reads like a live token stream. */
-const PREVIEW_CHAR_DELAY_MS = 20
+/**
+ * Delay between preview chunks, so local dev reads like a live token stream without
+ * spending a minute revealing a long fixed setlist answer one character at a time.
+ */
+const PREVIEW_CHUNK_SIZE = 12
+const PREVIEW_CHUNK_DELAY_MS = 12
 
 /** Encodes one server-sent event frame carrying a JSON payload. */
 const sseFrame = (payload: unknown): string => `data: ${JSON.stringify(payload)}\n\n`
 
 /** Resolves after the given delay. */
 const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
-
-/** Builds the fixed demo reply used when local dev has no Workers AI binding. */
-const previewReply = (messages: ChatMessage[]): ChatReply => {
-  const prompt = messages.at(-1)?.content ?? ''
-  const asksForTourPage = /魔法未来|魔法未來|マジカルミライ|마지컬 미라이|magical mirai/i.test(prompt)
-    && /请|請|打开|開|開いて|열|please|open/i.test(prompt)
-
-  if (asksForTourPage) {
-    const message = /マジカルミライ/.test(prompt)
-      ? 'マジカルミライ 2024 のツアーページを開きます。'
-      : /마지컬 미라이/.test(prompt)
-        ? '마지컬 미라이 2024 투어 페이지를 엽니다.'
-        : /magical mirai/i.test(prompt)
-          ? 'Opening the Magical Mirai 2024 tour page.'
-          : /請|開啟|未來/.test(prompt)
-            ? '正在打开魔法未来 2024 巡演页面。'
-            : '正在打开魔法未来 2024 巡演页面。'
-    return {
-      message,
-      actions: [{ type: 'navigate', path: '/tours/magical-mirai-2024' }],
-      model: 'local-preview',
-    }
-  }
-
-  return {
-    message: [
-      '### 本地演示回复',
-      '',
-      '我收到了你的问题。当前曲目统计请以对应资料页为准：',
-      '',
-      '- 按 **场次** 查看：[歌曲排行](/rank)',
-      '- 按 **演出** 查看：[时间线](/timeline)',
-      '- 想找某场演出的歌单：[系列](/series)',
-      '',
-      '> 本地开发环境未连接 Workers AI，这里只是 Markdown 格式预览。',
-    ].join('\n'),
-    actions: [],
-    model: 'local-preview',
-  }
-}
 
 /**
  * Streams one reply as `text/event-stream`: `delta` frames carry text, a final `done`
@@ -83,10 +48,18 @@ const streamReply = (reply: ChatReply, reveal: boolean): Response => {
         }
       }
 
+      if (reply.error !== undefined && reply.error !== '') {
+        write({ type: 'error', message: reply.error })
+        controller.close()
+        return
+      }
+
       if (reveal) {
-        for (const character of Array.from(reply.message)) {
-          if (!write({ type: 'delta', text: character })) return
-          await wait(PREVIEW_CHAR_DELAY_MS)
+        const characters = Array.from(reply.message)
+        for (let index = 0; index < characters.length; index += PREVIEW_CHUNK_SIZE) {
+          const chunk = characters.slice(index, index + PREVIEW_CHUNK_SIZE).join('')
+          if (!write({ type: 'delta', text: chunk })) return
+          await wait(PREVIEW_CHUNK_DELAY_MS)
         }
       } else if (!write({ type: 'delta', text: reply.message })) {
         return
@@ -117,7 +90,7 @@ const chatHandler = async (event: H3Event): Promise<Response> => {
   if (!parsed.ok) throw badRequest(parsed.message)
 
   if (import.meta.dev && process.env.NUXT_CHAT_MODE !== 'live') {
-    return streamReply(previewReply(parsed.value.messages), true)
+    return streamReply(buildChatPreviewReply(parsed.value.messages), true)
   }
 
   const result = await runChatWithTools(event, parsed.value.messages)

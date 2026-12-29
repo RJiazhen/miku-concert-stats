@@ -129,6 +129,15 @@ Automated checks stay welcome for non-visual correctness: `vp test`, `vp exec ts
 `vp lint`, and DOM/console probes against the dev server's URL when a behaviour needs confirming
 (e.g. a click opens the right element). Assert behaviour, not appearance.
 
+## AI chat setlist download marker
+
+Assistant answers may offer a browser-side setlist image download with an inline marker:
+
+- `[[setlist-download:performanceId]]` renders the localized export label.
+- `[[setlist-download:performanceId|Custom label]]` renders a custom label.
+
+`shared/chat-markdown.ts` converts the marker into `<button type="button" class="chat-setlist-download-btn" data-setlist-download="...">`, and `app/components/AiChatWidget.vue` handles its click by loading the catalog and calling `exportSetlistForPerformance` in `app/utils/setlist-image.ts` (the existing browser canvas render and download path). The marker is only valid in assistant Markdown outside code spans; malformed markers stay plain text. Document any prompt or tool change that emits this marker in the same change.
+
 ## Conventions
 
 - Drive day-to-day work with vite-plus (`vp`); pnpm only when `vp` does not cover it.

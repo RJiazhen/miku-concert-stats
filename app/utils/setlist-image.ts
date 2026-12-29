@@ -177,3 +177,164 @@ export async function outputSetlist(info: SetlistShare, heading: string, rows: T
   setTimeout(() => URL.revokeObjectURL(link.href), 30000)
   return action === 'share' ? 'fallback' : 'downloaded'
 }
+
+import toursFile from '~~/data/tours.json'
+import type { Locale, Translate } from '~~/shared/i18n/index.ts'
+import type { ShowSetlistPrintItem, ShowSetlistPrintRow } from '~~/shared/performance-setlists.ts'
+import { derivedItemsByShow, derivedItemSongIds, groupSlotCredits, mergeShowSetlists } from '~~/shared/performance-setlists.ts'
+import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance-date-label.ts'
+import { showSlotOrder } from '~~/shared/event-schedule.ts'
+import { producerNamesFor } from '~~/shared/producer-options.ts'
+import { posterForPerformance } from '~~/shared/homepage-carousel.ts'
+import { programmePrintRows, tourProgrammeOf } from '~~/shared/tour-programme.ts'
+import { parseTours, tourForPerformance, tourPath } from '~~/shared/tours.ts'
+import type { Catalog, PerformanceShowSetlistItemRow, PerformanceShowSetlistRow } from '~~/shared/types.ts'
+
+/** Parsed tour registry shared by every chat-triggered export. */
+const chatTours = parseTours(toursFile)
+
+/** Localized helpers the widget already binds, so the export matches the page typography. */
+export type SetlistExportHelpers = {
+  t: Translate
+  locale: Locale
+  songName: (songId: number) => string
+  primaryTitle: (songId: number, fallback: string) => string
+  localizeTour: (name: string, seriesName: string) => string
+}
+
+/** Formats one 场次 date and half as the table heading does. */
+const showHeadingOf = (row: PerformanceShowSetlistRow, catalog: Catalog, t: Translate, performanceId: number): string => {
+  const date = row.date ?? performanceDateLabel(null, t, {
+    status: performanceStatusOf(catalog.performanceStatus, performanceId),
+  })
+  if (row.half === 'morning') return `${date} ${t('common.morningShow')}`
+  if (row.half === 'day') return `${date} ${t('common.dayShow')}`
+  if (row.half === 'night') return `${date} ${t('common.nightShow')}`
+  return date
+}
+
+/** Turns printed table rows into the flat export tracks outputSetlist expects. */
+const tracksOf = (
+  rows: readonly ShowSetlistPrintRow[],
+  catalog: Catalog,
+  helpers: SetlistExportHelpers,
+  rotationOf: (item: ShowSetlistPrintItem) => string,
+): Track[] => {
+  const songs = new Map(catalog.songs.map((song) => [song.id, song]))
+  const medleys = new Map(catalog.medleys.map((row) => [row.id, row.name]))
+  const medleyName = (item: PerformanceShowSetlistItemRow): string | null => {
+    if (item.medley_id === null) return null
+    return medleys.get(item.medley_id) ?? helpers.t('setlist.medley', { id: item.medley_id })
+  }
+  return rows.flatMap((row) => {
+    const groups = groupSlotCredits(row)
+    return groups.map((credits, index) => {
+      const entry = credits[0]!
+      const replacement = row.items.some(({ item }) =>
+        item.song_id !== entry.item.song_id || item.medley_id !== entry.item.medley_id)
+      const tracks = derivedItemSongIds(catalog, entry.item).map((id) => {
+        const song = songs.get(id) ?? null
+        const original = entry.item.performed_title ?? helpers.songName(id).trim()
+        const title = entry.item.performed_title ?? helpers.primaryTitle(id, original)
+        return {
+          title,
+          original: original === title ? '' : original,
+          producers: song ? producerNamesFor(song).join(' / ') : '',
+        }
+      })
+      return {
+        number: index === 0 ? String(row.position).padStart(2, '0') : '',
+        rotation: replacement ? credits.map((credit) => rotationOf(credit)).join(' / ') : '',
+        medley: medleyName(entry.item),
+        songs: tracks,
+      }
+    })
+  })
+}
+
+/** Shrinks one 场次's short date label; the year already appears on the poster. */
+const shortDate = (date: string | null): string => {
+  if (date === null || date.length < 10) return ''
+  return `${Number(date.slice(5, 7))}/${Number(date.slice(8, 10))}`
+}
+
+/** Rotation note: curated appearance label first, otherwise the dates/half that played the row. */
+const rotationLabel = (entry: ShowSetlistPrintItem, showLabel: (row: PerformanceShowSetlistRow) => string): string => {
+  if (entry.whenDisplay) return entry.whenDisplay
+  return (entry.shows ?? []).map(showLabel).join(' / ')
+}
+
+/**
+ * Loads the catalog rows for one performance and exports its setlist image in the browser.
+ * Mirrors the tour page's programme selection and print rows, then delegates drawing and
+ * downloading to the existing {@link outputSetlist} canvas path.
+ */
+export async function exportSetlistForPerformance(
+  performanceId: number,
+  catalog: Catalog,
+  helpers: SetlistExportHelpers,
+): Promise<'downloaded' | 'fallback' | 'shared' | 'cancelled'> {
+  const performance = catalog.performances.find((row) => row.id === performanceId)
+  if (!performance) throw new Error('Performance not found')
+  const tour = tourForPerformance(chatTours, performanceId)
+  if (!tour) throw new Error('Tour not found')
+  const series = catalog.series.find((row) => row.id === tour.seriesId)
+  const title = helpers.localizeTour(tour.name, series?.name ?? '')
+  const poster = posterForPerformance(performanceId)
+  const t = helpers.t
+  const showLabel = (row: PerformanceShowSetlistRow): string => {
+    const date = shortDate(row.date)
+    const half = row.half === 'morning' ? t('common.morningShow') : row.half === 'day' ? t('common.dayShow') : row.half === 'night' ? t('common.nightShow') : ''
+    return [date, half].filter(Boolean).join(' ')
+  }
+  const showsOf = (ids: readonly number[]): PerformanceShowSetlistRow[] =>
+    catalog.performanceShowSetlists
+      .filter((row) => ids.includes(row.performance_id))
+      .sort((left, right) => (left.date ?? '9999').localeCompare(right.date ?? '9999') || showSlotOrder(left.half) - showSlotOrder(right.half))
+  const itemsOf = (showKey: string): PerformanceShowSetlistItemRow[] =>
+    catalog.performanceShowSetlistItems
+      .filter((row) => row.show_key === showKey)
+      .sort((left, right) => left.position - right.position)
+  const rowsOfShow = (show: PerformanceShowSetlistRow): ShowSetlistPrintRow[] =>
+    itemsOf(show.show_key).map((item) => ({ position: item.position, items: [{ item }] }))
+
+  const programme = tourProgrammeOf(catalog, tour.id)
+  let printRows: ShowSetlistPrintRow[]
+  let heading: string
+  if (programme !== null && programme.shows.some((show) => show.performanceId === performanceId)) {
+    printRows = programmePrintRows(programme)
+    heading = [t('setlist.mergedTitle'), t('setlist.everyShow', { n: programme.slots.length })].join('  ·  ')
+  } else {
+    const shows = showsOf([performanceId])
+    if (shows.length === 0) throw new Error('Setlist unavailable')
+    const merged = shows.length >= 2 ? mergeShowSetlists(shows, derivedItemsByShow(catalog, performanceId)) : null
+    if (merged?.mergeable === true) {
+      const counts = [...new Set(shows.map((row) => row.item_count))]
+      const summary = counts.length === 1 ? t('setlist.everyShow', { n: counts[0] ?? 0 }) : t('setlist.perShow', { list: counts.join(' / ') })
+      printRows = merged.rows
+      heading = [t('setlist.mergedTitle'), summary].join('  ·  ')
+    } else if (shows.length === 1) {
+      const show = shows[0]!
+      printRows = rowsOfShow(show)
+      heading = [t('setlist.title'), t('common.songs', { n: show.item_count })].join('  ·  ')
+    } else {
+      const show = shows[0]!
+      printRows = rowsOfShow(show)
+      heading = [showHeadingOf(show, catalog, t, performanceId), t('common.songs', { n: show.item_count })].join('  ·  ')
+    }
+  }
+
+  const dateText = performanceDateLabel(performance.start_date, t, {
+    endDate: performance.end_date,
+    status: performanceStatusOf(catalog.performanceStatus, performanceId),
+  })
+  const info: SetlistShare = {
+    title,
+    subtitle: dateText,
+    cityCounts: '',
+    poster: poster ? { src: poster.src, artistCredit: poster.artistCredit } : null,
+    path: tourPath(tour.id),
+  }
+  const tracks = tracksOf(printRows, catalog, helpers, (entry) => rotationLabel(entry, showLabel))
+  return outputSetlist(info, heading, tracks, 'download')
+}

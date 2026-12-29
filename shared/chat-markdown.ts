@@ -29,6 +29,45 @@ renderer.use({
   },
 })
 
+/** Marker the assistant emits to offer a finite setlist download button. */
+const SETLIST_DOWNLOAD_PREFIX = '[[setlist-download:'
+
+/** Matches `[[setlist-download:123]]` and the optional custom label form `[[setlist-download:123|Label]]`. */
+const SETLIST_DOWNLOAD_PATTERN = /^\[\[setlist-download:(\d+)(?:\|([^\n\]]+))?\]\]/
+
+/** Label used when the marker carries no custom text; updated per synchronous render. */
+let defaultDownloadLabel = '下载歌单长图'
+
+/** Turns a setlist download marker into a button whose click the chat widget handles. */
+renderer.use({
+  extensions: [
+    {
+      name: 'setlistDownload',
+      level: 'inline',
+      start(src: string) {
+        return src.indexOf(SETLIST_DOWNLOAD_PREFIX)
+      },
+      tokenizer(src: string) {
+        const match = SETLIST_DOWNLOAD_PATTERN.exec(src)
+        if (!match) return undefined
+        return {
+          type: 'setlistDownload',
+          raw: match[0],
+          performanceId: match[1]!,
+          label: match[2]?.trim() ?? '',
+        }
+      },
+      renderer(token: Tokens.Generic) {
+        const performanceId = String(token.performanceId)
+        const label = typeof token.label === 'string' && token.label !== ''
+          ? token.label
+          : defaultDownloadLabel
+        return `<button type="button" class="chat-setlist-download-btn" data-setlist-download="${escapeHtml(performanceId)}">${escapeHtml(label)}</button>`
+      },
+    },
+  ],
+})
+
 /** Recover standalone site paths in plain paragraphs and list items, leaving code and links alone. */
 const linkPageLines = (tokens: Token[], songName?: (id: number) => string): void => {
   for (const [index, part] of tokens.entries()) {
@@ -44,8 +83,9 @@ const linkPageLines = (tokens: Token[], songName?: (id: number) => string): void
 }
 
 /** Renders one assistant answer from Markdown to sanitized HTML. */
-export const renderChatMarkdown = (text: string, songName?: (id: number) => string): string => {
+export const renderChatMarkdown = (text: string, songName?: (id: number) => string, downloadLabel?: string): string => {
   if (text === '') return ''
+  if (downloadLabel !== undefined && downloadLabel !== '') defaultDownloadLabel = downloadLabel
   return renderer.parse(text, {
     async: false,
     // Validate explicit links and recover plain page lines before rendering.

@@ -6,8 +6,13 @@ import { useAiChatSession } from '~/composables/useAiChatSession.ts'
 import { useAiPrompt } from '~/composables/useAiPrompt.ts'
 import { useSongLookup } from '~/composables/useSongLookup.ts'
 import { useLocale } from '~/composables/useLocale.ts'
+import { useCatalog } from '~/composables/useCatalog.ts'
+import { useSongTitle } from '~/composables/useSongTitle.ts'
+import { useTourTitles } from '~/composables/useTourTitles.ts'
+import { exportSetlistForPerformance } from '~/utils/setlist-image.ts'
 import { CHAT_MAX_MESSAGE_CHARS, CHAT_MAX_ROUNDS } from '~~/shared/chat.ts'
 import { renderChatMarkdown } from '~~/shared/chat-markdown.ts'
+import { CHAT_DEV_PRESETS } from '~~/shared/chat-preview-presets.ts'
 import { isUnanswerableAnswer } from '~~/shared/chat-sentinel.ts'
 import type { MessageKey } from '~~/shared/i18n/index.ts'
 
@@ -20,8 +25,12 @@ type CopyHint = 'copied' | 'failed'
 /** One preset chip shown in the welcome state and above the composer. */
 type PresetQuestion = { id: string; labelKey: MessageKey; promptKey: MessageKey }
 
-const { t } = useLocale()
+const { t, locale } = useLocale()
 const { songName } = useSongLookup()
+const { catalog, load: loadCatalog } = useCatalog()
+const { titleView } = useSongTitle()
+const { localizeTourName } = useTourTitles()
+const toast = useToast()
 const route = useRoute()
 const { open, closePanel, togglePanel, syncInset } = useAiChatPanel()
 const { copyPrompt: writePrompt } = useAiPrompt()
@@ -74,6 +83,8 @@ const presets: PresetQuestion[] = [
   { id: 'mm2024', labelKey: 'chat.presetMm2024Label', promptKey: 'chat.presetMm2024Prompt' },
   { id: 'open-tour', labelKey: 'chat.presetOpenTourLabel', promptKey: 'chat.presetOpenTourPrompt' },
   { id: 'rank', labelKey: 'chat.presetRankLabel', promptKey: 'chat.presetRankPrompt' },
+  // Dev-only preview triggers for each fixed local reply type (marker, unanswerable, error).
+  ...(import.meta.dev ? CHAT_DEV_PRESETS : []),
 ]
 
 /** Message props shared by the user side of the transcript. */
@@ -198,7 +209,7 @@ const answerHtml = (message: MessageLike): string => {
   if (message.role === 'assistant' && isUnanswerableAnswer(rowText(message))) {
     return renderChatMarkdown(t('chat.unanswerable'))
   }
-  return renderChatMarkdown(visibleText(message), songName)
+  return renderChatMarkdown(visibleText(message), songName, t('tour.exportSetlist'))
 }
 
 /**
@@ -211,6 +222,32 @@ const onAnswerClick = async (event: MouseEvent): Promise<void> => {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   const target = event.target
   if (!(target instanceof Element)) return
+  const downloadButton = target.closest<HTMLElement>('[data-setlist-download]')
+  if (downloadButton !== null) {
+    event.preventDefault()
+    const rawId = downloadButton.getAttribute('data-setlist-download')
+    const performanceId = rawId === null ? NaN : Number(rawId)
+    if (!Number.isInteger(performanceId) || performanceId <= 0) return
+    downloadButton.setAttribute('aria-busy', 'true')
+    try {
+      await loadCatalog()
+      const current = catalog.value
+      if (current === null) throw new Error('Catalog unavailable')
+      const result = await exportSetlistForPerformance(performanceId, current, {
+        t,
+        locale: locale.value,
+        songName,
+        primaryTitle: (songId, fallback) => titleView(songId, fallback).primary,
+        localizeTour: localizeTourName,
+      })
+      if (result === 'fallback') toast.add({ title: t('tour.shareFallback'), color: 'info' })
+    } catch {
+      toast.add({ title: t('tour.exportFailed'), color: 'error' })
+    } finally {
+      downloadButton.removeAttribute('aria-busy')
+    }
+    return
+  }
   const anchor = target.closest('a')
   if (anchor === null) return
   const href = anchor.getAttribute('href')
@@ -590,7 +627,7 @@ watch(() => route.fullPath, async () => {
             </template>
           </UChatMessages>
 
-          <div v-else class="flex flex-1 flex-col justify-center gap-5 px-4 py-8">
+          <div v-else class="flex flex-1 flex-col justify-center gap-5 overflow-y-auto px-4 py-8">
             <div class="space-y-1">
               <p class="text-base font-medium text-highlighted">{{ t('chat.title') }}</p>
               <p class="text-sm leading-6 text-muted">{{ t('chat.empty') }}</p>
@@ -758,6 +795,30 @@ watch(() => route.fullPath, async () => {
 .chat-md :deep(th) {
   background-color: var(--ui-bg-elevated);
   font-weight: 600;
+}
+.chat-md :deep(.chat-setlist-download-btn) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-block: 0.25rem;
+  border: 1px solid var(--ui-border-accented);
+  border-radius: 0.3rem;
+  background-color: var(--ui-bg-elevated);
+  padding: 0.05rem 0.5rem;
+  font: inherit;
+  font-weight: 500;
+  line-height: inherit;
+  color: var(--ui-primary);
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.chat-md :deep(.chat-setlist-download-btn:hover) {
+  border-color: var(--ui-primary);
+  background-color: var(--ui-bg-muted);
+}
+.chat-md :deep(.chat-setlist-download-btn[aria-busy='true']) {
+  opacity: 0.6;
+  cursor: progress;
 }
 
 @media (prefers-reduced-motion: reduce) {

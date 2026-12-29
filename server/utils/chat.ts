@@ -117,6 +117,12 @@ const SYSTEM_PROMPT = [
   '',
   '- Use counts from supplied context or a tool. Include both mode labels when comparing counts.',
   '- For a city alone, look up candidates first. Ask which of the returned performances the visitor means.',
+  '',
+  '## 9. Setlist download button',
+  '- You may offer a browser-side setlist image download by appending the exact inline marker `[[setlist-download:performanceId]]` to the answer. Use the optional label form `[[setlist-download:performanceId|Label]]` when a short localized button label is helpful.',
+  '- Decide from the conversation whether the visitor would benefit from downloading the image (for example, when they ask for a setlist image or export). Only use a concrete performance that has a setlist and whose `performanceId` came from a tool result; never guess an id or attach it to ambiguous candidates.',
+  '- Put the marker on its own line outside code spans, and never output raw `<button>` HTML; the website renders the marker into the download button.',
+  '- Place the marker last: after the text setlist and any related page link, not before them.',
 ].join('\n')
 
 /** Tool declarations passed to Workers AI: the public API plus site navigation. */
