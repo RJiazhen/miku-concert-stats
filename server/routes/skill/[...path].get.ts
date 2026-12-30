@@ -23,10 +23,12 @@ const serveEndpointReference = async (event: H3Event) => {
   }
 
   // A web Response keeps the Worker path off h3's node adapter, same as `/skill.md`.
+  // The CORS header matches `/api/v1/**`, so a browser-hosted agent can read the reference.
   return new Response(content, {
     headers: {
       'content-type': 'text/plain; charset=utf-8',
       'cache-control': 'public, max-age=300',
+      'access-control-allow-origin': '*',
     },
   })
 }

@@ -1,6 +1,7 @@
 import { createError, defineEventHandler, getQuery } from 'h3'
 import type { ApiSongRow } from '../../../shared/api-types.ts'
 import { boundedLimit, loadApiSongs, nameList, songSummary } from '../../utils/api-songs.ts'
+import { includeList, offsetParameter } from '../../utils/api-params.ts'
 
 /** Ranking unit: `show` counts every 場次, `event` counts every 演出 at most once. */
 type RankingMode = 'show' | 'event'
@@ -19,6 +20,9 @@ const MAX_SERIES = 20
 
 /** Character or producer names one request may filter by. */
 const MAX_NAMES = 20
+
+/** Row sections `include` may keep; every other row field is always returned. */
+const ROW_SECTIONS = ['characters', 'producers'] as const
 
 /** Reads and validates `mode`; the site defaults to 按场次. */
 const rankingMode = (raw: unknown): RankingMode => {
@@ -156,6 +160,9 @@ const compareBy = (key: SortKey, order: 'asc' | 'desc') => {
  * counting mode, series, calendar years, characters, producers, and whether to include
  * livestream / VR 演出. `includeMedleyComponents` is accepted for parity but changes nothing,
  * because the derived layer already expands every medley into its parts.
+ *
+ * `include` narrows each row to the named sections (`characters`, `producers`); `offset` skips
+ * rows so a caller can page through a long ranking without asking for a bigger page.
  */
 export const rankResponse = async (params: Record<string, unknown>) => {
   const mode = rankingMode(params.mode)
@@ -167,6 +174,8 @@ export const rankResponse = async (params: Record<string, unknown>) => {
   const alt = flag(params.includeBroadcast)
   const sort = sortKey(params.sort)
   const order = sortOrder(params.order)
+  const sections = includeList(params.include, ROW_SECTIONS)
+  const offset = offsetParameter(params.offset)
   if (series !== null && (yearFrom !== null || yearTo !== null)) {
     throw createError({
       statusCode: 400,
@@ -185,6 +194,8 @@ export const rankResponse = async (params: Record<string, unknown>) => {
     .map((song) => ({ song, counts: countsOf({ song, mode, series, yearFrom, yearTo, alt }) }))
     .filter((row) => row.counts.count > 0)
   ranked.sort(compareBy(sort, order))
+  const keepCharacters = sections === null || sections.includes('characters')
+  const keepProducers = sections === null || sections.includes('producers')
   return {
     mode,
     series,
@@ -196,11 +207,13 @@ export const rankResponse = async (params: Record<string, unknown>) => {
     includeMedleyComponents: flag(params.includeMedleyComponents),
     sort,
     order,
+    limit,
+    offset,
     count: ranked.length,
-    songs: ranked.slice(0, limit).map(({ song, counts }) => ({
+    songs: ranked.slice(offset, offset + limit).map(({ song, counts }) => ({
       ...songSummary(song),
-      characters: song.characters,
-      producers: song.producers,
+      ...(keepCharacters ? { characters: song.characters } : {}),
+      ...(keepProducers ? { producers: song.producers } : {}),
       count: counts.count,
       showCount: counts.show,
       eventCount: counts.event,

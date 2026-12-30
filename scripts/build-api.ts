@@ -8,6 +8,7 @@ import { loadCatalog } from '../shared/catalog.ts'
 import { characterNameFor, parseCharacterNames } from '../shared/character-names.ts'
 import { parseCharacterConfig } from '../shared/characters.ts'
 import { buildCityIndex, rankCities } from '../shared/cities.ts'
+import { apiEndpointPaths } from '../shared/api-endpoints.ts'
 import { parseSetlistMerges } from '../shared/edition-setlists.ts'
 import { performanceSchedules, tourStopDates } from '../shared/event-schedule.ts'
 import { allPerformanceNames, allSeriesNames, type LocalizedText, venueNameEn } from '../shared/localized-names.ts'
@@ -457,27 +458,9 @@ export const buildApiFiles = (root = repoRoot()): void => {
     showtimeLocal: 'Local start time (HH:MM) on performance summaries and individual shows, using the performance timezone, null when unknown.',
     medleyPart: 'Grouped song rows include a medley id, printed programme number and one-based position within the medley.',
     liveVocals: 'Performance setlist items: singer names for this rendition, [] for instrumental, omitted when unverified.',
-    endpoints: {
-      filters: '/api/v1/filters.json',
-      search: '/api/v1/search?q={title}',
-      rank: '/api/v1/rank?mode=show&limit=20',
-      debuts: '/api/v1/debuts?year=2024',
-      songs: '/api/v1/songs.json',
-      song: '/api/v1/songs/{id}.json',
-      series: '/api/v1/series.json',
-      seriesDetail: '/api/v1/series/{id}.json',
-      tours: '/api/v1/tours.json',
-      tour: '/api/v1/tours/{id}.json',
-      performances: '/api/v1/performances.json',
-      performance: '/api/v1/performances/{id}.json',
-      setlist: '/api/v1/setlist?id={performanceId}&show={index|key|all}&limit=40&format=tuple',
-      producers: '/api/v1/producers.json',
-      producer: '/api/v1/producers/{id}.json',
-      cities: '/api/v1/cities.json',
-      timeline: '/api/v1/timeline?mode=show&yearFrom=2015&yearTo=2025',
-      qualityReport: '/api/v1/reports/quality.json',
-      setlistDifferences: '/api/v1/reports/setlist-differences.json',
-    },
+    // The endpoint paths come from the shared registry, so `index.json` cannot drift from the
+    // skill's endpoint table or from the endpoint reference files.
+    endpoints: apiEndpointPaths(),
   })
 
   writeJson(root, path.join(API_DIRECTORY, 'filters.json'), {

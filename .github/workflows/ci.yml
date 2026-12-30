@@ -20,6 +20,7 @@ jobs:
       - run: vp run typecheck
       - run: vp test
       - run: vp run build:catalog
+      - run: vp run build:skill-docs --check
       - run: vp run derive:setlists --check
       - run: vp run locations --check
       - run: vp run report:setlist --check

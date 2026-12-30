@@ -18,10 +18,12 @@ const serveSkill = async () => {
 
   // Returning a web Response avoids h3's node adapter: the Worker runs without `event.node.res`.
   // Plain text keeps every chat client and HTTP fetcher happy, and avoids a download prompt.
+  // The CORS header matches `/api/v1/**`, so a browser-hosted agent can read the skill too.
   return new Response(content, {
     headers: {
       'content-type': 'text/plain; charset=utf-8',
       'cache-control': 'public, max-age=300',
+      'access-control-allow-origin': '*',
     },
   })
 }

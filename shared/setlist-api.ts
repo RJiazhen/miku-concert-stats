@@ -61,15 +61,25 @@ export type SetlistQuery = {
   format: SetlistItemFormat
   /** Whether the wiki note travels with each song. */
   includeNotes: boolean
+  /**
+   * Sections the caller asked for; `null` keeps every section.
+   *
+   * `performance` is the 演出 summary, `shows` the 場次 rows. An agent that already knows which
+   * 演出 it asked for can leave the summary out and read less.
+   */
+  include?: string[] | null
 }
 
 /** Body returned by `GET /api/v1/setlist`. */
 export type ApiSetlistResponse = {
   performanceId: number
-  performance: Omit<ApiSetlistPerformance, 'shows' | 'id'>
-  showsTotal: number
+  /** The 演出 summary; absent when the `performance` section was left out. */
+  performance?: Omit<ApiSetlistPerformance, 'shows' | 'id'>
+  /** Number of 場次 of the 演出; absent together with the `shows` section. */
+  showsTotal?: number
   itemFields: readonly string[]
-  shows: ApiSetlistShowResponse[]
+  /** The 場次 rows; absent when the `shows` section was left out. */
+  shows?: ApiSetlistShowResponse[]
 }
 
 /** Returns true when a generated show row looks usable. */
@@ -148,15 +158,25 @@ export const selectedShowKeys = (performance: ApiSetlistPerformance, show: strin
  * Builds the response body for one performance.
  * Without `show`, the response lists every 場次 but no songs — the cheapest way for a caller
  * to learn how many performances exist before fetching one.
+ *
+ * `include` names the sections the caller wants. A section left out is absent from the body
+ * instead of being emptied, so a caller can tell "not asked for" from "nothing there".
  */
 export const trimSetlist = (
   performance: ApiSetlistPerformance,
   query: SetlistQuery,
 ): ApiSetlistResponse => {
   const wanted = new Set(selectedShowKeys(performance, query.show))
-  return {
+  const sections = query.include ?? null
+  const keeps = (section: string): boolean => sections === null || sections.includes(section)
+  const body: ApiSetlistResponse = {
     performanceId: performance.id,
-    performance: {
+    itemFields: query.includeNotes
+      ? SETLIST_ITEM_FIELDS
+      : SETLIST_ITEM_FIELDS.filter((field) => field !== 'notes'),
+  }
+  if (keeps('performance')) {
+    body.performance = {
       name: performance.name,
       nameEn: performance.nameEn,
       nameZh: performance.nameZh,
@@ -164,24 +184,23 @@ export const trimSetlist = (
       startDate: performance.startDate,
       endDate: performance.endDate,
       url: performance.url,
-    },
-    showsTotal: performance.shows.length,
-    itemFields: query.includeNotes
-      ? SETLIST_ITEM_FIELDS
-      : SETLIST_ITEM_FIELDS.filter((field) => field !== 'notes'),
-    shows: performance.shows.map((show) => {
-      const itemCount = show.items.length
-      if (!wanted.has(show.key)) return { key: show.key, label: show.label, date: show.date, itemCount }
-      return {
-        key: show.key,
-        label: show.label,
-        date: show.date,
-        itemCount,
-        truncated: itemCount > query.limit,
-        items: show.items
-          .slice(0, query.limit)
-          .map((item) => renderItem(item, query.format, query.includeNotes)),
-      }
-    }),
+    }
   }
+  if (!keeps('shows')) return body
+  body.showsTotal = performance.shows.length
+  body.shows = performance.shows.map((show) => {
+    const itemCount = show.items.length
+    if (!wanted.has(show.key)) return { key: show.key, label: show.label, date: show.date, itemCount }
+    return {
+      key: show.key,
+      label: show.label,
+      date: show.date,
+      itemCount,
+      truncated: itemCount > query.limit,
+      items: show.items
+        .slice(0, query.limit)
+        .map((item) => renderItem(item, query.format, query.includeNotes)),
+    }
+  })
+  return body
 }

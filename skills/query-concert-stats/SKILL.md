@@ -26,7 +26,9 @@ Use this API as the primary source. For anything it covers, take the numbers fro
 
 When the API genuinely cannot answer part of the question — no endpoint covers it, a field is `null`, or it asks about something outside the catalogue (release dates, lyrics, view counts with no snapshot, artist news) — keep going with whatever other tools you have: web search, fetching another site, or the agent's own retrieval. Tell the reader which part came from the API and which part came from somewhere else, and link the outside source. Never fill a missing catalogue number with a guess.
 
-Send a normal `User-Agent` header. The CDN blocks a few default library agents: Python's built-in `Python-urllib/3.x` gets **403**, while `requests`, `httpx`, `node-fetch`, `curl`, and any browser-style agent work. If a request comes back 403 with no other explanation, retry with an explicit client name.
+Send a normal `User-Agent` header. The CDN blocks a few default client names: Python's built-in `Python-urllib/3.x` and the AI crawlers (`GPTBot`, `ClaudeBot`, `CCBot`, `Bytespider`, `Amazonbot`) get **403**, while `requests`, `httpx`, `node-fetch`, `curl`, and any browser-style agent work. `ChatGPT-User/1.0` — the agent OpenAI's own clients send — works. If a request comes back 403 with no other explanation, retry with an explicit client name.
+
+The API and this skill file are CORS-enabled, so a browser-hosted agent can call them directly; a cross-origin preflight is answered with `204`.
 
 ## Encode non-ASCII in every URL
 
@@ -47,7 +49,7 @@ GET https://mcs.rjiazhen.top/api/v1/search?q=Melt
 | Symptom | Cause | What to do |
 | --- | --- | --- |
 | `400`, empty body | raw non-ASCII in the URL | percent-encode it, or search `nameEn` / `nameZh`; do not reach for a web search |
-| `403` | default library `User-Agent` | resend with `curl`, `requests`, `httpx`, `node-fetch`, or a browser-style agent |
+| `403` | a blocked client name (`Python-urllib/3.x`, `GPTBot`, `ClaudeBot`, …) | resend with `curl`, `requests`, `httpx`, `node-fetch`, `ChatGPT-User/1.0`, or a browser-style agent |
 | `404` under `/api/v1` | wrong path or id | resolve the id with `search`, `filters.json`, or `performances.json`; keep the exact path from the endpoint table, `.json` included |
 | HTML instead of JSON | a site page, not the API | request `/api/v1/...`; only `/skill.md` and `/skill/endpoints/<name>.md` are plain text |
 | one URL fails inside a batch | the fetch tool aborted that one URL | request it again on its own, then continue with the rest |
@@ -162,26 +164,30 @@ Each endpoint has its own reference file. Read only the ones a question needs: w
 
 | Request | Reference | What it returns |
 | --- | --- | --- |
-| `GET /api/v1/search?q=<text>` | `endpoints/search.md` | Songs, producers, and series matching a name; also `filters.json` for ids and valid filters |
+| `GET /api/v1/index.json` | `endpoints/index.md` | Machine-readable table of contents: counts, counting modes, filters, and every endpoint path |
+| `GET /api/v1/filters.json` | `endpoints/search.md` | Valid series ids, character names, producer names, and the catalogue year range |
+| `GET /api/v1/search?q={title}` | `endpoints/search.md` | Songs, producers, and series matching a name; `type` narrows it, `limit` bounds it |
+| `GET /api/v1/rank?mode=show&limit=20` | `endpoints/rank.md` | Most performed songs; every site filter is supported |
+| `GET /api/v1/debuts?year=2024` | `endpoints/debuts.md` | Songs first performed in a year or a series year |
+| `GET /api/v1/songs.json` | `endpoints/songs.md` | Every song summary in one payload; large, so prefer search or rank |
 | `GET /api/v1/songs/{id}.json` | `endpoints/songs.md` | One song: counts, breakdowns, every 演出, coverage, variants, PVs |
-| `GET /api/v1/songs.json` | `endpoints/songs.md` | All song summaries (large; prefer search/rank) |
-| `GET /api/v1/rank?...` | `endpoints/rank.md` | Most performed songs; every site filter is supported |
-| `GET /api/v1/debuts?year=<yyyy>` | `endpoints/debuts.md` | Songs first performed in a year or series year |
-| `GET /api/v1/performances.json` | `endpoints/performances.md` | All 演出 as a flat index; use it to find an id |
-| `GET /api/v1/performances/{id}.json` | `endpoints/performances.md` | One 演出: one ordered setlist per 場次, plus attribution |
-| `GET /api/v1/setlist?id=<id>&show=<n\|key\|all>` | `endpoints/performances.md` | One 演出's setlist, trimmed by show, song count, and shape — use it instead of the full detail file when only one 場次 is needed |
-| `GET /api/v1/producers.json` | `endpoints/producers.md` | Producer ranking |
-| `GET /api/v1/producers/{id}.json` | `endpoints/producers.md` | One producer: credited songs and every 演出 |
 | `GET /api/v1/series.json` | `endpoints/series.md` | Series index |
 | `GET /api/v1/series/{id}.json` | `endpoints/series.md` | One series and its 演出 |
 | `GET /api/v1/tours.json` | `endpoints/tours.md` | Tour index (one run / grouping of 演出) |
 | `GET /api/v1/tours/{id}.json` | `endpoints/tours.md` | One tour and its 演出 stops |
+| `GET /api/v1/performances.json` | `endpoints/performances.md` | All 演出 as a flat index; use it to find an id |
+| `GET /api/v1/performances/{id}.json` | `endpoints/performances.md` | One 演出: one ordered setlist per 場次, plus attribution |
+| `GET /api/v1/setlist?id={performanceId}&show={index\|key\|all}&limit=40&format=tuple` | `endpoints/performances.md` | One 演出's setlist, trimmed by show, song count, and shape |
+| `GET /api/v1/producers.json` | `endpoints/producers.md` | Producer ranking |
+| `GET /api/v1/producers/{id}.json` | `endpoints/producers.md` | One producer: credited songs and every 演出 |
 | `GET /api/v1/cities.json` | `endpoints/cities.md` | City ranking |
-| `GET /api/v1/timeline?...` | `endpoints/timeline.md` | Year-by-year 场次 / 演出, series stacking, character appearances, new vs returning songs, series spans, city coverage |
+| `GET /api/v1/timeline?mode=show&yearFrom=2015&yearTo=2025` | `endpoints/timeline.md` | Year-by-year 场次 / 演出, series stacking, character appearances, new vs returning songs, series spans, city coverage |
 | `GET /api/v1/reports/quality.json` | `endpoints/reports.md` | Data-quality report (missing PVs, album fallbacks, doubts) |
 | `GET /api/v1/reports/setlist-differences.json` | `endpoints/reports.md` | Setlist difference report by series year |
 
 Resolve names and ids with `filters.json` or `search` first. Never guess a series id, character name, or producer name. Ids are this catalogue's own: they follow VocaDB where a matching entry exists, but a local entry can carry a reserved id instead, so never assume an id is valid on VocaDB. Ids of `900000000` and above are local placeholders for one-off lives that have no VocaDB series (ミクFES, 夏祭初音鑑, GALAXY LIVE, …), and songs / 演出 can likewise use a local id when VocaDB has no entry — never build one yourself.
+
+`timeline`, `rank`, and `setlist` take an `include=` parameter that names the parts the answer needs, and the response leaves the rest out; `rank` also takes `offset=` to page through a long ranking. The reference file of the endpoint lists the names.
 
 ## Counting: 场次 vs 演出
 

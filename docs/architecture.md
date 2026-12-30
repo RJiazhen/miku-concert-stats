@@ -49,12 +49,15 @@ Each warm Worker remembers Cloudflare quota errors for ten minutes and temporary
 
 Static files under `public/api/v1` (copied into the Worker). Built by `scripts/build-api.ts` from the catalog sqlite plus hand JSON such as `data/tours.json`. Contract docs live in `skills/query-concert-stats/` — keep `index.json` endpoint paths, skill table, endpoint sub-docs, and this section aligned when routes change.
 
+`shared/api-endpoints.ts` is the registry of every public endpoint: request path, query parameters with their defaults, response fields, errors, and the prose of each reference file. `scripts/build-skill-docs.ts` renders the endpoint reference files from it (`vp run build:skill-docs`, `--check` for a stale check) and `scripts/build-api.ts` publishes the `index.json` path list from it, so the two cannot drift apart. `skills/query-concert-stats/SKILL.md` stays hand-written; its endpoint table is asserted against the registry by `tests/skill-docs.test.ts`.
+
 | Artifact | Role |
 | --- | --- |
 | `index.json` / `filters.json` | Machine TOC and filter ids |
 | `songs*.json`, `series*.json`, `tours*.json`, `performances*.json`, `producers*.json`, `cities.json` | Static catalogue projections |
 | `reports/*.json` | Quality / setlist-difference reports |
 | `server/assets/api/rank.json`, `timeline.json`, `setlists.json` | Inputs for dynamic `/api/v1/rank`, `/debuts`, `/timeline`, and the trimmed `/api/v1/setlist` (`shared/setlist-api.ts`) |
+| `shared/api-endpoints.ts` | Registry every public endpoint is described in |
 
 UI languages: `zh` / `zh-Hant` / `ja` / `ko` / `en` (`i18n/modules/` → split JSON for `@nuxtjs/i18n`; the dev watcher reloads edited module files fresh from disk).
 

@@ -5,6 +5,7 @@ import { buildTimeline, type CharacterSongWeight, type NewSongBaseline, type Tim
 import { parseTours, tourPathForPerformanceId } from '../../../shared/tours.ts'
 import { API_BASE_URL, nameList } from '../../utils/api-songs.ts'
 import { loadTimelineApi } from '../../utils/api-timeline.ts'
+import { includeList } from '../../utils/api-params.ts'
 
 /** Tour registry for performance site URLs in timeline responses. */
 const tours = parseTours(toursFile)
@@ -20,6 +21,26 @@ const MAX_SERIES = 20
 
 /** City, character, or producer names one request may filter by. */
 const MAX_NAMES = 20
+
+/**
+ * Cuts `include` may select.
+ *
+ * Every cut is part of the default response; naming a subset returns only those cuts, so an
+ * agent that needs one chart does not have to read the whole payload. The axis (`years`),
+ * the totals, and the excluded counts always travel with the response.
+ */
+const CUTS = [
+  'byYear',
+  'seriesByYear',
+  'songByYear',
+  'characterSongByYear',
+  'characterShareByYear',
+  'characterTotals',
+  'seriesSpans',
+  'cityByYear',
+  'citySpans',
+  'performances',
+] as const
 
 /** Reads a flag that defaults to on: only `0` / `false` turn it off. */
 const flagDefaultOn = (raw: unknown): boolean => raw !== '0' && raw !== 'false'
@@ -79,6 +100,11 @@ const characterSongWeight = (raw: unknown): CharacterSongWeight => {
  * Unlike the song ranking, the page counts livestream / online / VR 演出 by default, so
  * `includeBroadcast` defaults to on here; pass `includeBroadcast=0` to count live shows only.
  * Every filter is optional; an omitted filter keeps every row, exactly like the page.
+ *
+ * `include` names the cuts the caller needs (`byYear`, `seriesByYear`, `songByYear`,
+ * `characterSongByYear`, `characterShareByYear`, `characterTotals`, `seriesSpans`, `cityByYear`,
+ * `citySpans`, `performances`). Omitting it returns every cut; naming a subset returns only
+ * those, so one chart does not cost the whole payload.
  */
 export const timelineResponse = async (params: Record<string, unknown>) => {
   const series = seriesFilter(params.series)
@@ -93,6 +119,7 @@ export const timelineResponse = async (params: Record<string, unknown>) => {
   const includePerformances = flagDefaultOn(params.includePerformances)
   const baseline = newSongBaseline(params.newSongBaseline)
   const songWeight = characterSongWeight(params.characterSongWeight)
+  const cuts = includeList(params.include, CUTS)
   if (yearFrom !== null && yearTo !== null && yearFrom > yearTo) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid year range', message: 'yearFrom 不能大于 yearTo' })
   }
@@ -141,6 +168,9 @@ export const timelineResponse = async (params: Record<string, unknown>) => {
   }
   const performanceById = new Map(data.asset.performances.map((row) => [row.id, row]))
 
+  /** Whether one cut travels with the response; an omitted `include` keeps every cut. */
+  const keeps = (cut: (typeof CUTS)[number]): boolean => cuts === null || cuts.includes(cut)
+
   const payload: Record<string, unknown> = {
     generatedAt: data.asset.generatedAt,
     catalogVersion: data.asset.catalogVersion,
@@ -158,16 +188,29 @@ export const timelineResponse = async (params: Record<string, unknown>) => {
     },
     years: current.years,
     catalogYears: current.catalogYears,
-    byYear: current.byYear,
-    seriesByYear: current.seriesByYear.map((row) => ({
+    totals: current.totals,
+    excluded: {
+      undated: current.excludedUndated,
+      byYear: current.excludedByYear,
+      unknownCityPerformances: current.unknownCityPerformances,
+      unknownCityShows: current.unknownCityShows,
+    },
+    url: `${API_BASE_URL}/timeline`,
+  }
+
+  if (keeps('byYear')) payload.byYear = current.byYear
+  if (keeps('seriesByYear')) {
+    payload.seriesByYear = current.seriesByYear.map((row) => ({
       ...row,
       series: nameOf(row.seriesId),
       ...seriesNamesOf(row.seriesId),
-    })),
-    characterSongByYear: current.characterSongByYear,
-    characterShareByYear: current.characterShareByYear,
-    characterTotals: current.characterTotals,
-    songByYear: current.songByYear.map((row) =>
+    }))
+  }
+  if (keeps('characterSongByYear')) payload.characterSongByYear = current.characterSongByYear
+  if (keeps('characterShareByYear')) payload.characterShareByYear = current.characterShareByYear
+  if (keeps('characterTotals')) payload.characterTotals = current.characterTotals
+  if (keeps('songByYear')) {
+    payload.songByYear = current.songByYear.map((row) =>
       includeSongIds
         ? row
         : {
@@ -177,40 +220,34 @@ export const timelineResponse = async (params: Record<string, unknown>) => {
             distinctSongs: row.distinctSongs,
             newRatio: row.newRatio,
           },
-    ),
-    seriesSpans: current.seriesSpans.map((row) => ({
+    )
+  }
+  if (keeps('seriesSpans')) {
+    payload.seriesSpans = current.seriesSpans.map((row) => ({
       ...row,
       series: nameOf(row.seriesId),
       ...seriesNamesOf(row.seriesId),
-    })),
-    cityByYear: current.cityByYear,
-    citySpans: current.citySpans,
-    performances: includePerformances
-      ? current.performances.map((row) => {
-          const performance = performanceById.get(row.id)
-          return {
-            ...row,
-            name: performance?.name ?? String(row.id),
-            nameJa: performance?.nameJa ?? null,
-            nameEn: performance?.nameEn ?? performance?.name ?? String(row.id),
-            nameZh: performance?.nameZh ?? performance?.name ?? String(row.id),
-            series: nameOf(row.seriesId),
-            ...seriesNamesOf(row.seriesId),
-            url: performanceUrl(row.id),
-          }
-        })
-      : [],
-    excluded: {
-      undated: current.excludedUndated,
-      byYear: current.excludedByYear,
-      unknownCityPerformances: current.unknownCityPerformances,
-      unknownCityShows: current.unknownCityShows,
-    },
-    totals: current.totals,
-    url: `${API_BASE_URL}/timeline`,
+    }))
+  }
+  if (keeps('cityByYear')) payload.cityByYear = current.cityByYear
+  if (keeps('citySpans')) payload.citySpans = current.citySpans
+  if (keeps('performances') && includePerformances) {
+    payload.performances = current.performances.map((row) => {
+      const performance = performanceById.get(row.id)
+      return {
+        ...row,
+        name: performance?.name ?? String(row.id),
+        nameJa: performance?.nameJa ?? null,
+        nameEn: performance?.nameEn ?? performance?.name ?? String(row.id),
+        nameZh: performance?.nameZh ?? performance?.name ?? String(row.id),
+        series: nameOf(row.seriesId),
+        ...seriesNamesOf(row.seriesId),
+        url: performanceUrl(row.id),
+      }
+    })
   }
 
-  if (includeSongIds) {
+  if (includeSongIds && keeps('songByYear')) {
     const referenced = new Set<number>()
     for (const row of current.songByYear) {
       for (const id of row.newSongIds) referenced.add(id)

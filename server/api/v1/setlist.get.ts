@@ -6,12 +6,16 @@ import {
   type SetlistItemFormat,
 } from '../../../shared/setlist-api.ts'
 import { loadSetlistIndex } from '../../utils/api-setlists.ts'
+import { includeList } from '../../utils/api-params.ts'
 
 /** Song rows kept per show when the caller does not pass `limit`. */
 const DEFAULT_LIMIT = 100
 
 /** Largest song list one show may return. */
 const MAX_LIMIT = 200
+
+/** Sections `include` may keep; a section left out is absent from the response. */
+const SECTIONS = ['performance', 'shows'] as const
 
 /** Parses the required performance id. */
 const requiredId = (raw: unknown): number => {
@@ -74,7 +78,7 @@ const notesParameter = (raw: unknown): boolean => {
 }
 
 /**
- * `GET /api/v1/setlist?id=&show=&limit=&format=&notes=` — one performance's setlist, trimmed.
+ * `GET /api/v1/setlist?id=&show=&limit=&format=&notes=&include=` — one performance's setlist, trimmed.
  *
  * Parameters:
  * - `id` (required): performance id, from `/api/v1/performances.json` or a performance URL.
@@ -83,6 +87,8 @@ const notesParameter = (raw: unknown): boolean => {
  * - `limit` (optional): songs kept per returned show, default 100, maximum 200.
  * - `format` (optional): `tuple` (default, `[position, name, nameZh, notes]`) or `object`.
  * - `notes` (optional): `0` / `false` drops the wiki note from each song row.
+ * - `include` (optional): `performance` (the 演出 summary) and `shows` (the 場次 rows). Omitted
+ *   returns both; naming a subset leaves the other section out of the response.
  *
  * The static `/api/v1/performances/{id}.json` file still returns everything; this endpoint
  * exists so callers (and the site's own assistant) can ask for just one show.
@@ -99,6 +105,7 @@ export const setlistResponse = async (params: Record<string, unknown>): Promise<
     limit: limitParameter(params.limit),
     format: formatParameter(params.format),
     includeNotes: notesParameter(params.notes),
+    include: includeList(params.include, SECTIONS),
   })
 }
 

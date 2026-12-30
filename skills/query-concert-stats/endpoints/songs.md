@@ -7,9 +7,7 @@ description: Read one song's performance counts, per-series and per-year breakdo
 
 Base URL: `https://mcs.rjiazhen.top`
 
-## `GET /api/v1/songs/{id}.json`
-
-`search` already returns `showCount` / `eventCount`, so open this payload only when the answer needs `bySeries`, `byYear`, `performances[]`, `variants`, or `videos`. A failed detail request does not invalidate counts you already read from `search`; say which part is missing instead of dropping the whole answer.
+`search` already returns `showCount` / `eventCount`, so open the detail payload only when the answer needs `bySeries`, `byYear`, `performances[]`, `variants`, or `videos`. A failed detail request does not invalidate counts you already read from `search`; say which part is missing instead of dropping the whole answer.
 
 ```json
 {
@@ -50,20 +48,55 @@ Base URL: `https://mcs.rjiazhen.top`
 }
 ```
 
+<!-- generated:requests:start -->
+## Request
+
+### `GET /api/v1/songs.json`
+
+**Response fields**
+
+| Field | Meaning |
+| --- | --- |
+| `songs[]` | One row per song with `id`, the four title fields, `producer`, `category`, `showCount`, `eventCount`, `firstYear`, `lastYear`, `approximate`, `characters`, `producers`, `firstPerformance`, and `url`. |
+
+### `GET /api/v1/songs/{id}.json`
+
+**Response fields**
+
+| Field | Meaning |
+| --- | --- |
+| `song` | The song summary, with `category` and `firstPerformance` added. |
+| `counts` | `show` and `event` totals, the number of 演出 and series, the year range, `approximate` with its `reasons`, and `withBroadcast`. |
+| `bySeries[]` | One row per series with `seriesId`, the three series names, `showCount`, `eventCount`, and the first and last series number. |
+| `byYear[]` | One row per year with `year`, `showCount`, and `eventCount`. |
+| `performances[]` | Every 演出 the song appeared in, with `showKeys`, `showCount`, `coverage`, `approximate`, and `url`. |
+| `variants[]` | Remixes, remasters, voicebank versions, covers, or language versions already folded into this song. |
+| `videos[]` | PVs with `platform`, `title`, `publishDate`, and `latestSnapshot`. |
+| `sourceUrl` | Where the catalogue took the song from. |
+| `url` | The song page on this site. |
+
+**Errors**
+
+| Status | Cause | What to do |
+| --- | --- | --- |
+| `404` | No song has that id. | Resolve the id with `search` or `filters.json`; never build one yourself. |
+
+<!-- generated:requests:end -->
+
+<!-- generated:notes:start -->
+- `search` already returns `showCount` / `eventCount`, so open the detail payload only when the answer needs `bySeries`, `byYear`, `performances[]`, `variants`, or `videos`. A failed detail request does not invalidate counts you already read from `search`; say which part is missing instead of dropping the whole answer.
 - Names are already localized: `song`, every `bySeries[]` row, every `performances[]` row, `firstPerformance`, and `variants[]` carry `name` / `nameJa` / `nameEn` / `nameZh`; series rows carry `name` / `nameEn` / `nameZh`. Use the field for the user's language (`nameZh` for Chinese, `nameEn` for English, `name` for Japanese) instead of translating the catalog Japanese.
 - When that field is `null` (193 of 571 songs have no `nameZh`), follow the front-door order: `nameZh` → `nameEn` when the Japanese title is katakana-only (ノヴァ → Nova) → `nameJa` → `name`. So 秘密警察 keeps its kanji while ステラ becomes Stella, and a Latin title such as `Tell Your World` is used as-is. Never invent a title.
 - `counts.show` counts each 場次; `counts.event` counts each 演出 at most once. `counts.withBroadcast` holds the livestream-inclusive pair when it differs from the default.
 - `bySeries` / `byYear` use the same two modes; `firstSeriesNumber` / `lastSeriesNumber` are series years, not always the calendar year.
 - `performances[].coverage` answers "did it appear in every 場次 of that 演出?": `covered` of `total`, with the 場次 labels. `null` when the 演出 has no date or no 場次. The labels are Chinese (`12/20 日场`); when answering in another language, write the date plus the morning, daytime or evening slot yourself instead of quoting `日场` / `夜场`.
 - `approximate: true` means some setlist lines could not be pinned to one 場次. Quote it and its `reasons` instead of presenting a flat number.
-- `variants` lists remixes, remasters, voicebank versions, covers, or language versions already folded into this song, each with the same four name fields.
-- `videos[].latestSnapshot` is `null` when no dated view count exists. Never estimate, interpolate, or extrapolate a view count; look it up elsewhere if needed and mark it as an outside source.
+- `videos[].latestSnapshot` is `null` when no dated view count exists. Never estimate, interpolate, or extrapolate a view count; look it up elsewhere and mark it as an outside source.
 - `withBroadcast: null` means the two counting modes coincide for this song, not that broadcast data is missing.
+- `songs.json` lists every song summary ordered by `showCount`. It is large — prefer `search` or `rank` unless the question really needs the whole list. `showCount: 0` rows are part of the response; they are songs the catalogue has a setlist row for, not a discography.
+<!-- generated:notes:end -->
 
-## `GET /api/v1/songs.json`
-
-Every song summary in one payload, ordered by `showCount`. Large — prefer `search` or `rank` unless the question really needs the whole list. `showCount: 0` rows are part of the response; they are songs the catalogue has a setlist row for, not a discography.
-
+<!-- generated:answer:start -->
 ## How to answer with it
 
 **"How many times was song X performed?"**
@@ -78,10 +111,13 @@ Every song summary in one payload, ordered by `showCount`. Large — prefer `sea
 1. `GET /api/v1/songs/{id}.json`.
 2. Read `performances[]`: `id`, `name` (plus `nameEn` / `nameZh` for the user's language), `startDate`, `showCount`, `coverage`.
 3. `coverage` is `{ total, covered, labels }` or `null`; say `N 场中 M 场` with the labels only when `0 < covered < total`. Full coverage needs no note, and `covered === 0` still reads `N 场中 0 场`.
-4. Link each 演出 with the payload `url` (tour detail deep-link `/tours/{tourId}#p-{performanceId}`), labelled with its name.
+4. Link each 演出 with the payload `url` (tour detail deep-link `/tours/{tourId}#p-{id}`), labelled with its name.
+<!-- generated:answer:end -->
 
+<!-- generated:mistakes:start -->
 ## Common mistakes
 
 - Adding up printed setlist lines to "correct" a count, or treating `showCount: 0` as "never performed".
 - Quoting a variant's numbers separately as if it were a different song; `variants` are already folded into the canonical song.
 - Presenting `videos[].latestSnapshot: null` as zero views.
+<!-- generated:mistakes:end -->

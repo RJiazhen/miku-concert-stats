@@ -14,10 +14,12 @@ const MAX_LIMIT = 25
 /** Folds a title for case-insensitive Latin matching; Japanese and Chinese are unaffected. */
 const normalizeTitle = (value: string): string => value.trim().toLowerCase()
 
-/** Reads and validates `type`. */
+/** Reads and validates `type`; the singular spellings are accepted as aliases. */
 const searchType = (raw: unknown): SearchType => {
   if (raw === undefined) return 'all'
   if (raw === 'all' || raw === 'songs' || raw === 'producers' || raw === 'series') return raw
+  if (raw === 'song') return 'songs'
+  if (raw === 'producer') return 'producers'
   throw createError({
     statusCode: 400,
     statusMessage: 'Invalid type',
@@ -91,6 +93,9 @@ const seriesHit = (row: ApiSeriesOption): ApiSeriesOption & { url: string } => (
  * Song titles match the original, Japanese, English, and Chinese names, plus the recorded Chinese and
  * alternate titles (`data/song-aliases.json`); producers and series match their names as a
  * case-insensitive substring.
+ *
+ * `type` narrows the search to one kind; the singular spellings `song` and `producer` are
+ * accepted as aliases. `limit` bounds each result list (default 10, maximum 25).
  */
 export const searchResponse = async (params: Record<string, unknown>) => {
   const rawQuery = typeof params.q === 'string' ? params.q.trim() : ''

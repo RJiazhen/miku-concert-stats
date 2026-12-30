@@ -51,33 +51,13 @@ Base URL: `https://mcs.rjiazhen.top`
 }
 ```
 
-- Names are already localized. The 演出 carries `name` / `nameJa` / `nameEn` / `nameZh` (the translated ones also replace the series label and checked place names), `series` carries `name` / `nameEn` / `nameZh`, `venue` carries `venueEn`, and every setlist item and medley part carries all four song titles. Read the field for the user's language instead of translating the catalog Japanese.
-- `shows[].label` is Chinese (`2023-08-11 日场`). Answering in another language, write the date plus `half` (`morning` → morning, `day` → matinee, `night` → evening) yourself instead of quoting the label.
-- Each object in `shows` is exactly one 場次. A three-day run normally has three; a day with a daytime and a night-time show has two.
-- `items` is already in printed order. Medley rows use `medleyId`, `medleyName`, and `songs` instead of `songId`; list the medley as one item unless the user asks for its parts. `medleyName` is catalog text, while each entry in `songs` still carries its own localized titles.
-- **场替 (slot substitutions) live across `shows[]`, not in a separate field.** Compare items by `position` across every 場次 of the same 演出. When two or more different songs (or medleys) occupy the same `position` on different 場次, those songs are 场替 of one slot — the same printed 序号, different nights. Songs that appear in every 場次 at the same position are fixed programme rows, not 场替.
-- `albumFallback` is non-null when the setlist is a Blu-ray/CD/DVD tracklist instead of the event's own list. Use its `notice` text and `albumUrl`, and never present it as an upstream event setlist.
-- `setlist.status`, `resolution`, `pendingReview`, `shows[].uncertain`, and `shows[].reasons` carry the attribution quality. State them when they are not clean.
-- `broadcast: true` marks a livestream / online / VR 演出; `status` is only set for a hand-checked outcome such as `cancelled` or `upcoming`.
-- Every 演出 with a recorded setlist is counted: per-場次 rows come from whichever source recorded the list, including 演出 whose only list is a transcribed wiki table with no upstream VocaDB entry. `hasSetlist` and the counts agree.
-
-## Trimmed setlist: `GET /api/v1/setlist`
-
-`performances/{id}.json` always returns every 場次 with every song, which is expensive when only one is needed. `GET /api/v1/setlist` serves the same recorded data for one 演出, trimmed by parameters:
+`GET /api/v1/setlist` serves the same recorded data for one 演出, trimmed by parameters:
 
 ```
 GET /api/v1/setlist?id=7215
 GET /api/v1/setlist?id=7215&show=1
 GET /api/v1/setlist?id=7215&show=all&limit=40&format=object&notes=0
 ```
-
-| Parameter | Default | Meaning |
-| --- | --- | --- |
-| `id` | required | 演出 id from `performances.json`, `series/{id}.json`, `tours/{id}.json`, or a song's `performances[]` |
-| `show` | omitted | `1`, `2`, … (1-based 場次 index in the order the detail file lists them), a `showKey`, or `all`. Omitted returns the show labels **without songs** — the cheapest way to learn how many 場次 exist |
-| `limit` | `100` (max `200`) | Songs kept per returned show; `truncated` is `true` when songs were cut |
-| `format` | `tuple` | `tuple` rows are `[position, name, nameZh, notes]` (documented in `itemFields`); `object` returns `{ position, name, nameZh, notes }` |
-| `notes` | included | `0` or `false` drops the wiki note, so rows become `[position, name, nameZh]` |
 
 ```json
 {
@@ -92,12 +72,92 @@ GET /api/v1/setlist?id=7215&show=all&limit=40&format=object&notes=0
 }
 ```
 
+<!-- generated:requests:start -->
+## Request
+
+### `GET /api/v1/performances.json`
+
+**Response fields**
+
+| Field | Meaning |
+| --- | --- |
+| `performances[]` | One row per 演出, newest first, with `id`, the four name fields, `series`, `seriesNumber`, `startDate`, `endDate`, `venue`, `venueEn`, `showCount`, `hasSetlist`, `broadcast`, `status`, and `url`. |
+
+### `GET /api/v1/performances/{id}.json`
+
+**Response fields**
+
+| Field | Meaning |
+| --- | --- |
+| `id` | The 演出 id. |
+| `name` | The 演出 name in all four name fields. |
+| `series` | The series with `id`, `name`, `nameEn`, and `nameZh`. |
+| `venue` | The venue with `venueEn`. |
+| `showCount` | How many 場次 the 演出 has. |
+| `hasSetlist` | Whether the catalogue holds a setlist for it. |
+| `setlist` | Attribution: `sourceKind`, `change`, `status`, `resolution`, `pendingReview`, `conflict`, `pageNote`. |
+| `albumFallback` | Set when the list is a Blu-ray/CD/DVD tracklist instead of the event's own. |
+| `shows[]` | One 場次 each, with `showKey`, `date`, `half`, `label`, `itemCount`, `uncertain`, `reasons`, and `items[]`. |
+| `sources[]` | Where the list came from, with `url`, `title`, `accessedAt`, `confidence`, and `note`. |
+| `links[]` | Other pages of the same 演出. |
+| `url` | The 演出 page on this site. |
+
+**Errors**
+
+| Status | Cause | What to do |
+| --- | --- | --- |
+| `404` | No 演出 has that id. | Resolve the id with `performances.json`, `series/{id}.json`, `tours/{id}.json`, or a song's `performances[]`. |
+
+### `GET /api/v1/setlist?id={performanceId}&show={index|key|all}&limit=40&format=tuple`
+
+| Parameter | Type | Default | Meaning | Example |
+| --- | --- | --- | --- | --- |
+| `id` | number | required | 演出 id. | `7215` |
+| `show` | string | omitted | `1`, `2`, … (1-based 場次 index in the order the detail file lists them), a `showKey`, or `all`. Omitted returns the show labels without songs. | `7215:2024-08-30:day` |
+| `limit` | number | `100` (maximum `200`) | Songs kept per returned show; `truncated` is `true` when songs were cut. | `40` |
+| `format` | string | `tuple` | `tuple` rows are `[position, name, nameZh, notes]`; `object` returns the same fields as an object. | `object` |
+| `notes` | boolean | included | `0` or `false` drops the wiki note from every song row. | `0` |
+| `include` | string | both sections | Names the sections to return: `performance` (the 演出 summary) and `shows` (the 場次 rows). Omitted returns both; naming a subset leaves the other section out of the response. | `shows` |
+
+**Response fields**
+
+| Field | Meaning |
+| --- | --- |
+| `performanceId` | The 演出 id that was asked for. |
+| `performance` | The 演出 summary: `name`, `nameEn`, `nameZh`, `venue`, `startDate`, `endDate`, `url`. Absent when the `performance` section was left out. |
+| `showsTotal` | How many 場次 the 演出 has. Absent together with the `shows` section. |
+| `itemFields` | The field order of a tuple row, so a caller never has to guess it. |
+| `shows[]` | One 場次 each, with `key`, `label`, `date`, `itemCount`, `truncated`, and `items[]`. Absent when the `shows` section was left out. |
+
+**Errors**
+
+| Status | Cause | What to do |
+| --- | --- | --- |
+| `400` | `id` is not a number, `show` is out of range or not a key of that 演出, `limit` is not a positive integer, or `format` is not `tuple` / `object`. | Take the id from `performances.json` and the show key from `shows[].key`. |
+| `404` | No 演出 has that id. | Resolve the id with `performances.json`; never build one yourself. |
+
+<!-- generated:requests:end -->
+
+<!-- generated:notes:start -->
+- `performances.json` is a flat index of every 演出, newest first — the fastest way to turn "2024 Tokyo show" into an id.
+- Names are already localized. The 演出 carries `name` / `nameJa` / `nameEn` / `nameZh` (the translated ones also replace the series label and checked place names), `series` carries `name` / `nameEn` / `nameZh`, `venue` carries `venueEn`, and every setlist item and medley part carries all four song titles. Read the field for the user's language instead of translating the catalog Japanese.
+- `shows[].label` is Chinese (`2023-08-11 日场`). Answering in another language, write the date plus `half` (`morning` → morning, `day` → matinee, `night` → evening) yourself instead of quoting the label.
+- Each object in `shows` is exactly one 場次. A three-day run normally has three; a day with a daytime and a night-time show has two.
+- `items` is already in printed order. Medley rows use `medleyId`, `medleyName`, and `songs` instead of `songId`; list the medley as one item unless the user asks for its parts. `medleyName` is catalog text, while each entry in `songs` still carries its own localized titles.
+- **场替 (slot substitutions) live across `shows[]`, not in a separate field.** Compare items by `position` across every 場次 of the same 演出. When two or more different songs (or medleys) occupy the same `position` on different 場次, those songs are 场替 of one slot — the same printed 序号, different nights. Songs that appear in every 場次 at the same position are fixed programme rows, not 场替.
+- `albumFallback` is non-null when the setlist is a Blu-ray/CD/DVD tracklist instead of the event's own list. Use its `notice` text and `albumUrl`, and never present it as an upstream event setlist.
+- `setlist.status`, `resolution`, `pendingReview`, `shows[].uncertain`, and `shows[].reasons` carry the attribution quality. State them when they are not clean.
+- `broadcast: true` marks a livestream / online / VR 演出; `status` is only set for a hand-checked outcome such as `cancelled` or `upcoming`.
+- Every 演出 with a recorded setlist is counted: per-場次 rows come from whichever source recorded the list, including 演出 whose only list is a transcribed wiki table with no upstream VocaDB entry. `hasSetlist` and the counts agree.
+- `performances/{id}.json` always returns every 場次 with every song, which is expensive when only one is needed. `GET /api/v1/setlist` serves the same recorded data for one 演出, trimmed by parameters.
+- The compact endpoint's `include` names the sections to return — `performance` (the 演出 summary) and `shows` (the 場次 rows). A section left out is absent from the response, not emptied, so `include=shows` still says which 演出 it answered for through `performanceId`.
 - Rows keep printed order, and the tuple's `nameZh` / `notes` may be `null`.
 - `itemFields` states the tuple order, so never guess it: read the field for the caller's language from the tuple positions it names.
 - Songs only — medley rows are expanded into their parts exactly as in the detail file.
-- 404 when the id is unknown, 400 when `show` is out of range or not a key of that 演出.
-- Use the detail file when you need `sources`, `setlist` attribution, `albumFallback`, or `shows[].uncertain` / `reasons`; this endpoint returns the performance summary, the show labels, and the songs.
+- Use the detail file when you need `sources`, `setlist` attribution, `albumFallback`, or `shows[].uncertain` / `reasons`; the compact endpoint returns the performance summary, the show labels, and the songs.
+<!-- generated:notes:end -->
 
+<!-- generated:answer:start -->
 ## How to answer with it
 
 **"Give me the setlist for show / performance X."**
@@ -107,8 +167,8 @@ GET /api/v1/setlist?id=7215&show=all&limit=40&format=object&notes=0
 3. Use `GET /api/v1/performances/{id}.json` instead when the answer needs `sources`, the setlist attribution, `albumFallback`, or per-場次 `uncertain` / `reasons`.
 4. List each `shows[]` entry separately; that is the real 場次-level setlist. Keep printed order.
 5. Clarify 演出 vs 場次 when the user says "show": a 演出 can contain several 場次, so name which 場次 each list belongs to.
-5. **Always surface 场替 when any exist.** Before writing the list, scan every `position` across `shows[]`. For each position that holds more than one song or medley, mark the substitution in the answer — do not print only one night's song as if the whole run shared it, and do not leave the reader to notice the difference themselves.
-6. Link the 演出 with the payload `url` (tour detail deep-link `/tours/{tourId}#p-{performanceId}`). Legacy `/shows/{id}` redirects there.
+6. **Always surface 场替 when any exist.** Before writing the list, scan every `position` across `shows[]`. For each position that holds more than one song or medley, mark the substitution in the answer — do not print only one night's song as if the whole run shared it, and do not leave the reader to notice the difference themselves.
+7. Link the 演出 with the payload `url` (tour detail deep-link `/tours/{tourId}#p-{performanceId}`). Legacy `/shows/{id}` redirects there.
 
 ### How to write 场替
 
@@ -129,7 +189,9 @@ Rules:
 - Titles still come from `nameZh` / `nameEn` / `nameJa` for the answer language; the parenthesis only adds the alternate song name(s), never an id or a field name.
 
 **"Which night played this song?"** — a song that appears in some but not all `shows[]` is a 场替 / replacement; say which 場次 had it and which did not instead of implying the whole run played it. When the same `position` holds a different song on the other nights, name that alternate with the parenthesis form above.
+<!-- generated:answer:end -->
 
+<!-- generated:mistakes:start -->
 ## Common mistakes
 
 - Presenting a setlist as the event's own when `albumFallback` is non-null.
@@ -137,6 +199,7 @@ Rules:
 - Dropping `uncertain` / `approximate` flags or the `reasons` behind them.
 - Listing only one 場次's song at a 场替 slot without the parenthesis alternate, or implying every night shared that song.
 - Counting `items` to produce a different "total songs performed" number than the API reports.
+<!-- generated:mistakes:end -->
 
 ## Live setlist credits
 
