@@ -289,3 +289,5 @@ Every song, 演出, 系列, and producer payload carries a site `url`. When an a
 In performance details, shows[].items[].medleyPart groups individually credited songs. Its id identifies the group, number is the printed programme number (including E1), and position starts at 1 inside each group. Count each song row once.
 
 On /api/v1/performances/{id}.json, shows[].items[].liveVocals lists confirmed singers for that rendition. An empty array means instrumental. An omitted field means unverified. Never infer live singers from the recording credits. The compact setlist endpoint omits this field. Use shows[].showtimeLocal (HH:MM) with the performance timezone. A performance with multiple start times has a null summary showtimeLocal.
+
+On /api/v1/performances/{id}.json, shows[].items[].encore marks the encore: 0 in the main programme, 1 in the first encore, 2 in the second. The encore is not a song remark, so it never appears in `notes`.

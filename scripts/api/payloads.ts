@@ -221,7 +221,7 @@ export const setlistItemPayload = (
   titlesZh: SongTitleFile,
   aliases: SongAliasFile = {},
 ): Record<string, unknown> => {
-  const base = { position: item.position, evidence: item.evidence, notes: item.notes, liveVocals: item.liveVocals, medleyPart: item.medleyPart }
+  const base = { position: item.position, evidence: item.evidence, notes: item.notes, encore: item.encore, liveVocals: item.liveVocals, medleyPart: item.medleyPart }
   /** Titles in the three languages, with a plain id string only when the song row is missing. */
   const namesOf = (songId: number): SongNameFields => {
     const song = songsById.get(songId)
