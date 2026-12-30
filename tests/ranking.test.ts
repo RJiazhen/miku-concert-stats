@@ -241,7 +241,7 @@ describe('song appearance ranking', () => {
         song_id: 1,
         medley_id: null,
         evidence: 'wiki',
-        notes: null,
+        notes: null, encore: 0,
       },
     ]
     rows.performanceShowSetlists = [

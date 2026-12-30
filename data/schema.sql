@@ -218,6 +218,9 @@ CREATE TABLE performance_show_setlist_items (
   evidence TEXT NOT NULL,
   notes TEXT,
   performed_title TEXT,
+  -- Encore segment of the line: 0 in the main programme, 1 in the first encore, 2 in the
+  -- second. The marker the source wrote in the note is read once while the layer is derived.
+  encore INTEGER NOT NULL DEFAULT 0,
   medley_part TEXT CHECK (medley_part IS NULL OR (song_id IS NOT NULL AND json_type(medley_part) = 'object')),
   live_vocals TEXT CHECK (live_vocals IS NULL OR json_type(live_vocals) = 'array'),
   PRIMARY KEY (performance_id, show_key, position),

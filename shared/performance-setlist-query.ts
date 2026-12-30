@@ -216,6 +216,23 @@ export const curatedMedleyTitle = (
   return isGeneratedMedley(medley.note) ? null : medley.name
 }
 
+/**
+ * Marks the rows that start an encore segment.
+ *
+ * The encore node belongs to the first row of each segment, so a programme reads as main
+ * part, encore, and a second encore when the source records one. A row carries the
+ * highest segment among its alternatives, because one slot can differ between shows.
+ */
+export const encoreNodeRows = (segments: readonly number[]): boolean[] => {
+  const nodes: boolean[] = []
+  let seen = 0
+  for (const segment of segments) {
+    nodes.push(segment > seen)
+    seen = Math.max(seen, segment)
+  }
+  return nodes
+}
+
 /** Medley numbers present on one printed row, in first-seen order. */
 const rowMedleyNumbers = (row: ShowSetlistPrintRow): string[] => {
   const numbers: string[] = []

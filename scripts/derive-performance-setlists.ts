@@ -120,7 +120,7 @@ export const renderPerformanceSetlists = (build: PerformanceSetlistBuild): strin
   append(
     chunkInserts(
       'performance_show_setlist_items',
-      ['performance_id', 'show_key', 'position', 'source_position', 'song_id', 'medley_id', 'evidence', 'notes'],
+      ['performance_id', 'show_key', 'position', 'source_position', 'song_id', 'medley_id', 'evidence', 'notes', 'encore'],
       build.items.map((row) => [
         row.performance_id,
         row.show_key,
@@ -130,6 +130,7 @@ export const renderPerformanceSetlists = (build: PerformanceSetlistBuild): strin
         row.medley_id,
         row.evidence,
         row.notes,
+        row.encore,
       ]),
     ),
   )

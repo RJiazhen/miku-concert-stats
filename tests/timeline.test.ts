@@ -129,7 +129,7 @@ const showItem = (performanceId: number, key: string, position: number, songId: 
   song_id: songId,
   medley_id: null,
   evidence: 'note',
-  notes: null,
+  notes: null, encore: 0,
 })
 
 /** Character rules used by the character-count fixtures. */

@@ -250,6 +250,8 @@ export type PerformanceShowSetlistItemRow = {
   medley_id: number | null
   evidence: 'note' | 'shared' | 'curated' | 'wiki'
   notes: string | null
+  /** Encore segment of the line: 0 in the main programme, 1 or 2 in an encore. */
+  encore: number
 }
 
 /** Hand-checked outcome of a 演出 that has no setlist row. */

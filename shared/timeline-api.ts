@@ -238,7 +238,7 @@ export const timelineCatalogFromAsset = (asset: TimelineAsset): Catalog => {
           song_id: songId,
           medley_id: null,
           evidence: 'note',
-          notes: null,
+          notes: null, encore: 0,
         })
       })
     }

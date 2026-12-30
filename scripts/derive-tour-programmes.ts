@@ -243,6 +243,7 @@ const renderShowOverlay = (programmes: readonly TourProgramme[]): string => {
             'medley_id',
             'evidence',
             'notes',
+            'encore',
           ],
           items.map((item) => [
             item.performance_id,
@@ -253,6 +254,7 @@ const renderShowOverlay = (programmes: readonly TourProgramme[]): string => {
             item.medley_id,
             item.evidence,
             item.notes,
+            item.encore,
           ]),
         ),
       )

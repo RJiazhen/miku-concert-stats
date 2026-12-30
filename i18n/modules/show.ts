@@ -69,6 +69,20 @@ export default {
     ko: '메들리 {id}',
     en: 'Medley {id}',
   },
+  'setlist.encore': {
+    zh: '安可',
+    'zh-Hant': '安可',
+    ja: 'アンコール',
+    ko: '엔코어',
+    en: 'Encore',
+  },
+  'setlist.encoreSecond': {
+    zh: '二次安可',
+    'zh-Hant': '二次安可',
+    ja: 'ダブルアンコール',
+    ko: '더블 엔코어',
+    en: 'Double encore',
+  },
   'setlist.instrumentalOriginal': {
     zh: '原唱：',
     'zh-Hant': '原唱：',

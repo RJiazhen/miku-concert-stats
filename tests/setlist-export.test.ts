@@ -32,6 +32,7 @@ const printItem = (
   medley_id: null,
   evidence: 'curated',
   notes: null,
+  encore: 0,
   ...(medleyPosition === undefined
     ? {}
     : { medleyPart: { id: 7, number: '3', position: medleyPosition } }),

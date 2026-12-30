@@ -5,6 +5,7 @@ import {
   type PerformanceShow,
 } from './event-schedule.ts'
 import { generatedMedleyName, GENERATED_MEDLEY_NOTE } from './medley-programme.ts'
+import { splitEncoreNote } from './setlist-encore.ts'
 import { reviewRotations, type ResolvedRotationLine, type RotationReview } from './rotation.ts'
 import type {
   Catalog,
@@ -34,6 +35,18 @@ type PendingItem = {
   medleyId: number | null
   evidence: 'note' | 'shared' | 'curated' | 'wiki'
   notes: string | null
+  /** Encore segment of the line: 0 in the main programme, 1 or 2 in an encore. */
+  encore: number
+}
+
+/**
+ * The encore segment a note names, and the note without that marker.
+ * The marker is read once here, so the row carries the segment and the remark keeps
+ * only what the source said about the song.
+ */
+const encoreOf = (notes: string | null): { notes: string | null; encore: number } => {
+  const { segment, note } = splitEncoreNote(notes)
+  return { notes: note, encore: segment ?? 0 }
 }
 
 /** Numbers the pending rows of one 场次 after sorting by source position. */
@@ -217,7 +230,7 @@ export const buildPerformanceSetlists = (
             songId: song.id,
             medleyId: null,
             evidence: 'wiki',
-            notes: song.note ?? null,
+            ...encoreOf(song.note ?? null),
             liveVocals: song.liveVocals,
             medleyPart,
           })
@@ -266,7 +279,7 @@ export const buildPerformanceSetlists = (
             songId: songIds[0] ?? null,
             medleyId: null,
             evidence,
-            notes: effectiveNotes,
+            ...encoreOf(effectiveNotes),
           })
           continue
         }
@@ -287,7 +300,7 @@ export const buildPerformanceSetlists = (
           songId: null,
           medleyId,
           evidence,
-          notes: line.notes,
+          ...encoreOf(line.notes),
         })
       }
     }
@@ -302,7 +315,7 @@ export const buildPerformanceSetlists = (
             songId,
             medleyId: null,
             evidence: 'curated',
-            notes: extra.note ?? null,
+            ...encoreOf(extra.note ?? null),
           })
         }
       }
@@ -437,6 +450,7 @@ export const buildPerformanceSetlists = (
           medley_id: item.medleyId,
           evidence: item.evidence,
           notes: item.notes,
+          encore: item.encore,
           liveVocals: item.liveVocals,
           medleyPart: item.medleyPart,
         })

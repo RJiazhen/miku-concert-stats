@@ -3,6 +3,7 @@
  * appearance rules (`when_display` / `when_show_keys`).
  */
 import { showSlotOrder } from './event-schedule.ts'
+import { splitEncoreNote } from './setlist-encore.ts'
 import type { ShowSetlistPrintItem, ShowSetlistPrintRow } from './performance-setlist-query.ts'
 import type {
   Catalog,
@@ -157,6 +158,7 @@ export const resolveShowItems = (
     if (alt === undefined) {
       throw new Error(`tour programme ${programme.tourId} position ${slot.position}: empty slot`)
     }
+    const { segment, note } = splitEncoreNote(alt.notes)
     return {
       performance_id: show.performanceId,
       show_key: showKey,
@@ -165,7 +167,8 @@ export const resolveShowItems = (
       song_id: alt.songId,
       medley_id: alt.medleyId,
       evidence: 'wiki' as const,
-      notes: alt.notes,
+      notes: note,
+      encore: segment ?? 0,
     }
   })
 }
@@ -195,6 +198,7 @@ export const programmePrintRows = (programme: TourProgramme): ShowSetlistPrintRo
           },
         ]
       })
+      const { segment, note } = splitEncoreNote(alt.notes)
       const item: PerformanceShowSetlistItemRow = {
         performance_id: shows[0]?.performance_id ?? programme.shows[0]?.performanceId ?? 0,
         show_key: shows[0]?.show_key ?? '',
@@ -203,7 +207,8 @@ export const programmePrintRows = (programme: TourProgramme): ShowSetlistPrintRo
         song_id: alt.songId,
         medley_id: alt.medleyId,
         evidence: 'wiki',
-        notes: alt.notes,
+        notes: note,
+        encore: segment ?? 0,
       }
       return { item, shows, whenDisplay: alt.whenDisplay }
     })

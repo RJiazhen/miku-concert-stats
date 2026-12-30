@@ -115,7 +115,7 @@ const item = (
   song_id: songId,
   medley_id: null,
   evidence: 'curated',
-  notes: null,
+  notes: null, encore: 0,
 })
 
 /** Builds a tour-poster file keyed by tour id. */

@@ -71,7 +71,7 @@ describe('committed catalog', () => {
       const city = (show: typeof stops2023[number]) => show.performance_id === 4879 ? '神户' : '横滨'
       const programme = reviewedProgrammeRows(catalog, stops2023, city, (played) => '仅' + played.map(city).join(' / ') + '场')
       expect(programme[25]?.items[0]).toMatchObject({
-        whenDisplay: '仅神户场', item: { song_id: 3312, notes: 'ダブルアンコール' },
+        whenDisplay: '仅神户场', item: { song_id: 3312, notes: null, encore: 2 },
       })
       expect(programme.slice(0, 25).flatMap((row) => row.items).some((entry) => entry.whenDisplay?.startsWith('仅'))).toBe(false)
       const ids = [2870, 2871, 2954, 2955, 2956]
@@ -179,6 +179,24 @@ describe('committed catalog', () => {
       expect(summary[1]).toMatchObject({ number: '2', rowSpan: 2, medley: false, startsGroup: true })
       expect(summary[26]).toMatchObject({ number: '15', rowSpan: 1, medley: false })
       expect(summary.at(-1)).toMatchObject({ number: '20', rowSpan: 1, medley: false })
+    } finally {
+      db.close()
+    }
+  })
+
+  it('marks the encore rows so the table can print the encore node', () => {
+    const db = new Database(':memory:')
+    try {
+      applyCatalogSql(db)
+      const catalog = loadCatalog({ all: (sql: string) => db.prepare(sql).all() as SqlRow[] })
+      const items = catalog.performanceShowSetlistItems
+      // 1397 is Magical Mirai 2017 Tokyo: the source marks an encore and a second encore.
+      const tokyo = items.filter((item) => item.performance_id === 1397 && item.show_key === '1397:2017-09-01')
+      expect(tokyo.filter((item) => item.encore === 1).map((item) => item.position)).toEqual([24, 25, 26, 27])
+      expect(tokyo.filter((item) => item.encore === 2).map((item) => item.position)).toEqual([28])
+      expect(tokyo.filter((item) => item.encore > 0).every((item) => item.notes === null)).toBe(true)
+      // The main programme keeps no encore segment.
+      expect(tokyo.filter((item) => item.position < 24).every((item) => item.encore === 0)).toBe(true)
     } finally {
       db.close()
     }

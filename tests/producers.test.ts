@@ -208,7 +208,7 @@ const derivedItem = (
   song_id: songId,
   medley_id: medleyId,
   evidence: 'shared',
-  notes: null,
+  notes: null, encore: 0,
 })
 
 describe('producer index', () => {

@@ -155,7 +155,7 @@ const item = (
   song_id: songId,
   medley_id: null,
   evidence: 'wiki',
-  notes: null,
+  notes: null, encore: 0,
 })
 
 describe('fingerprintPerformanceSetlist', () => {

@@ -757,7 +757,7 @@ const itemRow = (
   song_id: songId,
   medley_id: null,
   evidence,
-  notes: null,
+  notes: null, encore: 0,
 })
 
 describe('mergeShowSetlists', () => {

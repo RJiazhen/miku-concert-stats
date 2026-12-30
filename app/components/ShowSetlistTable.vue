@@ -3,7 +3,7 @@ import type { SetlistShare } from '~/utils/setlist-image.ts'
 import { buildSetlistExportTracks, outputSetlist } from '~/utils/setlist-image.ts'
 import { computed, ref } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
-import { describeSetlistProgrammes, formatSetlistNumber, groupSlotCredits, medleyRemarkSpans, setlistRowKey, derivedItemSongIds, curatedMedleyTitle, type ShowSetlistPrintItem, type ShowSetlistPrintRow, type SetlistProgrammeRow } from '~~/shared/performance-setlists.ts'
+import { describeSetlistProgrammes, encoreNodeRows, formatSetlistNumber, groupSlotCredits, medleyRemarkSpans, setlistRowKey, derivedItemSongIds, curatedMedleyTitle, type ShowSetlistPrintItem, type ShowSetlistPrintRow, type SetlistProgrammeRow } from '~~/shared/performance-setlists.ts'
 import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance-date-label.ts'
 import type { Catalog, PerformanceShowSetlistItemRow, PerformanceShowSetlistRow } from '~~/shared/types.ts'
 import { songCharacterItems } from '~/composables/useCharacters.ts'
@@ -75,6 +75,10 @@ type SetlistTableRow = {
   credits: ShowSetlistPrintItem[]
   choirGroup: ReturnType<typeof alternateChoirs>
   singers: ShowSetlistPrintItem[]
+  /** Encore segment of the row: 0 in the main programme, 1 or 2 in an encore. */
+  encore: number
+  /** Whether this row starts an encore segment and therefore prints the encore node. */
+  encoreNode: boolean
 }
 
 /** The part of a `UTable` cell the span callbacks read. */
@@ -136,10 +140,16 @@ const data = computed<SetlistTableRow[]>(() => {
     medleyId: row.entry.item.medleyPart?.id ?? null,
     remarks: row.remarks,
   })))
+  // The encore node sits on the first row of each encore segment, so the programme
+  // reads as main part, encore, and a second encore when the source records one.
+  const encore = rows.map((row) => Math.max(0, ...row.credits.map((credit) => credit.item.encore)))
+  const encoreNodes = encoreNodeRows(encore)
   return rows.map((row, index) => ({
     ...row,
     remarkRowSpan: spans[index]!.rowSpan,
     startsRemark: spans[index]!.starts,
+    encore: encore[index]!,
+    encoreNode: encoreNodes[index]!,
   }))
 })
 
@@ -175,8 +185,12 @@ const belongsToMedley = (row: Pick<SetlistTableRow, 'programme' | 'entry'>): boo
  * Non-medley replacement rows keep their top outline.
  */
 const rowClass = (row: SetlistRow): string => {
-  if (belongsToMedley(row.original)) return 'bg-miku-500/5 dark:bg-miku-500/10'
-  return row.original.replacement ? 'border-t! border-t-miku-500/30' : ''
+  const classes: string[] = []
+  if (belongsToMedley(row.original)) classes.push('bg-miku-500/5 dark:bg-miku-500/10')
+  else if (row.original.replacement) classes.push('border-t! border-t-miku-500/30')
+  // The encore node separates the programme from the encore with a rule of its own.
+  if (row.original.encoreNode) classes.push('border-t! border-t-miku-400/60')
+  return classes.join(' ')
 }
 
 /**
@@ -457,35 +471,44 @@ async function exportImage(action: 'download' | 'share') {
       </span>
     </template>
     <template #song-cell="{ row }">
-      <div
-        class="flex items-start"
-        :class="row.original.medleyPart ? 'gap-0.5 -ms-3' : ''"
-      >
+      <div class="flex flex-col gap-1">
+        <!-- The encore node: the programme's own marker, printed where the encore starts. -->
         <span
-          v-if="row.original.medleyPart && row.original.startsPart"
-          class="mt-px inline-flex w-2.5 shrink-0 items-baseline justify-end font-mono text-[9px] leading-5 tabular-nums text-muted/60"
-          :aria-label="row.original.partLabel ?? undefined"
-        ><span class="text-[7px] text-muted/40">#</span>{{ row.original.part }}</span>
-        <span
-          v-else-if="row.original.medleyPart"
-          class="mt-px inline-flex w-2.5 shrink-0"
-          aria-hidden="true"
-        />
-        <template v-if="row.original.entry.item.medley_id !== null">
-          <span>
-            <span class="block text-highlighted">{{ medleyName(row.original.entry.item) }}</span>
-            <span class="block text-muted">{{ t('setlist.medleyParts', { songs: songIdsOf(row.original.entry.item).map((id) => songName(id)).join(' / ') }) }}</span>
-          </span>
-        </template>
-        <span v-else class="inline-flex flex-wrap items-baseline gap-x-1">
-          <template v-for="(songId, index) in songIdsOf(row.original.entry.item)" :key="songId">
-            <span v-if="index > 0" class="text-muted">/</span>
-            <ULink :to="songHref(songId)" class="text-highlighted hover:text-primary">
-              <template v-if="row.original.entry.item.performed_title">{{ row.original.entry.item.performed_title }}</template>
-              <SongTitle v-else :song-id="songId" :original="songName(songId)" />
-            </ULink>
-          </template>
+          v-if="row.original.encoreNode"
+          class="inline-flex w-fit items-center gap-1 rounded-full bg-miku-500/10 px-2 py-0.5 text-[11px] font-medium tracking-wide text-miku-700 uppercase dark:bg-miku-500/20 dark:text-miku-200"
+        >
+          {{ row.original.encore === 2 ? t('setlist.encoreSecond') : t('setlist.encore') }}
         </span>
+        <div
+          class="flex items-start"
+          :class="row.original.medleyPart ? 'gap-0.5 -ms-3' : ''"
+        >
+          <span
+            v-if="row.original.medleyPart && row.original.startsPart"
+            class="mt-px inline-flex w-2.5 shrink-0 items-baseline justify-end font-mono text-[9px] leading-5 tabular-nums text-muted/60"
+            :aria-label="row.original.partLabel ?? undefined"
+          ><span class="text-[7px] text-muted/40">#</span>{{ row.original.part }}</span>
+          <span
+            v-else-if="row.original.medleyPart"
+            class="mt-px inline-flex w-2.5 shrink-0"
+            aria-hidden="true"
+          />
+          <template v-if="row.original.entry.item.medley_id !== null">
+            <span>
+              <span class="block text-highlighted">{{ medleyName(row.original.entry.item) }}</span>
+              <span class="block text-muted">{{ t('setlist.medleyParts', { songs: songIdsOf(row.original.entry.item).map((id) => songName(id)).join(' / ') }) }}</span>
+            </span>
+          </template>
+          <span v-else class="inline-flex flex-wrap items-baseline gap-x-1">
+            <template v-for="(songId, index) in songIdsOf(row.original.entry.item)" :key="songId">
+              <span v-if="index > 0" class="text-muted">/</span>
+              <ULink :to="songHref(songId)" class="text-highlighted hover:text-primary">
+                <template v-if="row.original.entry.item.performed_title">{{ row.original.entry.item.performed_title }}</template>
+                <SongTitle v-else :song-id="songId" :original="songName(songId)" />
+              </ULink>
+            </template>
+          </span>
+        </div>
       </div>
     </template>
     <template #producers-cell="{ row }">

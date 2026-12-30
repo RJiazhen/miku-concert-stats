@@ -226,9 +226,9 @@ describe('Chinese song titles', () => {
       performanceShowSetlists: [],
       // Song 2 appears in both 演出, song 3 only in the first, so the same score is ordered by 演出数.
       performanceShowSetlistItems: [
-        { performance_id: 1, show_key: '1:2020-01-01', position: 1, source_position: null, song_id: 2, medley_id: null, evidence: 'wiki', notes: null },
-        { performance_id: 2, show_key: '2:2020-01-02', position: 1, source_position: null, song_id: 2, medley_id: null, evidence: 'wiki', notes: null },
-        { performance_id: 1, show_key: '1:2020-01-01', position: 2, source_position: null, song_id: 3, medley_id: null, evidence: 'wiki', notes: null },
+        { performance_id: 1, show_key: '1:2020-01-01', position: 1, source_position: null, song_id: 2, medley_id: null, evidence: 'wiki', notes: null, encore: 0 },
+        { performance_id: 2, show_key: '2:2020-01-02', position: 1, source_position: null, song_id: 2, medley_id: null, evidence: 'wiki', notes: null, encore: 0 },
+        { performance_id: 1, show_key: '1:2020-01-01', position: 2, source_position: null, song_id: 3, medley_id: null, evidence: 'wiki', notes: null, encore: 0 },
       ],
       medleys: [],
       medleySongs: [],

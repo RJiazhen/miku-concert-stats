@@ -348,6 +348,7 @@ export const loadCatalog = (db: Queryable): Catalog => {
       medleyPart: typeof row.medley_part === 'string' ? JSON.parse(row.medley_part) : undefined,
       liveVocals: typeof row.live_vocals === 'string' ? JSON.parse(row.live_vocals) as string[] : undefined,
       notes: textOrNull(row, 'notes'),
+      encore: int(row, 'encore'),
     }))
   const medleys = db.all('SELECT * FROM medleys ORDER BY id').map((row): MedleyRow => ({
     id: int(row, 'id'),
