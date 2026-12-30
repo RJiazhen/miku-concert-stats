@@ -184,6 +184,55 @@ describe('committed catalog', () => {
     }
   })
 
+  it('normalizes the structured medleys and propagates dedicated medley names', () => {
+    const db = new Database(':memory:')
+    try {
+      applyCatalogSql(db)
+      const catalog = loadCatalog({ all: (sql: string) => db.prepare(sql).all() as SqlRow[] })
+      const itemsOf = (performanceId: number) =>
+        catalog.performanceShowSetlistItems.filter((row) => row.performance_id === performanceId)
+      const medleyOf = (performanceId: number, number: string) => {
+        const ids = new Set(
+          itemsOf(performanceId)
+            .filter((row) => row.medleyPart?.number === number)
+            .map((row) => row.medleyPart!.id),
+        )
+        return [...ids].map((id) => catalog.medleys.find((row) => row.id === id)!)
+      }
+      const medleyShape = (performanceId: number) =>
+        itemsOf(performanceId)
+          .filter((row) => row.medleyPart)
+          .map((row) => [row.show_key, row.medleyPart?.number, row.medleyPart?.position])
+      // 2520 has two shows with one 6-part medley each; 2521 has one 4-part medley;
+      // 2523 has 11-part and 10-part medleys. All use printed programme slot numbers.
+      expect(medleyShape(2520)).toHaveLength(12)
+      expect(medleyShape(2520).every(([showKey, number, position]) =>
+        number === '10' && (showKey === '2520:2010-03-09:day' || showKey === '2520:2010-03-09:night') && (position as number) >= 1 && (position as number) <= 6,
+      )).toBe(true)
+      expect(medleyShape(2521).filter(([, number]) => number === '8').map(([, , position]) => position)).toEqual([1, 2, 3, 4])
+      expect(medleyShape(2523).filter(([, number]) => number === '6').map(([, , position]) => position))
+        .toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
+      expect(medleyShape(2523).filter(([, number]) => number === '13').map(([, , position]) => position))
+        .toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+      for (const id of [2520, 2521, 2523]) {
+        expect(itemsOf(id).some((row) => /メドレー|[①②]/u.test(row.notes ?? ''))).toBe(false)
+      }
+      // Unnamed medleys keep the generated source #number fallback.
+      expect(medleyOf(2523, '13').map((row) => row.name)).toEqual([
+        '初音ミク Wiki：初音ミクライブパーティー 2011 Tokyo（东京） #13',
+      ])
+      // Dedicated medley names replace the fallback, including a per-show override.
+      expect(medleyOf(2870, '3').map((row) => row.name)).toEqual(['巡音ルカメドレー'])
+      expect(medleyOf(2871, '10').map((row) => row.name)).toEqual(['Christmas special'])
+      expect(medleyOf(2957, '3').map((row) => row.name)).toEqual(['2007年楽曲ヒストリー'])
+      // Song-specific notes survive while the medley marker and name leave the note.
+      const christmas = itemsOf(2871).filter((row) => row.medleyPart?.number === '10')
+      expect(christmas.map((row) => row.notes)).toEqual(['管弦乐小品', '圣诞歌曲 / 歌唱未確認', '圣诞歌曲 / 歌唱未確認', null])
+    } finally {
+      db.close()
+    }
+  })
+
   it('keeps unequal medley lengths per show instead of borrowing the longest show’s count', () => {
     const db = new Database(':memory:')
     try {
@@ -510,9 +559,9 @@ describe('committed catalog', () => {
         ),
       ).toBe(true)
       const parts = catalog.performanceShowSetlistItems.filter((row) => row.medleyPart)
-      expect(catalog.medleys).toHaveLength(109)
-      expect(catalog.medleySongs).toHaveLength(352)
-      expect(parts).toHaveLength(352)
+      expect(catalog.medleys).toHaveLength(114)
+      expect(catalog.medleySongs).toHaveLength(389)
+      expect(parts).toHaveLength(389)
       for (const group of catalog.medleys) {
         const rows = parts.filter((row) => row.medleyPart?.id === group.id)
         expect(rows.length).toBeGreaterThan(1)

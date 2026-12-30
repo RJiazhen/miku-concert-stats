@@ -202,7 +202,7 @@ export const buildPerformanceSetlists = (
               part = 0
             }
             const id = groups.get(number)!
-            medleyNames.set(id, { name: `${curatedSetlist.title} #${number}`, url: curatedSetlist.source })
+            medleyNames.set(id, { name: song.medleyName ?? `${curatedSetlist.title} #${number}`, url: curatedSetlist.source })
             medleyPart = { id, number, position: ++part }
             curatedParts.push({ medley_id: id, position: part, song_id: song.id })
           }

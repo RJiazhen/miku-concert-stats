@@ -253,6 +253,20 @@
     "en": "Choir backing vocals",
     "ko": "합창단 코러스"
   },
+  "圣诞歌曲": {
+    "zh": "圣诞歌曲",
+    "zh-Hant": "聖誕歌曲",
+    "ja": "クリスマス曲",
+    "en": "Christmas songs",
+    "ko": "크리스마스 곡"
+  },
+  "Christmas special": {
+    "zh": "圣诞特别篇",
+    "zh-Hant": "聖誕特別篇",
+    "ja": "クリスマス・スペシャル",
+    "en": "Christmas special",
+    "ko": "크리스마스 스페셜"
+  },
   "メドレー：Christmas special（管弦乐小品）": {
     "zh": "圣诞串烧",
     "zh-Hant": "聖誕組曲",

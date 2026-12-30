@@ -48,10 +48,8 @@ renderer.use({
     {
       name: 'setlistDownload',
       level: 'inline',
-      start(src: string) {
-        return src.indexOf(SETLIST_DOWNLOAD_PREFIX)
-      },
-      tokenizer(src: string) {
+      start: (src: string) => src.indexOf(SETLIST_DOWNLOAD_PREFIX),
+      tokenizer: (src: string) => {
         const match = SETLIST_DOWNLOAD_PATTERN.exec(src)
         if (!match) return undefined
         return {
@@ -61,7 +59,7 @@ renderer.use({
           label: match[2]?.trim() ?? '',
         }
       },
-      renderer(token: Tokens.Generic) {
+      renderer: (token: Tokens.Generic) => {
         const performanceId = String(token.performanceId)
         const label = typeof token.label === 'string' && token.label !== ''
           ? token.label

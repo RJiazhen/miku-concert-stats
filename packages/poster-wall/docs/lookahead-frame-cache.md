@@ -5,19 +5,11 @@ prebake compositing. Product floor remains 30fps.
 
 ## Click latency (idle plan prewarm)
 
-Enter skips sync `buildPlan` when idle prewarm matches **pan/zoom/viewport/rows**. Prewarm runs
-once per framing change (not on a travel timer — that hitch jammed the wall). Enter always
-re-pins `setupFrame(live)` so module `currentPlan()` matches wall framing (idle stream bake must
-not leave the canonical bake plan bound).
+Enter skips sync `buildPlan` when idle prewarm matches **pan/zoom/viewport/rows**. Prewarm runs once per framing change (not on a travel timer). Enter always re-pins `setupFrame(live)` so module `currentPlan()` matches wall framing.
 
-## Stream IDB cache (refresh)
+## Stream IDB cache
 
-Canonical stream mips persist in IndexedDB under `virtual:assembly-cache-key`. Idle stream bake is
-**paused** while enter uses live-only paint — baking was overwriting `currentPlan` and drawing the
-picture off-screen. Hydrate/persist helpers remain for when safe composite returns.
-
-Filled slots use the world-space **tier cache** with **incremental** stamps during play (do not
-idle-warm future `fillAt` samples — that made fills pop in a few batches). Opening stays live.
+Canonical stream mips persist in IndexedDB under `virtual:assembly-cache-key`. Idle stream baking is paused while enter uses live-only paint so it cannot overwrite `currentPlan`; hydrate/persist helpers remain for safe composite playback. Filled slots use the world-space **tier cache** with **incremental** stamps during play (do not idle-warm future `fillAt` samples); opening stays live.
 
 ## Commands
 

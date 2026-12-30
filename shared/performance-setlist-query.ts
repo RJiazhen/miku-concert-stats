@@ -201,6 +201,20 @@ export type SetlistProgrammeRow = {
   medley: boolean
 }
 
+/**
+ * Dedicated subtitle of one curated medley group, or null for an unnamed medley.
+ * Unnamed derived medleys keep a `<source title> #<number>` fallback in `medleys.name`;
+ * that generated label is not a medley title, so the table does not print it as a remark.
+ */
+export const curatedMedleyTitle = (
+  catalog: Pick<Catalog, 'medleys'>,
+  medleyPart: NonNullable<PerformanceShowSetlistItemRow['medleyPart']>,
+): string | null => {
+  const medley = catalog.medleys.find((row) => row.id === medleyPart.id)
+  if (medley === undefined) return null
+  return medley.name.endsWith(` #${medleyPart.number}`) ? null : medley.name
+}
+
 /** Medley numbers present on one printed row, in first-seen order. */
 const rowMedleyNumbers = (row: ShowSetlistPrintRow): string[] => {
   const numbers: string[] = []

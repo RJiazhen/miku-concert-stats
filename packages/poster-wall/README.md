@@ -122,20 +122,20 @@ would be added with `toHaveScreenshot` only if the design stopped changing.
 - The canvas lazy-loads two optimized WebP encodes per poster — a `-wall` file at 900 px, plus a `-detail` file as wide as the source allows (up to 1800 px) when that is meaningfully wider — and reuses each decoded image across all repeated copies. The performance suite compares the wall with test-only 72 px responses under identical interactions; the test images are generated in `test-results/` and are not part of the app build. Each copy is clipped to an 8 px radius — or painted square once that radius falls under two device pixels — and draw records are reused for click hit-testing.
 - One button flies the wall into a fixed portrait. Each block is a rectangle of the target holding one poster — the whole artwork or a square window of it — and the block's poster, source window and silhouette alpha were decided at build time from the artwork's own pixels (see [the portrait plan](#the-portrait-plan--scriptsmosaic-ts)). No colour is blended over the artwork. The camera eases both zoom and pan to the framing, so the view *shrinks* into the portrait instead of cutting to it, and the framing is fixed: the finished image is the same size on screen whatever zoom the visitor pressed it at.
 - The entrance is one recorded camera move over one field of posters, all at the same size. It opens on the wall, each poster lifts up and inward once the widening camera has reached it, and the camera pulls back until the portrait fills the frame — assembled patch by patch from the posters that fly in and land on it, every one of them visible as a flight first. The live wall is only held under it for its first 280 ms, so the recording's own wall is what the eye follows.
-- The settled portrait is baked once into an offscreen canvas at the current zoom and screen density, then blitted. Painting every block from scratch measured 12–23 ms per frame; the bake makes a frame a single blit. While the camera moves the bake is scaled (momentarily soft, which reads as motion blur) and re-rendered the instant it settles.
-- The portrait has no hover title. It is a still image, and the wall's titles are painted into the canvas, so a title would mean repainting the whole surface on every pointer move. The cursor still changes over a block, resolved from the records of the last paint, so the click affordance survives without a single extra paint: 60 pointer moves over the settled portrait measured 0 repaints.
-- Every block is a complete artwork at its natural aspect, packed into 200 abutting bands. Where a band's remainder is narrower than the narrowest poster it is left empty (2–3 % of the figure) rather than spread into gutters, which measured better. Nothing is cropped and nothing is tinted, so a zoomed-in block is exactly the poster.
+- The settled portrait is baked once into an offscreen canvas at the current zoom and screen density, then blitted, making a frame a single blit. While the camera moves the bake is scaled (momentarily soft, which reads as motion blur) and re-rendered the instant it settles.
+- The portrait has no hover title. It is a still image, and wall titles are painted into the canvas, so a title would mean repainting the whole surface on every pointer move. The cursor still changes over a block, resolved from the last paint records, without extra paints.
+- Every block is a complete artwork at its natural aspect, packed into abutting bands. Where a band's remainder is narrower than the narrowest poster it is left empty rather than spread into gutters. Nothing is cropped or tinted, so a zoomed-in block is exactly the poster.
 - Drag or scroll to pan the finished portrait freely, even at fit zoom. **Reset camera** centres the full portrait at the current viewport size.
 - Blocks abut with no gap and no corner radius, so a zoomed-in view shows the artwork rather than a grid of cards, and the export has no seams to fill.
 - The settled portrait is still an interactive surface: clicking a block opens the poster card, which is how a visitor zooms in and finds out which artwork built a part of the image.
 - **Save PNG** renders the plan a second time into a 3 072 px-wide offscreen canvas with a transparent background. It is not a canvas screenshot, so the file does not depend on the window size, the device density, or which blocks happened to be on screen.
-- Every cell is painted straight from its decoded source, at the size the camera asks for. There is no second (pre-baked strip) path: a strip is baked at one density, so it must be stretched as the zoom changes, and switching between the two paths cost a cold raster pass in the middle of a gesture. Direct drawing is cheap at both ends — the browser caches a scaled copy per image and scale, so a settled wall costs ~1 ms per frame at normal zoom and ~3 ms with 1600 tiny posters at `0.18×`.
-- The wall stays on the 900 px file until the widest visible cell needs more device pixels than it has (which on a 2× screen happens around 1.5× zoom), then swaps to the detail file with a small hysteresis band so a slow zoom does not reload twice. While a detail file downloads, its cell keeps drawing the wall decode, so the swap never flashes an empty placeholder. Measured on a 1440×900 2× window at maximum zoom, the drawn source went from 1.67× stretched to 1.25×, and where the artwork has no larger original that residual stretch is the source's own ceiling.
+- Every cell is painted straight from its decoded source, at the size the camera asks for. There is no pre-baked strip path: a strip is baked at one density and must be stretched as zoom changes. Direct drawing is cheap — the browser caches a scaled copy per image and scale, so a settled wall costs ~1 ms per frame at normal zoom and ~3 ms with 1600 tiny posters at `0.18×`.
+- The wall stays on the 900 px file until the widest visible cell needs more device pixels than it has (on a 2× screen around 1.5× zoom), then swaps to the detail file with hysteresis so a slow zoom does not reload twice. While a detail file downloads, its cell keeps drawing the wall decode, so the swap never flashes a placeholder. Where the artwork has no larger original, remaining stretch is the source's own ceiling.
 - Decoding is started with `HTMLImageElement.decode()` as soon as a file arrives, not inside `drawImage`. Decoding a 1800 px image during a draw blocked that frame for ~150 ms, so the first zoom into the detail tier stuttered; decoding ahead cut the worst paint to ~13 ms (one frame per image still lands outside the frame budget, which is the remaining cost of the sharper encode).
-- Hovering a poster paints its title into the canvas. Leaving the wall or the window clears that hover, so posters scrolling under a parked cursor no longer keep revealing titles.
+- Hovering a poster paints its title into the canvas. Leaving the wall or the window clears that hover, so posters scrolling under a parked cursor do not keep revealing titles.
 - Clicking a poster records its screen position and angle, then flies an HTML image copy into the modal. It follows the existing dialog timing: a 600 ms poster flight, scrim/card fades after 300 ms, and text after a further 220 ms. Closing reverses the sequence: text out for 190 ms, surfaces out over 230 ms, then the poster returns in 540 ms.
 - The flight copy is laid out at the dialog's poster box and starts underneath the canvas cell: one uniform scale plus a centre-to-centre offset carries it in, so the artwork's aspect ratio never changes and the end state is the dialog image's own box at identity transform. The handoff therefore cannot resize, shift, or re-rasterize the art. Closing animates the same transform in reverse, and both ends keep the 8 px corner radius.
-- The dialog's height comes from its content: the card hugs the artwork plus its own padding, so a landscape poster no longer leaves empty bands above and below it. Only `max-height` (90 % of the viewport, with `overflow-y`) constrains it on short screens. The text column stretches to the poster's height so its actions can sit on its own bottom edge.
+- The dialog's height comes from its content: the card hugs the artwork plus its own padding. Only `max-height` (90 % of the viewport, with `overflow-y`) constrains it on short screens. The text column stretches to the poster's height so its actions can sit on its own bottom edge.
 - The dialog's poster column is derived from the artwork ratio: portrait and square art keep the original 36% share, and landscape art grows it up to 64% with a matching width cap, so wide posters use the horizontal room instead of sitting in a fixed narrow column. The poster is still height-capped by `60dvh * aspect` and never overflows its column.
 - The dialog's secondary actions (open the tour page, switch the interface language) close the text column rather than the card: a hairline divider, muted mono type, and no filled accent button. The column stretches to the row height and its content is centred with `margin-block: auto`, so the facts stay optically centred while the actions sit on the column's bottom edge — they do not span the whole card and do not sit beside the facts.
 - Every row uses the same tilt sign, independent of its travel direction; parallel rows stay parallel and do not open alternating wedges.
@@ -315,7 +315,7 @@ while (start is owned && a fresh start exists) start = (start + 1) mod family.le
 ```
 
 Without the "already owned" walk, a row count that outgrows the family would wrap onto row 0's
-start and paint the same sequence three times on one screen (the old bug). Contiguous slices are
+start and paint the same sequence three times on one screen. Contiguous slices are
 kept whenever they fit, so a normal row count reads as an ordered run, not a shuffle.
 
 ### 5. Camera easing — `camera.ts` (`Camera.advance`)
@@ -333,7 +333,7 @@ clamped to 64 ms so returning from a background tab does not lurch.
 ### 6. Backing-store resolution — `config.ts` (`fullCanvasPixelRatio`)
 
 The canvas is drawn at the screen's own density, or the browser upscales it and the whole
-wall looks soft (this was the 3×-phone bug: a hard cap of 2 halved the density).
+wall looks soft (a hard cap of 2 would halve the density on a 3× phone).
 
 ```text
 ratio = min(3, max(1, devicePixelRatio))
@@ -435,11 +435,11 @@ weighted (1.0 is black against white):
 | Whole posters, no overlay, 400 bands (shipped) | **0.067** | 0.142 |
 | Whole posters, no overlay, 200 bands | 0.065 | 0.142 |
 | Whole posters with a 30 % colour overlay | 0.043 | 0.098 |
-| A tiling of square windows cut from the posters (removed) | 0.013 | 0.034 |
+| A tiling of square windows cut from the posters (rejected) | 0.013 | 0.034 |
 
 The overlay is rejected: it brought the mosaic closer to the portrait by repainting the artwork, so
 zooming in showed the wrong colours — the opposite of what a poster mosaic is for. The cropped tiling
-is closer still, but every block was a fragment rather than a poster, so it was removed at the
+is closer still, but every block was a fragment rather than a poster, so it was rejected at the
 user's request. What remains is the honest form of the idea: **the closest a portrait can get while
 every cell is a real, uncropped poster.**
 
@@ -473,7 +473,7 @@ mean, if a block leaves the target, or if two blocks in a band overlap.
 
 ### 13. Prerendering the portrait — `scripts/portrait-assets.ts`
 
-The portrait is ~44 000 blocks. Painting them is what made the old entrance cost 23–26 ms per frame
+The portrait is ~44 000 blocks. Painting them per frame is expensive,
 and the settled view 12–23 ms. So the build renders the same plan three times:
 
 | Asset | Size | Role |
@@ -719,7 +719,7 @@ viewport wide and 110 % tall — so the recording's opening wall covers the scre
 behind it is only visible in slivers that have faded out by then.
 
 Measured at the shipped density: press to first animation frame **210 ms**, entrance paint p50
-**0.2 ms** (was ~25 ms painting thousands of moving posters).
+**0.2 ms**.
 
 The 4.9 MB still image is **decoded in the background**: the entrance needs only the animation, so
 the press does not wait for it, and the image arrives under the animation long before the handover. If
@@ -753,8 +753,8 @@ Three sources, each cheaper than the next at the zoom where it takes over:
 | tiles | 2–4 tiles under the viewport | 0.0–0.1 ms |
 | blocks | the visible cells, painted by hand | 4–12 ms |
 
-The middle tier is the fix for the stutter that used to happen at ~70 %: that was the old code
-jumping straight from the single image to ~7 100 individually painted blocks. Tiles are 2 px per
+The middle tier avoids jumping straight from the single image to ~7 100 individually painted blocks
+at ~70 % zoom. Tiles are 2 px per
 world unit, so they stay sharp well past that zoom, and only the tiles under the viewport are
 downloaded — panning costs a couple of files, not the whole high-resolution portrait. Blocks are
 still last because theirs is the only cost that grows with the number of cells on screen, and by
@@ -772,20 +772,10 @@ Two consequences of painting a prepared image rather than blocks:
 
 Export re-encodes the complete portrait regardless of pan and zoom (`mosaic-export.ts`), so the downloaded file cannot disagree with the screen.
 
-Measured before and after, on a 1440×900 2× window:
-
-| | Before prerendering | After |
-| --- | --- | --- |
-| Press → first animation frame | ~1.5 s | 210 ms |
-| Entrance paint per frame | 23–26 ms | 0.2 ms |
-| Settled paint per frame | 12–23 ms | 0.1 ms (image) / 12.2 ms (blocks) |
-| Flights built | ~10 973 | 58 |
-| Exit to wall | ~1.3 s | 420 ms |
-| Download on first press | none | ~8.2 MB (4.9 MB image, 2.8 MB animation, 0.5 MB plan) |
-| Download when zooming in | — | ~2–6 MB of tiles, only those under the viewport |
-
-The slack the prerendering bought went into **density**: 200 → 400 bands, and with it luminance
-correlation with the target from 0.923 to 0.964 and edge correlation from 0.391 to 0.696.
+Measured at shipped density on a 1440×900 2× window: press → first animation frame **210 ms**,
+entrance paint **0.2 ms** per frame, settled paint **0.1 ms** (whole image) / **12.2 ms** (blocks),
+exit to wall **420 ms**, and first-press download ~8.2 MB (4.9 MB image, 2.8 MB animation, 0.5 MB
+plan); zooming in downloads ~2–6 MB of tiles under the viewport only.
 
 ## Build-time image preparation
 
@@ -801,7 +791,7 @@ detailWidth  = min(1800, sourceWidth)               // only shipped when wider t
 detailHeight = round(detailWidth / aspect)          // derived from the wall ratio, not the source
 ```
 
-Because the requested size *is* the canonical ratio, `cover` scales both axes by the same factor and only trims the sub-pixel sliver that the rounding created, centred. A width-only resize instead rounds the same number the other way and squashes the artwork by up to 0.115% — that stretch used to be baked into every file. Deriving the detail height from the wall ratio also keeps the two encodes commensurate: for a 1800-wide detail it is exactly twice the wall file, so a tier switch cannot change the scale at all, and everywhere else the leftover is under 0.053% (0.33 px of height).
+Because the requested size *is* the canonical ratio, `cover` scales both axes by the same factor and only trims the sub-pixel sliver that the rounding created, centred. Deriving the detail height from the wall ratio also avoids a width-only rounding stretch and keeps the two encodes commensurate: for a 1800-wide detail it is exactly twice the wall file, so a tier switch cannot change the scale at all, and everywhere else the leftover is under 0.053% (0.33 px of height).
 
 One ratio therefore drives the wall cell, the flight copy, and the dialog box, and `tests/poster-assets.test.ts` re-checks it against the generated pixels.
 

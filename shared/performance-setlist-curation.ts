@@ -59,13 +59,30 @@ export type CuratedSetlistSong = {
   programmePosition?: number
   /** Confirmed singers for this rendition. Empty means instrumental, absent means unverified. */
   liveVocals?: string[]
-  /** Printed programme number shared by consecutive medley parts, including encores such as E1. */
+  /** Printed programme number shared by medley parts, copied from the enclosing medley object. */
   medleyNumber?: string
+  /** Medley name, copied from the enclosing medley object's dedicated `name` field. */
+  medleyName?: string
   id: number
   title: string
-  /** Free-text note from the source, e.g. `メドレー：悪ノ交響曲 第2楽章`. */
+  /** Free-text note from the source, e.g. `歌唱未確認`. */
   note?: string
 }
+
+/**
+ * One medley group in a curated setlist file.
+ * A medley owns its printed programme number and optional name; its songs are plain entries.
+ */
+export type CuratedSetlistMedley = {
+  /** Printed programme number shared by its songs, including encores such as E1. */
+  medleyNumber: string
+  /** Medley name from the source, e.g. `巡音ルカメドレー`. */
+  name?: string
+  songs: CuratedSetlistSong[]
+}
+
+/** One entry in a curated song sequence: a plain song or a medley object. */
+export type CuratedSetlistEntry = CuratedSetlistSong | CuratedSetlistMedley
 
 /** One slot of a wiki table whose rows differ by day, night, or date. */
 export type CuratedSetlistSlot = {
@@ -312,8 +329,11 @@ const parsePerformanceCuration = (value: unknown, performanceId: number, program
     if (list.bindings === undefined && (!Array.isArray(list.songs) || list.songs.length === 0)) {
       throw new Error(`Curation for ${performanceId} setlist has no songs`)
     }
-    /** Parse default and slot songs identically so overrides retain vocals and medley numbers. */
-    const parseSong = (song: unknown): CuratedSetlistSong => {
+    /** Parses one song, copying the enclosing medley's number and name when it belongs to one. */
+    const parseSong = (
+      song: unknown,
+      medley: { number: string; name?: string } | undefined,
+    ): CuratedSetlistSong => {
       if (song === null || typeof song !== 'object' || Array.isArray(song)) {
         throw new Error(`Curation for ${performanceId} setlist has a non-object song`)
       }
@@ -323,6 +343,9 @@ const parsePerformanceCuration = (value: unknown, performanceId: number, program
       }
       if (typeof entry.title !== 'string' || entry.title.trim() === '') {
         throw new Error(`Curation for ${performanceId} setlist song has no title`)
+      }
+      if (entry.medleyNumber !== undefined || entry.medleyName !== undefined) {
+        throw new Error(`Curation for ${performanceId} setlist song has medley fields; use a medley object`)
       }
       const parsedSong: CuratedSetlistSong = { id: entry.id as number, title: (entry.title as string).trim() }
       if (entry.note !== undefined) {
@@ -338,15 +361,64 @@ const parsePerformanceCuration = (value: unknown, performanceId: number, program
         }
         parsedSong.liveVocals = names
       }
-      if (entry.medleyNumber !== undefined) {
-        if (typeof entry.medleyNumber !== 'string' || !/^E?[1-9]\d*$/.test(entry.medleyNumber)) {
-          throw new Error(`Invalid medley number in performance ${performanceId}`)
-        }
-        parsedSong.medleyNumber = entry.medleyNumber
+      if (medley !== undefined) {
+        parsedSong.medleyNumber = medley.number
+        if (medley.name !== undefined) parsedSong.medleyName = medley.name
       }
       return parsedSong
     }
-    const songs = Array.isArray(list.songs) ? list.songs.map(parseSong) : []
+    /** Parses one medley object and expands its parts with the medley number and name attached. */
+    const parseMedley = (entry: Record<string, unknown>): CuratedSetlistSong[] => {
+      const medleyNumber = entry.medleyNumber
+      if (typeof medleyNumber !== 'string' || !/^E?[1-9]\d*$/.test(medleyNumber)) {
+        throw new Error(`Invalid medley number in performance ${performanceId}`)
+      }
+      let name: string | undefined
+      if (entry.name !== undefined) {
+        if (typeof entry.name !== 'string' || entry.name.trim() === '') {
+          throw new Error(`Medley ${medleyNumber} in performance ${performanceId} name must be non-empty text`)
+        }
+        name = entry.name.trim()
+      }
+      if (!Array.isArray(entry.songs) || entry.songs.length < 2) {
+        throw new Error(`Medley ${medleyNumber} in performance ${performanceId} needs at least two songs`)
+      }
+      return entry.songs.map((song) => parseSong(song, { number: medleyNumber, name }))
+    }
+    /** Parses a flat song sequence whose medleys are explicit objects. */
+    const parseSequence = (rawSequence: unknown, label: string): CuratedSetlistSong[] => {
+      if (!Array.isArray(rawSequence)) throw new Error(`${label} is not a list`)
+      const medleyNumbers = new Set<string>()
+      const songs: CuratedSetlistSong[] = []
+      for (const item of rawSequence) {
+        const isMedley =
+          isRecord(item) &&
+          (Object.hasOwn(item, 'songs') || (Object.hasOwn(item, 'medleyNumber') && !Object.hasOwn(item, 'id')))
+        if (!isMedley) {
+          songs.push(parseSong(item, undefined))
+          continue
+        }
+        const entry = item as Record<string, unknown>
+        if (typeof entry.medleyNumber === 'string' && /^E?[1-9]\d*$/.test(entry.medleyNumber)) {
+          if (medleyNumbers.has(entry.medleyNumber)) {
+            throw new Error(`Duplicate medley ${entry.medleyNumber} in ${label}`)
+          }
+          medleyNumbers.add(entry.medleyNumber)
+        }
+        songs.push(...parseMedley(entry))
+      }
+      return songs
+    }
+    /** Parses one programme slot: a single song or one medley object inside its slot array. */
+    const parseProgrammeSlot = (row: unknown, label: string): CuratedSetlistSong[] => {
+      if (!Array.isArray(row)) throw new Error(`${label} is not a list`)
+      const parts = parseSequence(row, label)
+      if (parts.length > 1 && parts.some((part) => !part.medleyNumber || part.medleyNumber !== parts[0]?.medleyNumber)) {
+        throw new Error(`Invalid medley in ${label}`)
+      }
+      return parts
+    }
+    const songs = list.songs === undefined ? [] : parseSequence(list.songs, `Curation for ${performanceId} setlist`)
     const setlist: CuratedSetlist = {
       source: list.source,
       title: list.title.trim(),
@@ -380,10 +452,7 @@ const parsePerformanceCuration = (value: unknown, performanceId: number, program
           const position = index + 1
           const row = Object.hasOwn(overrides, position) ? overrides[position] : slot
           if (!Array.isArray(row)) throw new Error(`Invalid slot ${position} for ${key}`)
-          const parts = row.map(parseSong)
-          if (parts.length > 1 && parts.some((part) => !part.medleyNumber || part.medleyNumber !== parts[0]?.medleyNumber)) {
-            throw new Error(`Invalid medley in slot ${position} for ${key}`)
-          }
+          const parts = parseProgrammeSlot(row, `slot ${position} for ${key}`)
           return parts.map((song) => ({ ...song, programmePosition: position }))
         })
         setlist.bindings[key] = { programmeId, songs: tracks }
@@ -407,7 +476,7 @@ const parsePerformanceCuration = (value: unknown, performanceId: number, program
         if (!Array.isArray(slotSongs) || slotSongs.length === 0) {
           throw new Error(`Curation for ${performanceId} setlist slot ${match} has no songs`)
         }
-        slots.push({ match, songs: slotSongs.map(parseSong) })
+        slots.push({ match, songs: parseSequence(slotSongs, `Curation for ${performanceId} setlist slot ${match}`) })
       }
       setlist.slots = slots
     }

@@ -3,7 +3,7 @@ import type { SetlistShare } from '~/utils/setlist-image.ts'
 import { buildSetlistExportTracks, outputSetlist } from '~/utils/setlist-image.ts'
 import { computed, ref } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
-import { describeSetlistProgrammes, formatSetlistNumber, groupSlotCredits, medleyRemarkSpans, setlistRowKey, derivedItemSongIds, type ShowSetlistPrintItem, type ShowSetlistPrintRow, type SetlistProgrammeRow } from '~~/shared/performance-setlists.ts'
+import { describeSetlistProgrammes, formatSetlistNumber, groupSlotCredits, medleyRemarkSpans, setlistRowKey, derivedItemSongIds, curatedMedleyTitle, type ShowSetlistPrintItem, type ShowSetlistPrintRow, type SetlistProgrammeRow } from '~~/shared/performance-setlists.ts'
 import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance-date-label.ts'
 import type { Catalog, PerformanceShowSetlistItemRow, PerformanceShowSetlistRow } from '~~/shared/types.ts'
 import { songCharacterItems } from '~/composables/useCharacters.ts'
@@ -321,18 +321,29 @@ const showScopeOf = (item: ShowSetlistPrintItem): string => {
 /**
  * Song-specific remark for the 备注 cell, in the active language.
  * Drops fragments that only name a 场次 (those already appear as 仅日场 / 仅 8/11) and a bare
- * wiki footnote marker. A specific medley title is printed only on its group's first part, so
- * repeated per-part notes do not duplicate the title. A fragment with no translation keeps its
- * stored text.
+ * wiki footnote marker. A curated medley's dedicated title comes from its medley object and is
+ * printed only on the group's first part; legacy notes keep their embedded title handling.
+ * A fragment with no translation keeps its stored text.
  */
 const songRemarks = (item: PerformanceShowSetlistItemRow): string[] => {
-  const notes = item.notes
-  if (notes === null || notes.trim() === '') return []
-  const { titles, details } = splitMedleyRemark(notes)
-  const shownTitles = item.medleyPart === undefined || item.medleyPart.position === 1 ? titles : []
+  const { titles, details } = splitMedleyRemark(item.notes)
+  const medleyPart = item.medleyPart
+  const dedicatedTitle = medleyPart === undefined ? null : curatedMedleyTitle(props.catalog, medleyPart)
+  const shownTitles =
+    dedicatedTitle !== null
+      ? [dedicatedTitle]
+      : medleyPart === undefined || medleyPart.position === 1
+        ? titles
+        : []
   return [...shownTitles, ...details]
     .filter((segment) => segment !== '※' && (Object.hasOwn(remarkTranslations, segment) || parseNoteSelectors(segment).length === 0))
-    .map((segment) => normalizeSetlistRemark(localizeSetlistRemark(remarkTranslations, segment, locale.value)))
+    .map((segment) => {
+      // Medley titles are stored without the source `メドレー：` prefix; existing remark rows
+      // keep the prefix, so fall back to it when a dedicated title has no bare-name row.
+      const key = Object.hasOwn(remarkTranslations, segment) ? segment : `メドレー：${segment}`
+      const localized = Object.hasOwn(remarkTranslations, key) ? localizeSetlistRemark(remarkTranslations, key, locale.value) : segment
+      return normalizeSetlistRemark(localized)
+    })
     .filter((segment) => segment !== '')
 }
 

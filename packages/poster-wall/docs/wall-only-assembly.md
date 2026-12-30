@@ -76,22 +76,6 @@ resume the default WebGL2 path.
 - **Draw** (`computePosterFrame(progress)`): one progress → one pose; no previous-frame buffer. The starting poster wall paints first, then generated flying posters, and that order stays fixed for the whole flight.
 - **Opening arrive times** (plan build): estimated by lockstep NDC integrate over the timeline once per rebuild (O(frames), not O(cells×frames)).
 
-## Param-change rebuild cost
+## Legacy input keys
 
-Measured on the full mosaic (~44k slots): freeze on form edits was dominated by **wall assign**, not opening-speed integrate (opening residual ~0–3ms).
-
-| Phase | Before | After | Notes |
-| --- | --- | --- | --- |
-| `growLatticeUntilNeeds` | ~0.7s | ~0.4s | Exponential radius (fewer full-disk enums) |
-| `assignWallCells` | ~6s | ~40ms | Split opening/outside pools; O(1) pop |
-| `openPlanBuild` (sync prefix) | ~5.6s | ~0.5s | What blocks the UI on param change |
-| `buildOpeningLayer` | ~0–3ms | ~0–3ms | Not the bottleneck |
-
-Opening-speed unify did **not** reintroduce frame-to-frame draw deps; the stall was O(slots × lattice) assign scans that started with wall-only assembly and showed up on every rebuild.
-
-## Status
-
-Core path is wired and the dead code is gone: `decor.ts`, `landers.ts`, `spawn-ellipse.ts` and their
-params (`decor*`, `lander*`, `stopZoom`, `color*`, `mismatch*`, `edgeShare`, `speedZoomExp`, `hideDecor`, …)
-are deleted from the plan and from `LIMITS`; the old keys are only tolerated as ignored legacy input in
-`normalize.ts` (`decorScreenSpeed` / `screenSpeed` / `wallScreenSpeed` / `openingExitScreenSpeed` are ignored).
+Old planner keys remain tolerated as ignored input in `normalize.ts`; new code uses the current plan keys only.

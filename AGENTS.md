@@ -82,10 +82,9 @@ vp run derive:setlists -- --check
 vp run task -- status|start|dev-url|dev-stop|ship|clean
 ```
 
-**Verify on the dev server, never a production build.** During development, check UI and behaviour
-against the worktree's `vp run dev` server (`vp run task -- dev-url <branch>`). Do not run
-`vp run build` / `nuxt build` / `wrangler dev --cwd .output` just to verify something — those belong to
-deployment. See [`.agents/common-scripts.md`](.agents/common-scripts.md) → “Verify UI on the dev server”.
+Verify UI on the worktree dev server, never a production build — see
+[Verifying UI](#verifying-ui-dev-server-only) and
+[`.agents/common-scripts.md`](.agents/common-scripts.md) → “Verify UI on the dev server”.
 
 Wiki curation helpers under `.agents/skills/update-concert-data/` may need `uv` / Python.
 
@@ -111,8 +110,7 @@ Optimize toward a small, meaningful suite — see [.agents/rules/testing.md](.ag
 Maintain [`docs/visual-design-plan.md`](docs/visual-design-plan.md). Deeper product/scope notes live in [`docs/design.md`](docs/design.md).
 
 - Treat the plan as the living visible design summary (layout, type, color, motion, key screens).
-- After meaningful UI work, update the plan in the same effort so it stays accurate.
-- Refine weak or outdated sections when you notice them.
+- After meaningful UI work, update the current-state sections in place in the same effort so it stays accurate. Refine weak or outdated sections when you notice them; do not add a dated iteration log or changelog.
 
 ## Verifying UI: dev server only
 

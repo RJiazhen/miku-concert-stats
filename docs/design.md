@@ -1,24 +1,14 @@
 # Hatsune Miku Concert Setlist Statistics — Design
 
-> Historical design notes from early scoping. Current runtime behavior lives in
-> [architecture.md](architecture.md); prefer that file for ongoing development.
+> Product scope, data boundaries, and durable design rules. Current runtime behavior lives in
+> [architecture.md](architecture.md); visible UI rules live in [visual-design-plan.md](visual-design-plan.md);
+> curation and schema details live in [data-pipeline.md](data-pipeline.md).
 
 This document fixes scope, data boundaries, and module boundaries. Show start times are written only when sourced; when data is missing the UI stays empty rather than inventing values.
 
 ## Goals and scope
 
-Build an SSR site deployable on Cloudflare Workers that catalogs setlists for Crypton-sponsored Hatsune Miku concerts and lets the browser compare repertoire across 场次, 演出, series, and years.
-
-In scope (VocaDB series ids; category Concert):
-
-| Series | VocaDB series id |
-| --- | --- |
-| 初音ミク「マジカルミライ」 | 81 |
-| MIKU EXPO | 82 |
-| MIKU WITH YOU | 173 |
-| 初音ミクシンフォニー | 256 |
-| 初音ミクライブパーティー | 219 |
-| SNOW MIKU LIVE! | 204 |
+Catalog setlists for Crypton-sponsored Hatsune Miku concerts and let the browser compare repertoire across 场次, 演出, series, and years. Included series and manual additions are listed in [data-pipeline.md](data-pipeline.md).
 
 Each record stores series, 演出, setlist rows, songs, uploads, and observations, with **concert calendar date** and **edition premiere** kept separate. Edition premiere is the first dated 演出 with role `show` for that `series_id + series_number`; 场次 whose name or description match broadcast / livestream are tagged `broadcast` and do not count as premiere. VocaDB `date` is day-only, stored as `time_precision = day`. Local `HH:MM` and `Asia/Tokyo` are written only when the description cites `Showtime` / `開演` and the venue country is JP (Japan has no DST). Setlist publication time is not on the public API setlist object; the field stays empty.
 
@@ -26,16 +16,16 @@ Mashups (`songType = Mashup`) are split into component songs before counting. Ro
 
 ## Non-goals
 
-- No activities, clubs, or projects outside the table above.
+- No activities, clubs, or projects outside the included catalog series.
 - No play counts or estimates on any platform. No niconico unofficial view APIs, no Bilibili view counts; VocaDB description “殿堂入り” text is not data.
-- No routine aggregation on Workers. Workers only do first-paint SSR and on-demand missing-song lookup.
+- No routine aggregation on Workers. Workers only do first-paint SSR and a few dynamic APIs.
 - No downloading or redistributing third-party covers, lyrics, or official logos.
 
 ## Approach and trade-offs
 
-**Nuxt 3 + Nitro `cloudflare-module`.** Vue (arrow-function constraints) and Workers SSR. Versus Next.js / vinext, one fewer React-compat runtime layer; Nitro emits the Worker directly. Versus a static site, one on-demand lookup route remains. Cost: stats run on the client; first paint is shell-only until the catalog downloads.
+**Nuxt 4 + Nitro `cloudflare-module`.** Vue (arrow-function constraints) and Workers SSR, deployed directly as a Worker. Cost: stats run on the client; first paint is shell-only until the catalog downloads.
 
-**SQL increment files are source; SQLite is build output.** Reviewable SQL is committed to Git. The browser opens built `catalog.sqlite` read-only via sql.js, then aggregates with the same TypeScript on the client. No second SQL for aggregation, to avoid wasm SQL drifting from test SQL. Cost: full DB download; acceptable at roughly two hundred 演出 across six series today. No better-sqlite3 on the server (native modules cannot run on Workers). Cloudflare does not compress `sqlite`, so the build also writes `catalog.sqlite.gz` for browser-side decompression.
+**SQL increment files are source; SQLite is build output.** Reviewable SQL is committed to Git. The browser opens built `catalog.sqlite` read-only via sql.js, then aggregates with the same TypeScript on the client. No second SQL for aggregation, to avoid wasm SQL drifting from test SQL. Cost: full DB download; acceptable at roughly two hundred 演出. No better-sqlite3 on the server (native modules cannot run on Workers). Cloudflare does not compress `sqlite`, so the build also writes `catalog.sqlite.gz` for browser-side decompression.
 
 **VocaDB is a peer reference, not the standard.** `https://vocadb.net/api/`, JSON, custom User-Agent, ≥ 300 ms between requests, cached raw responses. DB content is CC BY per [VocaDB License](https://wiki.vocadb.net/docs/license); pages link back. Ingest order: official site → 萌娘百科 → 初音ミク Wiki → VocaDB. `performances.id` / `series.id` / `songs.id` reuse VocaDB ids when possible; reserved local ranges when absent; when VocaDB disagrees, keep collected data—do not rewrite upstream or ourselves. If this project has a setlist for a 演出, that 演出 enters stats regardless of upstream setlist presence. Cost: most showtimes missing; date precision stops at day.
 
@@ -54,33 +44,11 @@ Online, livestream, and VR 演出 with no physical venue do not use geographic c
 | Search | In-page search matches downloaded local catalog only; no off-site queries |
 | Workflow | CI lint, typecheck, tests, catalog build; weekly collect and commit SQL on diff |
 
-## Paths
+## Repository and generated files
 
-New (this branch from empty repo):
-
-- `docs/design.md`
-- `package.json`, `pnpm-lock.yaml`, `tsconfig.json`, `nuxt.config.ts`, `eslint.config.mjs`, `vitest.config.ts`, `wrangler.toml`, `.gitignore`, `.github/workflows/ci.yml`
-- `data/schema.sql`, `data/increments/0001-vocadb-catalog.sql` (written by collect)
-- `scripts/vocadb/client.ts`, `scripts/vocadb/normalize.ts`, `scripts/vocadb/collect.ts`
-- `scripts/sql/emit.ts`, `scripts/build-catalog.ts`
-- `shared/types.ts`, `shared/premiere.ts`, `shared/showtime.ts`, `shared/medley.ts`, `shared/stats.ts`, `shared/catalog.ts`
-- `tests/premiere.test.ts`, `tests/showtime.test.ts`, `tests/medley.test.ts`, `tests/catalog.test.ts`
-- `app.vue`, `layouts/default.vue`, `assets/css/main.css`
-- `pages/index.vue`, `pages/raw.vue`, `pages/tours/[id].vue` (legacy `pages/shows/[id].vue` redirects)
-- `components/SiteHeader.vue`, `components/CatalogView.vue`, `composables/useCatalog.ts`
-
-Modified:
-
-- `README.md`: how to run and VocaDB attribution. Root README and `docs/README.zh-CN.md` / `docs/README.zh-Hant.md` / `docs/README.ja.md` remain visitor-facing multilingual entry points.
-- All other repo docs under `docs/` (architecture, local dev, Cloudflare, contributing, data pipeline, etc.) are English-only. Former parallel `*.zh-CN.md` / `*.zh-Hant.md` / `*.ja.md` files are not kept; unique notes from translations merge into the English file before deletion. In-app UI strings and `data/` song/place/character display names are unchanged.
-
-Read-only references:
-
-- Idea notes above
-- [VocaDB Public API](https://wiki.vocadb.net/docs/public-api), [Events](https://wiki.vocadb.net/docs/events), [License](https://wiki.vocadb.net/docs/license)
-- [Cloudflare Workers full-stack routing](https://developers.cloudflare.com/workers/static-assets/routing/full-stack-application/)
-
-`public/data/catalog.sqlite` (and browser gzip copy `catalog.sqlite.gz`) and sql.js wasm are build copies, not committed source.
+- Root README and `docs/README.{zh-CN,zh-Hant,ja}.md` are visitor-facing multilingual entry points; all other repo docs under `docs/` are English-only. Former parallel translated docs are not kept; in-app UI strings and `data/` song/place/character display names stay localized.
+- `public/data/catalog.sqlite` (and browser gzip copy `catalog.sqlite.gz`) and sql.js wasm are build copies, not committed source.
+- Read-only references: [VocaDB Public API](https://wiki.vocadb.net/docs/public-api), [Events](https://wiki.vocadb.net/docs/events), [License](https://wiki.vocadb.net/docs/license), [Cloudflare Workers full-stack routing](https://developers.cloudflare.com/workers/static-assets/routing/full-stack-application/).
 
 ## Data flow
 
@@ -115,15 +83,14 @@ Edition premiere rules are computed in `shared/premiere.ts` before SQL write and
 | VocaDB date is UTC midnight, not show start | Precision `day`; clock time requires excerpt from description |
 | Multi-city edition; late broadcast mistaken for premiere | Exclude `broadcast`; premiere is earliest `show` |
 | Mashup counted as one song | Quarantine without components; exclude from denominator |
-| Weekly job saturates API | Six series, ≥ 300 ms gap, custom UA; fail over budget instead of shard spam |
+| Collector saturates API | Configured series only, ≥ 300 ms gap, custom UA; fail over budget instead of shard spam |
 | Stats or native sqlite on Workers by mistake | Aggregate client-only; server routes use `fetch` only |
 
 Verification:
 
-- `pnpm test` covers premiere, showtime parse, mashups, variant merge, count semantics
-- Catalog tests in `pnpm test` open committed SQL and assert 2014 マジカルミライ premiere is Osaka `2014-08-30`, not Tokyo `2014-09-20`
-- `pnpm lint`, `pnpm typecheck`
-- Browser smoke: home filters, song, 演出, series, producer pages
+- `vp test` covers premiere, showtime parsing, mashups, variant merge, count semantics, and catalog SQL assertions (including the 2014 マジカルミライ Osaka premiere `2014-08-30`).
+- `vp lint` and `vp run typecheck`.
+- Verify UI on the worktree dev server; leave visual judgment to the user (see `AGENTS.md`).
 
 ## Song appearance ranking
 
@@ -199,13 +166,6 @@ Producer evidence order: official album/page credits, then VocaDB `song_producer
 
 Producer pages (`/producers`, `/producers/{name}`) use the same rules. Song count = distinct song ids (variants counted separately, no variant-group merge); “songs performed” and “performance count” read 场次 layer (legacy note parse; medley components); 演出 count = distinct `performances`; 场次 deduped by `show_key`; broadcast, online, VR excluded by default. 演出 with setlist at 场次 layer count, including empty `song_list_id` wiki-only setlists, matching ranking totals for the same producer filter. Free-text names without `artist_id` show name only, no fake VocaDB link; producers with zero appearances still listed. Default sort: song count desc. Header nav, ranking producer column, song “other versions”, header search link to `/producers/{name}`. Free-text fallback matches ranking, so names like `DECO*27`, `kz` on songs without structured producers can exceed `song_producers`-only SQL counts—expected.
 
-## Implementation steps
-
-1. **Schema and pure functions** — `data/schema.sql`, `shared/premiere.ts`, `shared/showtime.ts`, `shared/medley.ts`, `shared/stats.ts`, and `tests/*`.
-2. **Collect and SQL** — `scripts/vocadb/*`, `scripts/sql/emit.ts`, `scripts/build-catalog.ts`; one collect run produces `data/increments/0001-vocadb-catalog.sql`; `tests/catalog.test.ts`.
-3. **Site** — Nuxt pages, `composables/useCatalog.ts`, credits and empty states.
-4. **Release automation** — `wrangler.toml` (optional empty `previews`), CI, weekly workflow; README. Non-`main` Worker Preview needs top-level `[previews]` (may be empty; no inline `previews = { }` after `[[...]]`); previews do not inherit prod `FEEDBACK` / `PAGEVIEWS`. `keep_vars = true` so dashboard-only non-secret Variables omitted from git (`ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `CF_ACCOUNT_TAG`, `CF_ANALYTICS_HOST`) survive `wrangler deploy`; secrets are already preserved. It preserves but does not restore: a wipe still needs a one-time re-add (see [cloudflare.md](cloudflare.md)). Prod: `npx wrangler deploy`; non-`main` preview: `npx wrangler preview` (`versions upload` deprecated). Ops: [cloudflare.md](cloudflare.md).
-
 ## Variant merging
 
 `data/song-variants.json` is a hand-checked list of same-song remix, remaster, voicebank, cover, and language variants. `shared/song-variants.ts` rejects chains and self-maps. Stats take `SongVariantIndex`: normalize to canonical id before dedupe by 演出 or 场次; pick representative upload in group; ranking rows include `variantSongIds`; UI “includes N versions” counts original (`variantSongIds.length + 1`). Song page “other versions” lists merged variants only (hidden when none; variant URL skips self). Type, producer, vocalists per variant: `song_producers` first, else producer before `feat.`, strip `Unknown producer(s)`; vocalists from variant `song_vocalists`, else `feat.`, else canonical roles. Canonical upload date and roles stay in header. Duplicates outside the list are not auto-merged; `/raw` “suspected duplicate, not merged” lists candidates.
@@ -232,42 +192,11 @@ Nuxt 4 + Nuxt UI 4 + Tailwind 4. App code under `app/`; `shared/` at repo root; 
 
 Language control top-right: current locale on the button (简体中文 / 繁體中文 / 日本語 / 한국어 / English). Menu lists current first, then `LOCALES` order. Locale in cookie; per-locale “show original title” at menu bottom; disabled in Japanese.
 
-## Korean UI locale (issue #46)
+## Korean UI locale and sourced names
 
-The site adds Korean (`ko`, self-name 한국어) as a fifth interface language. `LOCALES` order is `zh`, `zh-Hant`, `ja`, `ko`, `en`.
+The site includes Korean (`ko`, self-name 한국어) as a fifth interface language; `LOCALES` order is `zh`, `zh-Hant`, `ja`, `ko`, `en`. The header language picker lists 한국어 with the same control as the other languages (current language name visible on the button; menu lists the active language first, then `LOCALES` order). The choice is stored in cookie `miku-concert-stats-locale` under `@nuxtjs/i18n` `detectBrowserLanguage`; routing stays `no_prefix` (no `/ko` prefix or locale query). A first visit with no cookie starts in Korean when the browser `Accept-Language` prefers Korean (`ko`, `ko-KR`, other `ko-` tags); an existing cookie wins; unsupported languages start in Chinese (`zh`). `<html lang>` is `ko`, and Nuxt UI built-in strings use its Korean locale. The “show original title” switch stays enabled in Korean and disabled only in Japanese.
 
-This change covers UI copy only:
-
-- Every existing message key in `i18n/modules` includes a Korean string (full locale key coverage). Previous locales keep their existing strings and behavior.
-- The header language picker lists 한국어 with the same control as the other languages: the current language name is visible on the button, the menu lists the active language first, then the rest in `LOCALES` order.
-- The choice is stored in the existing cookie `miku-concert-stats-locale` under the current `@nuxtjs/i18n` `detectBrowserLanguage` settings. Routing stays `no_prefix`: there is no `/ko` path prefix and no locale query parameter.
-- A first visit with no cookie starts in Korean when the browser `Accept-Language` prefers Korean (`ko`, `ko-KR`, and other `ko-` tags). An existing cookie still wins over the browser language. Unsupported languages still start in Chinese (`zh`), the site's source language.
-- `<html lang>` is `ko`. Nuxt UI built-in strings use `@nuxt/ui`'s Korean locale.
-- The "show original title" switch stays enabled in Korean, because Korean is not the catalog original language. It stays disabled only in Japanese.
-
-Proper names and catalog titles are out of scope unless a reliable source already exists:
-
-- Do not invent Korean song titles, series names, place names, venue names, or character names.
-- Do not add unsourced `data/*ko*` name-translation files in this change.
-- When Korean has no sourced display name, keep the original catalog spelling (typically Japanese), the same fallback Japanese already uses. English and Chinese name files are not used as a stand-in for unsourced Korean.
-
-The UI-only change left catalog names unsourced. A later sourced batch, described below, adds checked Korean titles and character labels without inventing the rest.
-
-## Sourced Korean names (first batch)
-
-This pass adds sourced Korean display names for a subset of songs and characters. It does not invent names, and a name that was not inspected is not treated as “no Korean name exists.”
-
-Songs: 51 of 590 catalog songs (51 of 563 VocaDB-sourced songs) use a live-verified VocaDB community Hangul alias in `data/song-titles.ko.json`, with source `vocadb-community-alias`. These are community catalog names, not official translations. Official Korean song titles were not found in this pass. Song 8241 (番凩) is excluded because it has two distinct Hangul aliases. 416 VocaDB catalog songs were not inspected for `Names` in this batch; they keep the original catalog spelling until a later sourced pass. The 27 non-VocaDB songs were out of scope here.
-
-Characters: 7 of 22 catalog characters have a sourced Hangul label in `data/characters.ko.json`.
-
-- 初音ミク, 鏡音リン, and 鏡音レン: the Korean Google Play listing for Crypton’s official MIKUNAVI app (official-app-store evidence; authorship of that Korean text is not independently confirmed) plus agreeing VocaDB community aliases.
-- SeeU: official SBS A&T HISTORY page (`시유`).
-- 重音テト, 可不, and 星界: VocaDB community aliases only.
-
-巡音ルカ is unresolved (Play listing `메구린 루카` versus VocaDB `메구리네 루카`) and stays on the original catalog spelling. The other 14 characters also keep the original spelling. Variant product strings are not truncated into a character display name. Series, places, venues, and cities stay on the original-name fallback in Korean.
-
-Each accepted row records a source class, source URL, and — for VocaDB rows — API URL and name field, in `docs/research/korean-names/`, so an audit does not rely on an uncited bulk list. When Korean has no sourced row, the site still shows the original catalog spelling and does not borrow English or Chinese names.
+Do not invent Korean song titles, series names, place names, venue names, or character names. When Korean has no sourced display name, keep the original catalog spelling (typically Japanese), not English or Chinese. Accepted sourced rows record a source class, source URL, and — for VocaDB rows — API URL and name field in [docs/research/korean-names/PROVENANCE.md](research/korean-names/PROVENANCE.md). Variant product strings are not truncated into character display names; series, places, venues, and cities stay on the original-name fallback in Korean.
 
 List pages share the song-ranking table pattern: `TableSection` (title, `UTable`, sticky header, `ranking-scroll`, skeleton, empty), `SortableHeader` for sort dropdowns. Vocalists always `CharacterChips` (cheer border/fill, `+N` after 3); non-character tags like producers use `UBadge`; filters use `FilterField` (`UFormField`). Exception: `/raw` “data tables” with dynamic columns and hand-built table, same shell/empty state. See `docs/architecture.md` shared UI components.
 
@@ -275,7 +204,7 @@ Timeline stacked 场次/series chart: year-only drill-down—clicking bar or gap
 
 Those three charts: hover and expanded year details list only series/segments/characters (and line points) with non-zero values that year; zeros omitted from detail lists; year picker, tooltips, and chart totals (stack height, axis, header aggregates) unchanged. Covered by focused tests (`TimelineBarChart` `hoverValues`, year footnotes `showsYearPerformances` / `characterYearRows` / `cityYearRow`).
 
-## Mobile chart fullscreen (issue #49)
+## Mobile chart fullscreen
 
 On a narrow viewport, the timeline charts (stacked shows/series, character songs, new/returning songs, touring cities, and the series-activity gantt) can require horizontal scrolling, because the drawing uses a 720px minimum width.
 
@@ -283,11 +212,11 @@ A dedicated, touch-safe ghost (borderless) button on the chart card — not a ta
 
 On a compact portrait viewport, opening fullscreen first requests browser fullscreen on the dialog (required by many engines before orientation can lock), then calls the Screen Orientation API to lock landscape. The plot fills whatever viewport the browser reports after that; there is no CSS rotate fallback. Desktop-wide or already-landscape viewports skip both requests and simply fill the remaining space. Locks and browser fullscreen are released when the dialog closes. Browsers that reject the APIs (including typical iOS Safari tabs) keep the current orientation and still show a fitted portrait fullscreen plot with the same top-right chrome.
 
-Existing bar, point, and gantt-strip click behavior is unchanged on this base: this change does not add or remove series navigation or selected-bar recoloring. Escape, the close control, and returning the card to the page exit fullscreen. The page behind does not scroll while the dialog is open.
+Bar, point, and gantt-strip click behavior stays as above (no series navigation or selected-bar recoloring). Escape, the close control, and returning the card to the page exit fullscreen. The page behind does not scroll while the dialog is open.
 
-## Chart JPEG export (issue #50)
+## Chart JPEG export
 
-Each timeline chart card has a control that downloads that chart as a real JPEG (`image/jpeg`), not a PNG or a screenshot of the page. The file uses a solid background taken from the card surface (falling back to the active light/dark canvas) so transparent SVG areas do not become black, and title/legend ink uses the theme's highlighted text rather than muted gray. Series colors that are stored as CSS variables are resolved through computed style before painting so swatches and bars keep their on-screen hues. The download includes the plot and, when present, the in-card title and legend. The JPEG uses the chart's full natural drawing bounds (the SVG width, viewBox, and any overflowed scroll width), not only the slice visible in a narrow card, so later years and series that sit in horizontal overflow still appear. User-selected filters are preserved in the drawing and appended to the `.jpg` filename when any filter chips are active. Existing bar, point, gantt-strip, year-band, hover, and fullscreen behavior is unchanged.
+Each timeline chart card has a control that downloads that chart as a real JPEG (`image/jpeg`) from the chart's drawing bounds. The file uses a solid background taken from the card surface (falling back to the active light/dark canvas) so transparent SVG areas do not become black, and title/legend ink uses the theme's highlighted text rather than muted gray. Series colors that are stored as CSS variables are resolved through computed style before painting so swatches and bars keep their on-screen hues. The download includes the plot and, when present, the in-card title and legend. The JPEG uses the chart's full natural drawing bounds (the SVG width, viewBox, and any overflowed scroll width), not only the slice visible in a narrow card, so later years and series that sit in horizontal overflow still appear. User-selected filters are preserved in the drawing and appended to the `.jpg` filename when any filter chips are active. Bar, point, gantt-strip, year-band, hover, and fullscreen behavior stays as specified above.
 
 Placement keeps the controls outside the export capture root so they do not appear in the JPEG:
 
@@ -304,7 +233,7 @@ When a performance has a catalog `start_date`, the UI always prints that date (a
 When the date is missing, the date field shows only one of two labels, in every current UI locale:
 
 - **Cancelled** (`已取消` / `已取消` / `中止` / `취소` / `Cancelled`) — only when `performance_status` has a hand-checked `cancelled` row with a source. The current catalog has 13 such performances: twelve MIKU EXPO 2020 North American stops (ids 2853–2861, 2878–2880) and 初音ミク×鼓童スペシャルライブ２０２０～結～ (2886), each sourced from the official cancellation announcement.
-- **Undetermined** (`尚未确定` / `尚未確定` / `未定` / `미정` / `Date undetermined`) — any other missing date. This is not a cancellation. The current catalog has no such row: every undated 演出 is one of the thirteen sourced cancellations above. 初音ミクシンフォニー 2027 東京 (13210) used to be the one example, but its official 2027-04-10 date is now stored.
+- **Undetermined** (`尚未确定` / `尚未確定` / `未定` / `미정` / `Date undetermined`) — any other missing date. This is not a cancellation. The current catalog has no such row: every undated 演出 is one of the thirteen sourced cancellations above.
 
 The date field never uses `尚未演出`, `这场演出尚未举行`, or any “not yet performed” wording. A dated future show that is marked `upcoming` still shows its real date; the existing show-page status alert may still explain that the performance has not taken place yet.
 
@@ -318,107 +247,39 @@ After language and theme in the header bar: GitHub, X, Bilibili left to right. B
 
 Search lives in the header, not its own page. Wide: persistent input, overlay with catalog hits and “view all”; narrow: icon opens full-screen overlay. Local catalog only, no in-page VocaDB. Overlay order: series (`localSeriesMatches` → `/series/{id}`), tours (`localTourMatches` → `/tours/{id}`), places (`localPlaceMatches` → `/series?place={venue}`), producers (`localProducerMatches` → `/producers/{name}`), songs → `/songs/{id}`; Chinese titles match too. Tours come from `data/tours.json` (`buildTourOverview`), so a tour row prints its date span and stop count instead of one 演出 per stop, plus the packaged poster preview from `data/tour-posters.json` (`posterForTour`) in place of the type icon; the poster is shown whole (`object-contain`, never cropped) inside a fixed 56×40 slot so every title starts at the same x, and a tour with no registered poster keeps the icon. Ranking producer column: structured `song_producers`, else text before `feat.`; names link to detail; truncated with hover for full credit. Vocalists column: cheer chips, 3 visible, rest in `+N` popover. “演出 count” column is distinct 演出 appearances (mode-independent); series count not shown. `/raw` song table: `producerCredit` and parsed vocalists, not raw `artist_string`.
 
-## Dedicated homepage (issue #60)
+## Homepage
 
-The site root `/` is a dedicated landing page, separate from the song-appearance ranking that previously occupied `/`. The ranking remains available at `/rank`. The header logo stays on `/`; the Songs nav item and “view ranking” links point at `/rank`. Existing withdrawn-page redirects (`/catalog`, `/compare`, `/windows`, `/correlation`) still go to `/`, which is now the homepage.
+The site root `/` is a dedicated landing page separate from the song ranking at `/rank`; the header logo stays on `/`, Songs nav and “view ranking” links point at `/rank`, and withdrawn-page redirects (`/catalog`, `/compare`, `/windows`, `/correlation`) go to `/`. The reading order is poster banner → four compact site-wide stat tiles → Upcoming → feature-module links (`/rank`, `/producers`, `/timeline`, `/series`, `/cities`), with copy in every UI locale. An `sr-only` page `h1` keeps an accessible heading; banner, statistics tiles, and section intros stay free of visible headings/descriptions, and related links / recently-updated data are not rendered.
 
-The homepage now includes the poster banner deferred from [issue #67](https://github.com/RJiazhen/miku-concert-stats/issues/67). It replaces the earlier text-only Recent concerts list and is the first primary content on the landing page, below the global site header and navigation only. The previous large homepage title and eyebrow repeated the site name already present in the header; they are not shown. An `sr-only` page `h1` remains so the document still has an accessible heading. Upcoming concerts stay a text list below the statistic tiles. Concert calendar dates still come from `performances.start_date` / `end_date` and are never labelled as data-update times.
+The four keyboard-focusable stat tiles show songs, 场次, 演出, series in that order (values from `buildSiteWideStats`, which reuses `reviewRotations`, `showCountsByPerformance`, and `setlistPerformanceIds`). Their destinations are existing routes: songs → `/rank`; 场次 → `/series`; 演出 → `/series#tours`; series → `/series#series`. The `/series` page has localized visible level-2 headings with stable ids (`series`, `tours`) and sticky-header clearance (`scroll-mt-24`); its Tours table is one row per registry tour with ordered unique stop cities and tour-name links to `/tours/{id}`. Stats do not invent figures; a missing setlist never drops a wiki/curated stop because `buildRecentConcerts` uses `setlistPerformanceIds`.
 
-After the banner, a compact numerical overview shows four core catalog counts, in this document and visual order on every viewport: songs, 场次, 演出, and series. The tiles use short labels, icons, and values already computed by `buildSiteWideStats`. There is no visible Site-wide statistics section heading in any locale; the tiles stay in an accessible group named with that phrase for assistive technology.
+### Homepage setlist banner
 
-Each of those four tiles is a single keyboard-focusable in-site `NuxtLink` covering the whole card, with a hover and focus ring that stays compatible with the compact light and dark treatments. The destinations are existing routes only; this change does not invent a 场次 index or any other new page:
+The banner combines started stops with a setlist whose end date (or start date) is within the past 12 months and upcoming stops through the same UTC calendar date next month inclusive (shorter months use their last day; no setlist required), excluding cancellations and postponements. Both use the page-load clock and local showtime rules. Sort by start date descending then performance id descending; keep the first stop per tour and show up to five tours. Catalog edits and historical backfills do not change the sorting dates.
 
-- Songs → `/rank`, the song-appearance ranking.
-- Shows (场次) → `/series`, the existing Series and performances overview. There is no dedicated 场次 list or 场次 section heading, so this tile opens that overview at the top of the page. Concert detail lives on `/tours/{id}` (legacy `/shows/{id}` redirects there) and is not used as this tile's destination. The timeline remains the year-by-year 场次 charts and is still reachable from the feature modules, but it is no longer this tile's destination.
-- Performances (演出) → `/series#tours`, which scrolls to the Tours table (演出 are grouped under tours) on that overview.
-- Series → `/series#series`, which scrolls to the visible Series table heading on the same page.
+Each slide links to `/tours/{tourId}` through the concert title plus a visible “View concert details” affordance (`home.viewConcert`); the link hit area covers the poster, while arrows and dots sit outside it. A horizontal swipe/drag does not follow the link; a small non-drag movement still activates it. Facts show localized concert name, calendar date or range, venue, recorded `showtime_local` only (never copied from external pages), setlist song count, and — when every listed song has `length_seconds` — an estimated listed-song duration whose visible text is only the formatted time, with the estimate qualification in `title` and accessible label. Unknown values are omitted; event duration is omitted (no sourced field). Each visible chip carries a decorative `aria-hidden` Lucide icon (`calendar`, `clock`, `map-pin`, `music`, `timer`). Banner artwork credits/source URLs stay in `data/tour-posters.json` and the intake READMEs, not on the slide.
 
-The `/series` page lists Series and Tours. Each table has a visible, localized level-2 heading (`series.tableTitle` and `series.toursTitle`) with a stable, locale-independent fragment id (`series` and `tours`). The Tours table is one row per registry tour, with a locations column of ordered unique stop cities; tour names link to `/tours/{id}`. Hash navigation to those headings uses the same sticky-header clearance as the timeline charts (`scroll-mt-24`), so the heading stays in view below the site header. Setlist coverage, cancelled rows, broadcast/online rows, and the concert calendar date range remain available in that helper and in other page logic, but they are not shown as homepage tiles. The overview does not invent figures, and it does not include a descriptive paragraph.
+The banner uses a dedicated full-bleed `home` layout under the header; other pages keep the contained layout. It must not cause horizontal overflow on desktop or mobile. `HomeSetlistCarousel.vue` exposes `--home-banner-poster-max-width` (default `1100px`), `--home-banner-stage-bg`, `--home-banner-side-fade-width`, readability-mask stops, ink/chip vars, and per-poster `carouselYPercent` (`object-position: 50% Y%`, default top; tune at `/dev/carousel-poster-y`). A tour with no mapped poster uses a calm gradient placeholder; the carousel never hot-loads a filename.
 
-The homepage does not show a “recently updated statistics data” section. Catalog `retrieved_at` / `accessed_at` summaries stay out of the landing page; they are not used as setlist-update times either. Section introductory paragraphs — eligibility rules, navigation explanations, and poster-intake instructions — are not rendered on the page. Visible section titles remain for Upcoming and the later feature modules. The banner has no visible heading or description, the statistics tiles have no visible section title, and the Related concert links section is not shown. Concise stat and concert labels, sourced concert status badges, empty states, and catalog-load errors remain, so uncertainty is not presented as confirmation.
+Slides move horizontally about 500 ms in the travel direction with both outgoing and incoming slides painted; dots move in index order and never wrap across ends; reduced motion (`prefers-reduced-motion: reduce` only) jumps instantly and disables autoplay. Slides stay in a stable-height viewport. With two+ slides and no reduced motion, autoplay advances every 5 seconds while idle; it starts after client mount, is not paused by hover/stationary pointer/lingering focus, resets its idle clock on real pointer movement/click/key/touch, pauses during an active drag/touch/held key and while the page is hidden, and cleans up timers/listeners on unmount. Hover/fine-pointer arrows appear only on banner hover or `:has(:focus-visible)` (not blanket `:focus-within`, and without blurring), do not intercept the slide link outside the buttons, and stay hidden on touch/coarse pointers; swipe, dots, and keyboard still change slides.
 
-### Homepage setlist banner (issue #67)
+### Poster intake and banner sources
 
-The homepage combines two groups of dated stops, excluding cancellations and postponements from both.
+Poster backgrounds resolve 演出 → `data/tours.json` → tour poster in `data/tour-posters.json` (never by guessing from performance id). Each mapping records source URL, access date, optional artist credit, and rights note; several 演出 on one tour may share one visual. Source preference lives in [`poster-intake/README.md`](../poster-intake/README.md): official vertical → official horizontal → tour-site OG → cleaned official screenshot → homemade composite; keep originals under `public/posters/originals/` and package WebP previews ≤ 1800 px via `vp run posters:package` (max width 1800). A tour may list multiple posters; UI shows the first and fullscreen uses `originalSrc`. `poster-intake/` is project-local (not `/tmp`), image files gitignored, English READMEs tracked; its subdirectories cover existing series/groups without inventing tours (kodo, MIKU EXPO, MIKU WITH YOU, Symphony, Magical Mirai, SNOW MIKU LIVE!, WOWOW 2014), and dropped files are wired through `data/tour-posters.json` rather than hot-loaded.
 
-- Started stops qualify with a setlist and an end date (or start date if missing) within the past 12 months.
-- Upcoming stops qualify through the same UTC calendar date next month, inclusive. Shorter months use their last day. No setlist is required.
+### Upcoming and homepage links
 
-Both groups use the same page-load clock and local showtime rules as Upcoming. Sort by start date descending, then performance ID descending. Keep the first stop per tour and display up to five tours. The selected stop supplies song count and duration when available. Catalog edits and historical backfills do not change the sorting dates.
+Upcoming lists dated 演出 that have not started, soonest `start_date` first, with localized name, calendar date, venue, optional sourced status, and `showPath` deep link. Undated/cancelled/postponed 演出 are omitted. Started means: with `showtime_local` + `timezone`, at/after that local instant; timezone without clock time, on/before that timezone's calendar date; no timezone, compare day-precision against current UTC date (a date-only show on that UTC date counts as started). A hand-checked `upcoming` status is only a badge and never overrides date comparison. `buildRecentConcerts` keeps only shows with a setlist (`setlistPerformanceIds` rule).
 
-Each slide links to `/tours/{tourId}`. The concert title and a visible “View concert details” affordance (`home.viewConcert`) are that single link, so the destination is discoverable and accessible without a second URL. The link’s hit area also covers the poster above the fact chips; arrows and dots stay outside it. A horizontal swipe or drag does not follow the link; a small non-drag movement still activates it. It shows the localized concert name, the concert calendar date or range, the venue when known, the start clock time only when `performances.showtime_local` is recorded (the current banner 演出 all lack a catalog clock time, including Expo Europe dates whose official site lists 20:00 — that official time is not copied onto the slide), the setlist song count, and—when every listed song has `length_seconds`—an estimated listed-song duration. The duration chip’s visible text is only the formatted time (for example `1 hr 39 min`); it does not include words such as “About” or “of listed songs.” The truthful qualification that this is an estimate of listed-song length, not the concert’s running time, is kept on the chip’s `title` tooltip and in the visually hidden accessible label. The timer icon stays on the chip. Event duration is omitted: the catalog has no sourced event-length field. Unknown values, including a duration when any listed song lacks a length, are omitted rather than guessed. Each visible fact chip (date, start time, venue, song count, and duration, when present) includes a decorative Lucide icon from the same set used elsewhere on the site (`i-lucide-calendar`, `i-lucide-clock`, `i-lucide-map-pin`, `i-lucide-music`, `i-lucide-timer`). Icons are `aria-hidden` because the chip already has a visually hidden label and readable text.
+Related concert links are classified but not rendered on the homepage in any locale (no cards/placeholder); helpers stay for a future tour-grouped presentation. Official websites require a matching description or exact/subdomain host on `mikuexpo.com`, `snowmiku.com`, or `magicalmirai.com` (case-insensitive, trailing dot stripped; lookalike hosts never count; host never inferred from path); unconfirmed `Website…` descriptions are not downgraded. Bilibili concert recordings count only 演出-level `/video/` links in `performance_links` / `performance_setlist_sources` (not song PVs, profiles, or `b23.tv` short links); the homepage lists neither recordings nor an empty state.
 
-The banner has no visible section heading or description; assistive technology uses a short accessible name on the region. There is no on-slide “main visual” text link. Artwork credits and source URLs stay in `data/tour-posters.json`, this design note, and the intake READMEs, not as a visible link on the slide.
-
-The homepage uses a dedicated `home` layout so the banner can sit edge to edge under the site header, at the full browser width, outside the `max-w-body` and horizontal padding that still wrap the statistic tiles, Upcoming, and feature modules. Other pages keep the default contained layout. The banner has no side inset or side rounding, and the layout must not introduce horizontal overflow on desktop or mobile (including the `100vw` / scrollbar pitfall).
-
-Slide changes use a visibly progressing horizontal slide of both the outgoing and incoming slides (about 500 ms, steady ease) in the direction of travel, including wrap-around from last to first and first to last for arrow, swipe, keyboard, and autoplay (one slide width). The incoming slide is parked off-screen on the incoming side first when it is not already there, then both slides move together so intermediate positions are actually painted. Dot (indicator) clicks stay in slide-index order and never cross the front/back boundary: jumping from slide 1 to 5 scrolls through 2, 3, 4 (four widths) rather than wrapping 1→5 the short way; last→first via a dot scrolls backward through the deck. Reduced-motion still jumps instantly. Slides stay stacked in a viewport of stable height. This motion is gated only on the `prefers-reduced-motion` media query: when that query is `reduce`, the change is instant and autoplay is off; a test or browser default of `no-preference` is not treated as a request to reduce motion.
-
-On pointing devices that have hover and a fine pointer, the previous/next arrows stay hidden until the banner is hovered, or until a control inside it has keyboard focus (`:has(:focus-visible)`). A mouse click can leave `:focus` on an arrow; that residual pointer focus must not keep the arrows visible after the pointer leaves, so the arrows are not shown on blanket `:focus-within`. The control is not blurred to hide them. Keyboard users who Tab into the banner still see the arrows while `:focus-visible` remains inside it. The arrow layer itself does not intercept clicks on the show-page link: only the previous/next buttons receive pointer events, and only while the arrows are visible. On touch / coarse-pointer viewports the arrows stay hidden; changing slides does not depend on hover. Horizontal swipe or drag still changes one slide; a vertically dominant gesture leaves page scrolling alone; a small movement still activates the concert title CTA; dots and arrows are not treated as swipe handles. Dots remain visible and usable.
-
-When there are at least two slides and the user has not requested reduced motion, the banner auto-advances every 5 seconds while idle. Autoplay starts only after client mount, so the server render and the first client render match. There is no pause/play or stop-animation control. Hovering the banner, a stationary pointer inside it, and lingering focus do not keep autoplay paused. Actual pointer movement, a click, a key, or a touch on the banner resets the idle clock; the next automatic advance is 5 seconds after that last interaction, not a further interval stacked on top of the 5 seconds. Autoplay does not advance during an active drag, touch, or held key. It also stays off while the page is hidden. After those in-progress gestures end, or the page is visible again, the 5-second idle clock starts from that moment. Manual slide motion (arrows, dots, swipe, and keyboard) is unchanged and is not suppressed. Autoplay is not used when there is only one slide, or when `prefers-reduced-motion` is `reduce`. Timers and listeners are cleared on unmount.
-
-Poster backgrounds are local files addressed by tour id in `data/tour-posters.json`, resolved as 演出 → `data/tours.json` → tour poster, not by guessing a filename from the performance id. Each mapping records the source URL, access date, optional artist credit, and a short rights note. Several 演出 on the same tour share one official visual. When choosing artwork, follow the source preference in [`poster-intake/README.md`](../poster-intake/README.md) (official vertical poster → official horizontal → site OG image → cleaned site screenshot → homemade composite). Current placeholders include:
-
-- Tour `hatsune-miku-x-kodo-2026` (演出 12940): `https://kyouen-kodo-miku.com/img/main-visual.jpg` (公式サイト main visual; illustration by ゼンマイブック), stored at `public/posters/hatsune-miku-x-kodo-2026.jpg`.
-- Tour `miku-expo-2026-europe` (演出 12222–12228, 12449): the official hero character visual `https://mikuexpo.com/europe2026/images/hero_chara.webp` from `https://mikuexpo.com/europe2026/`, art by suzunosuke © CFM, stored once at `public/posters/miku-expo-2026-europe.webp`.
-- Tour `wowow-2014` (演出 3000000012) keeps its official Piapro mapping for intake/provenance, but it is not a banner slide.
-
-These are identification images for an unofficial catalog. They are not official endorsement. A slide without a mapped image uses a calm gradient placeholder and is still fully usable. When the user later drops a corrected poster into the intake area, the mapping is updated to that local file; the carousel does not hot-load unmapped drops by filename.
-
-A project-local, persistent intake area lives at `poster-intake/` in the repository root (not `/tmp`). Image files there are gitignored; the English README files are tracked. One directory is created for each *existing* catalog series or standalone concert group that is relevant to current or nearby recent posters, using a stable slug from the catalog name, without inventing a tour:
-
-- `poster-intake/hatsune-miku-x-kodo/` — series 255 初音ミク×鼓童, including the 2026 響演 edition (performance 12940).
-- `poster-intake/miku-expo/` — series 82 MIKU EXPO, including the 2026 Europe edition currently on the banner.
-- `poster-intake/miku-with-you/` — series 173 MIKU WITH YOU, a recently held edition that sits just outside the current five-slide cap.
-- `poster-intake/hatsune-miku-symphony/` — series 256 初音ミクシンフォニー, likewise recently held and inside the 12-month window.
-- `poster-intake/magical-mirai/` — series 81 初音ミク「マジカルミライ」.
-- `poster-intake/snow-miku-live/` — series 204 SNOW MIKU LIVE!.
-- `poster-intake/hatsune-miku-touch-wowow-2014/` — standalone group 900000007; retained for the existing official visual, not as a current banner slide. The catalog itself says this is not a tour.
-
-The README in each folder states the target catalog series or group, the performance ids already on the carousel when applicable, accepted intake formats (`jpg`, `png`, `webp`), a naming convention keyed by tour id from `data/tours.json`, the poster **source preference** (official vertical first, then horizontal / OG / screenshot / homemade; see root `poster-intake/README.md`), how a dropped file is wired through `data/tour-posters.json` into `public/posters/originals/` (retained) plus packaged WebP previews under `public/posters/` via **`vp run posters:package`** (max width **1800px**; also runs from `prebuild` / `vp run dev`). A tour may list multiple posters; the UI shows the first, and fullscreen uses `originalSrc`. Banner crop uses `object-fit: cover` with per-poster `carouselYPercent` (`object-position` Y; default `0` = top). Tune at `/dev/carousel-poster-y`. For tall sources without a custom Y, keep the important subject in the upper two-thirds.
-
-The banner stays the full page width on every viewport. Official posters are cropped with `object-fit: cover` and a per-poster Y focal point (`carouselYPercent` in `data/tour-posters.json`, default top), then centered in the stage. The cover image — not the carousel — has an adjustable maximum width, set by the CSS custom property `--home-banner-poster-max-width` on `.banner-root` in `app/components/HomeSetlistCarousel.vue` (default `1100px`). The stage background uses `--home-banner-stage-bg`, which follows the site theme: `#05070d` in dark mode (the same as `body` in `.dark`) and `var(--color-neutral-50)` in light mode (the same as `body` on a light page), so the areas beside a capped image match the page. A left-and-right gradient fade sits on the poster frame itself (`.poster-side-fade`), so the blend starts at the actual capped image edges rather than only at the viewport edges; the fade distance is `--home-banner-side-fade-width` (default `clamp(2.5rem, 12vw, 6rem)`). A separate bottom readability mask (`.poster-readability-mask`) uses that same stage color and stays full banner width. Its vertical range follows the actual `--home-banner-poster-max-width` setting rather than a fixed `1100px` breakpoint. While the cover is still full-bleed — the stage is at or narrower than the cap — the fade stays tall (mid stop `42%`, transparent at `78%`) so the title, chips, and show-page CTA stay readable over the artwork. Once the stage is wider than the cap and the side background is visible, the fade shortens (mid stop `26%`, transparent at `48%`), because the lower stage background is no longer a reading concern and a tall veil would hide more of the poster than needed. Those stops are `--home-banner-readability-mid`, `--home-banner-readability-end`, `--home-banner-readability-mid-capped`, and `--home-banner-readability-end-capped` on `.banner-root`. The left and right fades are unchanged. Title, CTA, and fact-chip ink use `--home-banner-ink` (light on dark, dark on light) so type does not disappear over a light fade; chips use `--home-banner-chip-bg` and `--home-banner-chip-ring`. Arrow buttons stay dark frosted controls with light icons, which remain visible in both themes. The image uses width `100%` as well as the max-width cap, so on a viewport narrower than the cap it shrinks to the banner, the side fades sit at the image (viewport) edges, and nothing overflows. Slide-change `transform` stays on `.carousel-slide` only; the image is centered with auto margins, not a competing transform. There is no separate configuration UI: change those custom properties in that stylesheet. The banner is responsive on desktop and mobile. Controls and the active slide are keyboard-focusable, and the poster has an accessible description that includes the concert name.
-
-The banner is the first primary content after the global header, then the statistic tiles, then Upcoming, in both the document and the visual reading order on every viewport. The earlier standalone Recent text list is no longer shown; `buildRecentConcerts` remains as the eligibility helper, and the banner applies the 12-month lookback and five-slide cap on top of it.
-
-Upcoming still lists dated 演出 that have not started yet, soonest `start_date` first, as a text list: localized name, concert calendar date, venue when known, optional sourced status, and a link via `showPath` to the tour detail deep-link. A concert has started only from recorded catalog fields; the page never invents a start clock time, timezone, or `performance_status` value:
-
-- Undated, cancelled, and postponed 演出 are omitted from Upcoming and from the unused recent-concert helper.
-- When both `showtime_local` and `timezone` are present, the concert has started at or after that local start instant.
-- When a timezone is recorded without a clock time, the concert has started once `start_date` is on or before the current calendar date in that timezone.
-- When no timezone is recorded, dates stay day-precision and are compared with the current UTC calendar date. A date-only concert on that UTC date is treated as started, because a venue-local midnight is not recorded and must not be assumed.
-- A hand-checked `upcoming` status may still appear as a badge; it does not override the date or showtime comparison.
-
-The `buildRecentConcerts` helper still keeps only 演出 that have a setlist, using the same `setlistPerformanceIds` rule as the series indexes and the homepage site-wide statistics: a VocaDB `song_list_id`, or a derived wiki or curated row in `performance_setlists`. Checking `song_list_id` alone would drop Wikipedia-only stops that have no VocaDB song list, and would also treat a bare `song_list_id` as a setlist even when that list has no songs. The Upcoming section does not require a setlist.
-
-The homepage main heading matches the site title (`common.appName`) in every current UI locale, for example 初音未来演唱会曲目统计 and Hatsune Miku Concert Statistics. The song ranking page at `/rank` uses the page title (曲目排行 / Song ranking), not the site title.
-
-Site-wide statistics reuse the same counting rules as the series and performance indexes (`reviewRotations`, `showCountsByPerformance`, `setlistPerformanceIds`). The compact overview displays only the four core counts from those totals, in the order songs, 场次, 演出, series.
-
-Related concert links are classified from actual catalog rows, with no invented URLs. The classification helper is kept for later use, even though the landing page does not render the section yet:
-
-- Official website: `performance_links` whose description clearly says Official Website or Official Webpage, or whose URL host is a confirmed official concert domain. The confirmed domains are `mikuexpo.com`, `snowmiku.com`, and `magicalmirai.com`. A match is only the exact parsed hostname or a legitimate subdomain of one of those registrable domains, compared case-insensitively after a trailing DNS dot is stripped. Substring lookalikes such as `notmikuexpo.com`, `evilmikuexpo.com`, or `mikuexpo.com.evil.test` never count, and a host is never inferred from the URL path.
-- Website (official status unconfirmed): descriptions that start with `Website` whose host is not one of those confirmed domains. Other official-looking labels such as Official Blog or official highlight videos are not treated as official websites. A description that already says Official Website or Official Webpage is not downgraded when the host is outside the confirmed list.
-
-The Related concert links section is temporarily hidden on the homepage in every locale: no cards, empty state, placeholder, or tour-grouped presentation is shown. Underlying catalog rows and helpers (`classifyPerformanceWebsiteLink`, `buildRelatedConcertLinks`, and the compact host label) stay in place. A later change will show these links grouped by tour; that work is deferred and is not implemented here. Tour membership itself is now recorded in `data/tours.json` (see [issue #62](https://github.com/RJiazhen/miku-concert-stats/issues/62)). Official websites stay attached to individual 演出 until that later pass.
-
-Bilibili concert recordings stay classified in catalog helpers (`collectBilibiliRecordingLinks`, `isBilibiliConcertRecordingUrl`) with the existing rules: only 演出-level links (`performance_links` or `performance_setlist_sources`) whose URL is a Bilibili `/video/` page count; song PVs in `videos`, profile or space pages, and opaque `b23.tv` short links (including the header Bilibili profile) do not. The homepage does not list those recordings or show an empty recordings state. The header Bilibili profile icon is unchanged.
-
-The homepage also lists feature-module navigation to `/rank`, `/producers`, `/timeline`, `/series`, and `/cities`. Copy exists for every current UI locale (`zh`, `zh-Hant`, `ja`, `ko`, `en`).
-
-## Official schedule corrections and WOWOW 2014 metadata (issue #66)
+## Official schedule corrections and WOWOW 2014 metadata
 
 External comparison sites may be used only as a private research aid to notice missing or inverted facts. They are not recorded in this repository as sources, citations, or provenance links. Every kept change must stand on an official page or on a primary/independent source already used by the catalog (typically 初音ミク Wiki for programmes). Official schedule pages are not song-order proof.
 
 `data/performance-setlists.json` remains the curated source of truth; `data/increments/0008-performance-setlists.sql` is regenerated with `pnpm derive:setlists` and is not hand-edited. Existing song IDs and wiki setlist objects are preserved. Barcelona 2020 (performance 2790) stays without a curated setlist because four recording identities are still unresolved.
 
-Two counting rules must be reported separately, measured on a catalog rebuilt from committed increments:
-
-- **Derived show rows**: `performance_show_setlists` length. Research snapshots called this 447 on `d713f12`.
-- **Index / site-wide 场次**: `showCountsByPerformance` (derived schedules win; performances with no derived rows fall back to the note/date-range schedule). The homepage on the same base measured 456. The nine-show gap is a counting-semantics difference, not two databases.
-
-After the official schedule batch, measured totals were 453 derived show rows and 463 site-wide 场次 (the +6 derived rows plus WOWOW's one date-range fallback). After the WOWOW programme is derived, that concert gains one derived show row (453 → 454). It already counted as one site-wide 场次 by date-range fallback, so the site-wide total stays 463.
+Two counting rules must be reported separately: **derived show rows** are `performance_show_setlists` length, while **index / site-wide 场次** comes from `showCountsByPerformance` (derived schedules win; performances with no derived rows fall back to the note/date-range schedule). A gap between them is a counting-semantics difference, not two databases.
 
 Schedule sources (official / organizer pages) and programme sources (existing 初音ミク Wiki tables, which have no per-show `when` values and are therefore event-level shared programmes) are kept distinct:
 
@@ -450,8 +311,8 @@ The imported order, with recording identities resolved from those title lists pl
 7. ワールドイズマイン — 1326
 8. Tell Your World — 8395 (the official full-length kz song, 257 seconds). 399060 is the 61-second Google Chrome commercial that VocaDB treats as the Original of 8395 (`songType` Remix, `originalVersionId` 399060). A 61-second commercial is not a plausible full programme closer in this 30–35 minute eight-song concert, and the attendee lists give no short-version or Google-credit qualifier.
 
-The curated setlist schema requires a numeric song `id` on every row; there is no existing supported path to store a title-only or deliberately unsigned recording identity, and this change does not invent one. No placeholder songs are added. Barcelona 2020 remains held.
+The curated setlist schema requires a numeric song `id` on every row; title-only or deliberately unsigned recording identities are not stored and no placeholder songs are added. Barcelona 2020 remains held.
 
 Show-page header source buttons must keep those roles visible without repeating a URL. The event button is `performances.source_url` (for this concert, the official Piapro retrospective). Setlist citations come from `performance_setlist_sources`. A derived `source_kind` of `wiki` only means the rows are a curated external programme, not that the first source is a Hatsune Miku Wiki page. The header must not fall back to `sources[0]` as a single "wiki" button: on this concert that would draw a second button for the same Piapro URL and hide the already-stored complete-order sources, including https://nat.hatenadiary.com/entry/20141101/p1. Each distinct URL is shown once. If a setlist-source URL is already the event source, it stays the event-source button (official partial corroboration) and is not repeated. Remaining programme URLs, including the NAT and mikudoc attendee reports, are shown as setlist-source buttons. Do not insert a second NAT row when the URL is already stored.
 
-`build-setlist-curation.py` `add()` calls keep the official schedule and wiki programme sources so a later generator run does not restore the inverted Mexico schedule or drop the added Kodo evening show.
+The curation generator's `add()` calls keep the official schedule and wiki programme sources so a later run does not restore the inverted Mexico schedule or drop the added Kodo evening show.

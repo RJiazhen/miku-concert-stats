@@ -49,6 +49,8 @@ The numeric prefix only decides run order. New manual data goes into the matchin
 
 Use `data/schedule-only.json` for official day/night pairs awaiting a programme. Move those dates into `data/performance-setlists.json` once a setlist is available. Its optional `orderByShow` maps a show key to the desired sequence of selected song IDs. Only their occupied slots change. Each selected ID must occur exactly once. See the [MikuOnly audit](reports/mikuonly.md) for examples.
 
+Medleys in `data/performance-setlists.json` are dedicated objects `{ "medleyNumber": "...", "name": "...", "songs": [...] }` (`name` optional) inside flat `songs` / `slots` arrays or `programmes` 2D slots. `medleyNumber` is the shared printed programme slot (including encore labels such as `E1`). `scripts/derive-performance-setlists.ts` expands each object into song rows with `medleyPart` and writes a dedicated `name` into derived `medleys.name`; unnamed medleys fall back to `<source title> #<number>`. Song `note` values keep only song-specific remarks; medley names and bare `メドレー` markers stay out of them.
+
 ## Stack
 
 - **Nuxt 4.6**, with `srcDir` `app/`. `shared/`, `scripts/`, `tests/`, `server/`, and `data/` stay at the repo root. `app/**` imports pure logic through `~~/shared/*`.
@@ -192,7 +194,7 @@ Besides `name`, `compatibility_date`, and `compatibility_flags`:
 - `data/setlist-remarks.json` — translations of setlist 备注 text. The key is the stored note. A language with no row keeps that text; Traditional Chinese may use the Simplified row first. Older notes are left untranslated.
 - `data/setlist-merges.json` — setlist merge decisions.
 - `data/album-setlists.json` — official album programs used when a live setlist is missing; `scripts/vocadb/album-setlists.ts` emits increment `0004`.
-- `data/show-locations.json` — venue / city / country fills; `0013` is generated from this file and only writes blank `country_code` values.
+- `data/show-locations.json` — venue / city / country fills; `0013` is generated from this file and only writes blank `country_code` values. Online-only 演出 use `country_code = ONLINE` (`0014-online-designation.sql`) and display 「线上」 instead of 「未知地点」; known venue aliases in `CITY_ALIASES` / `data/place-names.*.json` map halls to their city (`NHK Hall` / `国立代々木競技場` → 东京, `レクザムホール` → 高松, `那覇文化芸術劇場` → 那霸).
 - `data/song-titles.zh-CN.json` — Simplified Chinese song titles (UI translation data; not removed by the English-docs policy).
 - `data/song-aliases.json` — Japanese display aliases and extra search spellings, as above.
 - `data/song-titles.zh-Hant.json` — Traditional Chinese song titles.

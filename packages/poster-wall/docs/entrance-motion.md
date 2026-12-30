@@ -11,8 +11,8 @@ brief: [`algorithm.md`](../algorithm.md).
 
 ## Showcase root page (live canvas)
 
-The root wall (`PosterWall.enterMosaic`) no longer plays a prerendered WebP overlay. It runs the
-same `setupFrame` / `renderFrame` pipeline on the wall canvas:
+The root wall (`PosterWall.enterMosaic`) runs the same `setupFrame` / `renderFrame` pipeline on the
+wall canvas:
 
 1. Snapshot current pan/zoom; freeze row `travel`.
 2. [`src/wall/assembly-bridge.ts`](../src/wall/assembly-bridge.ts) injects that start into
@@ -63,9 +63,7 @@ passed.
 | Opening | `plan/opening.ts` | Opening-patch scatter (arrive + target via a fixed NDC speed; shared flight Bezier at draw) |
 | Flight draw | `posters.ts` | `easeAt(speedEase*)` for opening + stream |
 
-Living design notes: [`wall-only-assembly.md`](./wall-only-assembly.md). The old spawn-arc landers,
-decorative posters (`landers.ts` / `decor.ts` / `spawn-ellipse.ts`) and the triple screen-speed clocks
-are **deleted**; `PosterPlan` is just `slots` + `stream` (wall flyers) + `opening` (scatter) + camera.
+Living design notes: [`wall-only-assembly.md`](./wall-only-assembly.md). `PosterPlan` is `slots` + `stream` (wall flyers) + `opening` (scatter) + camera.
 
 ## Wall-only assembly
 
@@ -131,26 +129,18 @@ A slot is one block of the finished picture, resolved into world coordinates. Th
 distance field from the **anchor** — `(anchorX, anchorY)` — optionally warped by smooth deterministic
 noise (`frontierNoise`, 0 by default, i.e. a clean radial order).
 
-The anchor is **independent of the opening camera**. It used to be `(-startX, -startY)`, which meant
-the picture could only start growing wherever the camera happened to open. The two are separate
-settings now: at defaults the camera opens on `(0, -28820)` while the anchor sits at `(0, -29040)`,
-i.e. the picture starts growing 220 *below* the opening centre, on the same vertical line.
+The anchor is **independent of the opening camera**: at defaults the camera opens on `(0, -28820)`
+while the anchor sits at `(0, -29040)`, i.e. the picture starts growing 220 *below* the opening centre,
+on the same vertical line.
 
 ### Where the x axis starts: `shared/world.ts`
 
 `pan` is the **negation** of a world point (`pan = -point`), so a single location has two encodings.
-The opening look-at point and the anchor used to be the same spot, printed as `startX = 1181` and
-`anchorX = -1181` — the same place, two signs, and no way to read the camera off the panel.
-
-The x axis origin now sits **on that spot**, so both read `0`, and the picture moved 1181 to the
-right instead: `PICTURE_CENTRE = (1181, 0)` in `shared/world.ts`, with `endPan = -PICTURE_CENTRE`.
-Everything derives from that one constant — the slot coordinates, the camera's end point, the
-canvas edges in the readouts — and y is untouched. Because a world point and its pan shift by equal
-and opposite amounts, the screen position `(point + pan) × zoom` is unchanged: the frame looks
-exactly as it did (verified by rendering both encodings and comparing: identical drawn/filled
-counts, frames offset by exactly 1181, 0.04 % of channels differing by sub-pixel rounding at poster
-edges). The noise that warps the fill order is sampled at coordinates **relative to
-`PICTURE_CENTRE`**, so `frontierNoise` keeps its pattern across a rebase too.
+The x axis origin sits on the opening look-at point, so both `startX` and `anchorX` read `0`, and the
+picture sits at `PICTURE_CENTRE = (1181, 0)` in `shared/world.ts`, with `endPan = -PICTURE_CENTRE`.
+Everything derives from that one constant — slot coordinates, camera end point, and canvas edges in
+the readouts — and y is untouched. The fill-order noise is sampled relative to `PICTURE_CENTRE`, so
+`frontierNoise` keeps its pattern across a rebase.
 
 `progressOfRank` is the **inverse of the assembled-fraction curve** over the whole fill window:
 
@@ -242,9 +232,8 @@ early frame would slide off the area the previous one showed.
   *assembled-fraction* curve uses, edited with the same `CurveEditor` (its own presets, its own
   labels): x is normalised move time, y the share of the pull-back already done, so **the slope is
   the instantaneous speed**. The default `cubic-bezier(0.25, 0.9, 0.39, 1)` leaves at ~3.7× the
-  uniform rate and arrives at 0 — it reproduces the old `te = 1 − (1 − t)^4` to within 0.01
-  pointwise, and the two encodings agree on the zoom to within 6 % at the very fastest frames. Two
-  flat endpoints (`(1/3,1/3)` / `(2/3,2/3)`) make it exactly `y = x`, i.e. uniform in log-zoom.
+  uniform rate and arrives at 0. Two flat endpoints (`(1/3,1/3)` / `(2/3,2/3)`) make it exactly
+  `y = x`, i.e. uniform in log-zoom.
 
 `progressAtZoom` inverts the zoom curve (used for zoom-keyed thresholds such as the near-match radius default). With a bezier it is the curve's own inverse —
 the high-precision one in `shared/bezier.ts` (table bracket + 24 bisections), not a closed form.
@@ -303,7 +292,7 @@ similar MB.
 
 ## The free-view frame
 
-Free view (`freeView`) swaps the preview camera for `FreeCamera`, so what is on screen is no longer
+Free view (`freeView`) swaps the preview camera for `FreeCamera`, so the preview can inspect outside
 the animation's own framing — at 6× zoom the animated frame may be a few dozen pixels across, hidden
 among far-off posters. Paint uses the same thumb bands as the animation preview (no tint LOD).
 Drag/wheel still uses a CSS transform overlay; only the settle redraw hits canvas.

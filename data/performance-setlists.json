@@ -18093,34 +18093,33 @@
             "note": "首次披露"
           },
           {
-            "id": 3658,
-            "title": "ミラクルペイント",
-            "note": "メドレー①"
-          },
-          {
-            "id": 3027,
-            "title": "Innocence",
-            "note": "メドレー①"
-          },
-          {
-            "id": 108735,
-            "title": "ハト",
-            "note": "メドレー①"
-          },
-          {
-            "id": 35377,
-            "title": "みくみく菌にご注意♪",
-            "note": "メドレー①"
-          },
-          {
-            "id": 4083,
-            "title": "ぽっぴっぽー",
-            "note": "メドレー①"
-          },
-          {
-            "id": 2652,
-            "title": "サヨナラ・グッバイ",
-            "note": "メドレー①"
+            "medleyNumber": "10",
+            "songs": [
+              {
+                "id": 3658,
+                "title": "ミラクルペイント"
+              },
+              {
+                "id": 3027,
+                "title": "Innocence"
+              },
+              {
+                "id": 108735,
+                "title": "ハト"
+              },
+              {
+                "id": 35377,
+                "title": "みくみく菌にご注意♪"
+              },
+              {
+                "id": 4083,
+                "title": "ぽっぴっぽー"
+              },
+              {
+                "id": 2652,
+                "title": "サヨナラ・グッバイ"
+              }
+            ]
           },
           {
             "id": 3658,
@@ -18301,24 +18300,25 @@
             "title": "ロミオとシンデレラ"
           },
           {
-            "id": 1508,
-            "title": "裏表ラバーズ",
-            "note": "メドレー"
-          },
-          {
-            "id": 1319,
-            "title": "パズル",
-            "note": "メドレー"
-          },
-          {
-            "id": 11877,
-            "title": "VOiCE",
-            "note": "メドレー"
-          },
-          {
-            "id": 8246,
-            "title": "1/6 -out of the gravity-",
-            "note": "メドレー"
+            "medleyNumber": "8",
+            "songs": [
+              {
+                "id": 1508,
+                "title": "裏表ラバーズ"
+              },
+              {
+                "id": 1319,
+                "title": "パズル"
+              },
+              {
+                "id": 11877,
+                "title": "VOiCE"
+              },
+              {
+                "id": 8246,
+                "title": "1/6 -out of the gravity-"
+              }
+            ]
           },
           {
             "id": 5701,
@@ -36095,41 +36095,42 @@
             "liveVocals": []
           },
           {
-            "id": 295872,
-            "title": "初音ミクの消失",
-            "note": "メドレー",
             "medleyNumber": "2",
-            "liveVocals": []
-          },
-          {
-            "id": 2927,
-            "title": "初音ミクの激唱",
-            "note": "メドレー",
-            "medleyNumber": "2",
-            "liveVocals": [
-              "初音ミク"
+            "songs": [
+              {
+                "id": 295872,
+                "title": "初音ミクの消失",
+                "liveVocals": []
+              },
+              {
+                "id": 2927,
+                "title": "初音ミクの激唱",
+                "liveVocals": [
+                  "初音ミク"
+                ]
+              }
             ]
           },
           {
-            "id": 1360,
-            "title": "Just Be Friends",
-            "note": "メドレー：巡音ルカ10周年",
             "medleyNumber": "3",
-            "liveVocals": []
-          },
-          {
-            "id": 3129,
-            "title": "ダブルラリアット",
-            "note": "メドレー",
-            "medleyNumber": "3",
-            "liveVocals": []
-          },
-          {
-            "id": 1435,
-            "title": "ルカルカ★ナイトフィーバー",
-            "note": "メドレー",
-            "medleyNumber": "3",
-            "liveVocals": []
+            "name": "巡音ルカ10周年",
+            "songs": [
+              {
+                "id": 1360,
+                "title": "Just Be Friends",
+                "liveVocals": []
+              },
+              {
+                "id": 3129,
+                "title": "ダブルラリアット",
+                "liveVocals": []
+              },
+              {
+                "id": 1435,
+                "title": "ルカルカ★ナイトフィーバー",
+                "liveVocals": []
+              }
+            ]
           },
           {
             "id": 220960,
@@ -36159,48 +36160,48 @@
             "liveVocals": []
           },
           {
-            "id": 16459,
-            "title": "耳のあるロボットの唄",
-            "note": "メドレー：重音テト10周年",
             "medleyNumber": "8",
-            "liveVocals": []
-          },
-          {
-            "id": 14435,
-            "title": "吉原ラメント",
-            "note": "メドレー",
-            "medleyNumber": "8",
-            "liveVocals": []
-          },
-          {
-            "id": 2000000021,
-            "title": "おちゃめ機能",
-            "note": "メドレー",
-            "medleyNumber": "8",
-            "liveVocals": [
-              "重音テト"
+            "name": "重音テト10周年",
+            "songs": [
+              {
+                "id": 16459,
+                "title": "耳のあるロボットの唄",
+                "liveVocals": []
+              },
+              {
+                "id": 14435,
+                "title": "吉原ラメント",
+                "liveVocals": []
+              },
+              {
+                "id": 2000000021,
+                "title": "おちゃめ機能",
+                "liveVocals": [
+                  "重音テト"
+                ]
+              }
             ]
           },
           {
-            "id": 3177,
-            "title": "ハッピーシンセサイザ",
-            "note": "メドレー：名曲小編成",
             "medleyNumber": "9",
-            "liveVocals": []
-          },
-          {
-            "id": 149312,
-            "title": "いーあるふぁんくらぶ",
-            "note": "メドレー",
-            "medleyNumber": "9",
-            "liveVocals": []
-          },
-          {
-            "id": 140137,
-            "title": "ちがう!!!",
-            "note": "メドレー",
-            "medleyNumber": "9",
-            "liveVocals": []
+            "name": "名曲小編成",
+            "songs": [
+              {
+                "id": 3177,
+                "title": "ハッピーシンセサイザ",
+                "liveVocals": []
+              },
+              {
+                "id": 149312,
+                "title": "いーあるふぁんくらぶ",
+                "liveVocals": []
+              },
+              {
+                "id": 140137,
+                "title": "ちがう!!!",
+                "liveVocals": []
+              }
+            ]
           },
           {
             "id": 178226,
@@ -36208,25 +36209,24 @@
             "liveVocals": []
           },
           {
-            "id": 47354,
-            "title": "好き！雪！本気マジック",
-            "note": "メドレー",
             "medleyNumber": "11",
-            "liveVocals": []
-          },
-          {
-            "id": 79094,
-            "title": "Snow Fairy Story",
-            "note": "メドレー",
-            "medleyNumber": "11",
-            "liveVocals": []
-          },
-          {
-            "id": 143132,
-            "title": "スターナイトスノウ",
-            "note": "メドレー",
-            "medleyNumber": "11",
-            "liveVocals": []
+            "songs": [
+              {
+                "id": 47354,
+                "title": "好き！雪！本気マジック",
+                "liveVocals": []
+              },
+              {
+                "id": 79094,
+                "title": "Snow Fairy Story",
+                "liveVocals": []
+              },
+              {
+                "id": 143132,
+                "title": "スターナイトスノウ",
+                "liveVocals": []
+              }
+            ]
           },
           {
             "id": 730922,
@@ -36508,59 +36508,53 @@
             "note": "首次披露"
           },
           {
-            "id": 4083,
-            "title": "ぽっぴっぽー",
-            "note": "メドレー①"
-          },
-          {
-            "id": 1359,
-            "title": "トリノコシティ",
-            "note": "メドレー①"
-          },
-          {
-            "id": 1024,
-            "title": "キャットフード",
-            "note": "メドレー①"
-          },
-          {
-            "id": 3008,
-            "title": "崩壊歌姫-disruptive diva-",
-            "note": "メドレー①"
-          },
-          {
-            "id": 3312,
-            "title": "白い雪のプリンセスは",
-            "note": "メドレー①"
-          },
-          {
-            "id": 20,
-            "title": "ワールズエンド・ダンスホール",
-            "note": "メドレー①"
-          },
-          {
-            "id": 3129,
-            "title": "ダブルラリアット",
-            "note": "メドレー①"
-          },
-          {
-            "id": 1513,
-            "title": "No Logic",
-            "note": "メドレー①"
-          },
-          {
-            "id": 7234,
-            "title": "RIP=RELEASE",
-            "note": "メドレー①"
-          },
-          {
-            "id": 2474,
-            "title": "Japanese Ninja No.1",
-            "note": "メドレー①"
-          },
-          {
-            "id": 1435,
-            "title": "ルカルカ★ナイトフィーバー",
-            "note": "メドレー①"
+            "medleyNumber": "6",
+            "songs": [
+              {
+                "id": 4083,
+                "title": "ぽっぴっぽー"
+              },
+              {
+                "id": 1359,
+                "title": "トリノコシティ"
+              },
+              {
+                "id": 1024,
+                "title": "キャットフード"
+              },
+              {
+                "id": 3008,
+                "title": "崩壊歌姫-disruptive diva-"
+              },
+              {
+                "id": 3312,
+                "title": "白い雪のプリンセスは"
+              },
+              {
+                "id": 20,
+                "title": "ワールズエンド・ダンスホール"
+              },
+              {
+                "id": 3129,
+                "title": "ダブルラリアット"
+              },
+              {
+                "id": 1513,
+                "title": "No Logic"
+              },
+              {
+                "id": 7234,
+                "title": "RIP=RELEASE"
+              },
+              {
+                "id": 2474,
+                "title": "Japanese Ninja No.1"
+              },
+              {
+                "id": 1435,
+                "title": "ルカルカ★ナイトフィーバー"
+              }
+            ]
           },
           {
             "id": 2982,
@@ -36587,54 +36581,49 @@
             "title": "いろは唄"
           },
           {
-            "id": 3022,
-            "title": "炉心融解",
-            "note": "メドレー②"
-          },
-          {
-            "id": 1357,
-            "title": "ココロ",
-            "note": "メドレー②"
-          },
-          {
-            "id": 4129,
-            "title": "メランコリック",
-            "note": "メドレー②"
-          },
-          {
-            "id": 2259,
-            "title": "リンリンシグナル",
-            "note": "メドレー②"
-          },
-          {
-            "id": 5181,
-            "title": "SPICE!",
-            "note": "メドレー②"
-          },
-          {
-            "id": 6387,
-            "title": "Fire◎Flower",
-            "note": "メドレー②"
-          },
-          {
-            "id": 2432,
-            "title": "Packaged",
-            "note": "メドレー②"
-          },
-          {
-            "id": 2924,
-            "title": "＊ハロー、プラネット。",
-            "note": "メドレー②"
-          },
-          {
-            "id": 2949,
-            "title": "マージナル",
-            "note": "メドレー②"
-          },
-          {
-            "id": 2927,
-            "title": "初音ミクの激唱",
-            "note": "メドレー②"
+            "medleyNumber": "13",
+            "songs": [
+              {
+                "id": 3022,
+                "title": "炉心融解"
+              },
+              {
+                "id": 1357,
+                "title": "ココロ"
+              },
+              {
+                "id": 4129,
+                "title": "メランコリック"
+              },
+              {
+                "id": 2259,
+                "title": "リンリンシグナル"
+              },
+              {
+                "id": 5181,
+                "title": "SPICE!"
+              },
+              {
+                "id": 6387,
+                "title": "Fire◎Flower"
+              },
+              {
+                "id": 2432,
+                "title": "Packaged"
+              },
+              {
+                "id": 2924,
+                "title": "＊ハロー、プラネット。"
+              },
+              {
+                "id": 2949,
+                "title": "マージナル"
+              },
+              {
+                "id": 2927,
+                "title": "初音ミクの激唱"
+              }
+            ]
           },
           {
             "id": 277408,
@@ -37378,30 +37367,31 @@
               ],
               "10": [
                 {
-                  "id": 2000000005,
-                  "title": "そりすべり",
-                  "note": "メドレー：Christmas special（管弦乐小品）",
                   "medleyNumber": "10",
-                  "liveVocals": []
-                },
-                {
-                  "id": 2000000006,
-                  "title": "White Christmas",
-                  "note": "メドレー（圣诞歌曲） / 歌唱未確認",
-                  "medleyNumber": "10"
-                },
-                {
-                  "id": 2000000007,
-                  "title": "ジングルベル",
-                  "note": "メドレー（圣诞歌曲） / 歌唱未確認",
-                  "medleyNumber": "10"
-                },
-                {
-                  "id": 18306,
-                  "title": "Snow Song Show",
-                  "note": "メドレー",
-                  "medleyNumber": "10",
-                  "liveVocals": []
+                  "name": "Christmas special",
+                  "songs": [
+                    {
+                      "id": 2000000005,
+                      "title": "そりすべり",
+                      "note": "管弦乐小品",
+                      "liveVocals": []
+                    },
+                    {
+                      "id": 2000000006,
+                      "title": "White Christmas",
+                      "note": "圣诞歌曲 / 歌唱未確認"
+                    },
+                    {
+                      "id": 2000000007,
+                      "title": "ジングルベル",
+                      "note": "圣诞歌曲 / 歌唱未確認"
+                    },
+                    {
+                      "id": 18306,
+                      "title": "Snow Song Show",
+                      "liveVocals": []
+                    }
+                  ]
                 }
               ],
               "15": [
@@ -37452,25 +37442,24 @@
             "overrides": {
               "3": [
                 {
-                  "id": 49871,
-                  "title": "ウミユリ海底譚",
-                  "note": "メドレー",
                   "medleyNumber": "3",
-                  "liveVocals": []
-                },
-                {
-                  "id": 63276,
-                  "title": "ヒビカセ",
-                  "note": "メドレー",
-                  "medleyNumber": "3",
-                  "liveVocals": []
-                },
-                {
-                  "id": 112085,
-                  "title": "ゴーストルール",
-                  "note": "メドレー",
-                  "medleyNumber": "3",
-                  "liveVocals": []
+                  "songs": [
+                    {
+                      "id": 49871,
+                      "title": "ウミユリ海底譚",
+                      "liveVocals": []
+                    },
+                    {
+                      "id": 63276,
+                      "title": "ヒビカセ",
+                      "liveVocals": []
+                    },
+                    {
+                      "id": 112085,
+                      "title": "ゴーストルール",
+                      "liveVocals": []
+                    }
+                  ]
                 }
               ],
               "9": [
@@ -37632,25 +37621,25 @@
             ]
           },
           {
-            "id": 1355,
-            "title": "みくみくにしてあげる♪【してやんよ】",
-            "note": "メドレー：2007年楽曲ヒストリー",
             "medleyNumber": "3",
-            "liveVocals": []
-          },
-          {
-            "id": 2915,
-            "title": "えれくとりっく・えんじぇぅ",
-            "note": "メドレー",
-            "medleyNumber": "3",
-            "liveVocals": []
-          },
-          {
-            "id": 7839,
-            "title": "恋スルVOC@LOID",
-            "note": "メドレー",
-            "medleyNumber": "3",
-            "liveVocals": []
+            "name": "2007年楽曲ヒストリー",
+            "songs": [
+              {
+                "id": 1355,
+                "title": "みくみくにしてあげる♪【してやんよ】",
+                "liveVocals": []
+              },
+              {
+                "id": 2915,
+                "title": "えれくとりっく・えんじぇぅ",
+                "liveVocals": []
+              },
+              {
+                "id": 7839,
+                "title": "恋スルVOC@LOID",
+                "liveVocals": []
+              }
+            ]
           },
           {
             "id": 295872,
@@ -37674,25 +37663,25 @@
             "liveVocals": []
           },
           {
-            "id": 15662,
-            "title": "ODDS&ENDS",
-            "note": "メドレー：SEGA project DIVAコーナー",
             "medleyNumber": "8",
-            "liveVocals": []
-          },
-          {
-            "id": 2904,
-            "title": "こっち向いて Baby",
-            "note": "メドレー",
-            "medleyNumber": "8",
-            "liveVocals": []
-          },
-          {
-            "id": 121112,
-            "title": "罪の名前",
-            "note": "メドレー",
-            "medleyNumber": "8",
-            "liveVocals": []
+            "name": "SEGA project DIVAコーナー",
+            "songs": [
+              {
+                "id": 15662,
+                "title": "ODDS&ENDS",
+                "liveVocals": []
+              },
+              {
+                "id": 2904,
+                "title": "こっち向いて Baby",
+                "liveVocals": []
+              },
+              {
+                "id": 121112,
+                "title": "罪の名前",
+                "liveVocals": []
+              }
+            ]
           },
           {
             "id": 2913,
@@ -37702,92 +37691,92 @@
             ]
           },
           {
-            "id": 3022,
-            "title": "炉心融解",
-            "note": "メドレー：鏡音リン・鏡音レンメドレー",
             "medleyNumber": "10",
-            "liveVocals": []
-          },
-          {
-            "id": 1357,
-            "title": "ココロ",
-            "note": "メドレー",
-            "medleyNumber": "10",
-            "liveVocals": []
-          },
-          {
-            "id": 1590,
-            "title": "悪ノ娘",
-            "note": "メドレー",
-            "medleyNumber": "10",
-            "liveVocals": []
-          },
-          {
-            "id": 1358,
-            "title": "悪ノ召使",
-            "note": "メドレー",
-            "medleyNumber": "10",
-            "liveVocals": []
-          },
-          {
-            "id": 19094,
-            "title": "ロストワンの号哭",
-            "note": "メドレー",
-            "medleyNumber": "10",
-            "liveVocals": []
-          },
-          {
-            "id": 5364,
-            "title": "FREELY TOMORROW",
-            "note": "メドレー：Mitchie M メドレー",
-            "medleyNumber": "11",
-            "liveVocals": [
-              "初音ミク"
+            "name": "鏡音リン・鏡音レンメドレー",
+            "songs": [
+              {
+                "id": 3022,
+                "title": "炉心融解",
+                "liveVocals": []
+              },
+              {
+                "id": 1357,
+                "title": "ココロ",
+                "liveVocals": []
+              },
+              {
+                "id": 1590,
+                "title": "悪ノ娘",
+                "liveVocals": []
+              },
+              {
+                "id": 1358,
+                "title": "悪ノ召使",
+                "liveVocals": []
+              },
+              {
+                "id": 19094,
+                "title": "ロストワンの号哭",
+                "liveVocals": []
+              }
             ]
           },
           {
-            "id": 35603,
-            "title": "ビバハピ",
-            "note": "メドレー",
             "medleyNumber": "11",
-            "liveVocals": [
-              "初音ミク"
+            "name": "Mitchie M メドレー",
+            "songs": [
+              {
+                "id": 5364,
+                "title": "FREELY TOMORROW",
+                "liveVocals": [
+                  "初音ミク"
+                ]
+              },
+              {
+                "id": 35603,
+                "title": "ビバハピ",
+                "liveVocals": [
+                  "初音ミク"
+                ]
+              }
             ]
           },
           {
-            "id": 1363,
-            "title": "からくりピエロ",
-            "note": "メドレー：ボカロPピックアップ",
             "medleyNumber": "12",
-            "liveVocals": []
+            "name": "ボカロPピックアップ",
+            "songs": [
+              {
+                "id": 1363,
+                "title": "からくりピエロ",
+                "liveVocals": []
+              },
+              {
+                "id": 8601,
+                "title": "ドレミファロンド",
+                "liveVocals": []
+              }
+            ]
           },
           {
-            "id": 8601,
-            "title": "ドレミファロンド",
-            "note": "メドレー",
-            "medleyNumber": "12",
-            "liveVocals": []
-          },
-          {
-            "id": 49871,
-            "title": "ウミユリ海底譚",
-            "note": "メドレー：最新楽曲メドレー",
             "medleyNumber": "13",
-            "liveVocals": []
-          },
-          {
-            "id": 63276,
-            "title": "ヒビカセ",
-            "note": "メドレー",
-            "medleyNumber": "13",
-            "liveVocals": []
-          },
-          {
-            "id": 112085,
-            "title": "ゴーストルール",
-            "note": "メドレー",
-            "medleyNumber": "13",
-            "liveVocals": []
+            "name": "最新楽曲メドレー",
+            "songs": [
+              {
+                "id": 49871,
+                "title": "ウミユリ海底譚",
+                "liveVocals": []
+              },
+              {
+                "id": 63276,
+                "title": "ヒビカセ",
+                "liveVocals": []
+              },
+              {
+                "id": 112085,
+                "title": "ゴーストルール",
+                "liveVocals": []
+              }
+            ]
           },
           {
             "id": 8394,
@@ -37863,59 +37852,55 @@
             "liveVocals": []
           },
           {
-            "id": 295872,
-            "title": "初音ミクの消失",
-            "note": "メドレー",
             "medleyNumber": "3",
-            "liveVocals": []
-          },
-          {
-            "id": 2927,
-            "title": "初音ミクの激唱",
-            "note": "メドレー",
-            "medleyNumber": "3",
-            "liveVocals": [
-              "初音ミク"
+            "songs": [
+              {
+                "id": 295872,
+                "title": "初音ミクの消失",
+                "liveVocals": []
+              },
+              {
+                "id": 2927,
+                "title": "初音ミクの激唱",
+                "liveVocals": [
+                  "初音ミク"
+                ]
+              }
             ]
           },
           {
-            "id": 3022,
-            "title": "炉心融解",
-            "note": "メドレー",
             "medleyNumber": "4",
-            "liveVocals": [
-              "鏡音リン"
+            "songs": [
+              {
+                "id": 3022,
+                "title": "炉心融解",
+                "liveVocals": [
+                  "鏡音リン"
+                ]
+              },
+              {
+                "id": 1357,
+                "title": "ココロ",
+                "liveVocals": [
+                  "鏡音リン"
+                ]
+              },
+              {
+                "id": 1590,
+                "title": "悪ノ娘",
+                "liveVocals": []
+              },
+              {
+                "id": 1358,
+                "title": "悪ノ召使",
+                "liveVocals": []
+              },
+              {
+                "id": 19094,
+                "title": "ロストワンの号哭",
+                "liveVocals": []
+              }
             ]
-          },
-          {
-            "id": 1357,
-            "title": "ココロ",
-            "note": "メドレー",
-            "medleyNumber": "4",
-            "liveVocals": [
-              "鏡音リン"
-            ]
-          },
-          {
-            "id": 1590,
-            "title": "悪ノ娘",
-            "note": "メドレー",
-            "medleyNumber": "4",
-            "liveVocals": []
-          },
-          {
-            "id": 1358,
-            "title": "悪ノ召使",
-            "note": "メドレー",
-            "medleyNumber": "4",
-            "liveVocals": []
-          },
-          {
-            "id": 19094,
-            "title": "ロストワンの号哭",
-            "note": "メドレー",
-            "medleyNumber": "4",
-            "liveVocals": []
           },
           {
             "id": 35874,
@@ -37933,18 +37918,19 @@
             ]
           },
           {
-            "id": 15662,
-            "title": "ODDS&ENDS",
-            "note": "メドレー",
             "medleyNumber": "7",
-            "liveVocals": []
-          },
-          {
-            "id": 1322,
-            "title": "メルト",
-            "note": "メドレー",
-            "medleyNumber": "7",
-            "liveVocals": []
+            "songs": [
+              {
+                "id": 15662,
+                "title": "ODDS&ENDS",
+                "liveVocals": []
+              },
+              {
+                "id": 1322,
+                "title": "メルト",
+                "liveVocals": []
+              }
+            ]
           },
           {
             "id": 112085,
@@ -37952,53 +37938,50 @@
             "liveVocals": []
           },
           {
-            "id": 1355,
-            "title": "みくみくにしてあげる♪【してやんよ】",
-            "note": "メドレー：初音ミク名曲 小編成",
             "medleyNumber": "9",
-            "liveVocals": []
+            "name": "初音ミク名曲 小編成",
+            "songs": [
+              {
+                "id": 1355,
+                "title": "みくみくにしてあげる♪【してやんよ】",
+                "liveVocals": []
+              },
+              {
+                "id": 638,
+                "title": "Ievan Polkka",
+                "liveVocals": []
+              },
+              {
+                "id": 2000000022,
+                "title": "Nyan Cat",
+                "liveVocals": []
+              },
+              {
+                "id": 5635,
+                "title": "子猫のパヤパヤ",
+                "liveVocals": []
+              }
+            ]
           },
           {
-            "id": 638,
-            "title": "Ievan Polkka",
-            "note": "メドレー",
-            "medleyNumber": "9",
-            "liveVocals": []
-          },
-          {
-            "id": 2000000022,
-            "title": "Nyan Cat",
-            "note": "メドレー",
-            "medleyNumber": "9",
-            "liveVocals": []
-          },
-          {
-            "id": 5635,
-            "title": "子猫のパヤパヤ",
-            "note": "メドレー",
-            "medleyNumber": "9",
-            "liveVocals": []
-          },
-          {
-            "id": 4230,
-            "title": "from Y to Y",
-            "note": "メドレー",
             "medleyNumber": "10",
-            "liveVocals": []
-          },
-          {
-            "id": 18841,
-            "title": "Reboot",
-            "note": "メドレー",
-            "medleyNumber": "10",
-            "liveVocals": []
-          },
-          {
-            "id": 2913,
-            "title": "Starduster",
-            "note": "メドレー",
-            "medleyNumber": "10",
-            "liveVocals": []
+            "songs": [
+              {
+                "id": 4230,
+                "title": "from Y to Y",
+                "liveVocals": []
+              },
+              {
+                "id": 18841,
+                "title": "Reboot",
+                "liveVocals": []
+              },
+              {
+                "id": 2913,
+                "title": "Starduster",
+                "liveVocals": []
+              }
+            ]
           },
           {
             "id": 2322,
@@ -38019,25 +38002,27 @@
             "note": "合唱団（コーラス）"
           },
           {
-            "id": 3301,
-            "title": "脱げばいいってモンじゃない！",
-            "note": "アンコール",
             "medleyNumber": "E1",
-            "liveVocals": []
-          },
-          {
-            "id": 4083,
-            "title": "ぽっぴっぽー",
-            "note": "アンコール",
-            "medleyNumber": "E1",
-            "liveVocals": []
-          },
-          {
-            "id": 1435,
-            "title": "ルカルカ★ナイトフィーバー",
-            "note": "アンコール",
-            "medleyNumber": "E1",
-            "liveVocals": []
+            "songs": [
+              {
+                "id": 3301,
+                "title": "脱げばいいってモンじゃない！",
+                "note": "アンコール",
+                "liveVocals": []
+              },
+              {
+                "id": 4083,
+                "title": "ぽっぴっぽー",
+                "note": "アンコール",
+                "liveVocals": []
+              },
+              {
+                "id": 1435,
+                "title": "ルカルカ★ナイトフィーバー",
+                "note": "アンコール",
+                "liveVocals": []
+              }
+            ]
           },
           {
             "id": 10951,
@@ -38099,59 +38084,55 @@
             ]
           },
           {
-            "id": 295872,
-            "title": "初音ミクの消失",
-            "note": "メドレー",
             "medleyNumber": "3",
-            "liveVocals": []
-          },
-          {
-            "id": 2927,
-            "title": "初音ミクの激唱",
-            "note": "メドレー",
-            "medleyNumber": "3",
-            "liveVocals": [
-              "初音ミク"
+            "songs": [
+              {
+                "id": 295872,
+                "title": "初音ミクの消失",
+                "liveVocals": []
+              },
+              {
+                "id": 2927,
+                "title": "初音ミクの激唱",
+                "liveVocals": [
+                  "初音ミク"
+                ]
+              }
             ]
           },
           {
-            "id": 3022,
-            "title": "炉心融解",
-            "note": "メドレー",
             "medleyNumber": "4",
-            "liveVocals": [
-              "鏡音リン"
+            "songs": [
+              {
+                "id": 3022,
+                "title": "炉心融解",
+                "liveVocals": [
+                  "鏡音リン"
+                ]
+              },
+              {
+                "id": 1357,
+                "title": "ココロ",
+                "liveVocals": [
+                  "鏡音リン"
+                ]
+              },
+              {
+                "id": 1590,
+                "title": "悪ノ娘",
+                "liveVocals": []
+              },
+              {
+                "id": 1358,
+                "title": "悪ノ召使",
+                "liveVocals": []
+              },
+              {
+                "id": 19094,
+                "title": "ロストワンの号哭",
+                "liveVocals": []
+              }
             ]
-          },
-          {
-            "id": 1357,
-            "title": "ココロ",
-            "note": "メドレー",
-            "medleyNumber": "4",
-            "liveVocals": [
-              "鏡音リン"
-            ]
-          },
-          {
-            "id": 1590,
-            "title": "悪ノ娘",
-            "note": "メドレー",
-            "medleyNumber": "4",
-            "liveVocals": []
-          },
-          {
-            "id": 1358,
-            "title": "悪ノ召使",
-            "note": "メドレー",
-            "medleyNumber": "4",
-            "liveVocals": []
-          },
-          {
-            "id": 19094,
-            "title": "ロストワンの号哭",
-            "note": "メドレー",
-            "medleyNumber": "4",
-            "liveVocals": []
           },
           {
             "id": 35874,
@@ -38169,18 +38150,19 @@
             ]
           },
           {
-            "id": 15662,
-            "title": "ODDS&ENDS",
-            "note": "メドレー",
             "medleyNumber": "7",
-            "liveVocals": []
-          },
-          {
-            "id": 1322,
-            "title": "メルト",
-            "note": "メドレー",
-            "medleyNumber": "7",
-            "liveVocals": []
+            "songs": [
+              {
+                "id": 15662,
+                "title": "ODDS&ENDS",
+                "liveVocals": []
+              },
+              {
+                "id": 1322,
+                "title": "メルト",
+                "liveVocals": []
+              }
+            ]
           },
           {
             "id": 112085,
@@ -38188,60 +38170,55 @@
             "liveVocals": []
           },
           {
-            "id": 1355,
-            "title": "みくみくにしてあげる♪【してやんよ】",
-            "note": "メドレー：初音ミク名曲 小編成",
             "medleyNumber": "9",
-            "liveVocals": []
+            "name": "初音ミク名曲 小編成",
+            "songs": [
+              {
+                "id": 1355,
+                "title": "みくみくにしてあげる♪【してやんよ】",
+                "liveVocals": []
+              },
+              {
+                "id": 638,
+                "title": "Ievan Polkka",
+                "liveVocals": []
+              },
+              {
+                "id": 2000000022,
+                "title": "Nyan Cat",
+                "liveVocals": []
+              },
+              {
+                "id": 5635,
+                "title": "子猫のパヤパヤ",
+                "liveVocals": []
+              }
+            ]
           },
           {
-            "id": 638,
-            "title": "Ievan Polkka",
-            "note": "メドレー",
-            "medleyNumber": "9",
-            "liveVocals": []
-          },
-          {
-            "id": 2000000022,
-            "title": "Nyan Cat",
-            "note": "メドレー",
-            "medleyNumber": "9",
-            "liveVocals": []
-          },
-          {
-            "id": 5635,
-            "title": "子猫のパヤパヤ",
-            "note": "メドレー",
-            "medleyNumber": "9",
-            "liveVocals": []
-          },
-          {
-            "id": 90781,
-            "title": "アンドロメダアンドロメダ",
-            "note": "メドレー",
             "medleyNumber": "10",
-            "liveVocals": []
-          },
-          {
-            "id": 141649,
-            "title": "ダンスロボットダンス",
-            "note": "メドレー",
-            "medleyNumber": "10",
-            "liveVocals": []
-          },
-          {
-            "id": 164110,
-            "title": "リバースユニバース",
-            "note": "メドレー",
-            "medleyNumber": "10",
-            "liveVocals": []
-          },
-          {
-            "id": 106773,
-            "title": "エイリアンエイリアン",
-            "note": "メドレー",
-            "medleyNumber": "10",
-            "liveVocals": []
+            "songs": [
+              {
+                "id": 90781,
+                "title": "アンドロメダアンドロメダ",
+                "liveVocals": []
+              },
+              {
+                "id": 141649,
+                "title": "ダンスロボットダンス",
+                "liveVocals": []
+              },
+              {
+                "id": 164110,
+                "title": "リバースユニバース",
+                "liveVocals": []
+              },
+              {
+                "id": 106773,
+                "title": "エイリアンエイリアン",
+                "liveVocals": []
+              }
+            ]
           },
           {
             "id": 2322,
@@ -38261,25 +38238,27 @@
             ]
           },
           {
-            "id": 3301,
-            "title": "脱げばいいってモンじゃない！",
-            "note": "アンコール",
             "medleyNumber": "E1",
-            "liveVocals": []
-          },
-          {
-            "id": 4083,
-            "title": "ぽっぴっぽー",
-            "note": "アンコール",
-            "medleyNumber": "E1",
-            "liveVocals": []
-          },
-          {
-            "id": 1435,
-            "title": "ルカルカ★ナイトフィーバー",
-            "note": "アンコール",
-            "medleyNumber": "E1",
-            "liveVocals": []
+            "songs": [
+              {
+                "id": 3301,
+                "title": "脱げばいいってモンじゃない！",
+                "note": "アンコール",
+                "liveVocals": []
+              },
+              {
+                "id": 4083,
+                "title": "ぽっぴっぽー",
+                "note": "アンコール",
+                "liveVocals": []
+              },
+              {
+                "id": 1435,
+                "title": "ルカルカ★ナイトフィーバー",
+                "note": "アンコール",
+                "liveVocals": []
+              }
+            ]
           },
           {
             "id": 10951,
@@ -38331,39 +38310,40 @@
             "liveVocals": []
           },
           {
-            "id": 1032,
-            "title": "ロミオとシンデレラ",
-            "note": "メドレー",
             "medleyNumber": "2",
-            "liveVocals": []
+            "songs": [
+              {
+                "id": 1032,
+                "title": "ロミオとシンデレラ",
+                "liveVocals": []
+              },
+              {
+                "id": 112085,
+                "title": "ゴーストルール",
+                "liveVocals": []
+              }
+            ]
           },
           {
-            "id": 112085,
-            "title": "ゴーストルール",
-            "note": "メドレー",
-            "medleyNumber": "2",
-            "liveVocals": []
-          },
-          {
-            "id": 1360,
-            "title": "Just Be Friends",
-            "note": "メドレー：巡音ルカ10周年",
             "medleyNumber": "3",
-            "liveVocals": []
-          },
-          {
-            "id": 3129,
-            "title": "ダブルラリアット",
-            "note": "メドレー",
-            "medleyNumber": "3",
-            "liveVocals": []
-          },
-          {
-            "id": 1435,
-            "title": "ルカルカ★ナイトフィーバー",
-            "note": "メドレー",
-            "medleyNumber": "3",
-            "liveVocals": []
+            "name": "巡音ルカ10周年",
+            "songs": [
+              {
+                "id": 1360,
+                "title": "Just Be Friends",
+                "liveVocals": []
+              },
+              {
+                "id": 3129,
+                "title": "ダブルラリアット",
+                "liveVocals": []
+              },
+              {
+                "id": 1435,
+                "title": "ルカルカ★ナイトフィーバー",
+                "liveVocals": []
+              }
+            ]
           },
           {
             "id": 220960,
@@ -38393,48 +38373,48 @@
             "liveVocals": []
           },
           {
-            "id": 16459,
-            "title": "耳のあるロボットの唄",
-            "note": "メドレー：重音テト10周年",
             "medleyNumber": "8",
-            "liveVocals": []
-          },
-          {
-            "id": 14435,
-            "title": "吉原ラメント",
-            "note": "メドレー",
-            "medleyNumber": "8",
-            "liveVocals": []
-          },
-          {
-            "id": 2000000021,
-            "title": "おちゃめ機能",
-            "note": "メドレー",
-            "medleyNumber": "8",
-            "liveVocals": [
-              "重音テト"
+            "name": "重音テト10周年",
+            "songs": [
+              {
+                "id": 16459,
+                "title": "耳のあるロボットの唄",
+                "liveVocals": []
+              },
+              {
+                "id": 14435,
+                "title": "吉原ラメント",
+                "liveVocals": []
+              },
+              {
+                "id": 2000000021,
+                "title": "おちゃめ機能",
+                "liveVocals": [
+                  "重音テト"
+                ]
+              }
             ]
           },
           {
-            "id": 3177,
-            "title": "ハッピーシンセサイザ",
-            "note": "メドレー：名曲小編成",
             "medleyNumber": "9",
-            "liveVocals": []
-          },
-          {
-            "id": 149312,
-            "title": "いーあるふぁんくらぶ",
-            "note": "メドレー",
-            "medleyNumber": "9",
-            "liveVocals": []
-          },
-          {
-            "id": 140137,
-            "title": "ちがう!!!",
-            "note": "メドレー",
-            "medleyNumber": "9",
-            "liveVocals": []
+            "name": "名曲小編成",
+            "songs": [
+              {
+                "id": 3177,
+                "title": "ハッピーシンセサイザ",
+                "liveVocals": []
+              },
+              {
+                "id": 149312,
+                "title": "いーあるふぁんくらぶ",
+                "liveVocals": []
+              },
+              {
+                "id": 140137,
+                "title": "ちがう!!!",
+                "liveVocals": []
+              }
+            ]
           },
           {
             "id": 178226,
@@ -38442,32 +38422,29 @@
             "liveVocals": []
           },
           {
-            "id": 79094,
-            "title": "Snow Fairy Story",
-            "note": "メドレー",
             "medleyNumber": "11",
-            "liveVocals": []
-          },
-          {
-            "id": 143132,
-            "title": "スターナイトスノウ",
-            "note": "メドレー",
-            "medleyNumber": "11",
-            "liveVocals": []
-          },
-          {
-            "id": 164110,
-            "title": "リバースユニバース",
-            "note": "メドレー",
-            "medleyNumber": "11",
-            "liveVocals": []
-          },
-          {
-            "id": 106773,
-            "title": "エイリアンエイリアン",
-            "note": "メドレー",
-            "medleyNumber": "11",
-            "liveVocals": []
+            "songs": [
+              {
+                "id": 79094,
+                "title": "Snow Fairy Story",
+                "liveVocals": []
+              },
+              {
+                "id": 143132,
+                "title": "スターナイトスノウ",
+                "liveVocals": []
+              },
+              {
+                "id": 164110,
+                "title": "リバースユニバース",
+                "liveVocals": []
+              },
+              {
+                "id": 106773,
+                "title": "エイリアンエイリアン",
+                "liveVocals": []
+              }
+            ]
           },
           {
             "id": 730922,
@@ -39333,24 +39310,26 @@
             "overrides": {
               "8": [
                 {
-                  "id": 1355,
-                  "title": "みくみくにしてあげる♪【してやんよ】",
-                  "liveVocals": [],
-                  "medleyNumber": "8"
-                },
-                {
-                  "id": 7235,
-                  "title": "私の時間",
-                  "liveVocals": [],
-                  "medleyNumber": "8"
-                },
-                {
-                  "id": 2913,
-                  "title": "Starduster",
-                  "liveVocals": [
-                    "三田少年少女合唱団"
-                  ],
-                  "medleyNumber": "8"
+                  "medleyNumber": "8",
+                  "songs": [
+                    {
+                      "id": 1355,
+                      "title": "みくみくにしてあげる♪【してやんよ】",
+                      "liveVocals": []
+                    },
+                    {
+                      "id": 7235,
+                      "title": "私の時間",
+                      "liveVocals": []
+                    },
+                    {
+                      "id": 2913,
+                      "title": "Starduster",
+                      "liveVocals": [
+                        "三田少年少女合唱団"
+                      ]
+                    }
+                  ]
                 }
               ],
               "11": [
@@ -44032,28 +44011,29 @@
               ],
               "8": [
                 {
-                  "id": 8735,
-                  "title": "深海少女",
-                  "liveVocals": [],
-                  "medleyNumber": "8"
-                },
-                {
-                  "id": 49871,
-                  "title": "ウミユリ海底譚",
-                  "liveVocals": [],
-                  "medleyNumber": "8"
-                },
-                {
-                  "id": 730922,
-                  "title": "星のカケラ",
-                  "liveVocals": [],
-                  "medleyNumber": "8"
-                },
-                {
-                  "id": 1516,
-                  "title": "SPiCa",
-                  "liveVocals": [],
-                  "medleyNumber": "8"
+                  "medleyNumber": "8",
+                  "songs": [
+                    {
+                      "id": 8735,
+                      "title": "深海少女",
+                      "liveVocals": []
+                    },
+                    {
+                      "id": 49871,
+                      "title": "ウミユリ海底譚",
+                      "liveVocals": []
+                    },
+                    {
+                      "id": 730922,
+                      "title": "星のカケラ",
+                      "liveVocals": []
+                    },
+                    {
+                      "id": 1516,
+                      "title": "SPiCa",
+                      "liveVocals": []
+                    }
+                  ]
                 }
               ],
               "9": [
@@ -44665,18 +44645,20 @@
       ],
       [
         {
-          "id": 20,
-          "title": "ワールズエンド・ダンスホール",
-          "note": "メドレー：巡音ルカメドレー",
           "medleyNumber": "3",
-          "liveVocals": []
-        },
-        {
-          "id": 1435,
-          "title": "ルカルカ★ナイトフィーバー",
-          "note": "メドレー",
-          "medleyNumber": "3",
-          "liveVocals": []
+          "name": "巡音ルカメドレー",
+          "songs": [
+            {
+              "id": 20,
+              "title": "ワールズエンド・ダンスホール",
+              "liveVocals": []
+            },
+            {
+              "id": 1435,
+              "title": "ルカルカ★ナイトフィーバー",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -44691,18 +44673,20 @@
       ],
       [
         {
-          "id": 185363,
-          "title": "ロキ",
-          "note": "メドレー：鏡音リン・鏡音レン",
           "medleyNumber": "5",
-          "liveVocals": []
-        },
-        {
-          "id": 1949,
-          "title": "右肩の蝶",
-          "note": "メドレー",
-          "medleyNumber": "5",
-          "liveVocals": []
+          "name": "鏡音リン・鏡音レン",
+          "songs": [
+            {
+              "id": 185363,
+              "title": "ロキ",
+              "liveVocals": []
+            },
+            {
+              "id": 1949,
+              "title": "右肩の蝶",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -44742,32 +44726,30 @@
       ],
       [
         {
-          "id": 3177,
-          "title": "ハッピーシンセサイザ",
-          "note": "メドレー：ピアノ五重奏",
           "medleyNumber": "10",
-          "liveVocals": []
-        },
-        {
-          "id": 149312,
-          "title": "いーあるふぁんくらぶ",
-          "note": "メドレー",
-          "medleyNumber": "10",
-          "liveVocals": []
-        },
-        {
-          "id": 2000000019,
-          "title": "スーパートルコ行進曲",
-          "note": "メドレー",
-          "medleyNumber": "10",
-          "liveVocals": []
-        },
-        {
-          "id": 2000000020,
-          "title": "嗚呼、素晴らしきニャン生",
-          "note": "メドレー",
-          "medleyNumber": "10",
-          "liveVocals": []
+          "name": "ピアノ五重奏",
+          "songs": [
+            {
+              "id": 3177,
+              "title": "ハッピーシンセサイザ",
+              "liveVocals": []
+            },
+            {
+              "id": 149312,
+              "title": "いーあるふぁんくらぶ",
+              "liveVocals": []
+            },
+            {
+              "id": 2000000019,
+              "title": "スーパートルコ行進曲",
+              "liveVocals": []
+            },
+            {
+              "id": 2000000020,
+              "title": "嗚呼、素晴らしきニャン生",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -44793,32 +44775,29 @@
       ],
       [
         {
-          "id": 8682,
-          "title": "Bad ∞ End ∞ Night",
-          "note": "メドレー",
           "medleyNumber": "14",
-          "liveVocals": []
-        },
-        {
-          "id": 13724,
-          "title": "Crazy ∞ nighT",
-          "note": "メドレー",
-          "medleyNumber": "14",
-          "liveVocals": []
-        },
-        {
-          "id": 22102,
-          "title": "Twilight ∞ nighT",
-          "note": "メドレー",
-          "medleyNumber": "14",
-          "liveVocals": []
-        },
-        {
-          "id": 63660,
-          "title": "EveR ∞ LastinG ∞ NighT",
-          "note": "メドレー",
-          "medleyNumber": "14",
-          "liveVocals": []
+          "songs": [
+            {
+              "id": 8682,
+              "title": "Bad ∞ End ∞ Night",
+              "liveVocals": []
+            },
+            {
+              "id": 13724,
+              "title": "Crazy ∞ nighT",
+              "liveVocals": []
+            },
+            {
+              "id": 22102,
+              "title": "Twilight ∞ nighT",
+              "liveVocals": []
+            },
+            {
+              "id": 63660,
+              "title": "EveR ∞ LastinG ∞ NighT",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -44913,18 +44892,20 @@
       ],
       [
         {
-          "id": 1590,
-          "title": "悪ノ娘",
-          "note": "メドレー：5th Anniversary ver.",
           "medleyNumber": "4",
-          "liveVocals": []
-        },
-        {
-          "id": 1358,
-          "title": "悪ノ召使",
-          "note": "メドレー / 5th Anniversary ver.",
-          "medleyNumber": "4",
-          "liveVocals": []
+          "name": "5th Anniversary ver.",
+          "songs": [
+            {
+              "id": 1590,
+              "title": "悪ノ娘",
+              "liveVocals": []
+            },
+            {
+              "id": 1358,
+              "title": "悪ノ召使",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -44936,25 +44917,25 @@
       ],
       [
         {
-          "id": 8734,
-          "title": "紅一葉",
-          "note": "メドレー：和楽器とオーケストラ",
           "medleyNumber": "6",
-          "liveVocals": []
-        },
-        {
-          "id": 8241,
-          "title": "番凩",
-          "note": "メドレー",
-          "medleyNumber": "6",
-          "liveVocals": []
-        },
-        {
-          "id": 3155,
-          "title": "千年の独奏歌",
-          "note": "メドレー",
-          "medleyNumber": "6",
-          "liveVocals": []
+          "name": "和楽器とオーケストラ",
+          "songs": [
+            {
+              "id": 8734,
+              "title": "紅一葉",
+              "liveVocals": []
+            },
+            {
+              "id": 8241,
+              "title": "番凩",
+              "liveVocals": []
+            },
+            {
+              "id": 3155,
+              "title": "千年の独奏歌",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -44966,18 +44947,19 @@
       ],
       [
         {
-          "id": 341383,
-          "title": "カンタレラ",
-          "note": "メドレー",
           "medleyNumber": "8",
-          "liveVocals": []
-        },
-        {
-          "id": 7238,
-          "title": "サンドリヨン",
-          "note": "メドレー",
-          "medleyNumber": "8",
-          "liveVocals": []
+          "songs": [
+            {
+              "id": 341383,
+              "title": "カンタレラ",
+              "liveVocals": []
+            },
+            {
+              "id": 7238,
+              "title": "サンドリヨン",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -45086,25 +45068,25 @@
       ],
       [
         {
-          "id": 90017,
-          "title": "ドクター＝ファンクビート",
-          "note": "メドレー：KAITO 15th Anniversary",
           "medleyNumber": "8",
-          "liveVocals": []
-        },
-        {
-          "id": 8241,
-          "title": "番凩",
-          "note": "メドレー",
-          "medleyNumber": "8",
-          "liveVocals": []
-        },
-        {
-          "id": 3155,
-          "title": "千年の独奏歌",
-          "note": "メドレー",
-          "medleyNumber": "8",
-          "liveVocals": []
+          "name": "KAITO 15th Anniversary",
+          "songs": [
+            {
+              "id": 90017,
+              "title": "ドクター＝ファンクビート",
+              "liveVocals": []
+            },
+            {
+              "id": 8241,
+              "title": "番凩",
+              "liveVocals": []
+            },
+            {
+              "id": 3155,
+              "title": "千年の独奏歌",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -45229,40 +45211,44 @@
       ],
       [
         {
-          "id": 3387,
-          "title": "リモコン",
-          "note": "メドレー：鏡音リン・鏡音レン",
           "medleyNumber": "6",
-          "liveVocals": [
-            "鏡音リン",
-            "鏡音レン"
-          ]
-        },
-        {
-          "id": 192291,
-          "title": "劣等上等",
-          "note": "メドレー",
-          "medleyNumber": "6",
-          "liveVocals": [
-            "鏡音リン",
-            "鏡音レン"
+          "name": "鏡音リン・鏡音レン",
+          "songs": [
+            {
+              "id": 3387,
+              "title": "リモコン",
+              "liveVocals": [
+                "鏡音リン",
+                "鏡音レン"
+              ]
+            },
+            {
+              "id": 192291,
+              "title": "劣等上等",
+              "liveVocals": [
+                "鏡音リン",
+                "鏡音レン"
+              ]
+            }
           ]
         }
       ],
       [
         {
-          "id": 20,
-          "title": "ワールズエンド・ダンスホール",
-          "note": "メドレー：巡音ルカメドレー",
           "medleyNumber": "7",
-          "liveVocals": []
-        },
-        {
-          "id": 1435,
-          "title": "ルカルカ★ナイトフィーバー",
-          "note": "メドレー",
-          "medleyNumber": "7",
-          "liveVocals": []
+          "name": "巡音ルカメドレー",
+          "songs": [
+            {
+              "id": 20,
+              "title": "ワールズエンド・ダンスホール",
+              "liveVocals": []
+            },
+            {
+              "id": 1435,
+              "title": "ルカルカ★ナイトフィーバー",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -45389,16 +45375,19 @@
       ],
       [
         {
-          "id": 1590,
-          "title": "悪ノ娘",
-          "liveVocals": [],
-          "medleyNumber": "3"
-        },
-        {
-          "id": 1358,
-          "title": "悪ノ召使",
-          "liveVocals": [],
-          "medleyNumber": "3"
+          "medleyNumber": "3",
+          "songs": [
+            {
+              "id": 1590,
+              "title": "悪ノ娘",
+              "liveVocals": []
+            },
+            {
+              "id": 1358,
+              "title": "悪ノ召使",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -45417,76 +45406,85 @@
       ],
       [
         {
-          "id": 8682,
-          "title": "Bad ∞ End ∞ Night",
-          "liveVocals": [],
-          "medleyNumber": "6"
-        },
-        {
-          "id": 13724,
-          "title": "Crazy ∞ nighT",
-          "liveVocals": [],
-          "medleyNumber": "6"
-        },
-        {
-          "id": 22102,
-          "title": "Twilight ∞ nighT",
-          "liveVocals": [],
-          "medleyNumber": "6"
-        },
-        {
-          "id": 63660,
-          "title": "EveR ∞ LastinG ∞ NighT",
-          "liveVocals": [],
-          "medleyNumber": "6"
+          "medleyNumber": "6",
+          "songs": [
+            {
+              "id": 8682,
+              "title": "Bad ∞ End ∞ Night",
+              "liveVocals": []
+            },
+            {
+              "id": 13724,
+              "title": "Crazy ∞ nighT",
+              "liveVocals": []
+            },
+            {
+              "id": 22102,
+              "title": "Twilight ∞ nighT",
+              "liveVocals": []
+            },
+            {
+              "id": 63660,
+              "title": "EveR ∞ LastinG ∞ NighT",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
         {
-          "id": 354245,
-          "title": "神っぽいな",
-          "liveVocals": [],
-          "medleyNumber": "7"
-        },
-        {
-          "id": 363262,
-          "title": "ショウタイム・ルーラー",
-          "liveVocals": [],
-          "medleyNumber": "7"
+          "medleyNumber": "7",
+          "songs": [
+            {
+              "id": 354245,
+              "title": "神っぽいな",
+              "liveVocals": []
+            },
+            {
+              "id": 363262,
+              "title": "ショウタイム・ルーラー",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
         {
-          "id": 22869,
-          "title": "上弦の月",
-          "liveVocals": [],
-          "medleyNumber": "8"
-        },
-        {
-          "id": 383,
-          "title": "黄泉桜",
-          "liveVocals": [],
-          "medleyNumber": "8"
+          "medleyNumber": "8",
+          "songs": [
+            {
+              "id": 22869,
+              "title": "上弦の月",
+              "liveVocals": []
+            },
+            {
+              "id": 383,
+              "title": "黄泉桜",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
         {
-          "id": 3022,
-          "title": "炉心融解",
-          "liveVocals": [],
-          "medleyNumber": "9"
-        },
-        {
-          "id": 1357,
-          "title": "ココロ",
-          "liveVocals": [],
-          "medleyNumber": "9"
-        },
-        {
-          "id": 280522,
-          "title": "テレキャスタービーボーイ",
-          "liveVocals": [],
-          "medleyNumber": "9"
+          "medleyNumber": "9",
+          "songs": [
+            {
+              "id": 3022,
+              "title": "炉心融解",
+              "liveVocals": []
+            },
+            {
+              "id": 1357,
+              "title": "ココロ",
+              "liveVocals": []
+            },
+            {
+              "id": 280522,
+              "title": "テレキャスタービーボーイ",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -45513,18 +45511,21 @@
       ],
       [
         {
-          "id": 341383,
-          "title": "カンタレラ",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E2"
-        },
-        {
-          "id": 7238,
-          "title": "サンドリヨン",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E2"
+          "medleyNumber": "E2",
+          "songs": [
+            {
+              "id": 341383,
+              "title": "カンタレラ",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 7238,
+              "title": "サンドリヨン",
+              "liveVocals": [],
+              "note": "アンコール"
+            }
+          ]
         }
       ],
       [
@@ -45558,40 +45559,46 @@
       ],
       [
         {
-          "id": 150952,
-          "title": "帝国少女",
-          "liveVocals": [
-            "初音ミク"
-          ],
-          "medleyNumber": "3"
-        },
-        {
-          "id": 8735,
-          "title": "深海少女",
-          "liveVocals": [
-            "初音ミク"
-          ],
-          "medleyNumber": "3"
+          "medleyNumber": "3",
+          "songs": [
+            {
+              "id": 150952,
+              "title": "帝国少女",
+              "liveVocals": [
+                "初音ミク"
+              ]
+            },
+            {
+              "id": 8735,
+              "title": "深海少女",
+              "liveVocals": [
+                "初音ミク"
+              ]
+            }
+          ]
         }
       ],
       [
         {
-          "id": 3387,
-          "title": "リモコン",
-          "liveVocals": [
-            "鏡音リン",
-            "鏡音レン"
-          ],
-          "medleyNumber": "4"
-        },
-        {
-          "id": 192291,
-          "title": "劣等上等",
-          "liveVocals": [
-            "鏡音リン",
-            "鏡音レン"
-          ],
-          "medleyNumber": "4"
+          "medleyNumber": "4",
+          "songs": [
+            {
+              "id": 3387,
+              "title": "リモコン",
+              "liveVocals": [
+                "鏡音リン",
+                "鏡音レン"
+              ]
+            },
+            {
+              "id": 192291,
+              "title": "劣等上等",
+              "liveVocals": [
+                "鏡音リン",
+                "鏡音レン"
+              ]
+            }
+          ]
         }
       ],
       [
@@ -45612,56 +45619,63 @@
       ],
       [
         {
-          "id": 15662,
-          "title": "ODDS&ENDS",
-          "liveVocals": [],
-          "medleyNumber": "7"
-        },
-        {
-          "id": 2904,
-          "title": "こっち向いて Baby",
-          "liveVocals": [],
-          "medleyNumber": "7"
-        },
-        {
-          "id": 121112,
-          "title": "罪の名前",
-          "liveVocals": [],
-          "medleyNumber": "7"
+          "medleyNumber": "7",
+          "songs": [
+            {
+              "id": 15662,
+              "title": "ODDS&ENDS",
+              "liveVocals": []
+            },
+            {
+              "id": 2904,
+              "title": "こっち向いて Baby",
+              "liveVocals": []
+            },
+            {
+              "id": 121112,
+              "title": "罪の名前",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
         {
-          "id": 221277,
-          "title": "ビターチョコデコレーション",
-          "liveVocals": [],
-          "medleyNumber": "8"
-        },
-        {
-          "id": 363262,
-          "title": "ショウタイム・ルーラー",
-          "liveVocals": [],
-          "medleyNumber": "8"
-        },
-        {
-          "id": 280522,
-          "title": "テレキャスタービーボーイ",
-          "liveVocals": [],
-          "medleyNumber": "8"
+          "medleyNumber": "8",
+          "songs": [
+            {
+              "id": 221277,
+              "title": "ビターチョコデコレーション",
+              "liveVocals": []
+            },
+            {
+              "id": 363262,
+              "title": "ショウタイム・ルーラー",
+              "liveVocals": []
+            },
+            {
+              "id": 280522,
+              "title": "テレキャスタービーボーイ",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
         {
-          "id": 22869,
-          "title": "上弦の月",
-          "liveVocals": [],
-          "medleyNumber": "9"
-        },
-        {
-          "id": 383,
-          "title": "黄泉桜",
-          "liveVocals": [],
-          "medleyNumber": "9"
+          "medleyNumber": "9",
+          "songs": [
+            {
+              "id": 22869,
+              "title": "上弦の月",
+              "liveVocals": []
+            },
+            {
+              "id": 383,
+              "title": "黄泉桜",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -45686,25 +45700,28 @@
       ],
       [
         {
-          "id": 164109,
-          "title": "大江戸ジュリアナイト",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E1"
-        },
-        {
-          "id": 8394,
-          "title": "千本桜",
-          "liveVocals": [
-            "初音ミク",
-            "鏡音リン",
-            "鏡音レン",
-            "巡音ルカ",
-            "MEIKO",
-            "KAITO"
-          ],
-          "note": "アンコール",
-          "medleyNumber": "E1"
+          "medleyNumber": "E1",
+          "songs": [
+            {
+              "id": 164109,
+              "title": "大江戸ジュリアナイト",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 8394,
+              "title": "千本桜",
+              "liveVocals": [
+                "初音ミク",
+                "鏡音リン",
+                "鏡音レン",
+                "巡音ルカ",
+                "MEIKO",
+                "KAITO"
+              ],
+              "note": "アンコール"
+            }
+          ]
         }
       ],
       [
@@ -45752,72 +45769,71 @@
       ],
       [
         {
-          "id": 75939,
-          "title": "七つの罪と罰",
-          "liveVocals": [],
-          "medleyNumber": "4"
-        },
-        {
-          "id": 1277,
-          "title": "ヴェノマニア公の狂気",
-          "liveVocals": [],
-          "medleyNumber": "4"
-        },
-        {
-          "id": 1588,
-          "title": "悪食娘コンチータ",
-          "liveVocals": [],
-          "medleyNumber": "4"
-        },
-        {
-          "id": 1590,
-          "title": "悪ノ娘",
-          "liveVocals": [],
-          "medleyNumber": "4"
-        },
-        {
-          "id": 1358,
-          "title": "悪ノ召使",
-          "liveVocals": [],
-          "medleyNumber": "4"
-        },
-        {
-          "id": 1612,
-          "title": "眠らせ姫からの贈り物",
-          "liveVocals": [],
-          "medleyNumber": "4"
-        },
-        {
-          "id": 2808,
-          "title": "円尾坂の仕立屋",
-          "liveVocals": [],
-          "medleyNumber": "4"
-        },
-        {
-          "id": 1598,
-          "title": "悪徳のジャッジメント",
-          "liveVocals": [],
-          "medleyNumber": "4"
-        },
-        {
-          "id": 62774,
-          "title": "ネメシスの銃口",
-          "liveVocals": [],
-          "medleyNumber": "4"
+          "medleyNumber": "4",
+          "songs": [
+            {
+              "id": 75939,
+              "title": "七つの罪と罰",
+              "liveVocals": []
+            },
+            {
+              "id": 1277,
+              "title": "ヴェノマニア公の狂気",
+              "liveVocals": []
+            },
+            {
+              "id": 1588,
+              "title": "悪食娘コンチータ",
+              "liveVocals": []
+            },
+            {
+              "id": 1590,
+              "title": "悪ノ娘",
+              "liveVocals": []
+            },
+            {
+              "id": 1358,
+              "title": "悪ノ召使",
+              "liveVocals": []
+            },
+            {
+              "id": 1612,
+              "title": "眠らせ姫からの贈り物",
+              "liveVocals": []
+            },
+            {
+              "id": 2808,
+              "title": "円尾坂の仕立屋",
+              "liveVocals": []
+            },
+            {
+              "id": 1598,
+              "title": "悪徳のジャッジメント",
+              "liveVocals": []
+            },
+            {
+              "id": 62774,
+              "title": "ネメシスの銃口",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
         {
-          "id": 315565,
-          "title": "FLASH",
-          "liveVocals": [],
-          "medleyNumber": "5"
-        },
-        {
-          "id": 486770,
-          "title": "黄昏を生きる",
-          "liveVocals": [],
-          "medleyNumber": "5"
+          "medleyNumber": "5",
+          "songs": [
+            {
+              "id": 315565,
+              "title": "FLASH",
+              "liveVocals": []
+            },
+            {
+              "id": 486770,
+              "title": "黄昏を生きる",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -45858,18 +45874,21 @@
       ],
       [
         {
-          "id": 8521,
-          "title": "rain stops, good-bye",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E2"
-        },
-        {
-          "id": 2532,
-          "title": "よつばのクローバー",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E2"
+          "medleyNumber": "E2",
+          "songs": [
+            {
+              "id": 8521,
+              "title": "rain stops, good-bye",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 2532,
+              "title": "よつばのクローバー",
+              "liveVocals": [],
+              "note": "アンコール"
+            }
+          ]
         }
       ],
       [
@@ -45893,18 +45912,21 @@
       ],
       [
         {
-          "id": 295872,
-          "title": "初音ミクの消失",
-          "liveVocals": [],
-          "medleyNumber": "2"
-        },
-        {
-          "id": 8215,
-          "title": "初音ミクの激唱",
-          "liveVocals": [
-            "初音ミク"
-          ],
-          "medleyNumber": "2"
+          "medleyNumber": "2",
+          "songs": [
+            {
+              "id": 295872,
+              "title": "初音ミクの消失",
+              "liveVocals": []
+            },
+            {
+              "id": 8215,
+              "title": "初音ミクの激唱",
+              "liveVocals": [
+                "初音ミク"
+              ]
+            }
+          ]
         }
       ],
       [
@@ -45942,94 +45964,95 @@
       ],
       [
         {
-          "id": 315565,
-          "title": "FLASH",
-          "liveVocals": [],
-          "medleyNumber": "7"
-        },
-        {
-          "id": 486770,
-          "title": "黄昏を生きる",
-          "liveVocals": [],
-          "medleyNumber": "7"
+          "medleyNumber": "7",
+          "songs": [
+            {
+              "id": 315565,
+              "title": "FLASH",
+              "liveVocals": []
+            },
+            {
+              "id": 486770,
+              "title": "黄昏を生きる",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
         {
-          "id": 1355,
-          "title": "みくみくにしてあげる♪【してやんよ】",
-          "liveVocals": [],
-          "medleyNumber": "8"
-        },
-        {
-          "id": 7235,
-          "title": "私の時間",
-          "liveVocals": [],
-          "medleyNumber": "8"
-        },
-        {
-          "id": 2913,
-          "title": "Starduster",
-          "liveVocals": [
-            "杉並児童合唱団"
-          ],
-          "medleyNumber": "8"
+          "medleyNumber": "8",
+          "songs": [
+            {
+              "id": 1355,
+              "title": "みくみくにしてあげる♪【してやんよ】",
+              "liveVocals": []
+            },
+            {
+              "id": 7235,
+              "title": "私の時間",
+              "liveVocals": []
+            },
+            {
+              "id": 2913,
+              "title": "Starduster",
+              "liveVocals": [
+                "杉並児童合唱団"
+              ]
+            }
+          ]
         }
       ],
       [
         {
-          "id": 75939,
-          "title": "七つの罪と罰",
-          "note": "合唱団（コーラス）",
-          "medleyNumber": "9"
-        },
-        {
-          "id": 1277,
-          "title": "ヴェノマニア公の狂気",
-          "note": "合唱団（コーラス）",
-          "medleyNumber": "9"
-        },
-        {
-          "id": 1588,
-          "title": "悪食娘コンチータ",
-          "note": "合唱団（コーラス）",
-          "medleyNumber": "9"
-        },
-        {
-          "id": 1590,
-          "title": "悪ノ娘",
-          "note": "合唱団（コーラス）",
-          "medleyNumber": "9"
-        },
-        {
-          "id": 1358,
-          "title": "悪ノ召使",
-          "note": "合唱団（コーラス）",
-          "medleyNumber": "9"
-        },
-        {
-          "id": 1612,
-          "title": "眠らせ姫からの贈り物",
-          "note": "合唱団（コーラス）",
-          "medleyNumber": "9"
-        },
-        {
-          "id": 2808,
-          "title": "円尾坂の仕立屋",
-          "note": "合唱団（コーラス）",
-          "medleyNumber": "9"
-        },
-        {
-          "id": 1598,
-          "title": "悪徳のジャッジメント",
-          "note": "合唱団（コーラス）",
-          "medleyNumber": "9"
-        },
-        {
-          "id": 62774,
-          "title": "ネメシスの銃口",
-          "note": "合唱団（コーラス）",
-          "medleyNumber": "9"
+          "medleyNumber": "9",
+          "songs": [
+            {
+              "id": 75939,
+              "title": "七つの罪と罰",
+              "note": "合唱団（コーラス）"
+            },
+            {
+              "id": 1277,
+              "title": "ヴェノマニア公の狂気",
+              "note": "合唱団（コーラス）"
+            },
+            {
+              "id": 1588,
+              "title": "悪食娘コンチータ",
+              "note": "合唱団（コーラス）"
+            },
+            {
+              "id": 1590,
+              "title": "悪ノ娘",
+              "note": "合唱団（コーラス）"
+            },
+            {
+              "id": 1358,
+              "title": "悪ノ召使",
+              "note": "合唱団（コーラス）"
+            },
+            {
+              "id": 1612,
+              "title": "眠らせ姫からの贈り物",
+              "note": "合唱団（コーラス）"
+            },
+            {
+              "id": 2808,
+              "title": "円尾坂の仕立屋",
+              "note": "合唱団（コーラス）"
+            },
+            {
+              "id": 1598,
+              "title": "悪徳のジャッジメント",
+              "note": "合唱団（コーラス）"
+            },
+            {
+              "id": 62774,
+              "title": "ネメシスの銃口",
+              "note": "合唱団（コーラス）"
+            }
+          ]
         }
       ],
       [
@@ -46134,22 +46157,24 @@
       ],
       [
         {
-          "id": 1360,
-          "title": "Just Be Friends",
-          "liveVocals": [],
-          "medleyNumber": "9"
-        },
-        {
-          "id": 3129,
-          "title": "ダブルラリアット",
-          "liveVocals": [],
-          "medleyNumber": "9"
-        },
-        {
-          "id": 20,
-          "title": "ワールズエンド・ダンスホール",
-          "liveVocals": [],
-          "medleyNumber": "9"
+          "medleyNumber": "9",
+          "songs": [
+            {
+              "id": 1360,
+              "title": "Just Be Friends",
+              "liveVocals": []
+            },
+            {
+              "id": 3129,
+              "title": "ダブルラリアット",
+              "liveVocals": []
+            },
+            {
+              "id": 20,
+              "title": "ワールズエンド・ダンスホール",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -46168,16 +46193,19 @@
       ],
       [
         {
-          "id": 341383,
-          "title": "カンタレラ",
-          "liveVocals": [],
-          "medleyNumber": "12"
-        },
-        {
-          "id": 7238,
-          "title": "サンドリヨン",
-          "liveVocals": [],
-          "medleyNumber": "12"
+          "medleyNumber": "12",
+          "songs": [
+            {
+              "id": 341383,
+              "title": "カンタレラ",
+              "liveVocals": []
+            },
+            {
+              "id": 7238,
+              "title": "サンドリヨン",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -46225,16 +46253,19 @@
       ],
       [
         {
-          "id": 20,
-          "title": "ワールズエンド・ダンスホール",
-          "liveVocals": [],
-          "medleyNumber": "2"
-        },
-        {
-          "id": 1435,
-          "title": "ルカルカ★ナイトフィーバー",
-          "liveVocals": [],
-          "medleyNumber": "2"
+          "medleyNumber": "2",
+          "songs": [
+            {
+              "id": 20,
+              "title": "ワールズエンド・ダンスホール",
+              "liveVocals": []
+            },
+            {
+              "id": 1435,
+              "title": "ルカルカ★ナイトフィーバー",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -46321,40 +46352,45 @@
       ],
       [
         {
-          "id": 2905,
-          "title": "Yellow",
-          "liveVocals": [],
-          "medleyNumber": "13"
-        },
-        {
-          "id": 45245,
-          "title": "DECORATOR",
-          "liveVocals": [],
-          "medleyNumber": "13"
-        },
-        {
-          "id": 251481,
-          "title": "Catch the Wave",
-          "liveVocals": [],
-          "medleyNumber": "13"
+          "medleyNumber": "13",
+          "songs": [
+            {
+              "id": 2905,
+              "title": "Yellow",
+              "liveVocals": []
+            },
+            {
+              "id": 45245,
+              "title": "DECORATOR",
+              "liveVocals": []
+            },
+            {
+              "id": 251481,
+              "title": "Catch the Wave",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
         {
-          "id": 341383,
-          "title": "カンタレラ",
-          "liveVocals": [],
-          "medleyNumber": "14"
-        },
-        {
-          "id": 7238,
-          "title": "サンドリヨン",
-          "liveVocals": [
-            "初音ミク",
-            "KAITO"
-          ],
-          "note": "合唱団（コーラス）",
-          "medleyNumber": "14"
+          "medleyNumber": "14",
+          "songs": [
+            {
+              "id": 341383,
+              "title": "カンタレラ",
+              "liveVocals": []
+            },
+            {
+              "id": 7238,
+              "title": "サンドリヨン",
+              "liveVocals": [
+                "初音ミク",
+                "KAITO"
+              ],
+              "note": "合唱団（コーラス）"
+            }
+          ]
         }
       ],
       [
@@ -46436,70 +46472,64 @@
       ],
       [
         {
-          "id": 47354,
-          "title": "好き！雪！本気マジック",
-          "liveVocals": [],
-          "medleyNumber": "6"
-        },
-        {
-          "id": 79094,
-          "title": "Snow Fairy Story",
-          "liveVocals": [],
-          "medleyNumber": "6"
-        },
-        {
-          "id": 109873,
-          "title": "雪がとける前に",
-          "liveVocals": [],
-          "medleyNumber": "6"
-        },
-        {
-          "id": 143132,
-          "title": "スターナイトスノウ",
-          "liveVocals": [],
-          "medleyNumber": "6"
-        },
-        {
-          "id": 178433,
-          "title": "四角い地球を丸くする",
-          "liveVocals": [],
-          "medleyNumber": "6"
-        },
-        {
-          "id": 215656,
-          "title": "アイ",
-          "liveVocals": [],
-          "medleyNumber": "6"
-        },
-        {
-          "id": 261660,
-          "title": "ぽかぽかの星",
-          "liveVocals": [],
-          "medleyNumber": "6"
-        },
-        {
-          "id": 303006,
-          "title": "Fondant Step",
-          "liveVocals": [],
-          "medleyNumber": "6"
-        },
-        {
-          "id": 371523,
-          "title": "君色マリンスノウ",
-          "liveVocals": [],
-          "medleyNumber": "6"
-        },
-        {
-          "id": 460669,
-          "title": "SnowMix♪",
-          "liveVocals": [],
-          "medleyNumber": "6"
-        },
-        {
-          "id": 552180,
-          "title": "ハッピーチートデー",
-          "liveVocals": [],
-          "medleyNumber": "6"
+          "medleyNumber": "6",
+          "songs": [
+            {
+              "id": 47354,
+              "title": "好き！雪！本気マジック",
+              "liveVocals": []
+            },
+            {
+              "id": 79094,
+              "title": "Snow Fairy Story",
+              "liveVocals": []
+            },
+            {
+              "id": 109873,
+              "title": "雪がとける前に",
+              "liveVocals": []
+            },
+            {
+              "id": 143132,
+              "title": "スターナイトスノウ",
+              "liveVocals": []
+            },
+            {
+              "id": 178433,
+              "title": "四角い地球を丸くする",
+              "liveVocals": []
+            },
+            {
+              "id": 215656,
+              "title": "アイ",
+              "liveVocals": []
+            },
+            {
+              "id": 261660,
+              "title": "ぽかぽかの星",
+              "liveVocals": []
+            },
+            {
+              "id": 303006,
+              "title": "Fondant Step",
+              "liveVocals": []
+            },
+            {
+              "id": 371523,
+              "title": "君色マリンスノウ",
+              "liveVocals": []
+            },
+            {
+              "id": 460669,
+              "title": "SnowMix♪",
+              "liveVocals": []
+            },
+            {
+              "id": 552180,
+              "title": "ハッピーチートデー",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -46608,16 +46638,19 @@
       ],
       [
         {
-          "id": 1590,
-          "title": "悪ノ娘",
-          "liveVocals": [],
-          "medleyNumber": "6"
-        },
-        {
-          "id": 1358,
-          "title": "悪ノ召使",
-          "liveVocals": [],
-          "medleyNumber": "6"
+          "medleyNumber": "6",
+          "songs": [
+            {
+              "id": 1590,
+              "title": "悪ノ娘",
+              "liveVocals": []
+            },
+            {
+              "id": 1358,
+              "title": "悪ノ召使",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -46629,16 +46662,19 @@
       ],
       [
         {
-          "id": 341383,
-          "title": "カンタレラ",
-          "liveVocals": [],
-          "medleyNumber": "8"
-        },
-        {
-          "id": 7238,
-          "title": "サンドリヨン",
-          "liveVocals": [],
-          "medleyNumber": "8"
+          "medleyNumber": "8",
+          "songs": [
+            {
+              "id": 341383,
+              "title": "カンタレラ",
+              "liveVocals": []
+            },
+            {
+              "id": 7238,
+              "title": "サンドリヨン",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -46740,28 +46776,29 @@
       ],
       [
         {
-          "id": 8682,
-          "title": "Bad ∞ End ∞ Night",
-          "liveVocals": [],
-          "medleyNumber": "8"
-        },
-        {
-          "id": 13724,
-          "title": "Crazy ∞ nighT",
-          "liveVocals": [],
-          "medleyNumber": "8"
-        },
-        {
-          "id": 22102,
-          "title": "Twilight ∞ nighT",
-          "liveVocals": [],
-          "medleyNumber": "8"
-        },
-        {
-          "id": 63660,
-          "title": "EveR ∞ LastinG ∞ NighT",
-          "liveVocals": [],
-          "medleyNumber": "8"
+          "medleyNumber": "8",
+          "songs": [
+            {
+              "id": 8682,
+              "title": "Bad ∞ End ∞ Night",
+              "liveVocals": []
+            },
+            {
+              "id": 13724,
+              "title": "Crazy ∞ nighT",
+              "liveVocals": []
+            },
+            {
+              "id": 22102,
+              "title": "Twilight ∞ nighT",
+              "liveVocals": []
+            },
+            {
+              "id": 63660,
+              "title": "EveR ∞ LastinG ∞ NighT",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -46838,24 +46875,27 @@
       ],
       [
         {
-          "id": 552,
-          "title": "ACUTE",
-          "liveVocals": [
-            "初音ミク",
-            "巡音ルカ",
-            "KAITO"
-          ],
-          "medleyNumber": "3"
-        },
-        {
-          "id": 553,
-          "title": "ReAct",
-          "liveVocals": [
-            "初音ミク",
-            "鏡音リン",
-            "鏡音レン"
-          ],
-          "medleyNumber": "3"
+          "medleyNumber": "3",
+          "songs": [
+            {
+              "id": 552,
+              "title": "ACUTE",
+              "liveVocals": [
+                "初音ミク",
+                "巡音ルカ",
+                "KAITO"
+              ]
+            },
+            {
+              "id": 553,
+              "title": "ReAct",
+              "liveVocals": [
+                "初音ミク",
+                "鏡音リン",
+                "鏡音レン"
+              ]
+            }
+          ]
         }
       ],
       [
@@ -46896,41 +46936,42 @@
       ],
       [
         {
-          "id": 1508,
-          "title": "裏表ラバーズ",
-          "liveVocals": [
-            "初音ミク",
-            "ヒトリエ"
-          ],
-          "medleyNumber": "7"
-        },
-        {
-          "id": 1501,
-          "title": "ローリンガール",
-          "liveVocals": [
-            "初音ミク",
-            "ヒトリエ"
-          ],
-          "medleyNumber": "7"
-        },
-        {
-          "id": 1500,
-          "title": "アンハッピーリフレイン",
-          "liveVocals": [
-            "初音ミク",
-            "ヒトリエ"
-          ],
-          "medleyNumber": "7"
-        },
-        {
-          "id": 20,
-          "title": "ワールズエンド・ダンスホール",
-          "liveVocals": [
-            "初音ミク",
-            "巡音ルカ",
-            "ヒトリエ"
-          ],
-          "medleyNumber": "7"
+          "medleyNumber": "7",
+          "songs": [
+            {
+              "id": 1508,
+              "title": "裏表ラバーズ",
+              "liveVocals": [
+                "初音ミク",
+                "ヒトリエ"
+              ]
+            },
+            {
+              "id": 1501,
+              "title": "ローリンガール",
+              "liveVocals": [
+                "初音ミク",
+                "ヒトリエ"
+              ]
+            },
+            {
+              "id": 1500,
+              "title": "アンハッピーリフレイン",
+              "liveVocals": [
+                "初音ミク",
+                "ヒトリエ"
+              ]
+            },
+            {
+              "id": 20,
+              "title": "ワールズエンド・ダンスホール",
+              "liveVocals": [
+                "初音ミク",
+                "巡音ルカ",
+                "ヒトリエ"
+              ]
+            }
+          ]
         }
       ],
       [
@@ -46972,102 +47013,93 @@
       ],
       [
         {
-          "id": 4083,
-          "title": "ぽっぴっぽー",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E3"
-        },
-        {
-          "id": 136884,
-          "title": "未来序曲",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E3"
-        },
-        {
-          "id": 220960,
-          "title": "メモリ",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E3"
-        },
-        {
-          "id": 251477,
-          "title": "ガールズフレンドシップ",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E3"
-        },
-        {
-          "id": 214844,
-          "title": "たいせつなこと",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E3"
-        },
-        {
-          "id": 9035,
-          "title": "ピアノ×フォルテ×スキャンダル",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E3"
-        },
-        {
-          "id": 293595,
-          "title": "舞台",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E3"
-        },
-        {
-          "id": 381464,
-          "title": "怪人",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E3"
-        },
-        {
-          "id": 436413,
-          "title": "青を焚べて",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E3"
-        },
-        {
-          "id": 1590,
-          "title": "悪ノ娘",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E3"
-        },
-        {
-          "id": 1358,
-          "title": "悪ノ召使",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E3"
-        },
-        {
-          "id": 630477,
-          "title": "ヴィーナス",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E3"
-        },
-        {
-          "id": 14480,
-          "title": "39",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E3"
-        },
-        {
-          "id": 4083,
-          "title": "ぽっぴっぽー（Grand Finale）",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E3"
+          "medleyNumber": "E3",
+          "songs": [
+            {
+              "id": 4083,
+              "title": "ぽっぴっぽー",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 136884,
+              "title": "未来序曲",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 220960,
+              "title": "メモリ",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 251477,
+              "title": "ガールズフレンドシップ",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 214844,
+              "title": "たいせつなこと",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 9035,
+              "title": "ピアノ×フォルテ×スキャンダル",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 293595,
+              "title": "舞台",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 381464,
+              "title": "怪人",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 436413,
+              "title": "青を焚べて",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 1590,
+              "title": "悪ノ娘",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 1358,
+              "title": "悪ノ召使",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 630477,
+              "title": "ヴィーナス",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 14480,
+              "title": "39",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 4083,
+              "title": "ぽっぴっぽー（Grand Finale）",
+              "liveVocals": [],
+              "note": "アンコール"
+            }
+          ]
         }
       ],
       [
@@ -47148,28 +47180,29 @@
       ],
       [
         {
-          "id": 495802,
-          "title": "天樂 -双響-",
-          "liveVocals": [],
-          "medleyNumber": "8"
-        },
-        {
-          "id": 58632,
-          "title": "ツギハギスタッカート",
-          "liveVocals": [],
-          "medleyNumber": "8"
-        },
-        {
-          "id": 178226,
-          "title": "メルティランドナイトメア",
-          "liveVocals": [],
-          "medleyNumber": "8"
-        },
-        {
-          "id": 25667,
-          "title": "愛して愛して愛して",
-          "liveVocals": [],
-          "medleyNumber": "8"
+          "medleyNumber": "8",
+          "songs": [
+            {
+              "id": 495802,
+              "title": "天樂 -双響-",
+              "liveVocals": []
+            },
+            {
+              "id": 58632,
+              "title": "ツギハギスタッカート",
+              "liveVocals": []
+            },
+            {
+              "id": 178226,
+              "title": "メルティランドナイトメア",
+              "liveVocals": []
+            },
+            {
+              "id": 25667,
+              "title": "愛して愛して愛して",
+              "liveVocals": []
+            }
+          ]
         }
       ],
       [
@@ -47339,18 +47372,21 @@
       ],
       [
         {
-          "id": 638,
-          "title": "Ievan Polkka",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E2"
-        },
-        {
-          "id": 4083,
-          "title": "ぽっぴっぽー",
-          "liveVocals": [],
-          "note": "アンコール",
-          "medleyNumber": "E2"
+          "medleyNumber": "E2",
+          "songs": [
+            {
+              "id": 638,
+              "title": "Ievan Polkka",
+              "liveVocals": [],
+              "note": "アンコール"
+            },
+            {
+              "id": 4083,
+              "title": "ぽっぴっぽー",
+              "liveVocals": [],
+              "note": "アンコール"
+            }
+          ]
         }
       ],
       [

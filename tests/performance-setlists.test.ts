@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   buildPerformanceSetlists,
+  curatedMedleyTitle,
   formatSetlistNumber,
   parsePerformanceSetlistCuration,
   medleyRemarkSpans,
@@ -450,6 +451,136 @@ describe('wiki-sourced setlists and statuses', () => {
     expect(() => validateCurationAgainstCatalog(curation, base, reviewRotations(base))).toThrow(/unknown song/)
   })
 
+  it('propagates dedicated medley names and keeps the source fallback for unnamed medleys', () => {
+    const base = catalog()
+    base.songLists = [songList(6571)]
+    base.performances = [
+      performance({ id: 1859, name: 'MIKU EXPO 2016 Seattle', song_list_id: 6571, start_date: '2016-04-23' }),
+    ]
+    base.songs = [song(100, 'a'), song(101, 'b'), song(102, 'c'), song(103, 'd'), song(104, 'e')]
+    const curation = parsePerformanceSetlistCuration({
+      version: 1,
+      performances: {
+        1859: {
+          setlist: {
+            source: 'https://w.atwiki.jp/hmiku/pages/1.html',
+            title: 'Wiki list',
+            accessedAt: '2026-11-05',
+            confidence: 'medium',
+            songs: [
+              { id: 100, title: 'a', note: '初披露' },
+              {
+                medleyNumber: '2',
+                name: 'Named medley',
+                songs: [
+                  { id: 101, title: 'b', note: '歌唱未確認' },
+                  { id: 102, title: 'c', note: '歌唱未確認' },
+                ],
+              },
+              {
+                medleyNumber: '3',
+                songs: [
+                  { id: 103, title: 'd' },
+                  { id: 104, title: 'e' },
+                ],
+              },
+            ],
+          },
+        },
+      },
+    })
+    const build = buildPerformanceSetlists(base, reviewRotations(base), curation)
+    const items = build.items.filter((row) => row.performance_id === 1859)
+    expect(items.map((row) => [row.song_id, row.medleyPart?.number, row.medleyPart?.position, row.notes])).toEqual([
+      [100, undefined, undefined, '初披露'],
+      [101, '2', 1, '歌唱未確認'],
+      [102, '2', 2, '歌唱未確認'],
+      [103, '3', 1, null],
+      [104, '3', 2, null],
+    ])
+    expect(build.medleys.map((row) => row.name)).toEqual(['Named medley', 'Wiki list #3'])
+    expect(build.medleySongs.map((row) => row.song_id)).toEqual([101, 102, 103, 104])
+  })
+
+  it('reads medley names from programme 2D slots and their per-show overrides', () => {
+    const base = catalog()
+    base.songLists = [songList(1)]
+    base.performances = [
+      performance({ id: 1, name: 'Symphony', song_list_id: 1, series_id: 256, start_date: '2024-01-01' }),
+    ]
+    base.songs = [song(1, 'a'), song(2, 'b'), song(3, 'c'), song(4, 'd'), song(5, 'e'), song(6, 'f'), song(7, 'g')]
+    const curation = parsePerformanceSetlistCuration({
+      version: 1,
+      programmes: {
+        base: [
+          [{ id: 1, title: 'a' }],
+          [{ medleyNumber: '2', name: 'Base medley', songs: [{ id: 2, title: 'b' }, { id: 3, title: 'c' }] }],
+          [{ medleyNumber: '3', name: 'Kept medley', songs: [{ id: 4, title: 'd' }, { id: 5, title: 'e' }] }],
+        ],
+      },
+      performances: {
+        1: {
+          setlist: {
+            source: 'https://w.atwiki.jp/hmiku/pages/1.html',
+            title: 'Wiki list',
+            accessedAt: '2026-11-05',
+            confidence: 'medium',
+            bindings: {
+              '1:2024-01-01': {
+                programmeId: 'base',
+                overrides: {
+                  2: [{ medleyNumber: '2', name: 'Override medley', songs: [{ id: 6, title: 'f' }, { id: 7, title: 'g' }] }],
+                },
+              },
+            },
+          },
+        },
+      },
+    })
+    const build = buildPerformanceSetlists(base, reviewRotations(base), curation)
+    expect(build.items.filter((row) => row.performance_id === 1).map((row) => [row.song_id, row.source_position, row.medleyPart?.number])).toEqual([
+      [1, 1, undefined],
+      [6, 2, '2'],
+      [7, 2, '2'],
+      [4, 3, '3'],
+      [5, 3, '3'],
+    ])
+    expect(build.medleys.map((row) => row.name)).toEqual(['Override medley', 'Kept medley'])
+  })
+
+  it('validates medley objects and rejects song-level medley fields', () => {
+    const parseSongs = (songs: unknown[]) =>
+      parsePerformanceSetlistCuration({
+        version: 1,
+        performances: {
+          1: {
+            setlist: {
+              source: 'https://example.org/list',
+              title: 'Wiki list',
+              accessedAt: '2026-11-05',
+              confidence: 'high',
+              songs,
+            },
+          },
+        },
+      })
+    expect(() => parseSongs([
+      { id: 1, title: 'a' },
+      { id: 2, title: 'b', medleyNumber: '2' },
+    ])).toThrow(/medley fields/)
+    expect(() => parseSongs([
+      { medleyNumber: '2', name: ' ', songs: [{ id: 1, title: 'a' }, { id: 2, title: 'b' }] },
+    ])).toThrow(/name must be non-empty/)
+    expect(() => parseSongs([{ medleyNumber: '2', songs: [{ id: 1, title: 'a' }] }])).toThrow(/at least two songs/)
+    expect(() => parseSongs([
+      { medleyNumber: '2', songs: [{ id: 1, title: 'a' }, { id: 2, title: 'b' }] },
+      { medleyNumber: '2', songs: [{ id: 3, title: 'c' }, { id: 4, title: 'd' }] },
+    ])).toThrow(/Duplicate medley/)
+    expect(() => parseSongs([
+      { medleyNumber: 'X', songs: [{ id: 1, title: 'a' }, { id: 2, title: 'b' }] },
+    ])).toThrow(/Invalid medley number/)
+  })
+
   it('gives a performance without a VocaDB list a wiki setlist', () => {
     const base = mikuWithYou2019()
     // 3753 loses its upstream list, so the wiki table is the only source.
@@ -703,6 +834,20 @@ describe('formatSetlistNumber', () => {
     expect(formatSetlistNumber('EN1')).toBe('EN1')
     expect(formatSetlistNumber('A')).toBe('A')
     expect(formatSetlistNumber('')).toBe('')
+  })
+})
+
+describe('curatedMedleyTitle', () => {
+  it('returns only a dedicated medley name, not the source fallback label', () => {
+    const catalogWithMedleys = {
+      medleys: [
+        { id: 1, name: 'Named medley', note: null, source_url: 'https://example.org' },
+        { id: 2, name: 'Wiki list #3', note: null, source_url: 'https://example.org' },
+      ],
+    }
+    expect(curatedMedleyTitle(catalogWithMedleys, { id: 1, number: '2', position: 1 })).toBe('Named medley')
+    expect(curatedMedleyTitle(catalogWithMedleys, { id: 2, number: '3', position: 1 })).toBeNull()
+    expect(curatedMedleyTitle(catalogWithMedleys, { id: 99, number: '4', position: 1 })).toBeNull()
   })
 })
 
