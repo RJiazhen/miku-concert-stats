@@ -150,7 +150,7 @@ uv run .agents/skills/update-concert-data/scripts/wiki-setlists-source.py     # 
 uv run .agents/skills/update-concert-data/scripts/fetch-wiki-songs.py         # 缺失曲名 → data/wiki-songs.json + 0009
 pnpm build:catalog                         # 让 0009 的歌进 catalog
 uv run .agents/skills/update-concert-data/scripts/build-setlist-curation.py   # → data/performance-setlists.json
-pnpm derive:setlists                       # → data/increments/0008-*.sql
+pnpm derive:setlists                       # 校验派生层（不再生成 SQL 文件）
 pnpm build:catalog                         # 站点实际加载的 catalog
 pnpm report:setlist                        # docs/reports/setlist-differences（改数据后必跑）
 ```
@@ -170,7 +170,7 @@ pnpm report:setlist                        # docs/reports/setlist-differences（
 ## 7. 验收
 
 ```bash
-pnpm derive:setlists --check        # 生成物是否最新
+pnpm derive:setlists --check        # 派生层能否正常生成
 pnpm report:setlist --check         # 差异报告是否过期（第 6 节已重生成）
 NUXT_IGNORE_LOCK=1 pnpm test
 NUXT_IGNORE_LOCK=1 pnpm lint

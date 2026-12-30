@@ -5,6 +5,7 @@ import {
   type CuratedNoShowDates,
   type ShowHalf,
 } from './event-schedule.ts'
+import { parseMedleyProgrammeNumber } from './medley-programme.ts'
 import type { RotationReview } from './rotation.ts'
 import type { Catalog, SetlistConfidence, SetlistResolution } from './types.ts'
 
@@ -370,7 +371,7 @@ const parsePerformanceCuration = (value: unknown, performanceId: number, program
     /** Parses one medley object and expands its parts with the medley number and name attached. */
     const parseMedley = (entry: Record<string, unknown>): CuratedSetlistSong[] => {
       const medleyNumber = entry.medleyNumber
-      if (typeof medleyNumber !== 'string' || !/^E?[1-9]\d*$/.test(medleyNumber)) {
+      if (typeof medleyNumber !== 'string' || parseMedleyProgrammeNumber(medleyNumber) === null) {
         throw new Error(`Invalid medley number in performance ${performanceId}`)
       }
       let name: string | undefined
@@ -399,7 +400,7 @@ const parsePerformanceCuration = (value: unknown, performanceId: number, program
           continue
         }
         const entry = item as Record<string, unknown>
-        if (typeof entry.medleyNumber === 'string' && /^E?[1-9]\d*$/.test(entry.medleyNumber)) {
+        if (typeof entry.medleyNumber === 'string' && parseMedleyProgrammeNumber(entry.medleyNumber) !== null) {
           if (medleyNumbers.has(entry.medleyNumber)) {
             throw new Error(`Duplicate medley ${entry.medleyNumber} in ${label}`)
           }

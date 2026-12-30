@@ -217,12 +217,12 @@ describe('committed catalog', () => {
       for (const id of [2520, 2521, 2523]) {
         expect(itemsOf(id).some((row) => /メドレー|[①②]/u.test(row.notes ?? ''))).toBe(false)
       }
-      // Unnamed medleys keep the generated source #number fallback.
-      expect(medleyOf(2523, '13').map((row) => row.name)).toEqual([
-        '初音ミク Wiki：初音ミクライブパーティー 2011 Tokyo（东京） #13',
-      ])
+      // Unnamed medleys keep a short generated label, marked as generated on the row.
+      expect(medleyOf(2523, '13').map((row) => row.name)).toEqual(['メドレー 13'])
+      expect(medleyOf(2523, '13').map((row) => row.note)).toEqual(['generated'])
       // Dedicated medley names replace the fallback, including a per-show override.
       expect(medleyOf(2870, '3').map((row) => row.name)).toEqual(['巡音ルカメドレー'])
+      expect(medleyOf(2870, '3').map((row) => row.note)).toEqual([null])
       expect(medleyOf(2871, '10').map((row) => row.name)).toEqual(['Christmas special'])
       expect(medleyOf(2957, '3').map((row) => row.name)).toEqual(['2007年楽曲ヒストリー'])
       // Song-specific notes survive while the medley marker and name leave the note.

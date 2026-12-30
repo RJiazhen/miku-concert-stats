@@ -28,7 +28,7 @@ Terminology:
 
 **What we saw**: Wiki page `71517` marks four slot swaps as `A日程` / `B日程` — A = London · Amsterdam · Düsseldorf · Madrid day 1 · Lisbon; B = Brussels · Berlin · Paris · Madrid day 2. `data/wiki-raw/expo2026-eu.json` and the `wiki_raw_spec.py` markers carried that split, but the derived layer had never been rebuilt, so every European stop got the A-only songs and Madrid's two days shared one programme.
 
-**Fix**: Rebuild `data/performance-setlists.json` + `0008-performance-setlists.sql` from the marked table. Brussels / Berlin / Paris now take the B songs at slots 4, 8, 14, 17, and Madrid keeps one programme per day.
+**Fix**: Rebuild `data/performance-setlists.json` from the marked table; the setlist layer is derived from it while the catalog is built. Brussels / Berlin / Paris now take the B songs at slots 4, 8, 14, 17, and Madrid keeps one programme per day.
 
 **Verify**: `tests/expo-2026-europe-rotations.test.ts` pins the two programmes, the four swapped slots, and Madrid's two 场次.
 

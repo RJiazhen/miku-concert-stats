@@ -277,7 +277,7 @@ Related concert links are classified but not rendered on the homepage in any loc
 
 External comparison sites may be used only as a private research aid to notice missing or inverted facts. They are not recorded in this repository as sources, citations, or provenance links. Every kept change must stand on an official page or on a primary/independent source already used by the catalog (typically 初音ミク Wiki for programmes). Official schedule pages are not song-order proof.
 
-`data/performance-setlists.json` remains the curated source of truth; `data/increments/0008-performance-setlists.sql` is regenerated with `pnpm derive:setlists` and is not hand-edited. Existing song IDs and wiki setlist objects are preserved. Barcelona 2020 (performance 2790) stays without a curated setlist because four recording identities are still unresolved.
+`data/performance-setlists.json` remains the curated source of truth; the setlist layer is derived from it while the catalog is built, so no derived SQL is committed. Existing song IDs and wiki setlist objects are preserved. Barcelona 2020 (performance 2790) stays without a curated setlist because four recording identities are still unresolved.
 
 Two counting rules must be reported separately: **derived show rows** are `performance_show_setlists` length, while **index / site-wide 场次** comes from `showCountsByPerformance` (derived schedules win; performances with no derived rows fall back to the note/date-range schedule). A gap between them is a counting-semantics difference, not two databases.
 

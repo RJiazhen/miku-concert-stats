@@ -46,9 +46,9 @@ disable-model-invocation: true
 | `data/wiki-repertoire.json` | catalog 和 VocaDB 都没有的曲目：类别、作曲者、备注、保留 id | **手改** |
 | `data/performance-setlists.json` | 每个演出的 `setlist` / `slots` / `sources` / `note` | `build-setlist-curation.py` |
 | `data/setlist-remarks.json` | 歌单备注列的译文。键是行上存的原文；缺的语言按 §6 降级 | 手改，见 §6「读者看到的备注」 |
-| `data/increments/0008-performance-setlists.sql` | 派生层（`performance_setlists` 等 4 张表） | `pnpm derive:setlists` |
+| `data/performance-setlists.json` → 派生层 | 演出层派生（`performance_setlists` 等 4 张表），构建 catalog 时渲染，不落 SQL 文件 | `pnpm derive:setlists` |
 
-`0008` 和 `0009` 都是生成物：不要手改，改上游再重跑。
+`0009` 和派生层都是生成物：不要手改，改上游再重跑。
 
 ## 2. 跑一遍的顺序
 
@@ -57,7 +57,7 @@ uv run .agents/skills/update-concert-data/scripts/wiki-setlists-source.py      #
 uv run .agents/skills/update-concert-data/scripts/fetch-wiki-songs.py          # 缺失曲名 → data/wiki-songs.json + 0009
 pnpm build:catalog                          # 让 0009 的歌进 catalog
 uv run .agents/skills/update-concert-data/scripts/build-setlist-curation.py    # → data/performance-setlists.json
-pnpm derive:setlists                        # → data/increments/0008-*.sql
+pnpm derive:setlists                        # 校验派生层（不再生成 SQL 文件）
 pnpm build:catalog
 pnpm test && pnpm lint && pnpm typecheck
 ```
@@ -66,8 +66,8 @@ pnpm test && pnpm lint && pnpm typecheck
 最后一次产出站点实际加载的 `catalog.sqlite(.gz)`。
 
 两个生成脚本都幂等：连跑两次，`data/wiki-setlists.json` 与 `data/performance-setlists.json`
-的 `git diff` 应为空。（`0008` 首行的 `Generated:` 时间戳每次都会变，用 `pnpm derive:setlists --check`
-判断它是否过期，别看 diff。）
+的 `git diff` 应为空。派生层没有落盘文件：用 `pnpm derive:setlists` 看统计，
+用 `pnpm derive:setlists --sql` 看它渲染出的 SQL。
 
 ## 3. 抓百科表格
 

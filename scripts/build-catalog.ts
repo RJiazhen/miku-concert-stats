@@ -1,37 +1,24 @@
-import { mkdirSync, readdirSync, readFileSync, copyFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, copyFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { gzipSync } from 'node:zlib'
 import Database from 'better-sqlite3'
 import { fileURLToPath } from 'node:url'
 import { buildApiFiles } from './build-api.ts'
+import { applyCatalogLayers, repoRoot } from './catalog-layers.ts'
 
 const require = createRequire(import.meta.url)
 
-/** Repository root, whether this file is run from tsx or compiled output. */
-export const repoRoot = (): string => {
-  return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-}
+export { repoRoot }
 
 /**
- * Applies schema.sql and every increment in lexical order.
- * `skip` leaves named increments out, so a generator can read the catalog before its own output.
+ * Applies schema.sql and every catalog layer in lexical slot order.
+ * The committed increments and the layers derived from the JSON sources are applied
+ * together, so every reader of the catalog sees the same rows.
+ * `skip` leaves named layers out, so a generator can read the catalog before its own output.
  */
 export const applyCatalogSql = (db: Database.Database, root = repoRoot(), skip: readonly string[] = []): void => {
-  const schema = readFileSync(path.join(root, 'data', 'schema.sql'), 'utf8')
-  db.exec(schema)
-  const directory = path.join(root, 'data', 'increments')
-  let files: string[] = []
-  try {
-    files = readdirSync(directory).filter((name) => name.endsWith('.sql')).sort()
-  } catch (error) {
-    const missing = error instanceof Error && 'code' in error && error.code === 'ENOENT'
-    if (!missing) throw error
-  }
-  for (const name of files) {
-    if (skip.includes(name)) continue
-    db.exec(readFileSync(path.join(directory, name), 'utf8'))
-  }
+  applyCatalogLayers(db, root, skip)
 }
 
 /** Copies sql.js wasm next to the sqlite file the browser fetches. */

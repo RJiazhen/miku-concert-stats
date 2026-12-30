@@ -4,6 +4,7 @@ import {
   showsForNotes,
   type PerformanceShow,
 } from './event-schedule.ts'
+import { generatedMedleyName, GENERATED_MEDLEY_NOTE } from './medley-programme.ts'
 import { reviewRotations, type ResolvedRotationLine, type RotationReview } from './rotation.ts'
 import type {
   Catalog,
@@ -125,7 +126,7 @@ export const buildPerformanceSetlists = (
 
   // Medley ids must be stable: number them in (song list, position) order.
   const medleyByKey = new Map<string, number>()
-  const medleyNames = new Map<number, { name: string; url: string }>()
+  const medleyNames = new Map<number, { name: string; url: string; generated: boolean }>()
   const curatedParts: MedleySongRow[] = []
   let nextMedleyId = 1
 
@@ -202,7 +203,11 @@ export const buildPerformanceSetlists = (
               part = 0
             }
             const id = groups.get(number)!
-            medleyNames.set(id, { name: song.medleyName ?? `${curatedSetlist.title} #${number}`, url: curatedSetlist.source })
+            medleyNames.set(id, {
+              name: song.medleyName ?? generatedMedleyName(number),
+              url: curatedSetlist.source,
+              generated: song.medleyName === undefined,
+            })
             medleyPart = { id, number, position: ++part }
             curatedParts.push({ medley_id: id, position: part, song_id: song.id })
           }
@@ -274,6 +279,7 @@ export const buildPerformanceSetlists = (
           medleyNames.set(medleyId, {
             name: catalog.songs.find((row) => row.id === line.listedSongId)?.name ?? String(line.listedSongId),
             url: catalog.songs.find((row) => row.id === line.listedSongId)?.source_url ?? '',
+            generated: false,
           })
         }
         addItem(show.key, {
@@ -482,7 +488,13 @@ export const buildPerformanceSetlists = (
 
   const medleys = [...medleyNames.entries()]
     .sort((left, right) => left[0] - right[0])
-    .map(([id, entry]) => ({ id, name: entry.name, note: null, source_url: entry.url }))
+    .map(([id, entry]) => ({
+      id,
+      name: entry.name,
+      // A generated name is not a medley title, so the row says so instead of the page guessing.
+      note: entry.generated ? GENERATED_MEDLEY_NOTE : null,
+      source_url: entry.url,
+    }))
   const medleySongs = [...medleyByKey.entries()]
     .map(([key, id]) => {
       const [listId, position] = key.split(':').map(Number)

@@ -1,6 +1,7 @@
 import type { Translate } from './i18n/index.ts'
 import { showSlotOrder, performanceSchedules, type PerformanceShow } from './event-schedule.ts'
 import { performanceDateLabel, performanceStatusOf } from './performance-date-label.ts'
+import { isGeneratedMedley } from './medley-programme.ts'
 import type { RotationReview } from './rotation.ts'
 import type { Catalog, PerformanceShowSetlistItemRow, PerformanceShowSetlistRow } from './types.ts'
 
@@ -203,8 +204,8 @@ export type SetlistProgrammeRow = {
 
 /**
  * Dedicated subtitle of one curated medley group, or null for an unnamed medley.
- * Unnamed derived medleys keep a `<source title> #<number>` fallback in `medleys.name`;
- * that generated label is not a medley title, so the table does not print it as a remark.
+ * A medley the source did not name carries a generated label; that label is not a medley
+ * title, so the table does not print it as a remark.
  */
 export const curatedMedleyTitle = (
   catalog: Pick<Catalog, 'medleys'>,
@@ -212,7 +213,7 @@ export const curatedMedleyTitle = (
 ): string | null => {
   const medley = catalog.medleys.find((row) => row.id === medleyPart.id)
   if (medley === undefined) return null
-  return medley.name.endsWith(` #${medleyPart.number}`) ? null : medley.name
+  return isGeneratedMedley(medley.note) ? null : medley.name
 }
 
 /** Medley numbers present on one printed row, in first-seen order. */

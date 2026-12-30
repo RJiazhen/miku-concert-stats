@@ -2079,11 +2079,11 @@ export default {
     en: 'Usually maintained via performance-setlists.json + derive:setlists.',
   },
   'raw.warn.performance_setlists': {
-    zh: '由 derive:setlists 派生；编辑写入 0011，之后可能需要重新派生。',
-    'zh-Hant': '由 derive:setlists 衍生；編輯寫入 0011，之後可能需要重新衍生。',
-    ja: 'derive:setlists で派生されます。編集は 0011 に入り、後で再派生が必要になることがあります。',
-    ko: 'derive:setlists가 파생합니다. 편집은 0011에 쓰이며 나중에 다시 파생해야 할 수 있습니다.',
-    en: 'Derived by derive:setlists; edits land in 0011 and may need a re-derive later.',
+    zh: '由 JSON 源在构建 catalog 时派生；编辑写入 0011。',
+    'zh-Hant': '由 JSON 源在構建 catalog 時衍生；編輯寫入 0011。',
+    ja: 'JSON ソースから catalog 構築時に派生されます。編集は 0011 に入ります。',
+    ko: 'JSON 소스에서 catalog 빌드 시 파생됩니다. 편집은 0011에 기록됩니다.',
+    en: 'Derived from the JSON sources while the catalog is built; edits land in 0011.',
   },
   'raw.warn.performance_show_setlist_items': {
     zh: '派生场次曲目；优先改源 JSON 或再跑 derive:setlists。',

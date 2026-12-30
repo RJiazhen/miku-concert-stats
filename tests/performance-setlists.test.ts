@@ -498,7 +498,8 @@ describe('wiki-sourced setlists and statuses', () => {
       [103, '3', 1, null],
       [104, '3', 2, null],
     ])
-    expect(build.medleys.map((row) => row.name)).toEqual(['Named medley', 'Wiki list #3'])
+    expect(build.medleys.map((row) => row.name)).toEqual(['Named medley', 'メドレー 3'])
+    expect(build.medleys.map((row) => row.note)).toEqual([null, 'generated'])
     expect(build.medleySongs.map((row) => row.song_id)).toEqual([101, 102, 103, 104])
   })
 
@@ -838,11 +839,11 @@ describe('formatSetlistNumber', () => {
 })
 
 describe('curatedMedleyTitle', () => {
-  it('returns only a dedicated medley name, not the source fallback label', () => {
+  it('returns only a dedicated medley name, not the generated label', () => {
     const catalogWithMedleys = {
       medleys: [
         { id: 1, name: 'Named medley', note: null, source_url: 'https://example.org' },
-        { id: 2, name: 'Wiki list #3', note: null, source_url: 'https://example.org' },
+        { id: 2, name: 'メドレー 3', note: 'generated', source_url: 'https://example.org' },
       ],
     }
     expect(curatedMedleyTitle(catalogWithMedleys, { id: 1, number: '2', position: 1 })).toBe('Named medley')

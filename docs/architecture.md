@@ -26,10 +26,10 @@ Each warm Worker remembers Cloudflare quota errors for ten minutes and temporary
 
 | Path | Role |
 | --- | --- |
-| `data/schema.sql` + `data/increments/` | Source of truth for the catalog |
+| `data/schema.sql` + `data/increments/` + `data/*.json` | Source of truth for the catalog: committed increments plus the JSON sources the derived layers are rendered from |
 | `data/tours.json` + `shared/tours.ts` | Hand registry of tours and which 演出 belong to each; tour detail paths |
-| `data/performance-setlists.json` → `programmes` | Each show key in `setlist.bindings` selects one `programmeId`. Missing or null bindings in this mode have no tracks. Each base slot contains one song or a dedicated medley object (`medleyNumber`, optional `name`, `songs[]`); the same medley object works inline in flat `songs` and `slots` arrays. A one-based `overrides` entry replaces that slot, with an empty array for omission or an empty base slot for an optional addition. Derivation stores the programme ID on the show and the slot in `source_position`, and writes a dedicated medley `name` into derived `medleys.name` (falling back to `<source title> #<number>` only when unnamed). Tour tabs collect populated shows by ID. Legacy imports retain sequence grouping. |
-| `data/tour-programmes.json` + `shared/tour-programme.ts` | Optional tour-level setlist skeleton (`tour_setlists` / `tour_shows` / `tour_setlist_alts`); curated `when_display` notes; `vp run derive:tour-programmes` → `0015` and overlays covered `performance_show_setlist_*` rows |
+| `data/performance-setlists.json` → `programmes` | Each show key in `setlist.bindings` selects one `programmeId`. Missing or null bindings in this mode have no tracks. Each base slot contains one song or a dedicated medley object (`medleyNumber`, optional `name`, `songs[]`); the same medley object works inline in flat `songs` and `slots` arrays. A one-based `overrides` entry replaces that slot, with an empty array for omission or an empty base slot for an optional addition. Derivation stores the programme ID on the show and the slot in `source_position`, and writes a dedicated medley `name` into derived `medleys.name` (a medley the source did not name keeps the short generated label `メドレー <number>`, marked in `medleys.note`). Tour tabs collect populated shows by ID. Legacy imports retain sequence grouping. |
+| `data/tour-programmes.json` + `shared/tour-programme.ts` | Optional tour-level setlist skeleton (`tour_setlists` / `tour_shows` / `tour_setlist_alts`); curated `when_display` notes; the tour programme layer is derived while the catalog is built and overlays covered `performance_show_setlist_*` rows |
 | `data/tour-posters.json` | Tour poster provenance (`posters[]` per tour). Optional `carouselYPercent` (0–100) sets homepage banner `object-position` Y. Originals in `public/posters/originals/`; packaged WebP previews via `vp run posters:package` (max width 1800). UI shows the first poster; fullscreen uses `originalSrc`. Source rank: official vertical → horizontal → site OG → cleaned screenshot → homemade (`poster-intake/README.md`). Homepage banner and `/tours/{id}` resolve 演出 → tour → poster. Tune Y at `/dev/carousel-poster-y` (dev-only) |
 | `data/poster-artworks.json` | Generated index: every packaged poster path → one artwork id (hashed from the file bytes, so tours reusing one image through different paths share an id) and → its pixel size. Written by `scripts/poster-artworks.ts` (`vp run posters:artworks`, also run by `posters:package` / `prebuild`). The poster wall reads it via `shared/poster-artworks.ts`: artwork ids keep equal posters off one row, sizes give every slot (and its skeleton) the correct aspect before any image downloads |
 | `scripts/vocadb/*`, derive/report scripts | Offline data pipeline |
@@ -63,6 +63,8 @@ UI languages: `zh` / `zh-Hant` / `ja` / `ko` / `en` (`i18n/modules/` → split J
 ```mermaid
 flowchart LR
   increments[data/increments SQL] --> build[build-catalog]
+  json[data JSON sources] --> derive[derived layers rendered at build time]
+  derive --> build
   build --> sqlite[catalog.sqlite]
   sqlite --> browser[Browser sql.js]
   browser --> shared[shared stats]

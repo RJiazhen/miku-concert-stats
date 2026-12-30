@@ -363,7 +363,7 @@ export const RAW_DATASETS: readonly RawDataset[] = [
     ],
     {
       derived: true,
-      warning: 'Derived by derive:setlists; edits land in 0011 and may need a re-derive later.',
+      warning: 'Derived from the JSON sources while the catalog is built; edits land in 0011.',
     },
   ),
   catalogTable(

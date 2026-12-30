@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { decideMedley } from '../shared/medley.ts'
+import {
+  formatMedleyProgrammeNumber,
+  generatedMedleyName,
+  isGeneratedMedley,
+  parseMedleyProgrammeNumber,
+} from '../shared/medley-programme.ts'
 
 describe('decideMedley', () => {
   it('keeps a non-mashup as the listed song', () => {
@@ -27,5 +33,30 @@ describe('decideMedley', () => {
       webLinkUrls: ['https://vocadb.net/S/99'],
     })
     expect(decision.kind).toBe('quarantine')
+  })
+})
+
+describe('medley programme numbers', () => {
+  it('reads the printed slot and the encore flag', () => {
+    expect(parseMedleyProgrammeNumber('12')).toEqual({ number: 12, encore: false })
+    expect(parseMedleyProgrammeNumber('E1')).toEqual({ number: 1, encore: true })
+  })
+
+  it('rejects any spelling but the canonical one', () => {
+    expect(parseMedleyProgrammeNumber('e1')).toBeNull()
+    expect(parseMedleyProgrammeNumber('E01')).toBeNull()
+    expect(parseMedleyProgrammeNumber('0')).toBeNull()
+    expect(parseMedleyProgrammeNumber('Encore')).toBeNull()
+  })
+
+  it('renders the canonical form back', () => {
+    expect(formatMedleyProgrammeNumber({ number: 12, encore: false })).toBe('12')
+    expect(formatMedleyProgrammeNumber({ number: 1, encore: true })).toBe('E1')
+  })
+
+  it('marks a generated name so pages do not print it as a title', () => {
+    expect(generatedMedleyName('12')).toBe('メドレー 12')
+    expect(isGeneratedMedley('generated')).toBe(true)
+    expect(isGeneratedMedley(null)).toBe(false)
   })
 })
