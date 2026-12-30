@@ -15,9 +15,12 @@ import {
   bannerSlideStepDelta,
   buildRecentSetlistBannerSlides,
   estimatedSongDurationSeconds,
+  isExternalPosterSource,
   isWithinRecentLookback,
   posterForPerformance,
   posterForTour,
+  posterSocialImageUrl,
+  posterSourceHref,
   splitDuration,
   utcCalendarDateMonthsAgo,
   type TourPostersFile,
@@ -534,6 +537,29 @@ describe('homepage setlist banner slide offsets', () => {
     expect(bannerSlideOffsetPercent(2, back)).toBe(100)
     expect(bannerSlideOffsetPercent(3, back)).toBe(200)
     expect(bannerSlideOffsetPercent(0, back)).toBe(-200)
+  })
+})
+
+describe('poster provenance helpers', () => {
+  it('links to the source page, falls back to the image URL, and builds an absolute preview URL', () => {
+    const poster = posterForTour('miku-with-you-2026')
+    expect(posterSourceHref(poster)).toBe('https://blog.piapro.net/2026/11/ft2611131.html')
+    expect(posterSourceHref({ sourceUrl: 'https://example.org/a.jpg', sourcePage: '' })).toBe(
+      'https://example.org/a.jpg',
+    )
+    expect(posterSocialImageUrl(poster)).toBe('https://mcs.rjiazhen.top/posters/miku-with-you-2026.webp')
+    expect(posterSocialImageUrl({ src: '/posters/x.webp' }, 'https://example.org/')).toBe(
+      'https://example.org/posters/x.webp',
+    )
+    expect(isExternalPosterSource('https://example.org/a.jpg')).toBe(true)
+    expect(isExternalPosterSource('/tours/miku-with-you-2026#p-3000000001')).toBe(false)
+  })
+
+  it('leaves the social preview empty when the tour has no poster', () => {
+    expect(posterSocialImageUrl(null)).toBeNull()
+    expect(posterSocialImageUrl({ src: '' })).toBeNull()
+    expect(posterSourceHref(null)).toBeNull()
+    expect(posterSourceHref({ sourceUrl: '', sourcePage: '' })).toBeNull()
   })
 })
 

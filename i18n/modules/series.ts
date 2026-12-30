@@ -168,6 +168,13 @@ export default {
     ko: '· {n}개 회차',
     en: '· {n} shows',
   },
+  'series.posterPlaceholder': {
+    zh: '暂无海报：{name}',
+    'zh-Hant': '暫無海報：{name}',
+    ja: 'ポスターなし：{name}',
+    ko: '포스터 없음: {name}',
+    en: 'No poster: {name}',
+  },
   'series.sourcePage': {
     zh: '查看这个巡演的来源页面',
     'zh-Hant': '檢視這個巡演的來源頁面',

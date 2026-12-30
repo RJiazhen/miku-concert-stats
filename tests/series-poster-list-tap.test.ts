@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import SeriesPosterList from '../app/components/SeriesPosterList.vue'
+import TourPosterImage from '../app/components/TourPosterImage.vue'
 import type { SeriesPosterCard } from '../shared/series-poster-rows.ts'
 
 /** One list row; the tap handlers only read the id and the poster fields. */
@@ -53,7 +54,12 @@ const stubMatchMedia = (): void => {
 const render = (): VueWrapper =>
   mount(SeriesPosterList, {
     props: { tours: CARDS },
-    global: { mocks: { $t: (key: string) => key }, stubs: { UBadge: true } },
+    global: {
+      mocks: { $t: (key: string) => key },
+      stubs: { UBadge: true },
+      // Nuxt auto-imports are not available in the test runner.
+      components: { TourPosterImage },
+    },
   })
 
 /** Whether the row with `id` currently shows its enlarged state. */

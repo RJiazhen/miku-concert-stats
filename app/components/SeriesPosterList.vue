@@ -217,14 +217,16 @@ const empty = computed(() => props.tours.length === 0)
         @click="onHit(tour, $event)"
       >
         <div class="poster-list__thumb" aria-hidden="true">
-          <img
-            v-if="tour.posterSrc"
+          <TourPosterImage
             :src="tour.posterSrc"
-            alt=""
-            class="poster-list__img"
-            loading="lazy"
-          >
-          <span v-else class="poster-list__img poster-list__img--empty" />
+            :alt="tour.posterAlt"
+            :name="tour.label"
+            :subtitle="tour.seriesLabel"
+            :placeholder-label="$t('series.posterPlaceholder', { name: tour.label })"
+            compact
+            image-class="poster-list__img"
+            placeholder-class="poster-list__img"
+          />
         </div>
         <div class="poster-list__body min-w-0">
           <div class="flex flex-wrap items-center gap-2">
@@ -389,10 +391,6 @@ const empty = computed(() => props.tours.length === 0)
 .poster-list__row--expanded .poster-list__img {
   transform: scale(1.02);
   transition-duration: 240ms;
-}
-
-.poster-list__img--empty {
-  background: color-mix(in oklab, var(--ui-bg-elevated) 80%, var(--color-miku-600));
 }
 
 /*
