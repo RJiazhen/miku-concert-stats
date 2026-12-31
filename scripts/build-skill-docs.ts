@@ -88,7 +88,7 @@ const renderRegions = (endpoint: ApiEndpoint): Record<RegionName, string> => {
 }
 
 /** Replaces the text between one region's markers, leaving the markers themselves in place. */
-const replaceRegion = (text: string, name: RegionName, body: string): string => {
+const replaceRegion = (text: string, name: RegionName | 'endpoints', body: string): string => {
   const pattern = new RegExp(`(<!-- generated:${name}:start -->)[\\s\\S]*?(<!-- generated:${name}:end -->)`)
   if (!pattern.test(text)) {
     throw new Error(`missing region "generated:${name}"`)
@@ -143,24 +143,41 @@ export const renderEndpointFile = (endpoint: ApiEndpoint, existing: string | nul
   return text.endsWith('\n') ? text : `${text}\n`
 }
 
-/** Writes every reference file, or reports the ones that are out of date. */
+/**
+ * Render all documented paths, including the index itself, without changing the skill's guidance.
+ */
+export const renderSkillFile = (existing: string): string => {
+  const rows = API_ENDPOINTS.flatMap(({ paths, reference }) =>
+    paths.map((route) => [`\`GET ${cell(route.path)}\``, `\`endpoints/${reference}\``, cell(route.summary)]),
+  )
+  return replaceRegion(existing, 'endpoints', table(['Request', 'Reference', 'What it returns'], rows).join('\n'))
+}
+
+/** Update generated sections or count stale files without writing in check mode. */
 export const buildSkillDocs = (root = repoRoot(), check = false): number => {
-  const directory = path.join(root, ENDPOINTS_DIRECTORY)
   let stale = 0
-  for (const endpoint of API_ENDPOINTS) {
-    const file = path.join(directory, endpoint.reference)
-    const existing = existsSync(file) ? readFileSync(file, 'utf8') : null
-    const rendered = renderEndpointFile(endpoint, existing)
+  /** Skip unchanged files and report each mismatch when checking. */
+  const update = (relative: string, existing: string | null, rendered: string): void => {
+    if (existing === rendered) return
     if (check) {
-      if (existing !== rendered) {
-        console.error(`${path.join(ENDPOINTS_DIRECTORY, endpoint.reference)} is out of date. Run pnpm build:skill-docs.`)
-        stale += 1
-      }
-      continue
+      console.error(`${relative} is out of date. Run vp run build:skill-docs.`)
+      stale += 1
+      return
     }
-    mkdirSync(directory, { recursive: true })
+    const file = path.join(root, relative)
+    mkdirSync(path.dirname(file), { recursive: true })
     writeFileSync(file, rendered)
-    console.log(`Wrote ${path.join(ENDPOINTS_DIRECTORY, endpoint.reference)}`)
+    console.log(`Wrote ${relative}`)
+  }
+
+  const skill = path.join(path.dirname(ENDPOINTS_DIRECTORY), 'SKILL.md')
+  const facade = readFileSync(path.join(root, skill), 'utf8')
+  update(skill, facade, renderSkillFile(facade))
+  for (const endpoint of API_ENDPOINTS) {
+    const relative = path.join(ENDPOINTS_DIRECTORY, endpoint.reference)
+    const file = path.join(root, relative)
+    const existing = existsSync(file) ? readFileSync(file, 'utf8') : null
+    update(relative, existing, renderEndpointFile(endpoint, existing))
   }
   return stale
 }
@@ -170,5 +187,5 @@ const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURL
 if (isDirectRun) {
   const stale = buildSkillDocs(repoRoot(), process.argv.includes('--check'))
   if (stale > 0) process.exit(stale)
-  if (process.argv.includes('--check')) console.log('Skill endpoint references are up to date.')
+  if (process.argv.includes('--check')) console.log('Skill docs are up to date.')
 }

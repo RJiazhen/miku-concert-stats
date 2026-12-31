@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { API_ENDPOINTS, apiEndpointPaths } from '../shared/api-endpoints.ts'
-import { renderEndpointFile } from '../scripts/build-skill-docs.ts'
+import { renderEndpointFile, renderSkillFile } from '../scripts/build-skill-docs.ts'
 
 /** Repository root, so the test reads the committed files and not a build output. */
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
@@ -59,6 +59,9 @@ describe('public API registry', () => {
     const registryPaths = API_ENDPOINTS.flatMap((endpoint) =>
       endpoint.paths.map((apiPath) => ({ path: apiPath.path, reference: `endpoints/${endpoint.reference}` })),
     )
+    const committed = readFileSync(skillFile, 'utf8')
+    const stale = committed.replace(/(<!-- generated:endpoints:start -->)[\s\S]*?(<!-- generated:endpoints:end -->)/, '$1stale$2')
+    expect(renderSkillFile(stale)).toBe(committed)
     expect(skillRows()).toEqual(registryPaths)
   })
 

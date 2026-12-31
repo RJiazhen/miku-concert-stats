@@ -162,6 +162,7 @@ After the demo, answer follow-up questions normally using the endpoint reference
 
 Each endpoint has its own reference file. Read only the ones a question needs: when the skill is installed locally they sit next to this file under `endpoints/`; when this document was fetched as text, get the same file at `https://mcs.rjiazhen.top/skill/endpoints/<name>.md`. Every reference lists the request, its parameters and defaults, the response fields, how to phrase the answer, and the mistakes to avoid.
 
+<!-- generated:endpoints:start -->
 | Request | Reference | What it returns |
 | --- | --- | --- |
 | `GET /api/v1/index.json` | `endpoints/index.md` | Machine-readable table of contents: counts, counting modes, filters, and every endpoint path |
@@ -184,6 +185,7 @@ Each endpoint has its own reference file. Read only the ones a question needs: w
 | `GET /api/v1/timeline?mode=show&yearFrom=2015&yearTo=2025` | `endpoints/timeline.md` | Year-by-year 场次 / 演出, series stacking, character appearances, new vs returning songs, series spans, city coverage |
 | `GET /api/v1/reports/quality.json` | `endpoints/reports.md` | Data-quality report (missing PVs, album fallbacks, doubts) |
 | `GET /api/v1/reports/setlist-differences.json` | `endpoints/reports.md` | Setlist difference report by series year |
+<!-- generated:endpoints:end -->
 
 Resolve names and ids with `filters.json` or `search` first. Never guess a series id, character name, or producer name. Ids are this catalogue's own: they follow VocaDB where a matching entry exists, but a local entry can carry a reserved id instead, so never assume an id is valid on VocaDB. Ids of `900000000` and above are local placeholders for one-off lives that have no VocaDB series (ミクFES, 夏祭初音鑑, GALAXY LIVE, …), and songs / 演出 can likewise use a local id when VocaDB has no entry — never build one yourself.
 

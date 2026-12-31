@@ -49,7 +49,7 @@ Each warm Worker remembers Cloudflare quota errors for ten minutes and temporary
 
 Static files under `public/api/v1` (copied into the Worker). Built by `scripts/build-api.ts` from the catalog sqlite plus hand JSON such as `data/tours.json`. Contract docs live in `skills/query-concert-stats/` — keep `index.json` endpoint paths, skill table, endpoint sub-docs, and this section aligned when routes change.
 
-`shared/api-endpoints.ts` is the registry of every public endpoint: request path, query parameters with their defaults, response fields, errors, and the prose of each reference file. `scripts/build-skill-docs.ts` renders the endpoint reference files from it (`vp run build:skill-docs`, `--check` for a stale check) and `scripts/build-api.ts` publishes the `index.json` path list from it, so the two cannot drift apart. `skills/query-concert-stats/SKILL.md` stays hand-written; its endpoint table is asserted against the registry by `tests/skill-docs.test.ts`.
+`shared/api-endpoints.ts` is the registry of every public endpoint: request path, query parameters with their defaults, response fields, errors, and the prose of each reference file. `scripts/build-skill-docs.ts` renders the skill endpoint table and reference files from it (`vp run build:skill-docs`, `--check` for a stale check) and `scripts/build-api.ts` publishes the `index.json` path list from it, so the two cannot drift apart. The generator owns only the marked endpoint table in `SKILL.md`. Keep workflows, counting rules and answer guidance outside the markers.
 
 | Artifact | Role |
 | --- | --- |
