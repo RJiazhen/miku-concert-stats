@@ -6,12 +6,7 @@ import { concertHasStarted } from '~~/shared/homepage.ts'
 import { isHourlyLoop } from '~~/shared/event-schedule.ts'
 import toursFile from '~~/data/tours.json'
 import { buildCityIndex, cityLabel, matchCity } from '~~/shared/cities.ts'
-import {
-  isExternalPosterSource,
-  posterSocialImageUrl,
-  posterSourceHref,
-  postersForTour,
-} from '~~/shared/homepage-carousel.ts'
+import { postersForTour } from '~~/shared/homepage-carousel.ts'
 import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance-date-label.ts'
 import { setlistPerformanceIds, showCountsByPerformance } from '~~/shared/performance-setlists.ts'
 import { reviewRotations } from '~~/shared/rotation.ts'
@@ -90,45 +85,7 @@ const posterIndex = ref(0)
 /** The preview and fullscreen view share one selection. */
 const poster = computed(() => posters.value[posterIndex.value])
 
-/** True once the selected poster failed to load; the placeholder takes over. */
-const posterFailed = ref(false)
-
-/** Whether the tour shows a usable poster image right now. */
-const hasPosterImage = computed(() => poster.value !== undefined && !posterFailed.value)
-
-/** A new poster starts clean: the failure belonged to the previous file. */
-watch(
-  () => poster.value?.src,
-  () => {
-    posterFailed.value = false
-  },
-)
-
-/** Marks the selected poster as unusable, so the placeholder takes its place. */
-const onPosterFailed = (): void => {
-  posterFailed.value = true
-}
-
-/** Source page of the selected poster; null when the record has no link. */
-const sourceHref = computed(() => posterSourceHref(poster.value))
-
-/** Whether the source link points at another site. */
-const sourceIsExternal = computed(
-  () => sourceHref.value !== null && isExternalPosterSource(sourceHref.value),
-)
-
-/** Text of the source link: the poster's label at its source page. */
-const sourceLabel = computed(() => poster.value?.sourceLabel || sourceHref.value || '')
-
-/** Absolute poster URL for the social preview; null when the tour has no poster. */
-const socialImageUrl = computed(() => posterSocialImageUrl(poster.value))
-
 const detailPoster = ref<HTMLImageElement | null>(null)
-
-/** Stores the poster image element once the component mounts it. */
-const onPosterReady = (image: HTMLImageElement): void => {
-  detailPoster.value = image
-}
 
 /** Start before paint even when the catalog skeleton delays the poster mount. */
 watch(detailPoster, (image) => {
@@ -140,7 +97,6 @@ const posterLightboxOpen = ref(false)
 
 /** Opens the poster lightbox (click the expanded view or Escape to close). */
 const openPosterLightbox = (): void => {
-  if (!hasPosterImage.value) return
   posterLightboxOpen.value = true
 }
 
@@ -419,9 +375,6 @@ watch(activeStopId, (value, previous) => {
 /** Use the same localized title as the series page and poster wall. */
 const tourTitle = computed(() => localizeTourName(tour.value?.name ?? '', series.value?.name ?? ''))
 
-/** Alt text of the poster image. */
-const posterAlt = computed(() => poster.value?.sourceLabel || tourTitle.value)
-
 /** Sum shows by city in tour order for the programme being exported. */
 const programmeCityCounts = computed(() => {
   const counts = new Map<string, number>()
@@ -502,19 +455,7 @@ const adjacentTours = computed(() => {
   }
 })
 
-useHead({
-  title: computed(() => tourTitle.value || t('tour.notFound')),
-  // Social preview points at the poster that is shown; a tour without a poster
-  // emits no image tag at all, so no crawler sees an empty image URL.
-  meta: computed(() => {
-    const image = socialImageUrl.value
-    if (image === null) return []
-    return [
-      { property: 'og:image', content: image },
-      { name: 'twitter:image', content: image },
-    ]
-  }),
-})
+useHead({ title: computed(() => tourTitle.value || t('tour.notFound')) })
 </script>
 
 <template>
@@ -581,31 +522,22 @@ useHead({
         </div>
 
         <aside
+          v-if="poster"
           class="min-w-0 md:col-start-2 md:row-span-2 md:row-start-1 md:sticky md:top-20"
         >
-          <!--
-            The trigger is disabled when no poster can be shown (none configured,
-            or the file failed to load): the placeholder keeps the slot’s shape
-            and the lightbox never opens with nothing to show.
-          -->
           <button
             type="button"
-            class="tour-poster-trigger block w-full rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            :class="hasPosterImage ? 'cursor-pointer' : 'cursor-default'"
-            :disabled="!hasPosterImage"
-            :aria-label="hasPosterImage ? t('tour.posterExpand') : undefined"
+            class="tour-poster-trigger block w-full cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            :aria-label="t('tour.posterExpand')"
             @click="openPosterLightbox"
           >
-            <TourPosterImage
-              :src="poster?.src ?? null"
-              :alt="posterAlt"
-              :name="tourTitle"
-              :placeholder-label="t('tour.posterPlaceholder', { name: tourTitle })"
-              image-class="tour-poster w-full object-contain object-top md:max-h-[28rem]"
-              placeholder-class="w-full aspect-[3/4] md:max-h-[28rem]"
-              @ready="onPosterReady"
-              @failed="onPosterFailed"
-            />
+            <img
+              ref="detailPoster"
+              :src="poster.src"
+              :alt="poster.sourceLabel || tour.name"
+              class="tour-poster w-full object-contain object-top md:max-h-[28rem]"
+              loading="lazy"
+            >
           </button>
           <div v-if="posters.length > 1" class="mt-3 flex flex-wrap justify-center gap-2">
             <button
@@ -618,40 +550,9 @@ useHead({
               :aria-pressed="index === posterIndex"
               @click="posterIndex = index"
             >
-              <TourPosterImage
-                :src="item.src"
-                :alt="''"
-                :name="tourTitle"
-                compact
-                image-class="size-full object-contain"
-                placeholder-class="size-full"
-              />
+              <img :src="item.src" alt="" class="size-full object-contain" loading="lazy">
             </button>
           </div>
-          <!-- Poster provenance: where the image comes from, who drew it, and how it may be used. -->
-          <p v-if="poster" class="mt-3 space-y-1 text-xs leading-relaxed text-muted">
-            <span class="block">
-              <span>{{ t('tour.posterSource') }}</span>
-              <a
-                v-if="sourceHref && sourceIsExternal"
-                :href="sourceHref"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-primary hover:underline"
-              >{{ sourceLabel }}</a>
-              <NuxtLink
-                v-else-if="sourceHref"
-                :to="sourceHref"
-                class="text-primary hover:underline"
-              >{{ sourceLabel }}</NuxtLink>
-              <span v-else>{{ sourceLabel }}</span>
-            </span>
-            <span v-if="poster.artistCredit" class="block">
-              <span>{{ t('tour.posterArtist') }}</span>
-              <span>{{ poster.artistCredit }}</span>
-            </span>
-            <span class="block">{{ poster.rightsNote }}</span>
-          </p>
         </aside>
 
         <section
@@ -671,20 +572,18 @@ useHead({
       <!-- Lightweight poster lightbox: translucent scrim, click anywhere to dismiss. -->
       <Teleport to="body">
         <button
-          v-if="hasPosterImage && posterLightboxOpen"
+          v-if="poster && posterLightboxOpen"
           type="button"
           class="tour-poster-lightbox fixed inset-0 z-50 flex cursor-default items-center justify-center bg-black/55 p-4 backdrop-blur-[2px] sm:p-8"
           :aria-label="t('tour.posterDismiss')"
           @click="closePosterLightbox"
         >
-          <TourPosterImage
-            :src="poster?.originalSrc || poster?.src || null"
-            :alt="posterAlt"
-            :name="tourTitle"
-            image-class="max-h-[min(92dvh,100%)] max-w-full object-contain"
-            placeholder-class="max-h-[min(92dvh,100%)] max-w-full aspect-[3/4]"
-            :draggable="false"
-          />
+          <img
+            :src="poster.originalSrc || poster.src"
+            :alt="poster.sourceLabel || tour.name"
+            class="max-h-[min(92dvh,100%)] max-w-full object-contain"
+            draggable="false"
+          >
         </button>
       </Teleport>
 

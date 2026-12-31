@@ -5,16 +5,13 @@
  * Poster art is resolved tour → `data/tour-posters.json` (via 演出 → tour when
  * looking up from a performance id). Packaged previews live under
  * `public/posters/`; retained originals under `public/posters/originals/`
- * (fullscreen). This module also owns the poster provenance helpers: the source
- * link printed next to a poster and the absolute image URL used for the social
- * preview.
+ * (fullscreen).
  */
 import tourPostersFile from '../data/tour-posters.json'
 import toursFile from '../data/tours.json'
 import { performanceHeaderFacts } from './performance-header.ts'
 import { derivedItemsByShow } from './performance-setlist-query.ts'
 import { buildRecentConcerts, buildUpcomingConcerts } from './homepage.ts'
-import { SITE_URL } from './site.ts'
 import { parseTours, tourForPerformance, tourPath, type Tour, type TourIndex } from './tours.ts'
 import type { Catalog, PerformanceRow, PerformanceShowSetlistItemRow } from './types.ts'
 
@@ -319,38 +316,6 @@ export const posterForPerformance = (
   if (tour === null) return null
   return posterForTour(tour.id, posters)
 }
-
-/**
- * Link target of a poster's source: the recorded source page first, then the
- * direct image URL. `null` when the record carries neither, so the UI can hide
- * the source link instead of pointing nowhere.
- */
-export const posterSourceHref = (
-  poster: Pick<HomepagePosterRecord, 'sourceUrl' | 'sourcePage'> | null | undefined,
-): string | null => {
-  const page = poster?.sourcePage?.trim() ?? ''
-  if (page !== '') return page
-  const url = poster?.sourceUrl?.trim() ?? ''
-  return url === '' ? null : url
-}
-
-/**
- * Absolute public URL of a poster image, used by the social preview
- * (`og:image` / `twitter:image`). `null` when the tour has no poster, so the
- * page never emits an image tag with an empty or relative URL.
- */
-export const posterSocialImageUrl = (
-  poster: Pick<HomepagePosterRecord, 'src'> | null | undefined,
-  siteUrl: string = SITE_URL,
-): string | null => {
-  const src = poster?.src?.trim() ?? ''
-  if (src === '') return null
-  if (/^https?:\/\//i.test(src)) return src
-  return `${siteUrl.replace(/\/+$/, '')}/${src.replace(/^\/+/, '')}`
-}
-
-/** Whether a poster source link points at another site. */
-export const isExternalPosterSource = (href: string): boolean => /^https?:\/\//i.test(href)
 
 /** Curated source row count when present, otherwise the first 场次 item count. */
 const songCountOf = (catalog: Catalog, performanceId: number): number | null => {

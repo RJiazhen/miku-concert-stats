@@ -160,27 +160,6 @@ export default {
     ko: '클릭하여 포스터 닫기',
     en: 'Click to close poster',
   },
-  'tour.posterSource': {
-    zh: '来源：',
-    'zh-Hant': '來源：',
-    ja: '出典：',
-    ko: '출처: ',
-    en: 'Source: ',
-  },
-  'tour.posterArtist': {
-    zh: '作者：',
-    'zh-Hant': '作者：',
-    ja: '作者：',
-    ko: '작가: ',
-    en: 'Artwork by ',
-  },
-  'tour.posterPlaceholder': {
-    zh: '暂无海报：{name}',
-    'zh-Hant': '暫無海報：{name}',
-    ja: 'ポスターなし：{name}',
-    ko: '포스터 없음: {name}',
-    en: 'No poster: {name}',
-  },
   'tour.previous': {
     zh: '上一巡演',
     'zh-Hant': '上一巡演',
