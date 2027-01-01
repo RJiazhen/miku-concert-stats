@@ -181,6 +181,8 @@ const tracksOf = (
   const songs = new Map(catalog.songs.map((song) => [song.id, song]))
   return buildSetlistExportTracks(rows, {
     medleyTag: helpers.t('setlist.medleyTag'),
+    encore: helpers.t('setlist.encore'),
+    encoreSecond: helpers.t('setlist.encoreSecond'),
     rotationOf,
     songsOf: (entry) => derivedItemSongIds(catalog, entry.item).map((id) => {
       const song = songs.get(id) ?? null
