@@ -97,6 +97,20 @@ export default {
     ko: '곡 통계',
     en: 'Song statistics',
   },
+  'common.broadcast': {
+    zh: '线上/VR',
+    'zh-Hant': '線上/VR',
+    ja: 'オンライン/VR',
+    ko: '온라인/VR',
+    en: 'Online/VR',
+  },
+  'common.broadcastHint': {
+    zh: '是否包含网络直播、线上演出及 VR 演出',
+    'zh-Hant': '是否包含網路直播、線上演出及 VR 演出',
+    ja: 'ライブ配信、オンライン公演、VR 公演を含めるかどうかを選びます。',
+    ko: '인터넷 생중계, 온라인 공연 및 VR 공연을 포함할지 선택합니다.',
+    en: 'Choose whether to include livestreams, online shows and VR performances.',
+  },
   'common.catalogEmptyResponse': {
     zh: '目录响应缺少内容。',
     'zh-Hant': '目錄回應缺少內容。',
@@ -222,6 +236,20 @@ export default {
     ja: 'P {n} 名',
     ko: '{n}명 프로듀서',
     en: '{n} producers',
+  },
+  'common.instrumentalPerformance': {
+    zh: '纯器乐演奏',
+    'zh-Hant': '純器樂演奏',
+    ja: '器楽曲',
+    ko: '기악곡',
+    en: 'Instrumental',
+  },
+  'common.instrumentalPerformanceHint': {
+    zh: '是否包含纯器乐演奏',
+    'zh-Hant': '是否包含純器樂演奏',
+    ja: '器楽演奏を含めるかどうか',
+    ko: '기악 연주 포함 여부',
+    en: 'Whether to include instrumental performances',
   },
   'common.reset': {
     zh: '重置',

@@ -18,6 +18,8 @@
   },
   "include": ["shared/**/*.ts", "scripts/**/*.ts", "tests/**/*.ts", "vitest.config.ts"],
   "exclude": [
+    "tests/instrumental-checkbox.test.ts",
+    "tests/filter-checkbox.test.ts",
     "tests/timeline-bar-chart.test.ts",
     "tests/timeline-hide-zero-year-details.test.ts",
     "tests/timeline-chart-card.test.ts",
@@ -25,6 +27,7 @@
     "tests/timeline-chart-export.test.ts",
     "tests/homepage-carousel-component.test.ts",
     "tests/series-poster-list-tap.test.ts",
+    "tests/tour-poster-credit.test.ts",
     "tests/poster-wall-gesture.test.ts",
     "tests/poster-wall-reveal.test.ts",
     "tests/admin-anomaly-stats.test.ts"

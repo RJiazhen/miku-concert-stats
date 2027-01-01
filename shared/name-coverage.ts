@@ -217,9 +217,10 @@ export const renderNameCoverage = (coverage: NameCoverage): string => {
     lines.push(`| ${singer.songs.length} | ${singer.token} | ${kindLabel(singer.kind)} | ${ids} |`)
   }
   lines.push('')
-  lines.push('`feat. various` 是 VocaDB 把整组歌手折叠成一个词，不是角色；要补真实名单得改 `song_vocalists`。')
-  lines.push('其余写法是真人歌手、乐队、制作人（VocaDB 同时把他标成 Vocalist）或非角色的合成音源，')
-  lines.push('不套用角色规则是正确的。复查结论记在 `docs/data-issues.md`。')
+  if (coverage.unmatched.some((singer) => singer.kind === 'aggregated')) {
+    lines.push('`feat. various` 是 VocaDB 的合并署名，请核对并补齐 `song_vocalists` 中的演唱名单。')
+  }
+  lines.push('真人歌手、乐队和非角色音源无需映射为角色。复查结论记在 `docs/data-issues.md`。')
   lines.push('')
   return lines.join('\n')
 }

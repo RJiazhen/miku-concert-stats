@@ -36,6 +36,8 @@ const props = withDefaults(defineProps<{
   bars?: TimelineSeries[]
   /** Stack the bars instead of placing them side by side. */
   stacked?: boolean
+  /** Draw adjoining segments without rounded corners or antialiasing seams. */
+  squareBars?: boolean
   /** Lines scaled to the left axis, alongside the bars. */
   lines?: TimelineSeries[]
   /** Lines with their own right-hand axis, e.g. a ratio next to counts. */
@@ -57,6 +59,7 @@ const props = withDefaults(defineProps<{
   span: 0,
   bars: () => [],
   stacked: false,
+  squareBars: false,
   lines: () => [],
   rightLines: () => [],
   unit: '',
@@ -576,7 +579,15 @@ const selectBarOrPoint = (year: number, seriesKey: string, event?: Event): void 
           @focus="hovered = rect.index"
           @mouseenter="hovered = rect.index"
         >
-          <rect :x="rect.x" :y="rect.y" :width="rect.width" :height="rect.height" :fill="rect.color" rx="1.5" />
+          <rect
+            :x="rect.x"
+            :y="rect.y"
+            :width="rect.width"
+            :height="rect.height"
+            :fill="rect.color"
+            :rx="squareBars ? 0 : 1.5"
+            :shape-rendering="squareBars ? 'crispEdges' : undefined"
+          />
           <title>{{ barTitle(rect) }}</title>
         </g>
 

@@ -118,7 +118,7 @@ const mergeVariants = defineModel<boolean>('mergeVariants', { required: true })
     </div>
 
     <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-      <UCheckbox v-model="includeBroadcast" :label="t('timeline.filtersBroadcast')" size="sm" />
+      <FilterCheckbox v-model="includeBroadcast" :label="t('common.broadcast')" :hint="t('common.broadcastHint')" />
       <UCheckbox v-model="mergeVariants" :label="t('timeline.filtersMerge')" size="sm" />
       <span v-if="showNote" class="text-xs text-muted">{{ t('timeline.filtersNote') }}</span>
     </div>

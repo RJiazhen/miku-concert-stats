@@ -25,6 +25,8 @@ Living visible design plan for this project’s web GUI. Agents update the curre
 - Font stacks are fixed in `main.css`: `--font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif`; `--font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace`. Do not introduce Inter/Roboto/Arial or swap the stack without a deliberate redesign.
 - Page hero pattern (rank/timeline/series/producers/cities/search): uppercase eyebrow `text-xs font-medium tracking-[0.2em] text-primary`, then `h1` `mt-3 text-3xl font-semibold tracking-tight text-highlighted sm:text-5xl`.
 - Detail headings: series/detail `text-2xl font-semibold tracking-tight sm:text-3xl`; song title `text-3xl font-semibold tracking-tight sm:text-4xl`; section/table headings `text-lg font-semibold` (`TableSection`); home section headings `text-xl font-semibold tracking-tight sm:text-2xl`.
+- The annual character song chart uses square, edge-aligned stacked segments. Other bar charts retain their 1.5-unit corner radius.
+- Rank and timeline use compact `线上/VR` checkboxes (off on rank, on on timeline). Rank also starts with `组曲` checked. Each label and box share one tooltip trigger with a keyboard focus hint.
 - Body and controls use Nuxt UI’s body scale; numbers/ranks/dates/counts use `tabular-nums`, and ids/dates/technical labels use `font-mono`.
 
 ### Layout, spacing, and radii
@@ -51,7 +53,7 @@ Fine pointers use 18 px Bibata Modern Amber cursors recolored to Miku teal (`#39
 
 ### Shared UI primitives
 
-- `HeroBackdrop` + header: fixed `.stage-glow`/`.stage-grid` behind page content; `.glass-header` is sticky `top-0 z-40` with `--ui-bg` at 78%, `backdrop-filter: saturate(180%) blur(18px)`, and a 70% `--ui-border` bottom edge. Header inner rail is `max-w-chrome px-4 py-3 sm:px-6`; logo is 32 px `rounded-lg` with subtle ring and two-line name/suffix; desktop primary nav keeps Songs/Producers/Timeline/Wall in the main row and folds the rest into a popover; compact menu below `lg`; admin is never linked from public chrome.
+- `HeroBackdrop` + header: fixed `.stage-glow`/`.stage-grid` behind page content; `.glass-header` is sticky `top-0 z-40` with `--ui-bg` at 78%, `backdrop-filter: saturate(180%) blur(18px)`, and a 70% `--ui-border` bottom edge. Header inner rail is `max-w-chrome px-4 py-3 sm:px-6`; logo is 32 px `rounded-lg` with subtle ring and two-line name/suffix; desktop primary nav fits as many ordered links as the remaining width allows with `gap-1`, reserving the measured More trigger only for overflow; switch to the compact menu only when two links plus More cannot fit alongside the inline tools; admin is never linked from public chrome.
 - `AiChatWidget`: fixed right dock (`width: 24rem`, `z-30`, `border-l`, `bg-default/95 backdrop-blur-xl`) that reserves width in the page and mirrors the site-header height; `ChatPalette` shell (`scrollbar-gutter: stable`) with miku-tinted soft primary user bubbles, naked assistant messages marked by the primary Tabler message-question icon, Markdown typewriter reveal + hover copy action + in-app link navigation; flat welcome presets/composer that grows with text, remaining-turn counter, copy/clear/close toolbar; open/close opacity `200ms ease-out` / `150ms ease-in`, reserve width `200ms cubic-bezier(0.23, 1, 0.32, 1)`, Ctrl/⌘+I; dock starts closed and reduced motion removes the reserve transition.
 - `TableSection`: section `space-y-3`; `<h2>` `text-lg font-semibold text-highlighted` with muted `text-sm` count; optional `text-xs text-muted` note; `UEmpty` default empty state; `UTable` cells `px-3 py-2.5`; long tables use sticky header + `fill` height + optional virtualization (`estimateSize: 48`, `overscan: 8`); `ranking-scroll` is a thin 6 px scrollbar hidden until table hover/focus; `meta.rowspan` + hidden absorbed cells for merged cells; loading skeleton `h-72 w-full rounded-xl`.
 - `FilterField`: `UFormField` with `size="sm"`, label `text-xs text-muted`, control gap `mt-1`; filters sit in flex-wrap rows with compact `size="sm"` controls.
@@ -77,10 +79,14 @@ Fine pointers use 18 px Bibata Modern Amber cursors recolored to Miku teal (`#39
 
 ### `/rank` — Song ranking
 
+- The small Instrumental checkbox defaults on alongside broadcast and medley options. Both pages use the same tooltip on checkbox or label hover and keyboard focus.
+
 - Hero pattern; `UCard` filter panel with `flex flex-wrap items-end gap-3`: mode toggle `UFieldGroup`, year selects `w-24`, series `w-44`, characters `w-36`, producer `w-40`, search chip `max-w-52`, reset button `ml-auto`, checkboxes below in `gap-x-5 gap-y-2`.
 - `TableSection` fills the viewport with sticky header and virtualized rows; song cell caps width at 220 px with truncation, secondary version badge uses `secondary` subtle, producer links are muted/primary, approximate badge is warning-subtle with a hover/focus tooltip listing linked shows; rank/date/count cells `font-mono`/`tabular-nums` and muted.
 
 ### `/timeline` — Timeline
+
+- The character chart includes a checked Instrumental checkbox beside the chorus and share switches. Clearing it adds a removable filter chip.
 
 - Hero pattern and chart directory rail: `w-36` sticky `top-24 z-30` at `rail` (`91rem`) and above; narrower viewports use a fixed bottom-left floating filter button (`z-40` pill matching the feedback control) with a mobile sheet/desktop upward panel (`max-h-[70vh] w-[min(22rem,calc(100vw-2rem))] rounded-xl bg-elevated/ring shadow-xl`).
 - Chart sections use `scroll-mt-24`; cards have title/note, year-drilldown details separated by `border-t border-default/60`, compact `text-xs` lists; chart controls and mobile fullscreen export behavior live in `TimelineChartCard`.
@@ -88,7 +94,7 @@ Fine pointers use 18 px Bibata Modern Amber cursors recolored to Miku teal (`#39
 
 ### `/series` and `/series/:id` — Series and tours
 
-- `/series`: hero pattern; Series table in `TableSection`; Tours table/section heading `scroll-mt-24`, with `SeriesPosterList` rows.
+- `/series`: hero pattern; Series table in `TableSection` with the newest tour’s uncropped poster beside each linked name (36×48px, 48×64px at `sm`, tinted placeholder for missing art); Tours table/section heading `scroll-mt-24`, with `SeriesPosterList` rows.
 - Tour rows are content-sized with a tight `0.125rem` gap and no backing card; each row has a transparent hit area, poster slot matching artwork aspect (`object-fit: contain`, `object-position: center top`) at `0.25rem` corners, collapsed landscape art nudged down `0.25rem`, and text facts beside it. Expanding a row widens the poster column (`3.25rem` → `7.5rem`, landscape `12rem`), grows vertical padding (`0.65rem` → `0.9rem`), eases grid columns/padding/height/opacity over `220ms var(--ease-out)` (opacity `160ms`, image scale `1.02` over `240ms`), and never crops the poster.
 - Hover-capable fine pointers expand rows under hover/keyboard focus; touch taps the row text to expand one row in place (poster of a closed row remains a direct tour link; a grown row opens the tour). The “Poster wall” entry lives in the site header right after 时间线, not on this page.
 - `/series/:id`: `PageSkeleton`/`UAlert`/`UEmpty` states; header `h1` `text-2xl sm:text-3xl`, muted original note/summary, link buttons; tours list uses the same `SeriesPosterList`.
@@ -121,7 +127,7 @@ Fine pointers use 18 px Bibata Modern Amber cursors recolored to Miku teal (`#39
 
 ### `/tours/:id` — Tour detail and setlist
 
-- Header grid `md:grid-cols-[minmax(0,1fr)_minmax(14rem,22rem)] md:gap-x-10`: title/summary/source links left, poster right (`md:sticky md:top-20`, `object-contain object-top`, `md:max-h-[28rem]`, `rounded-md` trigger); multi-poster thumbnails `size-14 rounded-md` with primary ring on active. Poster lightbox is a fixed `z-50` `black/55` scrim with `backdrop-blur-[2px]`, contained `originalSrc` up to `92dvh`.
+- Header grid `md:grid-cols-[minmax(0,1fr)_minmax(14rem,22rem)] md:gap-x-10`: title/summary/source links left, poster right (`md:sticky md:top-20`, `object-contain object-top`, `md:max-h-[28rem]`, `rounded-md` trigger); a centered `mt-2 text-xs` © credit under the selected image links only the artist name when a profile is registered; multi-poster thumbnails `size-14 rounded-md` with primary ring on active. Poster lightbox is a fixed `z-50` `black/55` scrim with `backdrop-blur-[2px]`, contained `originalSrc` up to `92dvh`.
 - `TourStopsTimeline`: compact serpentine snake under the header; measured section width selects 2–5 columns (tiers at 320/440/560 px), odd rows reverse, numbered `size-5 rounded-full border-2` dots sit on gapped rails through cell centers, city/date labels center under dots, active programme nodes use primary, cancelled error, others muted; hover/focus detail popover (`rounded-md bg-elevated shadow-sm text-xs`) over the compact node.
 - Setlist section: status `UAlert` (cancelled/postponed/upcoming), programme tabs as separate bordered chips (no shared pill tray; active primary/inverted), empty/not-started notice, then `ShowSetlistSection`/`ShowSetlistTable`; ensemble names appear above the setlist with city labels only for multi-city programmes; shared songs print once with alternate choir chips separated by slashes; exclusive songs identify shows. Bottom `TourAdjacentNav` cards show neighbor date span, name, and circular chevron; `?nav=series` keeps series-scoped navigation.
 - The page has no visible setlist heading (screen-reader `h2`) and uses `space-y-8`.

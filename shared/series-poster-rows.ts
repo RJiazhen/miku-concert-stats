@@ -145,6 +145,16 @@ export const buildSeriesPosterRows = (options: BuildSeriesPosterRowsOptions): Se
   })
 }
 
+/** Keep the first tour in overview order, even when its poster is missing. */
+export const latestSeriesPosters = (rows: readonly SeriesPosterRow[]): Map<number, string | null> => {
+  const posters = new Map<number, string | null>()
+  for (const row of rows) {
+    if (posters.has(row.seriesId)) continue
+    posters.set(row.seriesId, posterForTour(row.id)?.src ?? null)
+  }
+  return posters
+}
+
 /** Card used by the wall, list, and overlay; adds poster art and the detail href. */
 export type SeriesPosterCard = SeriesPosterRow & {
   posterSrc: string | null

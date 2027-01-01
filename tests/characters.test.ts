@@ -9,6 +9,7 @@ import {
   vocalistCredits,
   vocalistNames,
 } from '../shared/characters.ts'
+import { buildNameCoverage, renderNameCoverage } from '../shared/name-coverage.ts'
 import { loadCatalog } from '../shared/catalog.ts'
 import { splitCharacterChipsWithCounter } from '../shared/character-chips.ts'
 import type { SqlRow } from '../shared/types.ts'
@@ -92,7 +93,7 @@ describe('character names', () => {
     expect(() => parseCharacterConfig({ 初音ミク: { patterns: ['['] } })).toThrow(/pattern failed/)
   })
 
-  it('lists catalog vocalists that are not a known character', () => {
+  it('resolves folded casts for ranking filters and reports only missing credits', () => {
     const db = new Database(':memory:')
     try {
       applyCatalogSql(db)
@@ -100,12 +101,22 @@ describe('character names', () => {
         /** Reads the in-memory catalog built from committed SQL. */
         all: (sql: string) => db.prepare(sql).all() as SqlRow[],
       })
-      const unmatched = new Set<string>()
-      for (const song of catalog.songs) {
-        for (const name of assignCharacters(rules, { artistString: song.artist_string }).unmatched) unmatched.add(name)
+      const trio = ['初音ミク', '鏡音リン', '鏡音レン']
+      const ensemble = [...trio, '巡音ルカ', 'MEIKO', 'KAITO', 'GUMI', '神威がくぽ']
+      for (const [id, leads] of [
+        [13724, ensemble], [22102, ensemble], [63660, ensemble],
+        [563199, trio], [581632, trio], [586830, ['初音ミク', 'KAITO']],
+      ] as const) {
+        const song = catalog.songs.find((row) => row.id === id)
+        const items = assignCharacterItems(rules, { vocalists: song?.vocalists, artistString: song?.artist_string })
+        expect(items.filter((item) => item.role === 'lead').map((item) => item.name).sort(), String(id))
+          .toEqual([...leads].sort())
+        expect(items.filter((item) => item.role === 'harmony').map((item) => item.name))
+          .toEqual(id === 563199 ? ['KAITO'] : [])
       }
-      // しぐれうい is a human guest vocalist on DECO*27's チェリーポップ, not a synth character.
-      expect([...unmatched].sort()).toEqual(['Mes', 'various', 'しぐれうい'])
+      const coverage = buildNameCoverage({ catalog, characterRules: rules, zhTitles: {}, hantTitles: {}, songAliases: {} })
+      expect(renderNameCoverage(coverage)).not.toMatch(/\bvarious\b/i)
+      expect(coverage.unmatched.map((entry) => entry.token)).toEqual(expect.arrayContaining(['Mes', 'しぐれうい']))
       const dark = catalog.songs.find((song) => song.artist_string?.includes('初音ミク Append (Dark)'))
       expect(assignCharacters(rules, { artistString: dark?.artist_string }).characters).toContain('初音ミク')
     } finally {

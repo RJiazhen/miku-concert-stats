@@ -82,6 +82,7 @@ const yearFrom = ref<number>(YEAR_ANY)
 const yearTo = ref<number>(YEAR_ANY)
 const includeBroadcast = ref(true)
 const mergeVariants = ref(false)
+const includeInstrumentals = ref(true)
 /** Share a chorus song's count across its characters instead of adding 1 to each. */
 const splitChorusSongs = ref(false)
 /** Draw every role's share of the year as a right-axis line on the character chart. */
@@ -111,6 +112,7 @@ const timeline = computed(() => {
   if (!catalog.value) return null
   return buildTimeline(catalog.value, {
     includeBroadcast: includeBroadcast.value,
+    includeInstrumentals: includeInstrumentals.value,
     seriesIds: selectedSeries.value,
     cityNames: selectedCities.value,
     producers: selectedProducers.value,
@@ -458,6 +460,7 @@ type FilterState = {
   to: string
   broadcast: string
   merge: string
+  instrumental: string
   chorus: string
   share: string
   baseline: string
@@ -475,6 +478,7 @@ const state = computed<FilterState>(() => ({
   to: yearTo.value === YEAR_ANY ? '' : String(yearTo.value),
   broadcast: includeBroadcast.value ? '' : '0',
   merge: mergeVariants.value ? '1' : '',
+  instrumental: includeInstrumentals.value ? '' : '0',
   chorus: splitChorusSongs.value ? '1' : '',
   share: showCharacterShares.value ? '1' : '',
   baseline: newSongBaseline.value === 'filtered' ? 'filtered' : '',
@@ -496,6 +500,7 @@ const syncUrl = (): void => {
         to: current.to === '' ? undefined : current.to,
         broadcast: current.broadcast === '' ? undefined : current.broadcast,
         merge: current.merge === '' ? undefined : current.merge,
+        instrumental: current.instrumental || undefined,
         chorus: current.chorus === '' ? undefined : current.chorus,
         share: current.share === '' ? undefined : current.share,
         baseline: current.baseline === '' ? undefined : current.baseline,
@@ -532,6 +537,7 @@ const readUrl = (): void => {
   yearTo.value = restored.to === null ? YEAR_ANY : restored.to
   includeBroadcast.value = read(query.broadcast) !== '0'
   mergeVariants.value = read(query.merge) === '1'
+  includeInstrumentals.value = read(query.instrumental) !== '0'
   splitChorusSongs.value = read(query.chorus) === '1'
   showCharacterShares.value = read(query.share) === '1'
   newSongBaseline.value = read(query.baseline) === 'filtered' ? 'filtered' : 'catalog'
@@ -559,6 +565,7 @@ const chips = computed<Chip[]>(() => {
   const list: Chip[] = []
   if (!includeBroadcast.value) list.push({ key: 'broadcast', label: t('timeline.chipNoBroadcast') })
   if (mergeVariants.value) list.push({ key: 'merge', label: t('timeline.chipMerge') })
+  if (!includeInstrumentals.value) list.push({ key: 'instrumental', label: t('timeline.chipNoInstrumentals') })
   if (splitChorusSongs.value) list.push({ key: 'chorus', label: t('timeline.chipChorus') })
   if (showCharacterShares.value) list.push({ key: 'share', label: t('timeline.chipShare') })
   if (newSongBaseline.value === 'filtered') list.push({ key: 'baseline', label: t('timeline.chipBaseline') })
@@ -598,6 +605,10 @@ const removeChip = (key: string): void => {
     mergeVariants.value = false
     return
   }
+  if (key === 'instrumental') {
+    includeInstrumentals.value = true
+    return
+  }
   if (key === 'chorus') {
     splitChorusSongs.value = false
     return
@@ -633,6 +644,7 @@ const reset = (): void => {
   yearTo.value = YEAR_ANY
   includeBroadcast.value = true
   mergeVariants.value = false
+  includeInstrumentals.value = true
   splitChorusSongs.value = false
   showCharacterShares.value = false
   newSongBaseline.value = 'catalog'
@@ -1013,6 +1025,7 @@ useHead({ title: computed(() => t('timeline.title')) })
           :export-filters="exportFilterLabels"
         >
           <template #actions>
+            <InstrumentalCheckbox v-model="includeInstrumentals" />
             <USwitch v-model="splitChorusSongs" :label="t('timeline.characterRuleSplit')" size="sm" />
             <USwitch v-model="showCharacterShares" :label="t('timeline.showShares')" size="sm" />
           </template>
@@ -1020,6 +1033,7 @@ useHead({ title: computed(() => t('timeline.title')) })
             :years="timeline.years"
             :span="chartSpan"
             :bars="characterChartBars"
+            square-bars
             :right-lines="characterShareLines"
             :right-format="showCharacterShares ? 'percent' : 'number'"
             :right-unit="showCharacterShares ? t('timeline.unitShare') : ''"

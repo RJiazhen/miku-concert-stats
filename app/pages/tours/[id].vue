@@ -539,6 +539,7 @@ useHead({ title: computed(() => tourTitle.value || t('tour.notFound')) })
               loading="lazy"
             >
           </button>
+          <TourPosterCredit :poster="poster" />
           <div v-if="posters.length > 1" class="mt-3 flex flex-wrap justify-center gap-2">
             <button
               v-for="(item, index) in posters"

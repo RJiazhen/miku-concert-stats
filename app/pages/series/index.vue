@@ -14,7 +14,7 @@ import { buildSeriesOverview } from '~~/shared/overview.ts'
 import { performanceDateLabel } from '~~/shared/performance-date-label.ts'
 import { setlistPerformanceIds, showCountsByPerformance } from '~~/shared/performance-setlists.ts'
 import { reviewRotations } from '~~/shared/rotation.ts'
-import { buildSeriesPosterRows, seriesPosterCards } from '~~/shared/series-poster-rows.ts'
+import { buildSeriesPosterRows, latestSeriesPosters, seriesPosterCards } from '~~/shared/series-poster-rows.ts'
 import { parseTours } from '~~/shared/tours.ts'
 import type { PerformanceRow, PerformanceStatusValue } from '~~/shared/types.ts'
 
@@ -126,6 +126,9 @@ const tourRows = computed(() => {
       localizeTourName(name, seriesById.value.get(seriesId)?.name ?? ''),
   })
 })
+
+/** Series covers stay independent of the tour list filters. */
+const seriesPosters = computed(() => latestSeriesPosters(tourRows.value))
 
 /** Poster cards (with art + href) for the filtered tour set. */
 const posterCards = computed(() =>
@@ -267,10 +270,19 @@ useHead({ title: computed(() => t('series.indexTitle')) })
         :empty-description="t('series.emptyDesc')"
       >
         <template #primary-cell="{ row }">
-          <NuxtLink :to="`/series/${row.original.seriesId}`" class="text-highlighted no-underline hover:text-primary">
-            {{ row.original.primary }}
+          <NuxtLink
+            :to="`/series/${row.original.seriesId}`"
+            class="flex items-center gap-2 text-highlighted no-underline hover:text-primary sm:gap-3"
+          >
+            <TourPosterThumb
+              :src="seriesPosters.get(row.original.seriesId) ?? null"
+              class="h-12 w-9 shrink-0 sm:h-16 sm:w-12"
+            />
+            <span class="min-w-32 max-w-48 whitespace-normal break-words sm:max-w-xs">
+              {{ row.original.primary }}
+              <span v-if="row.original.originalNote" class="block text-xs text-dimmed">{{ row.original.originalNote }}</span>
+            </span>
           </NuxtLink>
-          <span v-if="row.original.originalNote" class="block text-xs text-dimmed">{{ row.original.originalNote }}</span>
         </template>
         <template #tours-cell="{ row }">
           <span class="tabular-nums text-muted">{{ row.original.tours }}</span>

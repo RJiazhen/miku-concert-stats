@@ -154,6 +154,8 @@ export type HomepagePosterRecord = {
   sourceLabel: string
   accessedAt: string
   artistCredit: string | null
+  /** Explicit artist profile only. Source pages may belong to the event organizer. */
+  artistSocialUrl?: string | null
   rightsNote: string
   /**
    * Vertical focal point for homepage carousel `object-fit: cover`, as a CSS
@@ -285,6 +287,7 @@ export const postersForTourEntry = (
       sourceLabel: legacy.sourceLabel,
       accessedAt: legacy.accessedAt,
       artistCredit: legacy.artistCredit,
+      artistSocialUrl: legacy.artistSocialUrl,
       rightsNote: legacy.rightsNote,
       carouselYPercent: legacy.carouselYPercent,
     },

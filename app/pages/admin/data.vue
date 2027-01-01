@@ -93,7 +93,7 @@ const freshness = computed(() => {
   return [
     { label: '最新歌曲抓取', value: formatDate(latestIso(current.songs.map((row) => row.retrieved_at))) },
     { label: '最新演出抓取', value: formatDate(latestIso(current.performances.map((row) => row.retrieved_at))) },
-    { label: '串烧隔离条目', value: formatNumber(current.medleyQuarantine.length) },
+    { label: '组曲隔离条目', value: formatNumber(current.medleyQuarantine.length) },
   ]
 })
 

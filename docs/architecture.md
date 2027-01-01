@@ -4,6 +4,10 @@ Hatsune Miku concert setlist stats: catalog in SQL, aggregation in the browser, 
 
 There is **no D1 and no R2**. The catalog is a built SQLite file (`public/data/catalog.sqlite`). Search is local-only on that catalog (no on-demand VocaDB lookup from the Worker).
 
+## Instrumental renditions
+
+The browser ranking and timeline character chart include all renditions by default. With `instrumental=0`, ranking skips rows with explicit `liveVocals: []` before counting shows or events. The timeline caches song IDs with at least one sung or unverified rendition per performance for character selection and counts. Other charts retain the full repertoire of matching performances.
+
 ## Reusable model layer
 
 `server/lib/llm/index.ts` exposes `runModel` for plain messages or tool conversations. Callers supply bindings, the primary model, messages and optional tool definitions plus an executor. The layer normalizes provider responses, records usage and continues tool rounds without depending on Nitro, navigation, catalog data, or chat wording. The concert assistant owns its system prompt, tool implementations, clarification policy and localized fallback. Its optional `compare_setlists` tool intersects live song IDs across two series and years from the timeline asset. The model chooses when to call it and explains the result.

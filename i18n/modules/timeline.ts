@@ -230,6 +230,13 @@ export default {
     ko: '캐릭터: {name}',
     en: 'Character: {name}',
   },
+  'timeline.chipNoInstrumentals': {
+    zh: '角色统计不计纯器乐演奏',
+    'zh-Hant': '角色統計不計純器樂演奏',
+    ja: 'キャラクター集計から器楽曲を除外',
+    ko: '캐릭터 통계에서 기악곡 제외',
+    en: 'Exclude instrumentals from character counts',
+  },
   'timeline.chipChorus': {
     zh: '合唱按人数均分',
     'zh-Hant': '合唱按人數均分',
@@ -397,13 +404,6 @@ export default {
     ja: 'すべてのシリーズ',
     ko: '모든 시리즈',
     en: 'All series',
-  },
-  'timeline.filtersBroadcast': {
-    zh: '计入配信 / 线上 / VR',
-    'zh-Hant': '計入配信 / 線上 / VR',
-    ja: '配信 / オンライン / VR を含む',
-    ko: '스트리밍 / 온라인 / VR 포함',
-    en: 'Include streamed / online / VR',
   },
   'timeline.filtersCharacters': {
     zh: '角色',

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
+import { readRankMedley, rankMedleyQuery } from '~/utils/rank-medley.ts'
 import { useCatalog } from '~/composables/useCatalog.ts'
 import { songCharacterItems } from '~/composables/useCharacters.ts'
 import { useSeriesTitles } from '~/composables/useSeriesTitles.ts'
@@ -57,7 +58,8 @@ const selectedSeries = ref<number[]>([])
 const yearFrom = ref(YEAR_ANY)
 const yearTo = ref(YEAR_ANY)
 const includeBroadcast = ref(false)
-const includeMedleyComponents = ref(false)
+const includeInstrumentals = ref(true)
+const includeMedleyComponents = ref(true)
 const characterFilter = ref<string[]>([])
 const producerFilter = ref<string[]>([])
 const sorting = ref<{ id: string; desc: boolean }[]>([{ id: 'count', desc: true }])
@@ -132,6 +134,7 @@ const ranked = computed<RankedSong[]>(() => {
     yearFrom: yearOrNull(yearFrom.value),
     yearTo: yearOrNull(yearTo.value),
     includeBroadcast: includeBroadcast.value,
+    includeInstrumentals: includeInstrumentals.value,
     includeMedleyComponents: includeMedleyComponents.value,
     variants,
   }).map((row, index) => {
@@ -257,6 +260,7 @@ type FilterState = {
   from: string
   to: string
   broadcast: boolean
+  instrumental: string
   medley: boolean
   /** Selected 角色, comma-separated in the URL; empty means 全部. */
   character: string
@@ -274,6 +278,7 @@ const state = computed<FilterState>(() => ({
   from: yearOrNull(yearFrom.value) === null ? '' : yearFrom.value,
   to: yearOrNull(yearTo.value) === null ? '' : yearTo.value,
   broadcast: includeBroadcast.value,
+  instrumental: includeInstrumentals.value ? '' : '0',
   medley: includeMedleyComponents.value,
   character: characterFilter.value.join(','),
   producer: producerFilter.value.join(','),
@@ -294,7 +299,8 @@ const syncUrl = (): void => {
         from: current.from || undefined,
         to: current.to || undefined,
         broadcast: current.broadcast ? '1' : undefined,
-        medley: current.medley ? '1' : undefined,
+        instrumental: current.instrumental || undefined,
+        medley: rankMedleyQuery(current.medley),
         character: current.character === '' ? undefined : current.character,
         producer: current.producer === '' ? undefined : current.producer,
         sort: current.sort === 'count' ? undefined : current.sort,
@@ -328,7 +334,8 @@ const readUrl = (): void => {
   yearFrom.value = restored.from === null ? YEAR_ANY : String(restored.from)
   yearTo.value = restored.to === null ? YEAR_ANY : String(restored.to)
   includeBroadcast.value = readString(url.broadcast) === '1'
-  includeMedleyComponents.value = readString(url.medley) === '1'
+  includeInstrumentals.value = readString(url.instrumental) !== '0'
+  includeMedleyComponents.value = readRankMedley(url.medley)
   /** Splits a comma-separated URL filter into its values, ignoring blanks. */
   const readList = (value: string): string[] =>
     value
@@ -364,7 +371,8 @@ const reset = (): void => {
   yearFrom.value = YEAR_ANY
   yearTo.value = YEAR_ANY
   includeBroadcast.value = false
-  includeMedleyComponents.value = false
+  includeInstrumentals.value = true
+  includeMedleyComponents.value = true
   characterFilter.value = []
   producerFilter.value = []
   sorting.value = [{ id: 'count', desc: true }]
@@ -377,7 +385,8 @@ const activeFilters = computed(() => {
   if (mode.value === 'event') count++
   if (yearOrNull(yearFrom.value) !== null || yearOrNull(yearTo.value) !== null) count++
   if (includeBroadcast.value) count++
-  if (includeMedleyComponents.value) count++
+  if (!includeInstrumentals.value) count++
+  if (!includeMedleyComponents.value) count++
   if (characterFilter.value.length > 0) count++
   if (producerFilter.value.length > 0) count++
   if (selectedSeries.value.length > 0) count++
@@ -397,7 +406,7 @@ const characterItems = computed(() =>
 
 /** Drops selected characters that no longer occur, so the selection never filters the ranking to nothing. */
 const keepCharacterFilterValid = (): void => {
-  if (!catalog.value) return
+  if (!catalog.value || !includeInstrumentals.value) return
   const allowed = new Set(characterItems.value.map((item) => item.value))
   characterFilter.value = characterFilter.value.filter((value) => allowed.has(value))
 }
@@ -410,7 +419,7 @@ const producerItems = computed(() =>
 
 /** Drops selected producers that no longer occur, so the selection never filters the ranking to nothing. */
 const keepProducerFilterValid = (): void => {
-  if (!catalog.value) return
+  if (!catalog.value || !includeInstrumentals.value) return
   const allowed = new Set(producerItems.value.map((item) => item.value))
   producerFilter.value = producerFilter.value.filter((value) => allowed.has(value))
 }
@@ -543,8 +552,9 @@ useHead({ title: computed(() => t('rank.title')) })
       </div>
 
       <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-        <UCheckbox v-model="includeBroadcast" :label="t('rank.broadcast')" size="sm" />
-        <UCheckbox v-model="includeMedleyComponents" :label="t('rank.medley')" size="sm" />
+        <InstrumentalCheckbox v-model="includeInstrumentals" />
+        <FilterCheckbox v-model="includeBroadcast" :label="t('common.broadcast')" :hint="t('common.broadcastHint')" />
+        <FilterCheckbox v-model="includeMedleyComponents" :label="t('rank.medley')" :hint="t('rank.medleyHint')" />
       </div>
     </UCard>
 

@@ -288,7 +288,7 @@ describe('performance setlist derivation', () => {
               title: '萌娘百科',
               accessedAt: '2026-11-05',
               confidence: 'medium',
-              note: 'A 版由上海、北京使用',
+              note: 'A 版串烧由上海、北京使用',
             },
           ],
         },
@@ -300,6 +300,7 @@ describe('performance setlist derivation', () => {
     // The source is kept for the audit trail, but nobody has to confirm it a second time.
     expect(row?.pending_review).toBe(0)
     expect(build.sources).toHaveLength(1)
+    expect(build.sources[0]?.note).toBe('A 版组曲由上海、北京使用')
     expect(build.sources[0]?.confidence).toBe('medium')
     expect(build.sources[0]?.accessed_at).toBe('2026-11-05')
   })

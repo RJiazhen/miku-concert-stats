@@ -57,7 +57,7 @@ export type RankingMode = 'show' | 'event'
 
 /**
  * Filters for song appearance ranking.
- * Omitted series and year bounds include everything. Broadcasts and medley components stay out unless enabled.
+ * Omitted series and year bounds include everything. Broadcasts are opt-in and medley components are opt-out.
  * Omitted mode defaults to `show`, i.e. 按场次.
  */
 export type RankingOptions = {
@@ -67,6 +67,8 @@ export type RankingOptions = {
   yearTo?: number | null
   includeBroadcast?: boolean
   includeMedleyComponents?: boolean
+  /** Only explicit empty live vocals identify a confirmed instrumental rendition. */
+  includeInstrumentals?: boolean
   /** Variant mapping used to fold remixes, voicebank versions, and covers into one song. */
   variants?: SongVariantIndex
 }
@@ -165,7 +167,7 @@ type RankingBucket = {
  * (a wiki table with no upstream VocaDB list) counts exactly like one with an upstream list.
  * Only a 演出 without derived rows falls back to the source list and `showsForNotes`.
  *
- * Direct lines use role `listed`. Role `component` is included only when `includeMedleyComponents` is true.
+ * Direct lines use role `listed`. Disabling medleys skips both derived parts and source components.
  */
 export const rankSongAppearances = (catalog: Catalog, options: RankingOptions = {}): SongRanking[] => {
   const mode: RankingMode = options.mode === 'event' ? 'event' : 'show'
@@ -218,6 +220,8 @@ export const rankSongAppearances = (catalog: Catalog, options: RankingOptions = 
     const derived = derivedByPerformance.get(performance.id)
     if (derived !== undefined && derived.length > 0) {
       for (const item of derived) {
+        if (options.includeInstrumentals === false && item.liveVocals?.length === 0) continue
+        if (options.includeMedleyComponents === false && (item.medleyPart || item.medley_id !== null)) continue
         const reasons = reasonsOfDerivedShow(derivedShowByKey.get(item.show_key))
         for (const songId of derivedItemSongIds(catalog, item)) {
           const canonical = variants.canonicalSongId(songId)
@@ -232,7 +236,7 @@ export const rankSongAppearances = (catalog: Catalog, options: RankingOptions = 
     if (listId === null) continue
     for (const link of catalog.setlistItemSongs) {
       if (link.song_list_id !== listId || !itemKeys.has(`${link.song_list_id}:${link.position}`)) continue
-      if (link.role !== 'listed' && options.includeMedleyComponents !== true) continue
+      if (link.role !== 'listed' && options.includeMedleyComponents === false) continue
       const line = lineByKey.get(`${link.song_list_id}:${link.position}`)
       if (!line || !line.performanceIds.includes(performance.id)) continue
       const songId = variants.canonicalSongId(link.song_id)

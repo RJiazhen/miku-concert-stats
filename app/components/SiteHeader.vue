@@ -2,6 +2,7 @@
 import { LOCALES, localeSelfName, type Locale } from '~~/shared/i18n/index.ts'
 import { useAiChatPanel } from '~/composables/useAiChatPanel.ts'
 import { useLocale } from '~/composables/useLocale.ts'
+import { countVisibleLinks, inlineNavWidth } from '~~/shared/header-navigation.ts'
 import { headerSocialLinks } from '~~/shared/header-social.ts'
 import { RANKING_PATH, SERIES_WALL_PATH } from '~~/shared/homepage.ts'
 import type { MessageKey } from '~~/shared/i18n/index.ts'
@@ -143,32 +144,18 @@ const closeMenu = (): void => {
   menuOpen.value = false
 }
 
-/** Wide-screen query; crossing it closes the compact panel, which no longer exists there. */
-const WIDE_SCREEN_QUERY = '(min-width: 64rem)'
+const visibleCount = ref(0)
+/** The same measured split controls navigation, utility buttons and fullscreen sheets. */
+const inlineNav = computed(() => visibleCount.value > 0)
 
-/** True at `lg` and up, where the language control is a popover instead of a sheet. */
-const isWideScreen = ref(false)
-
-let wideQuery: MediaQueryList | null = null
-
-/** Syncs the wide-screen flag and closes the compact nav when the wide row takes over. */
-const syncWideScreen = (): void => {
-  isWideScreen.value = wideQuery?.matches === true
-  if (isWideScreen.value) menuOpen.value = false
-}
-
-/** Starts listening for the wide-screen breakpoint. */
-const startWideTracking = (): void => {
-  wideQuery = window.matchMedia(WIDE_SCREEN_QUERY)
-  isWideScreen.value = wideQuery.matches
-  wideQuery.addEventListener('change', syncWideScreen)
-}
-
-/** Releases the breakpoint listener. */
-const stopWideTracking = (): void => {
-  wideQuery?.removeEventListener('change', syncWideScreen)
-  wideQuery = null
-}
+/** Dismiss portaled panels and release any sheet scroll lock on layout changes. */
+watch(inlineNav, () => {
+  stopMoreCloseTimer()
+  stopLanguageCloseTimer()
+  menuOpen.value = false
+  moreOpen.value = false
+  languageOpen.value = false
+})
 
 /**
  * Opens or closes the compact language sheet. Closes the nav panel first so the two
@@ -190,9 +177,9 @@ const toggleMenu = (): void => {
  * portaled panel never appears over the compact fullscreen sheet.
  */
 const desktopLanguageOpen = computed({
-  get: () => isWideScreen.value && languageOpen.value,
+  get: () => inlineNav.value && languageOpen.value,
   set: (next: boolean) => {
-    if (!isWideScreen.value) return
+    if (!inlineNav.value) return
     languageOpen.value = next
   },
 })
@@ -210,18 +197,16 @@ const closeMenus = (event: KeyboardEvent): void => {
  * popover does not need a lock; only the nav panel and the language sheet do.
  */
 const syncBodyScroll = (): void => {
-  const languageSheet = languageOpen.value && !isWideScreen.value
+  const languageSheet = languageOpen.value && !inlineNav.value
   document.body.style.overflow = menuOpen.value || languageSheet ? 'hidden' : ''
 }
-watch([menuOpen, languageOpen, isWideScreen], syncBodyScroll)
+watch([menuOpen, languageOpen, inlineNav], syncBodyScroll)
 
 onMounted(() => {
-  startWideTracking()
   startHoverOpenTracking()
   window.addEventListener('keydown', closeMenus)
 })
 onUnmounted(() => {
-  stopWideTracking()
   stopHoverOpenTracking()
   window.removeEventListener('keydown', closeMenus)
   document.body.style.overflow = ''
@@ -239,8 +224,7 @@ const setDark = (next: boolean): void => {
  * Primary navigation. Labels are resolved in the active language at render time.
  * The admin backend (`/admin/...`) is intentionally absent: it is a hidden entry point reached
  * only by direct URL and protected by Cloudflare Access, so never add it here or to the footer.
- * The first `PRIMARY_LINK_COUNT` entries stay visible on the desktop row; the rest fold into the
- * hover-opened "more" menu. The compact panel below `lg` still lists every entry.
+ * Desktop preserves link order as space changes. The compact panel lists every entry.
  */
 type NavLink = {
   /** Message key for the visible label. */
@@ -255,7 +239,6 @@ const links: readonly NavLink[] = [
   { key: 'nav.songs', to: RANKING_PATH, icon: 'i-lucide-music' },
   { key: 'nav.producers', to: '/producers', icon: 'i-lucide-user-round' },
   { key: 'nav.timeline', to: '/timeline', icon: 'i-lucide-chart-line' },
-  // Right after the timeline, and kept on the desktop row: the wall is a top-level view.
   {
     key: 'series.modeWall',
     to: SERIES_WALL_PATH,
@@ -265,19 +248,57 @@ const links: readonly NavLink[] = [
   { key: 'nav.cities', to: '/cities', icon: 'i-lucide-map-pin' },
 ]
 
-/**
- * How many leading links stay on the desktop row before the rest move into the "more" menu.
- * Ends right after the poster-wall entry, so that entry is never folded away by default.
- */
-const PRIMARY_LINK_COUNT = 4
+const desktopNav = ref<HTMLElement | null>(null)
+const inlineTools = ref<HTMLElement | null>(null)
+const compactTools = ref<HTMLElement | null>(null)
+let navObserver: ResizeObserver | undefined
 
-/** Links always visible on the desktop navigation row. */
-const primaryLinks = links.slice(0, PRIMARY_LINK_COUNT)
+/** Remaining destinations in their original order. */
+const overflowLinks = computed(() => links.slice(visibleCount.value))
 
-/** Links hidden in the desktop "more" popover until the pointer or focus reaches it. */
-const overflowLinks = links.slice(PRIMARY_LINK_COUNT)
+/** Measure the actual controls, including those parked outside the flex flow. */
+function fitNavigation(): void {
+  const nav = desktopNav.value
+  const full = inlineTools.value
+  const compact = compactTools.value
+  if (!nav || !full || !compact) return
+  const buttons = nav.querySelectorAll('[data-nav-button]')
+  const widths = Array.from(buttons, button => button.getBoundingClientRect().width)
+  const more = widths.pop()
+  if (more === undefined || widths.length !== links.length) return
+
+  // Always budget for the inline toolbar, even while the shorter compact toolbar is shown.
+  const available = inlineNavWidth(
+    nav.getBoundingClientRect().width,
+    full.getBoundingClientRect().width,
+    compact.getBoundingClientRect().width,
+  )
+  const gap = parseFloat(getComputedStyle(nav).columnGap) || 0
+  visibleCount.value = countVisibleLinks(available, widths, gap, more)
+  if (!visibleCount.value || !overflowLinks.value.length) {
+    stopMoreCloseTimer()
+    moreOpen.value = false
+  }
+}
+
+/** Track remaining space and intrinsic widths through locale, font and utility changes. */
+onMounted(() => {
+  const nav = desktopNav.value
+  const full = inlineTools.value
+  const compact = compactTools.value
+  if (!nav || !full || !compact) return
+  navObserver = new ResizeObserver(fitNavigation)
+  navObserver.observe(nav)
+  navObserver.observe(full)
+  navObserver.observe(compact)
+  for (const button of nav.querySelectorAll('[data-nav-button]')) {
+    navObserver.observe(button, { box: 'border-box' })
+  }
+  fitNavigation()
+})
 
 onBeforeUnmount(() => {
+  navObserver?.disconnect()
   stopMoreCloseTimer()
   stopLanguageCloseTimer()
 })
@@ -301,10 +322,12 @@ onBeforeUnmount(() => {
         </span>
       </NuxtLink>
 
-      <!-- Labels stay until the search input has already folded away at `xl`. -->
-      <nav class="hidden items-center gap-1 lg:flex" :aria-label="t('nav.main')">
+      <!-- Hidden controls keep their intrinsic width for measurement without consuming row space. -->
+      <nav ref="desktopNav" :inert="!inlineNav" class="relative flex min-w-0 flex-1 items-center gap-1" :aria-label="t('nav.main')">
         <UButton
-          v-for="link in primaryLinks"
+          v-for="(link, index) in links"
+          data-nav-button
+          :class="{ 'invisible absolute start-0': index >= visibleCount }"
           :key="link.to"
           :to="link.to"
           :icon="link.icon"
@@ -313,7 +336,7 @@ onBeforeUnmount(() => {
           color="neutral"
           variant="ghost"
           size="sm"
-          class="shrink-0"
+          class="w-max shrink-0"
         />
         <!--
           Hover opens the panel; a click pins or unpins it for keyboard and touch use.
@@ -326,18 +349,19 @@ onBeforeUnmount(() => {
           :content="{ align: 'start', sideOffset: 6, collisionPadding: 8 }"
         >
           <UButton
+            data-nav-button
+            :class="{ 'invisible absolute start-0': !inlineNav || !overflowLinks.length }"
             icon="i-lucide-ellipsis"
             :label="t('nav.more')"
             color="neutral"
             variant="ghost"
             size="sm"
-            class="shrink-0"
+            class="w-max shrink-0"
             :aria-label="t('nav.more')"
             aria-haspopup="menu"
             :aria-expanded="moreOpen"
             @mouseenter="openMore"
             @mouseleave="closeMoreSoon"
-            @click="moreOpen = !moreOpen"
           />
           <template #content>
             <div
@@ -366,129 +390,133 @@ onBeforeUnmount(() => {
       <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2 lg:gap-3">
         <!-- Input from `xl`; below that the same search stays available as its icon button. -->
         <SiteSearch />
-        <!-- Below lg the AI prompt, theme, GitHub, and X buttons live in the menu panel; language stays on the row. -->
-        <div class="hidden lg:block">
-          <AiPromptButton />
-        </div>
-        <!-- Groups AI from language on lg+; hidden with the AI button below lg. -->
-        <USeparator
-          orientation="vertical"
-          decorative
-          class="hidden h-4 lg:block"
-        />
-        <!--
-          Wide screens: icon-only language trigger with a hover/click popover. No focus-open:
-          Reka restores focus to the trigger on close, which would reopen the panel after a choice.
-        -->
-        <div class="hidden lg:block">
-          <UPopover
-            v-model:open="desktopLanguageOpen"
-            :content="{ align: 'end', sideOffset: 8, collisionPadding: 8 }"
-          >
-            <UButton
-              icon="i-lucide-languages"
-              color="neutral"
-              variant="ghost"
-              size="sm"
-              :aria-label="t('nav.language')"
-              aria-haspopup="menu"
-              :aria-expanded="desktopLanguageOpen"
-              @mouseenter="openLanguage"
-              @mouseleave="closeLanguageSoon"
-            />
-            <template #content>
-              <div
-                class="flex w-52 flex-col gap-1 p-1.5"
+        <div
+          ref="inlineTools"
+          :inert="!inlineNav"
+          :class="{ 'invisible absolute right-0': !inlineNav }"
+          class="flex w-max shrink-0 items-center gap-1 sm:gap-2 lg:gap-3"
+        >
+          <div>
+            <AiPromptButton />
+          </div>
+          <USeparator
+            orientation="vertical"
+            decorative
+            class="h-4"
+          />
+          <!--
+            Wide screens: icon-only language trigger with a hover/click popover. No focus-open:
+            Reka restores focus to the trigger on close, which would reopen the panel after a choice.
+          -->
+          <div>
+            <UPopover
+              v-model:open="desktopLanguageOpen"
+              :content="{ align: 'end', sideOffset: 8, collisionPadding: 8 }"
+            >
+              <UButton
+                icon="i-lucide-languages"
+                color="neutral"
+                variant="ghost"
+                size="sm"
+                :aria-label="t('nav.language')"
+                aria-haspopup="menu"
+                :aria-expanded="desktopLanguageOpen"
                 @mouseenter="openLanguage"
                 @mouseleave="closeLanguageSoon"
-              >
-                <UButton
-                  v-for="item in languageItems"
-                  :key="item.value"
-                  color="neutral"
-                  :variant="item.value === locale ? 'soft' : 'ghost'"
-                  size="sm"
-                  class="justify-between"
-                  :label="item.label"
-                  :trailing-icon="item.value === locale ? 'i-lucide-check' : undefined"
-                  @click="pickLanguage(item.value)"
-                />
-                <div class="mt-1 flex items-center justify-between gap-3 border-t border-default px-2 pt-2 pb-1">
-                  <span
-                    class="text-xs whitespace-nowrap"
-                    :class="originalTitleDisabled ? 'text-dimmed' : 'text-muted'"
-                  >{{ t('nav.showOriginalTitle') }}</span>
-                  <USwitch
-                    :model-value="originalTitleShown"
-                    :disabled="originalTitleDisabled"
+              />
+              <template #content>
+                <div
+                  class="flex w-52 flex-col gap-1 p-1.5"
+                  @mouseenter="openLanguage"
+                  @mouseleave="closeLanguageSoon"
+                >
+                  <UButton
+                    v-for="item in languageItems"
+                    :key="item.value"
+                    color="neutral"
+                    :variant="item.value === locale ? 'soft' : 'ghost'"
                     size="sm"
-                    :aria-label="t('nav.showOriginalTitle')"
-                    @update:model-value="toggleOriginalTitle"
+                    class="justify-between"
+                    :label="item.label"
+                    :trailing-icon="item.value === locale ? 'i-lucide-check' : undefined"
+                    @click="pickLanguage(item.value)"
                   />
+                  <div class="mt-1 flex items-center justify-between gap-3 border-t border-default px-2 pt-2 pb-1">
+                    <span
+                      class="text-xs whitespace-nowrap"
+                      :class="originalTitleDisabled ? 'text-dimmed' : 'text-muted'"
+                    >{{ t('nav.showOriginalTitle') }}</span>
+                    <USwitch
+                      :model-value="originalTitleShown"
+                      :disabled="originalTitleDisabled"
+                      size="sm"
+                      :aria-label="t('nav.showOriginalTitle')"
+                      @update:model-value="toggleOriginalTitle"
+                    />
+                  </div>
                 </div>
-              </div>
-            </template>
-          </UPopover>
+              </template>
+            </UPopover>
+          </div>
+          <!-- Separates language from theme / social icons. -->
+          <USeparator
+            orientation="vertical"
+            decorative
+            class="h-4"
+          />
+          <div>
+            <UColorModeButton color="neutral" variant="ghost" size="sm" />
+          </div>
+          <div
+            v-for="link in headerSocialLinks"
+            :key="link.key"
+          >
+            <UTooltip :text="t(link.tooltipKey)">
+              <UButton
+                :to="link.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                :icon="link.icon"
+                color="neutral"
+                variant="ghost"
+                size="sm"
+                :aria-label="t(link.ariaKey)"
+              />
+            </UTooltip>
+          </div>
         </div>
-        <!-- Below lg: same trigger opens a fullscreen language sheet (sibling of the header). -->
-        <UButton
-          icon="i-lucide-languages"
-          color="neutral"
-          variant="ghost"
-          size="sm"
-          class="lg:hidden"
-          :aria-label="t('nav.language')"
-          aria-haspopup="dialog"
-          :aria-expanded="languageOpen"
-          @click="toggleLanguageSheet"
-        />
-        <!-- Separates language from theme / social icons (and from the menu button below lg). -->
-        <USeparator
-          orientation="vertical"
-          decorative
-          class="h-4"
-        />
-        <div class="hidden lg:block">
-          <UColorModeButton color="neutral" variant="ghost" size="sm" />
+        <div v-show="!inlineNav" ref="compactTools" class="flex shrink-0 items-center gap-1 sm:gap-2 lg:gap-3">
+          <UButton
+            icon="i-lucide-languages"
+            color="neutral"
+            variant="ghost"
+            size="sm"
+            :aria-label="t('nav.language')"
+            aria-haspopup="dialog"
+            :aria-expanded="languageOpen"
+            @click="toggleLanguageSheet"
+          />
+          <USeparator orientation="vertical" decorative class="h-4" />
+          <UButton
+            icon="i-lucide-menu"
+            color="neutral"
+            variant="ghost"
+            size="sm"
+            class="shrink-0"
+            :aria-label="t('nav.open')"
+            aria-haspopup="dialog"
+            :aria-expanded="menuOpen"
+            @click="toggleMenu"
+          />
         </div>
-        <div
-          v-for="link in headerSocialLinks"
-          :key="link.key"
-          class="hidden lg:block"
-        >
-          <UTooltip :text="t(link.tooltipKey)">
-            <UButton
-              :to="link.href"
-              target="_blank"
-              rel="noopener noreferrer"
-              :icon="link.icon"
-              color="neutral"
-              variant="ghost"
-              size="sm"
-              :aria-label="t(link.ariaKey)"
-            />
-          </UTooltip>
-        </div>
-        <!-- Far right below lg: the folded navigation plus every utility that left the row. -->
-        <UButton
-          icon="i-lucide-menu"
-          color="neutral"
-          variant="ghost"
-          size="sm"
-          class="shrink-0 lg:hidden"
-          :aria-label="t('nav.open')"
-          aria-haspopup="dialog"
-          :aria-expanded="menuOpen"
-          @click="toggleMenu"
-        />
       </div>
     </div>
   </header>
 
-  <!-- Below lg: language choices fill the viewport under the header, same stacking as the nav panel. -->
+  <!-- Compact layout: language choices fill the viewport under the header, same stacking as the nav panel. -->
   <div
-    v-if="languageOpen"
-    class="fixed inset-0 z-30 bg-default lg:hidden"
+    v-if="!inlineNav && languageOpen"
+    class="fixed inset-0 z-30 bg-default"
     role="dialog"
     aria-modal="true"
     :aria-label="t('nav.language')"
@@ -523,13 +551,13 @@ onBeforeUnmount(() => {
     </div>
   </div>
 
-  <!-- Below lg the panel and the header together fill the viewport: the sheet covers even the
+  <!-- In compact mode the panel and the header together fill the viewport: the sheet covers even the
        header area, so no page content shows through its translucent background. It is a sibling
        of `<header>` rather than a child, because the header's `backdrop-filter` would otherwise
        re-anchor `position: fixed` to the header box. -->
   <div
-    v-if="menuOpen"
-    class="fixed inset-0 z-30 bg-default lg:hidden"
+    v-if="!inlineNav && menuOpen"
+    class="fixed inset-0 z-30 bg-default"
     role="dialog"
     aria-modal="true"
     :aria-label="t('nav.open')"

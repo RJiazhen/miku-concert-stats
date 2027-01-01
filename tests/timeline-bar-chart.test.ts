@@ -29,6 +29,22 @@ describe('TimelineBarChart selectableBars', () => {
     document.body.innerHTML = ''
   })
 
+  it('joins all square segments at the same edge and preserves default corners elsewhere', () => {
+    const chart = renderChart({ squareBars: true })
+    const segments = chart.findAll('rect[rx]')
+    expect(segments).toHaveLength(4)
+    for (const segment of segments) {
+      expect(segment.attributes('rx')).toBe('0')
+      expect(segment.attributes('shape-rendering')).toBe('crispEdges')
+    }
+    for (const index of [0, 2]) {
+      const lower = segments[index]
+      const upper = segments[index + 1]
+      expect(Number(upper.attributes('y')) + Number(upper.attributes('height'))).toBeCloseTo(Number(lower.attributes('y')))
+    }
+    expect(renderChart().get('rect[rx]').attributes('rx')).toBe('1.5')
+  })
+
   it('renders bar segments as clickable buttons by default', () => {
     const wrapper = renderChart()
     const groups = wrapper.findAll('[role="button"]')

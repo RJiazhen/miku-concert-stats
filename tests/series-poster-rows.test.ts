@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildSeriesPosterRows, seriesPosterCards } from '../shared/series-poster-rows.ts'
+import { buildSeriesPosterRows, latestSeriesPosters, seriesPosterCards } from '../shared/series-poster-rows.ts'
 import type { PerformanceRow } from '../shared/types.ts'
 
 /** One catalog 演出 with the fields the row builder reads. */
@@ -32,6 +32,23 @@ const labels = {
 }
 
 describe('series poster rows', () => {
+  it('keeps a missing cover when the tour ending latest has no poster', () => {
+    const rows = buildSeriesPosterRows({
+      ...labels,
+      tours: [
+        { id: 'magical-mirai-2024', name: 'Mirai', seriesId: 81, sourceUrl: null, performanceIds: [1] },
+        { id: 'no-art', name: 'Tour', seriesId: 81, sourceUrl: null, performanceIds: [2, 3] },
+      ],
+      performances: [
+        performance(1, 81, '2024-09-01'),
+        performance(2, 81, '2024-08-01'),
+        performance(3, 81, '2024-10-01'),
+      ],
+    })
+    expect(latestSeriesPosters(rows).get(81)).toBeNull()
+    expect(latestSeriesPosters(rows.slice(1)).get(81)).toBeTruthy()
+  })
+
   it('shows the full hourly VRChat run while counting its programme once', () => {
     const stop = { ...performance(3000000014, 908, '2026-09-21'), end_date: '2026-10-30' }
     const rows = buildSeriesPosterRows({

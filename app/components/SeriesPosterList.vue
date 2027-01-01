@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TourPosterThumb from './TourPosterThumb.vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { SeriesPosterCard } from '~~/shared/series-poster-rows.ts'
 
@@ -217,14 +218,7 @@ const empty = computed(() => props.tours.length === 0)
         @click="onHit(tour, $event)"
       >
         <div class="poster-list__thumb" aria-hidden="true">
-          <img
-            v-if="tour.posterSrc"
-            :src="tour.posterSrc"
-            alt=""
-            class="poster-list__img"
-            loading="lazy"
-          >
-          <span v-else class="poster-list__img poster-list__img--empty" />
+          <TourPosterThumb :src="tour.posterSrc" class="poster-list__img" />
         </div>
         <div class="poster-list__body min-w-0">
           <div class="flex flex-wrap items-center gap-2">
@@ -368,19 +362,9 @@ const empty = computed(() => props.tours.length === 0)
 }
 
 .poster-list__img {
-  display: block;
   width: 100%;
   height: 100%;
-  /* Whole poster, never cropped. */
-  object-fit: contain;
-  /*
-   * Pin the contained poster to the top of its slot. The slot is always 3:4, so
-   * a landscape poster leaves empty space below it; centring that space pushed
-   * the poster down and left a gap between its top edge and the tour name.
-   */
   object-position: center top;
-  /* Matches the slot above and the search-result poster row (`rounded-sm`). */
-  border-radius: 0.25rem;
   /* Quick to settle back when the pointer leaves; the expanded state below
      eases the slight scale-up in more gently. */
   transition: transform 120ms var(--ease-out);
@@ -389,10 +373,6 @@ const empty = computed(() => props.tours.length === 0)
 .poster-list__row--expanded .poster-list__img {
   transform: scale(1.02);
   transition-duration: 240ms;
-}
-
-.poster-list__img--empty {
-  background: color-mix(in oklab, var(--ui-bg-elevated) 80%, var(--color-miku-600));
 }
 
 /*

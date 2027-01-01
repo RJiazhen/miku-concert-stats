@@ -114,7 +114,7 @@ Filters:
 
 Each row outputs song id, name (`songs.name`), producer credit, count, distinct 演出 count, earliest and latest year. Songs with count 0 are omitted. Default sort: count desc, song id asc. `seriesCount` remains in the return value but is not shown; the performance-count column uses `performanceCount` (distinct 演出 rows; same in both modes).
 
-The ranking page is this sortable table with mode, multi-series, year, broadcast/VR, and medley-component controls. Coverage note: default is 场次 counts; 演出 mode counts each city stop once.
+Medleys are included by default. The ranking URL persists an opt-out as `medley=0`, excluding grouped individual tracks, whole medley rows and source components. The ranking page is this sortable table with mode, multi-series, year, broadcast/VR, and medley-component controls. Coverage note: default is 场次 counts; 演出 mode counts each city stop once.
 
 ## Setlist notes and per-场次 parsing
 

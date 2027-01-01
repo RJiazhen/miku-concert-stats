@@ -9,7 +9,7 @@ import { parsePlaceNames } from '../shared/place-names.ts'
 import { showCountsByPerformance } from '../shared/performance-setlists.ts'
 import { reviewRotations } from '../shared/rotation.ts'
 import { parseSongVariants } from '../shared/song-variants.ts'
-import { performanceYear } from '../shared/stats.ts'
+import { performanceYear, rankSongAppearances } from '../shared/stats.ts'
 import { buildTimeline, type TimelineOptions } from '../shared/timeline.ts'
 import type {
   Catalog,
@@ -181,6 +181,30 @@ const yearlyCatalog = (): Catalog => {
 }
 
 describe('timeline yearly totals', () => {
+  it('filters only confirmed instrumental renditions before deduplication and restores cached counts', () => {
+    const current = yearlyCatalog()
+    const items = current.performanceShowSetlistItems
+    items[0]!.liveVocals = []
+    items[1]!.liveVocals = []
+    items[2]!.liveVocals = ['初音ミク']
+    // Song 100 also has an unverified third show. Song 101 returns in 2021 without evidence.
+    const options = { characterRules: characterRules() }
+    const before = buildTimeline(current, options)
+    const ranking = rankSongAppearances(current)
+    const off = { includeInstrumentals: false }
+    const filtered = buildTimeline(current, { ...options, ...off })
+    expect(filtered.characterSongByYear.filter((row) => row.year === 2020)).toEqual([
+      { year: 2020, name: '初音ミク', count: 1 },
+    ])
+    expect(filtered.characterShareByYear.find((row) => row.year === 2020)?.share).toBe(1)
+    expect(filtered.songByYear).toEqual(before.songByYear)
+    expect(buildTimeline(current, { ...options, ...off, characters: ['鏡音リン'] }).performances.map((row) => row.id)).toEqual([2])
+    expect(rankSongAppearances(current, { ...off, yearTo: 2020 })).toMatchObject([{ songId: 100, count: 2 }])
+    expect(rankSongAppearances(current, { ...off, yearTo: 2020, mode: 'event' })).toMatchObject([{ songId: 100, count: 1 }])
+    expect(buildTimeline(current, { ...options, includeInstrumentals: true })).toEqual(before)
+    expect(rankSongAppearances(current, { includeInstrumentals: true })).toEqual(ranking)
+  })
+
   it('keeps an unbroken year axis, counts day/night halves, drops curated no-show days, and excludes undated 演出', () => {
     const timeline = buildTimeline(yearlyCatalog())
 

@@ -1,3 +1,4 @@
+import { readRankMedley, rankMedleyQuery } from '../app/utils/rank-medley.ts'
 import { describe, expect, it } from 'vitest'
 import { rankSongAppearances } from '../shared/stats.ts'
 import type { Catalog, PerformanceRow, SeriesRow, SetlistItemRow, SetlistItemSongRow, SongRow } from '../shared/types.ts'
@@ -179,13 +180,13 @@ describe('song appearance ranking', () => {
       performance({ id: 5, series_id: 81, song_list_id: 10, start_date: null }),
       performance({ id: 6, series_id: 999, song_list_id: 11, start_date: '2018-01-01' }),
     ]
-    expect(rankSongAppearances(rows).map((row) => row.songId)).toEqual([1])
+    expect(rankSongAppearances(rows, { includeMedleyComponents: false }).map((row) => row.songId)).toEqual([1])
     expect(rankSongAppearances(rows, { seriesIds: [82] })).toEqual([])
     expect(rankSongAppearances(rows, { yearFrom: 2015, yearTo: 2019 })).toEqual([])
     expect(rankSongAppearances(rows, { yearFrom: 2014 })[0]).toMatchObject({ songId: 1, firstYear: 2014, lastYear: 2014 })
     const withBroadcasts = rankSongAppearances(rows, { mode: 'event', includeBroadcast: true, seriesIds: [82] })
     expect(withBroadcasts[0]).toMatchObject({ songId: 1, count: 2, firstYear: 2021, lastYear: 2023 })
-    const withMedley = rankSongAppearances(rows, { mode: 'event', includeMedleyComponents: true })
+    const withMedley = rankSongAppearances(rows, { mode: 'event' })
     // The undated performance still counts once per 演出; 按演出 does not need a date.
     expect(withMedley.find((row) => row.songId === 2)).toMatchObject({ count: 2, artists: 'b' })
     // The undated broadcast counts as a 演出 but has no 场次, so 按场次 stays at four.
@@ -222,6 +223,22 @@ describe('song appearance ranking', () => {
       [3, 1],
     ])
     expect(rankSongAppearances(rows, { mode: 'event' }).every((row) => row.count === 1)).toBe(true)
+  })
+
+  it.each(['show', 'event'] as const)('excludes only medley appearances when disabled in %s mode', (mode) => {
+    const rows = catalog()
+    rows.songs = [song(1, 'Standalone', 'a'), song(2, 'Part', 'b')]
+    rows.performances = [performance({ id: 1, series_id: 81, song_list_id: null, start_date: '2024-08-30' })]
+    const direct = {
+      performance_id: 1, show_key: '1:2024-08-30', position: 1, source_position: null,
+      song_id: 1, medley_id: null, evidence: 'wiki', notes: null, encore: 0,
+    } as const
+    rows.performanceShowSetlistItems = [
+      direct,
+      { ...direct, position: 2, song_id: 2, medleyPart: { id: 1, number: '2', position: 1 } },
+    ]
+    expect(rankSongAppearances(rows, { mode })).toHaveLength(2)
+    expect(rankSongAppearances(rows, { mode, includeMedleyComponents: false }).map(row => row.songId)).toEqual([1])
   })
 
   it('counts a 演出 whose setlist exists only in the derived layer', () => {
@@ -276,4 +293,13 @@ describe('song appearance ranking', () => {
     })
     expect(rankSongAppearances(rows, { mode: 'show' }).find((row) => row.songId === 1)?.count).toBe(2)
   })
+})
+
+it('preserves the medley filter when sharing or refreshing a ranking', () => {
+  expect(readRankMedley(undefined)).toBe(true)
+  expect(readRankMedley('1')).toBe(true)
+  expect(readRankMedley('false')).toBe(false)
+  expect(rankMedleyQuery(true)).toBeUndefined()
+  expect(rankMedleyQuery(false)).toBe('0')
+  expect(readRankMedley(rankMedleyQuery(false))).toBe(false)
 })

@@ -26,6 +26,10 @@ import type {
 import { curatedSongLists, emptyCurationIndex } from './performance-setlist-curation.ts'
 import { modeOf, parseReasons } from './performance-setlist-query.ts'
 
+/** Normalize Chinese catalog descriptions while retaining the original curation records. */
+const catalogNote = (note?: string | null): string | null =>
+  note?.replaceAll('串烧', '组曲').replaceAll('串燒', '組曲') ?? null
+
 /** One derived row before it is numbered inside its 场次. */
 type PendingItem = {
   liveVocals?: string[]
@@ -372,7 +376,7 @@ export const buildPerformanceSetlists = (
       single_show_dates: performanceCuration?.singleShowDates === undefined ? null : JSON.stringify(performanceCuration.singleShowDates),
       conflict,
       pending_review: pendingReview ? 1 : 0,
-      note: performanceCuration?.note ?? listCuration?.note ?? null,
+      note: catalogNote(performanceCuration?.note ?? listCuration?.note),
       page_note: performanceCuration?.pageNote ?? null,
     })
     stats.performances += 1
@@ -387,7 +391,7 @@ export const buildPerformanceSetlists = (
         title: source.title,
         accessed_at: source.accessedAt,
         confidence: source.confidence,
-        note: source.note ?? null,
+        note: catalogNote(source.note),
         conflict: source.conflict === true ? 1 : 0,
       })
     }

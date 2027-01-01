@@ -27,13 +27,6 @@ export default {
     ko: '다음 공연은 회차 수가 아직 확인되지 않았습니다:',
     en: 'These performances have an unconfirmed number of shows:',
   },
-  'rank.broadcast': {
-    zh: '计入配信 / 线上 / VR',
-    'zh-Hant': '計入配信 / 線上 / VR',
-    ja: '配信 / オンライン / VR を含む',
-    ko: '스트리밍 / 온라인 / VR 포함',
-    en: 'Include streamed / online / VR',
-  },
   'rank.characters': {
     zh: '角色',
     'zh-Hant': '角色',
@@ -84,9 +77,16 @@ export default {
     // Leading space: desktop joins heading1+heading2 without a break (`<br class="sm:hidden">`).
     en: ' ranking',
   },
+  'rank.medleyHint': {
+    zh: '是否将组曲中的单曲计入排行',
+    'zh-Hant': '是否將組曲中的單曲計入排行',
+    ja: 'メドレー内の各曲をランキングに含めるかどうかを選びます。',
+    ko: '메들리에 포함된 개별 곡을 순위에 반영할지 선택합니다.',
+    en: 'Choose whether to count individual songs in medleys toward the ranking.',
+  },
   'rank.medley': {
-    zh: '计入串烧组成',
-    'zh-Hant': '計入串燒組成',
+    zh: '组曲',
+    'zh-Hant': '組曲',
     ja: 'メドレーの構成曲を含む',
     ko: '메들리 구성 곡 포함',
     en: 'Include medley parts',

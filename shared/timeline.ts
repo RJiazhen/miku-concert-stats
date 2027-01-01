@@ -38,6 +38,8 @@ export type TimelineOptions = {
    * `split` divides it by the number of characters credited on that song. Defaults to `per-song`.
    */
   characterSongWeight?: CharacterSongWeight
+  /** Apply only to character matching and counts, preserving the full repertoire for other charts. */
+  includeInstrumentals?: boolean
   /** City matcher built from the checked place list; omit to skip city filters and city charts. */
   cityIndex?: CityIndex
   /** First-appearance baseline for the new-song chart. Defaults to the whole catalog. */
@@ -189,6 +191,8 @@ type SongUnit = {
 export type PerformanceSongs = {
   byShow: SongUnit[]
   allSongIds: number[]
+  /** Derived songs with at least one sung or unverified rendition. Source-only songs are unverified. */
+  nonInstrumentalIds?: number[]
 }
 
 /** Per-catalog data that does not depend on any filter, cached so filter changes stay cheap. */
@@ -225,10 +229,17 @@ const songRowsById = (catalog: Catalog): Map<number, SongRow> => new Map(catalog
  */
 const buildSongsByPerformance = (catalog: Catalog, review: RotationReview): Map<number, PerformanceSongs> => {
   const derived = new Map<number, Map<string, number[]>>()
+  const eligible = new Map<number, Set<number>>()
   for (const item of catalog.performanceShowSetlistItems) {
     const shows = derived.get(item.performance_id) ?? new Map<string, number[]>()
     const ids = shows.get(item.show_key) ?? []
-    for (const songId of derivedItemSongIds(catalog, item)) ids.push(songId)
+    const songIds = derivedItemSongIds(catalog, item)
+    ids.push(...songIds)
+    if (item.liveVocals?.length !== 0) {
+      const retained = eligible.get(item.performance_id) ?? new Set<number>()
+      for (const id of songIds) retained.add(id)
+      eligible.set(item.performance_id, retained)
+    }
     shows.set(item.show_key, ids)
     derived.set(item.performance_id, shows)
   }
@@ -248,7 +259,11 @@ const buildSongsByPerformance = (catalog: Catalog, review: RotationReview): Map<
     const shows = derived.get(performance.id)
     if (shows !== undefined && shows.size > 0) {
       const byShow: SongUnit[] = [...shows].map(([key, ids]) => ({ key, songIds: unique(ids) }))
-      result.set(performance.id, { byShow, allSongIds: unique(byShow.flatMap((unit) => unit.songIds)) })
+      result.set(performance.id, {
+        byShow,
+        allSongIds: unique(byShow.flatMap((unit) => unit.songIds)),
+        nonInstrumentalIds: [...(eligible.get(performance.id) ?? [])],
+      })
       continue
     }
     const listId = performance.song_list_id
@@ -370,6 +385,9 @@ export const buildTimeline = (catalog: Catalog, options: TimelineOptions = {}): 
   const selectedProducers = options.producers && options.producers.length > 0 ? new Set(options.producers) : null
   const selectedCharacters = options.characters && options.characters.length > 0 ? new Set(options.characters) : null
   const characterRules = options.characterRules ?? []
+  /** Retain source-only performances when the catalog has no rendition evidence. */
+  const characterSongs = (songs: PerformanceSongs): number[] =>
+    options.includeInstrumentals === false ? songs.nonInstrumentalIds ?? songs.allSongIds : songs.allSongIds
   const cityIndex = options.cityIndex
   const songsById = songRowsById(catalog)
 
@@ -426,7 +444,7 @@ export const buildTimeline = (catalog: Catalog, options: TimelineOptions = {}): 
       if (!hit) continue
     }
     if (selectedCharacters !== null) {
-      const hit = songs.allSongIds.some((songId) => charactersOf(songId).some((name) => selectedCharacters.has(name)))
+      const hit = characterSongs(songs).some((songId) => charactersOf(songId).some((name) => selectedCharacters.has(name)))
       if (!hit) continue
     }
     const year = yearOf(performance)
@@ -530,7 +548,7 @@ export const buildTimeline = (catalog: Catalog, options: TimelineOptions = {}): 
       bucket.set(canonical, Math.max(bucket.get(canonical) ?? 0, weight))
       yearSongs.set(name, bucket)
     }
-    for (const songId of candidate.songs.allSongIds) {
+    for (const songId of characterSongs(candidate.songs)) {
       const canonical = variants.canonicalSongId(songId)
       const names = charactersOf(songId)
       // A chorus song shares its one count across its characters, so a duet gives each 0.5.
