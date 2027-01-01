@@ -1,0 +1,73 @@
+name: Publish MCP to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact stable version already in packages/mcp/package.json
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-miku-concert-stats-mcp
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'RJiazhen/miku-concert-stats' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check package identity and release version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict')
+          const pkg = require('./packages/mcp/package.json')
+          assert.equal(pkg.name, 'miku-concert-stats-mcp')
+          assert.match(pkg.version, /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/)
+          assert.equal(pkg.version, process.env.VERSION)
+          JS
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+      - run: pnpm --filter miku-concert-stats-mcp install --frozen-lockfile --ignore-scripts
+      - name: Build and test the installed tarball
+        run: |
+          pnpm --dir packages/mcp pack --pack-destination "$RUNNER_TEMP"
+          mv "$RUNNER_TEMP"/miku-concert-stats-mcp-*.tgz "$RUNNER_TEMP/mcp.tgz"
+          dir=$(mktemp -d)
+          echo '{"private":true}' > "$dir/package.json"
+          pnpm --dir "$dir" add --ignore-scripts "$RUNNER_TEMP/mcp.tgz"
+          node packages/mcp/check.ts "$dir/node_modules/.bin/miku-concert-stats-mcp"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mcp-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mcp.tgz
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: verify
+    environment: npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: mcp-${{ github.run_id }}-${{ github.run_attempt }}
+      - run: npm publish ./mcp.tgz --access public --ignore-scripts --registry=https://registry.npmjs.org

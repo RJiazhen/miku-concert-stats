@@ -125,3 +125,14 @@ generation, chat prompts, export QR codes and release reporting use the canonica
 Both Analytics Engine dashboards filter on the same exact host list before aggregation.
 Edit [the site configuration](cloudflare.md#change-the-public-domain) to keep static
 Markdown and poster metadata aligned with the runtime configuration.
+
+## Read-only MCP
+
+[Client setup and tool mapping](mcp.md). Nitro serves `POST /mcp` in the existing Worker.
+`packages/mcp/src/server.ts` builds strict tool inputs from `shared/api-endpoints.ts`.
+The standalone stdio CLI supplies an HTTP GET reader for the public API.
+The Nuxt route `server/routes/mcp.ts`
+creates a stateless SDK server and Web Standard transport per request.
+`server/lib/concert-api.ts` dispatches both chat and MCP reads to the dynamic
+response functions or static JSON assets. Chat retains its own payload limits.
+MCP pages six indexes and uses the shared performance matcher before slicing.

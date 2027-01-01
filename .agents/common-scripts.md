@@ -185,3 +185,11 @@ name the failing call.
 ### Compare the pinned MikuOnly release
 
 After building the catalog, follow [the audit procedure](../docs/reports/mikuonly.md) and run `python3 .agents/scripts/audit-mikuonly.py /path/to/mikuonly-data/data > tmp/mikuonly.csv`.
+
+## Verify the read-only MCP endpoint
+
+With the worktree dev server running, use `vp run check:mcp -- http://localhost:<port>/mcp`.
+
+## Build standalone MCP stdio CLI
+
+Before connecting a local stdio client, run `vp run build:mcp`. See `docs/mcp.md`.

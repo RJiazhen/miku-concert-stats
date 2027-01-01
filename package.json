@@ -8,6 +8,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit && nuxt typecheck",
     "dev": "tsx scripts/dev.ts",
+    "check:mcp": "tsx scripts/check-mcp.ts",
+    "build:mcp": "pnpm --dir packages/mcp run build",
     "dev:poster-wall": "pnpm --dir packages/poster-wall dev",
     "dev:ai": "NUXT_CHAT_MODE=live tsx scripts/dev.ts",
     "build": "nuxt build",
@@ -64,10 +66,12 @@
   "packageManager": "pnpm@12.11.2",
   "dependencies": {
     "@miku/poster-wall": "workspace:*",
-    "bezier-easing": "^3.2.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@tanstack/charts": "^1.5.0",
+    "bezier-easing": "^3.2.0",
     "jose": "^6.2.17",
     "marked": "^18.3.0",
-    "sql.js": "^1.14.2"
+    "sql.js": "^1.14.2",
+    "zod": "^4.6.7"
   }
 }

@@ -65,6 +65,13 @@
 - Pokémon feat. Hatsune Miku VOLTAGE Live!
 - Hatsune Miku × TOUCH! WOWOW 2014 Special Live
 
+## MCP
+
+Use [20 read-only tools](docs/mcp.md) over Streamable HTTP or stdio.
+From a checkout with dependencies installed, run `vp run build:mcp` and
+configure your client to launch `node packages/mcp/dist/packages/mcp/src/cli.js`
+with an absolute script path. The CLI queries the existing public JSON API.
+
 ## Contribute
 
 Development setup and contribution notes: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).

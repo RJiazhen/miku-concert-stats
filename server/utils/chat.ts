@@ -1,12 +1,8 @@
 import { compareSetlists } from '../../shared/chat-overlap.ts'
 import { loadTimelineApi } from './api-timeline.ts'
-import { createError, getRequestURL, type H3Event } from 'h3'
+import { createError, type H3Event } from 'h3'
 import { runModel, type AiBinding, type AiMessage, type AiTool } from '../lib/llm/index.ts'
-import { debutsResponse } from '../api/v1/debuts.get.ts'
-import { rankResponse } from '../api/v1/rank.get.ts'
-import { searchResponse } from '../api/v1/search.get.ts'
-import { setlistResponse } from '../api/v1/setlist.get.ts'
-import { timelineResponse } from '../api/v1/timeline.get.ts'
+import { fetchConcertApi } from '../lib/concert-api.ts'
 import { loadApiRank } from './api-songs.ts'
 import { loadSetlistIndex } from './api-setlists.ts'
 import { normalizeNavigationPath, type ChatAction, type ChatMessage } from '../../shared/chat.ts'
@@ -254,48 +250,6 @@ const API_PATH_PATTERNS: RegExp[] = [
 /** Longest string field kept verbatim in one API result. */
 const API_STRING_MAX_CHARS = 400
 
-/** Origin of the current request; only the local-dev fallback needs it. */
-const apiOriginOf = (event: H3Event): string => {
-  try {
-    return getRequestURL(event).origin
-  } catch {
-    return ''
-  }
-}
-
-/** The part of `event.context.cloudflare.env` that serves `public/` without a network hop. */
-type AssetsBinding = { fetch: (request: Request) => Promise<Response> }
-/** Reads the Worker's static-asset binding, or `undefined` when this runtime has none. */
-const assetsBindingOf = (event: H3Event): AssetsBinding | undefined => {
-  const context = event.context as unknown as { cloudflare?: { env?: { ASSETS?: AssetsBinding } } }
-  return context.cloudflare?.env?.ASSETS
-}
-
-/** Static `/api/v1` files are plain assets under `public/`, never Worker routes. */
-const STATIC_API_FILE = /^\/api\/v1\/[a-z0-9][a-z0-9/_-]*\.json$/
-
-/**
- * Reads one static `/api/v1` JSON file.
- *
- * On Workers this goes through the `ASSETS` binding: fetching the site's own hostname from
- * inside a request reaches the same Worker again and fails intermittently (Cloudflare answers
- * 522), which is what made setlist questions fail in production. The `$fetch` branch only runs
- * in local `nuxt dev`, where the origin is a separate Node server.
- */
-const readStaticApiFile = async (event: H3Event, path: string): Promise<unknown> => {
-  const assets = assetsBindingOf(event)
-  if (assets !== undefined) {
-    const response = await assets.fetch(new Request(`https://assets.internal${path}`))
-    if (!response.ok) {
-      throw createError({ statusCode: response.status, statusMessage: 'Asset unavailable' })
-    }
-    return await response.json()
-  }
-  const origin = apiOriginOf(event)
-  if (origin === '') throw createError({ statusCode: 503, statusMessage: 'API origin unavailable' })
-  return await $fetch<unknown>(`${origin}${path}`, { timeout: 8_000 })
-}
-
 /** Caps one string so a single long field cannot dominate the payload. */
 const capString = (value: string): string => {
   return value.length <= API_STRING_MAX_CHARS ? value : `${value.slice(0, API_STRING_MAX_CHARS)}…`
@@ -353,38 +307,6 @@ const apiQueryOf = (value: unknown): URLSearchParams => {
   return params
 }
 
-/** Dynamic `/api/v1` routes, called in-process so one implementation backs both the API and the tool. */
-const DYNAMIC_ENDPOINTS: Record<string, (params: Record<string, unknown>) => Promise<unknown>> = {
-  '/api/v1/search': searchResponse,
-  '/api/v1/rank': rankResponse,
-  '/api/v1/debuts': debutsResponse,
-  '/api/v1/timeline': timelineResponse,
-  '/api/v1/setlist': setlistResponse,
-}
-
-/**
- * Resolves one documented API path for the chat tool.
- *
- * Dynamic routes call the same function the public route calls, and static files read the
- * asset binding, so no tool ever fetches the site's own origin.
- */
-const fetchConcertApi = async (event: H3Event, path: string, query: URLSearchParams): Promise<unknown> => {
-  const params: Record<string, unknown> = Object.fromEntries(query.entries())
-  const route = DYNAMIC_ENDPOINTS[path]
-  if (route !== undefined) return shrinkApiPayload(await route(params))
-  if (STATIC_API_FILE.test(path)) {
-    if (query.size > 0) {
-      throw createError({
-        statusCode: 400,
-        statusMessage: 'Invalid query',
-        message: `${path} 是静态文件，不接受查询参数；改用 /api/v1/search、/api/v1/rank 或 /api/v1/setlist`,
-      })
-    }
-    return shrinkApiPayload(await readStaticApiFile(event, path))
-  }
-  throw createError({ statusCode: 404, statusMessage: 'Not found', message: `${path} 不是已文档化的接口` })
-}
-
 /** List endpoints that ignore query parameters and return everything. */
 const LIST_ENDPOINTS = new Set(['/api/v1/performances.json', '/api/v1/songs.json', '/api/v1/producers.json', '/api/v1/series.json', '/api/v1/tours.json', '/api/v1/cities.json'])
 
@@ -412,7 +334,7 @@ const toolQueryConcertApi = async (event: H3Event, argumentsMap: Record<string, 
     }
   }
   try {
-    const data = await fetchConcertApi(event, path, query)
+    const data = shrinkApiPayload(await fetchConcertApi(event, path, query))
     const body = JSON.stringify(data)
     // A truncated JSON string cannot be parsed, so report the size and how to narrow instead
     // of spending ~7k tokens on a preview the model cannot use.
@@ -477,7 +399,7 @@ const fetchSetlist = async (
   const params = new URLSearchParams({ id: String(performanceId), limit: String(SETLIST_SONGS_PER_SHOW) })
   if (show !== undefined) params.set('show', show)
   try {
-    const payload = await fetchConcertApi(event, '/api/v1/setlist', params)
+    const payload = shrinkApiPayload(await fetchConcertApi(event, '/api/v1/setlist', params))
     if (payload === null || typeof payload !== 'object') return null
     const body = payload as {
       showsTotal?: unknown

@@ -1,0 +1,27 @@
+{
+  "name": "miku-concert-stats-mcp",
+  "version": "0.1.0",
+  "description": "Read-only Hatsune Miku concert statistics and setlists via MCP stdio",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RJiazhen/miku-concert-stats.git",
+    "directory": "packages/mcp"
+  },
+  "engines": { "node": ">=22.14.0" },
+  "bin": { "miku-concert-stats-mcp": "dist/packages/mcp/src/cli.js" },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3"
+  }
+}
