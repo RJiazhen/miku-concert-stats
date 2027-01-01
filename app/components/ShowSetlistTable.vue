@@ -3,7 +3,7 @@ import type { SetlistShare } from '~/utils/setlist-image.ts'
 import { buildSetlistExportTracks, outputSetlist } from '~/utils/setlist-image.ts'
 import { computed, ref } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
-import { describeSetlistProgrammes, encoreNodeRows, formatSetlistNumber, groupSlotCredits, medleyRemarkSpans, setlistRowKey, derivedItemSongIds, curatedMedleyTitle, type ShowSetlistPrintItem, type ShowSetlistPrintRow, type SetlistProgrammeRow } from '~~/shared/performance-setlists.ts'
+import { describeSetlistProgrammes, programmeEncores, formatSetlistNumber, groupSlotCredits, medleyRemarkSpans, setlistRowKey, derivedItemSongIds, curatedMedleyTitle, type ShowSetlistPrintItem, type ShowSetlistPrintRow, type SetlistProgrammeRow } from '~~/shared/performance-setlists.ts'
 import { performanceDateLabel, performanceStatusOf } from '~~/shared/performance-date-label.ts'
 import type { Catalog, PerformanceShowSetlistItemRow, PerformanceShowSetlistRow } from '~~/shared/types.ts'
 import { songCharacterItems } from '~/composables/useCharacters.ts'
@@ -75,10 +75,8 @@ type SetlistTableRow = {
   credits: ShowSetlistPrintItem[]
   choirGroup: ReturnType<typeof alternateChoirs>
   singers: ShowSetlistPrintItem[]
-  /** Encore segment of the row: 0 in the main programme, 1 or 2 in an encore. */
+  /** Encore marker on the first programme of each segment, zero elsewhere. */
   encore: number
-  /** Whether this row starts an encore segment and therefore prints the encore node. */
-  encoreNode: boolean
 }
 
 /** The part of a `UTable` cell the span callbacks read. */
@@ -96,6 +94,7 @@ type SetlistRow = { original: SetlistTableRow }
  */
 const data = computed<SetlistTableRow[]>(() => {
   const programmes = describeSetlistProgrammes(props.rows)
+  const encores = programmeEncores(props.rows, programmes)
   const rows = props.rows.flatMap((row, rowIndex) => {
     const groups = groupSlotCredits(row)
     const programme = programmes[rowIndex]!
@@ -111,6 +110,7 @@ const data = computed<SetlistTableRow[]>(() => {
       const startsPart = programme.startsPart && medleyPart && index === firstMedleyIndex
       return {
         position: row.position,
+        encore: startsProgramme ? encores[rowIndex]! : 0,
         programmeNumber: programme.number,
         displayNumber: formatSetlistNumber(programme.number),
         programme,
@@ -140,16 +140,10 @@ const data = computed<SetlistTableRow[]>(() => {
     medleyId: row.entry.item.medleyPart?.id ?? null,
     remarks: row.remarks,
   })))
-  // The encore node sits on the first row of each encore segment, so the programme
-  // reads as main part, encore, and a second encore when the source records one.
-  const encore = rows.map((row) => Math.max(0, ...row.credits.map((credit) => credit.item.encore)))
-  const encoreNodes = encoreNodeRows(encore)
   return rows.map((row, index) => ({
     ...row,
     remarkRowSpan: spans[index]!.rowSpan,
     startsRemark: spans[index]!.starts,
-    encore: encore[index]!,
-    encoreNode: encoreNodes[index]!,
   }))
 })
 
@@ -189,7 +183,7 @@ const rowClass = (row: SetlistRow): string => {
   if (belongsToMedley(row.original)) classes.push('bg-miku-500/5 dark:bg-miku-500/10')
   else if (row.original.replacement) classes.push('border-t! border-t-miku-500/30')
   // The encore node separates the programme from the encore with a rule of its own.
-  if (row.original.encoreNode) classes.push('border-t! border-t-miku-400/60')
+  if (row.original.encore) classes.push('border-t! border-t-miku-400/60')
   return classes.join(' ')
 }
 
@@ -387,6 +381,8 @@ async function exportImage(action: 'download' | 'share') {
   try {
     const rows = buildSetlistExportTracks(props.rows, {
       medleyTag: t('setlist.medleyTag'),
+      encore: t('setlist.encore'),
+      encoreSecond: t('setlist.encoreSecond'),
       rotationOf: (credit) => rotationLabel(credit),
       songsOf: ({ item }) => songIdsOf(item).map((id) => {
         const song = songById(id)
@@ -465,20 +461,18 @@ async function exportImage(action: 'download' | 'share') {
       <span class="flex flex-col items-center gap-0.5 leading-tight">
         <span>{{ row.original.displayNumber }}</span>
         <span
-          v-if="row.original.medleyTag"
-          class="text-[9px] font-normal leading-none tracking-[0.06em] text-muted/45"
-        >{{ row.original.medleyTag }}</span>
+          v-if="row.original.encore || row.original.medleyTag"
+          class="flex max-w-12 flex-col gap-0.5 text-center text-[9px] font-normal leading-none tracking-[0.06em] whitespace-normal text-muted/45"
+        >
+          <span v-if="row.original.encore">
+            {{ row.original.encore === 2 ? t('setlist.encoreSecond') : t('setlist.encore') }}
+          </span>
+          <span v-if="row.original.medleyTag">{{ row.original.medleyTag }}</span>
+        </span>
       </span>
     </template>
     <template #song-cell="{ row }">
       <div class="flex flex-col gap-1">
-        <!-- The encore node: the programme's own marker, printed where the encore starts. -->
-        <span
-          v-if="row.original.encoreNode"
-          class="inline-flex w-fit items-center gap-1 rounded-full bg-miku-500/10 px-2 py-0.5 text-[11px] font-medium tracking-wide text-miku-700 uppercase dark:bg-miku-500/20 dark:text-miku-200"
-        >
-          {{ row.original.encore === 2 ? t('setlist.encoreSecond') : t('setlist.encore') }}
-        </span>
         <div
           class="flex items-start"
           :class="row.original.medleyPart ? 'gap-0.5 -ms-3' : ''"

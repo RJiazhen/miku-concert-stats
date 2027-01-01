@@ -233,6 +233,20 @@ export const encoreNodeRows = (segments: readonly number[]): boolean[] => {
   return nodes
 }
 
+/** Anchor each new encore to the visible number shared by all alternatives and medley parts. */
+export const programmeEncores = (
+  rows: readonly ShowSetlistPrintRow[],
+  programmes: readonly SetlistProgrammeRow[],
+): number[] => {
+  const segments = rows.map(() => 0)
+  let first = 0
+  for (const [index, row] of rows.entries()) {
+    if (programmes[index]!.startsGroup) first = index
+    for (const { item } of row.items) segments[first] = Math.max(segments[first]!, item.encore)
+  }
+  return encoreNodeRows(segments).map((starts, index) => starts ? segments[index]! : 0)
+}
+
 /** Medley numbers present on one printed row, in first-seen order. */
 const rowMedleyNumbers = (row: ShowSetlistPrintRow): string[] => {
   const numbers: string[] = []

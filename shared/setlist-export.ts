@@ -1,5 +1,6 @@
 import {
   describeSetlistProgrammes,
+  programmeEncores,
   formatSetlistNumber,
   groupSlotCredits,
   type ShowSetlistPrintItem,
@@ -26,7 +27,7 @@ export type SetlistExportSong = {
 export type SetlistExportTrack = {
   /** Padded printed programme number on the group's first row, empty elsewhere. */
   number: string
-  /** Localized medley group label printed under the number, e.g. `组曲`; null elsewhere. */
+  encoreTag?: string | null
   medleyTag: string | null
   rotation: string
   /** Whether this row belongs to a medley programme group and gets the field tint. */
@@ -40,6 +41,7 @@ export type SetlistExportTrack = {
 export type SetlistExportTrackInput = {
   programmeNumber: string
   startsProgramme: boolean
+  encoreTag?: string | null
   medleyTag: string | null
   medleyGroup: boolean
   part: number | null
@@ -53,6 +55,7 @@ export type SetlistExportTrackInput = {
  */
 export const setlistExportTrack = (input: SetlistExportTrackInput): SetlistExportTrack => ({
   number: input.startsProgramme ? formatSetlistNumber(input.programmeNumber) : '',
+  encoreTag: input.startsProgramme ? input.encoreTag : null,
   medleyTag: input.startsProgramme ? input.medleyTag : null,
   rotation: input.rotation,
   medleyGroup: input.medleyGroup,
@@ -64,6 +67,8 @@ export const setlistExportTrack = (input: SetlistExportTrackInput): SetlistExpor
 export type SetlistExportTrackHooks = {
   /** Localized medley group label printed under a medley group's number. */
   medleyTag: string
+  encore: string
+  encoreSecond: string
   /** Song lines of one printed alternative. */
   songsOf: (entry: ShowSetlistPrintItem) => SetlistExportSong[]
   /** Localized rotation label of one printed alternative. */
@@ -80,6 +85,7 @@ export const buildSetlistExportTracks = (
   hooks: SetlistExportTrackHooks,
 ): SetlistExportTrack[] => {
   const programmes = describeSetlistProgrammes(rows)
+  const encores = programmeEncores(rows, programmes)
   const tracks: SetlistExportTrack[] = []
   for (const [rowIndex, row] of rows.entries()) {
     const groups = groupSlotCredits(row)
@@ -97,6 +103,7 @@ export const buildSetlistExportTracks = (
       tracks.push(setlistExportTrack({
         programmeNumber: programme.number,
         startsProgramme,
+        encoreTag: encores[rowIndex] === 2 ? hooks.encoreSecond : encores[rowIndex] ? hooks.encore : null,
         medleyTag: startsProgramme && programme.medley ? hooks.medleyTag : null,
         medleyGroup: programme.medley || entry.item.medley_id !== null,
         part: medleyPart && startsPart ? programme.part : null,
@@ -172,7 +179,7 @@ export const layoutSetlistImage = (
   const dividerGap = 18
 
   /** Appends one text paragraph, wrapping at grapheme boundaries and keeping originals inline. */
-  const paragraph = (text: string, size: number, color: string, x = margin, weight = 500, original = ''): void => {
+  const paragraph = (text: string, size: number, color: string, x = margin, weight = 500, original = '', right = width - margin): void => {
     if (!text) return
     let left = x
     const runs = [{ text, size, color, weight }]
@@ -181,7 +188,7 @@ export const layoutSetlistImage = (
       const font = setlistExportFont(run.weight, run.size)
       let line = ''
       for (const { segment } of segments.segment(run.text)) {
-        if (left + measure(line + segment, font) > width - margin) {
+        if (left + measure(line + segment, font) > right) {
           if (line) lines.push({ text: line, font, color: run.color, x: left, y: y + size })
           y += size * 1.42
           left = x
@@ -208,9 +215,16 @@ export const layoutSetlistImage = (
     if (row.number) rules.push(y)
     y += dividerGap
     lines.push({ text: row.number, font: 'bold 36px monospace', color: SETLIST_IMAGE_TEAL, x: margin, y: y + 40 })
-    if (row.medleyTag) {
-      lines.push({ text: row.medleyTag, font: setlistExportFont(600, 20), color: SETLIST_IMAGE_MUTED, x: margin, y: y + 68 })
+    const titleTop = y
+    y += 48
+    for (const tag of [row.encoreTag, row.medleyTag]) {
+      if (!tag) continue
+      const right = contentX - 8
+      const parts = measure(tag, setlistExportFont(600, 20)) > right - margin ? tag.split(' ') : [tag]
+      for (const part of parts) paragraph(part, 20, SETLIST_IMAGE_MUTED, margin, 600, '', right)
     }
+    const numberBottom = y
+    y = titleTop
     const titleSize = row.medleyGroup ? 36 : 40
     for (const song of row.songs) {
       if (row.part !== null) {
@@ -226,6 +240,7 @@ export const layoutSetlistImage = (
       }
     }
     paragraph(row.rotation, 28, SETLIST_IMAGE_TEAL, contentX, 500)
+    y = Math.max(y, numberBottom)
     const next = rows[rowIndex + 1]
     if (bandTop !== null && (!row.medleyGroup || next?.medleyGroup !== true)) {
       // Align the tint edges with the divider lines above and below the group. The last group

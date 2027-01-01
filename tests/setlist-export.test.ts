@@ -9,7 +9,7 @@ import type { PerformanceShowSetlistItemRow } from '../shared/types.ts'
 const measure = (text: string, font: string): number => {
   const match = /(\d+)px/.exec(font)
   const size = match ? Number(match[1]) : 16
-  return [...text].length * size
+  return [...text].reduce((width, char) => width + (char.charCodeAt(0) < 128 ? 0.6 : 1) * size, 0)
 }
 
 const share = {
@@ -41,15 +41,22 @@ const printItem = (
 describe('setlist export tracks', () => {
   it('uses table medley grouping, tags, part markers, and tint without medley remark text', () => {
     const rows: ShowSetlistPrintRow[] = [
-      { position: 1, items: [{ item: printItem(1, 10) }] },
+      { position: 1, items: [{ item: { ...printItem(1, 10), encore: 1 } }] },
       { position: 2, items: [{ item: printItem(2, 20, 1) }] },
-      { position: 3, items: [{ item: printItem(3, 21, 2) }] },
+      { position: 3, items: [{ item: { ...printItem(3, 21, 2), encore: 2 } }] },
     ]
     const tracks = buildSetlistExportTracks(rows, {
+      encore: '安可',
+      encoreSecond: '二次安可',
       medleyTag: '组曲',
       songsOf: ({ item }) => [{ title: `Song ${item.song_id}`, original: '', producers: '' }],
       rotationOf: () => '',
     })
+    expect(tracks.map(track => track.encoreTag)).toEqual(['安可', '二次安可', null])
+    const { lines } = layoutSetlistImage(share, '', tracks, measure, 0, 100)
+    const labels = lines.filter(line => ['02', '二次安可', '组曲', '#2'].includes(line.text))
+    expect(labels.map(line => line.text)).toEqual(['02', '二次安可', '组曲', '#2'])
+    expect(labels.every((line, index) => !index || line.y > labels[index - 1]!.y)).toBe(true)
     expect(tracks.map((track) => ({
       number: track.number,
       medleyTag: track.medleyTag,
@@ -70,6 +77,7 @@ describe('setlist image export layout', () => {
       const messages = catalogForLocale(locale)
       const tracks = [
         setlistExportTrack({
+          encoreTag: messages['setlist.encoreSecond'],
           programmeNumber: '9',
           startsProgramme: true,
           medleyTag: messages['setlist.medleyTag'],
@@ -90,6 +98,9 @@ describe('setlist image export layout', () => {
       ]
       const layout = layoutSetlistImage(share, 'Each show 2 songs', tracks, measure, 0, 100)
       const texts = layout.lines.map((line) => line.text)
+      const tags = layout.lines.filter(line => line.x === 60 && line.text && line.text !== '09' && line.y > layout.rules[0]!)
+      expect(tags.map(line => line.text).join('')).toBe(messages['setlist.encoreSecond'].replaceAll(' ', '') + messages['setlist.medleyTag'])
+      expect(tags.every(line => line.x + measure(line.text, line.font) < 150)).toBe(true)
       expect(texts).toContain(messages['setlist.medleyTag'])
       expect(texts).toContain('#1')
       expect(texts).toContain('#2')
