@@ -64,6 +64,7 @@
 - 初音ミク LAWSON 50th Anniversary Special LIVE
 - ポケモン feat. 初音ミク VOLTAGE Live！
 - 初音ミク×TOUCH！WOWOW2014 スペシャルライブ
+- 初音ミク 夜空プログラム
 
 ## 貢献する
 
