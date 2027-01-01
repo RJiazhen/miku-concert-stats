@@ -1,11 +1,12 @@
+import { z } from 'zod'
+import type { PublicContract } from '../../../shared/public-contract.ts'
 import { createError, defineEventHandler, getQuery } from 'h3'
 import toursFile from '../../../data/tours.json'
 import { emptySongVariantIndex } from '../../../shared/song-variants.ts'
-import { buildTimeline, type CharacterSongWeight, type NewSongBaseline, type TimelineOptions } from '../../../shared/timeline.ts'
+import { buildTimeline, type TimelineOptions } from '../../../shared/timeline.ts'
 import { parseTours, tourPathForPerformanceId } from '../../../shared/tours.ts'
 import { API_BASE_URL, nameList } from '../../utils/api-songs.ts'
-import { loadTimelineApi } from '../../utils/api-timeline.ts'
-import { includeList } from '../../utils/api-params.ts'
+import { includeList, invalidQuery, yearValue, wire } from '../../utils/api-params.ts'
 
 /** Tour registry for performance site URLs in timeline responses. */
 const tours = parseTours(toursFile)
@@ -62,36 +63,326 @@ const seriesFilter = (raw: unknown): number[] | null => {
   return [...new Set(ids)]
 }
 
-/** Reads an optional four-digit year bound. */
-const yearBound = (raw: unknown, name: string): number | null => {
-  if (raw === undefined) return null
-  if (typeof raw !== 'string' || !/^\d{4}$/.test(raw.trim())) {
-    throw createError({ statusCode: 400, statusMessage: 'Invalid year', message: `${name} 必须是四位年份` })
-  }
-  return Number(raw)
-}
+const baselineSchema = z.enum(['catalog', 'filtered'], {
+  error: invalidQuery('baseline', 'newSongBaseline 只能是 catalog 或 filtered'),
+})
+const weightSchema = z.enum(['per-song', 'split'], {
+  error: invalidQuery('characterSongWeight', 'characterSongWeight 只能是 per-song 或 split'),
+})
+const querySchema = z.object({
+  series: wire
+    .optional()
+    .transform((raw) => seriesFilter(raw))
+    .meta({
+      description: 'Comma-separated series ids.',
+      examples: ['81,82'],
+    }),
+  yearFrom: yearValue('yearFrom')
+    .optional()
+    .transform((value) => value ?? null)
+    .meta({
+      description: 'Four-digit first calendar year; it clips the axis and drops 演出 outside it.',
+      examples: ['2015'],
+    }),
+  yearTo: yearValue('yearTo')
+    .optional()
+    .transform((value) => value ?? null)
+    .meta({
+      description: 'Four-digit last calendar year.',
+      examples: ['2025'],
+    }),
+  city: wire
+    .optional()
+    .transform((raw) => nameList(raw, 'city', MAX_NAMES))
+    .meta({
+      description: 'Comma-separated Chinese city names, as in `cities.json`.',
+      examples: ['东京'],
+    }),
+  character: wire
+    .optional()
+    .transform((raw) => nameList(raw, 'character', MAX_NAMES))
+    .meta({
+      description: 'Comma-separated base character names.',
+      examples: ['初音ミク'],
+    }),
+  producer: wire
+    .optional()
+    .transform((raw) => nameList(raw, 'producer', MAX_NAMES))
+    .meta({
+      description: 'Comma-separated producer names.',
+      examples: ['kz'],
+    }),
+  includeBroadcast: wire
+    .default('1')
+    .transform((raw) => flagDefaultOn(raw))
+    .meta({
+      description: '`0` or `false` counts live 演出 only.',
+      examples: ['0'],
+    }),
+  mergeVariants: wire
+    .default('0')
+    .transform((raw) => flagOff(raw))
+    .meta({
+      description: '`1` folds remixes, remasters, and covers into one song.',
+      examples: ['1'],
+    }),
+  includeSongIds: wire
+    .default('0')
+    .transform((raw) => flagOff(raw))
+    .meta({
+      description: '`1` adds the song ids behind every year plus a `songs` name list.',
+      examples: ['1'],
+    }),
+  includePerformances: wire
+    .default('1')
+    .transform((raw) => flagDefaultOn(raw))
+    .meta({
+      description: '`0` drops the per-演出 list.',
+      examples: ['0'],
+    }),
+  newSongBaseline: baselineSchema.default('catalog').meta({
+    description: '`catalog` or `filtered`.',
+    examples: ['filtered'],
+  }),
+  characterSongWeight: weightSchema.default('per-song').meta({
+    description:
+      '`per-song` (each song adds 1 to every credited role) or `split` (a chorus song gives each role 1 / number of roles).',
+    examples: ['split'],
+  }),
+  include: wire
+    .optional()
+    .transform((raw) => includeList(raw, CUTS))
+    .meta({
+      description:
+        'Names the cuts to return: `byYear`, `seriesByYear`, `songByYear`, `characterSongByYear`, `characterShareByYear`, `characterTotals`, `seriesSpans`, `cityByYear`, `citySpans`, `performances`. Omitted returns every cut; naming a subset leaves the other cuts out of the response.',
+      examples: ['byYear,cityByYear'],
+    }),
+})
 
-/** Reads how the new-song chart decides a song's first year. */
-const newSongBaseline = (raw: unknown): NewSongBaseline => {
-  if (raw === undefined) return 'catalog'
-  if (raw === 'catalog' || raw === 'filtered') return raw
-  throw createError({
-    statusCode: 400,
-    statusMessage: 'Invalid baseline',
-    message: 'newSongBaseline 只能是 catalog 或 filtered',
-  })
-}
+const response = z.strictObject({
+  generatedAt: z.string(),
+  catalogVersion: z.string(),
+  options: z
+    .strictObject({
+      includeBroadcast: z.boolean(),
+      series: z.array(z.number()).nullable(),
+      city: z.array(z.string()),
+      character: z.array(z.string()),
+      producer: z.array(z.string()),
+      yearFrom: z.number().nullable(),
+      yearTo: z.number().nullable(),
+      mergeVariants: z.boolean(),
+      characterSongWeight: weightSchema,
+      newSongBaseline: baselineSchema,
+    })
+    .describe('The filters that were applied, echoed back.'),
+  years: z
+    .array(z.number())
+    .describe('The continuous axis: gap years keep zero values, empty years at either end are omitted.'),
+  catalogYears: z
+    .strictObject({
+      from: z.number().nullable(),
+      to: z.number().nullable(),
+    })
+    .nullable()
+    .describe('The catalogue-wide span before the year filter.'),
+  totals: z
+    .strictObject({
+      shows: z.number(),
+      performances: z.number(),
+    })
+    .describe('The 場次 and 演出 totals of the filtered dataset.'),
+  excluded: z
+    .strictObject({
+      undated: z.number(),
+      byYear: z.number(),
+      unknownCityPerformances: z.number(),
+      unknownCityShows: z.number(),
+    })
+    .describe(
+      '演出 dropped for having no usable date, for falling outside the year bounds, and how many 演出 / 場次 have no recognised city.',
+    ),
+  url: z.string(),
+  byYear: z
+    .array(
+      z.strictObject({
+        year: z.number(),
+        shows: z.number(),
+        performances: z.number(),
+      }),
+    )
+    .optional()
+    .describe('One row per year with `shows` (場次) and `performances` (演出).'),
+  seriesByYear: z
+    .array(
+      z.strictObject({
+        year: z.number(),
+        seriesId: z.number(),
+        shows: z.number(),
+        performances: z.number(),
+        series: z.string(),
+        seriesNameEn: z.string(),
+        seriesNameZh: z.string(),
+      }),
+    )
+    .optional()
+    .describe('One row per series and year, with the series name in three languages.'),
+  characterSongByYear: z
+    .array(
+      z.strictObject({
+        year: z.number(),
+        name: z.string(),
+        count: z.number(),
+      }),
+    )
+    .optional()
+    .describe('Distinct-song count per character bucket and year.'),
+  characterShareByYear: z
+    .array(
+      z.strictObject({
+        year: z.number(),
+        name: z.string(),
+        share: z.number(),
+      }),
+    )
+    .optional()
+    .describe("Each character bucket's share of that year's character songs."),
+  characterTotals: z
+    .array(
+      z.strictObject({
+        name: z.string(),
+        count: z.number(),
+      }),
+    )
+    .optional()
+    .describe('The character buckets ranked over the whole filtered dataset.'),
+  songByYear: z
+    .array(
+      z.strictObject({
+        year: z.number(),
+        newSongs: z.number(),
+        returning: z.number(),
+        distinctSongs: z.number(),
+        newRatio: z.number().nullable(),
+        newSongIds: z.array(z.number()).optional(),
+        returningSongIds: z.array(z.number()).optional(),
+      }),
+    )
+    .optional()
+    .describe('One row per year with `newSongs`, `returning`, `distinctSongs`, and `newRatio`.'),
+  seriesSpans: z
+    .array(
+      z.strictObject({
+        seriesId: z.number(),
+        firstYear: z.number().nullable(),
+        lastYear: z.number().nullable(),
+        performances: z.number(),
+        shows: z.number(),
+        series: z.string(),
+        seriesNameEn: z.string(),
+        seriesNameZh: z.string(),
+      }),
+    )
+    .optional()
+    .describe("Each series' first and last year."),
+  cityByYear: z
+    .array(
+      z.strictObject({
+        year: z.number(),
+        cities: z.number(),
+        newCities: z.number(),
+        domestic: z.number(),
+        overseas: z.number(),
+        online: z.number(),
+        unknownCountry: z.number(),
+        overseasRatio: z.number().nullable(),
+      }),
+    )
+    .optional()
+    .describe('Japan / abroad / unknown country per year, with `newCities` and `overseasRatio`.'),
+  citySpans: z
+    .array(
+      z.strictObject({
+        city: z.string(),
+        firstYear: z.number().nullable(),
+        lastYear: z.number().nullable(),
+        performances: z.number(),
+        shows: z.number(),
+      }),
+    )
+    .optional()
+    .describe('Per-city first and last year.'),
+  performances: z
+    .array(
+      z.strictObject({
+        id: z.number(),
+        year: z.number(),
+        seriesId: z.number(),
+        startDate: z.string().nullable(),
+        shows: z.number(),
+        name: z.string(),
+        nameJa: z.string().nullable(),
+        nameEn: z.string().nullable(),
+        nameZh: z.string().nullable(),
+        series: z.string(),
+        seriesNameEn: z.string(),
+        seriesNameZh: z.string(),
+        url: z.string(),
+      }),
+    )
+    .optional()
+    .describe('Every included 演出, oldest first, with its year, series, dates, 場次 count, and page `url`.'),
+  songs: z
+    .array(
+      z.strictObject({
+        id: z.number(),
+        name: z.string(),
+        nameJa: z.string().nullable(),
+        nameEn: z.string().nullable(),
+        nameZh: z.string().nullable(),
+      }),
+    )
+    .optional(),
+})
 
-/** Reads how a chorus song is counted on the character chart. */
-const characterSongWeight = (raw: unknown): CharacterSongWeight => {
-  if (raw === undefined) return 'per-song'
-  if (raw === 'per-song' || raw === 'split') return raw
-  throw createError({
-    statusCode: 400,
-    statusMessage: 'Invalid characterSongWeight',
-    message: 'characterSongWeight 只能是 per-song 或 split',
-  })
-}
+/** Publish the same query transforms and response schema used by the handler. */
+export const publicApi = {
+  summary:
+    'Year-by-year 场次 / 演出, series stacking, character appearances, new vs returning songs, series spans, city coverage',
+  reference: 'timeline',
+  errors: {
+    '400': {
+      cause:
+        'An unknown series id or character name, a year bound that is not four digits, a reversed year range, or an invalid `characterSongWeight` / `newSongBaseline`.',
+      fix: 'Resolve series ids and character names with `series.json` / `filters.json` first.',
+    },
+  },
+  queryTemplate: 'mode=show&yearFrom=2015&yearTo=2025',
+  query: querySchema,
+  response,
+  example: {
+    generatedAt: '2027-01-01T01:16:09.999Z',
+    catalogVersion: 'd7e8accd81ca6330',
+    options: {
+      includeBroadcast: true,
+      series: null,
+      city: [],
+      character: [],
+      producer: [],
+      yearFrom: null,
+      yearTo: null,
+      mergeVariants: false,
+      characterSongWeight: 'per-song',
+      newSongBaseline: 'catalog',
+    },
+    years: [2009],
+    catalogYears: { from: 2009, to: 2027 },
+    totals: { shows: 488, performances: 227 },
+    excluded: { undated: 13, byYear: 0, unknownCityPerformances: 0, unknownCityShows: 0 },
+    url: 'https://mcs.rjiazhen.top/timeline',
+    byYear: [{ year: 2009, shows: 1, performances: 1 }],
+  },
+} satisfies PublicContract
 
 /**
  * `GET /api/v1/timeline` — the annual series drawn by `/timeline`, aggregated with the
@@ -107,23 +398,27 @@ const characterSongWeight = (raw: unknown): CharacterSongWeight => {
  * those, so one chart does not cost the whole payload.
  */
 export const timelineResponse = async (params: Record<string, unknown>) => {
-  const series = seriesFilter(params.series)
-  const yearFrom = yearBound(params.yearFrom, 'yearFrom')
-  const yearTo = yearBound(params.yearTo, 'yearTo')
-  const cityNames = nameList(params.city, 'city', MAX_NAMES)
-  const characters = nameList(params.character, 'character', MAX_NAMES)
-  const producers = nameList(params.producer, 'producer', MAX_NAMES)
-  const includeBroadcast = flagDefaultOn(params.includeBroadcast)
-  const mergeVariants = flagOff(params.mergeVariants)
-  const includeSongIds = flagOff(params.includeSongIds)
-  const includePerformances = flagDefaultOn(params.includePerformances)
-  const baseline = newSongBaseline(params.newSongBaseline)
-  const songWeight = characterSongWeight(params.characterSongWeight)
-  const cuts = includeList(params.include, CUTS)
+  const {
+    series,
+    yearFrom,
+    yearTo,
+    city: cityNames,
+    character: characters,
+    producer: producers,
+    includeBroadcast,
+    mergeVariants,
+    includeSongIds,
+    includePerformances,
+    newSongBaseline: baseline,
+    characterSongWeight: songWeight,
+    include: cuts,
+  } = publicApi.query.parse(params)
+
   if (yearFrom !== null && yearTo !== null && yearFrom > yearTo) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid year range', message: 'yearFrom 不能大于 yearTo' })
   }
 
+  const { loadTimelineApi } = await import('../../utils/api-timeline.ts')
   const data = await loadTimelineApi()
   const knownSeries = new Set(data.asset.series.map((row) => row.id))
   const unknownSeries = (series ?? []).filter((id) => !knownSeries.has(id))
@@ -261,7 +556,7 @@ export const timelineResponse = async (params: Record<string, unknown>) => {
       })
   }
 
-  return payload
+  return response.parse(payload)
 }
 
 export default defineEventHandler((event) => timelineResponse(getQuery(event)))

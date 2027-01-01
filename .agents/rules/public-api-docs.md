@@ -2,18 +2,15 @@
 
 `/api/v1` is the public contract for external AI agents. When adding, renaming, changing parameters, or removing an endpoint, update the interface docs and the skill in the **same** commit — never ship route code alone.
 
-## One registry, four places that must stay aligned
+## Contract sources
 
-`shared/api-endpoints.ts` is the registry: every public endpoint with its request path, query parameters and their defaults, response fields, errors, and the prose of its reference file.
+For a new flat GET endpoint, follow `server/api/v1/setlist.get.ts`. Export `const publicApi` with Zod query and response objects, a summary and a valid response example. Use the schemas in the handler. Keep runtime-only imports lazy. The route filename supplies the URL and index key. Use lowercase letters and hyphens. Set `reference` only to join an existing family. Keep internal routes free of the opt-in export.
 
-1. `shared/api-endpoints.ts` → the registry itself. Change it first; everything else follows.
-2. `skills/query-concert-stats/endpoints/<name>.md`: **one file per endpoint (or closely related family)**, with frontmatter `name` / `description`, covering request, params and defaults, response fields, how to answer from them, and common errors. New endpoint → new file; do not dump details back into `SKILL.md`. The request, parameter, field, and error sections are **generated** — edit the registry and run `vp run build:skill-docs`; everything outside the `<!-- generated:… -->` markers is hand-written and must survive a regeneration unchanged.
-3. `skills/query-concert-stats/SKILL.md`: facade only — when to use the skill, wording rules, counting semantics, endpoint table (links to sub-docs), workflows index, answer checklist. Endpoint changes: one row in the table; details in the sub-doc. The table is hand-written but must list **every** registry path.
-4. `docs/architecture.md` sections on the public read-only JSON API and the skill: endpoint roles, build artifacts, data sources, sub-doc layout.
+For a static endpoint add a `*.json.ts` module in `scripts/resources/`. Its path determines the URL. Export a resource with the index key, reference family, summary, executable response schema, example and builder. For a detail path use `[id]` and supply an id schema. Reuse summary schemas for detail records. The generator discovers both kinds of operations automatically.
 
-`vp run build:catalog` regenerates `public/api` and `server/assets/api` only; it does not refresh prose. `vp run build:skill-docs` regenerates the endpoint reference files from the registry, and `vp run build:skill-docs -- --check` fails when they are stale. `scripts/build-api.ts` publishes the `index.json` path list from the same registry, so `index.json` cannot drift from the skill.
+Edit workflows and counting semantics in `scripts/skill-templates/SKILL.md.in` and the family templates. Preserve the single content slot. Keep the generated `references.json` manifest in the same commit. The generator removes obsolete files listed there.
 
-`tests/skill-docs.test.ts` asserts that the registry, the `SKILL.md` endpoint table, the reference files, and the built `index.json` stay in sync, and that running the generator changes nothing.
+Run `vp run build:catalog` for the catalog and full API index. Run `vp run build:skill-docs` for the OpenAPI document, Skill table, references and existing index. Verify with `vp run build:skill-docs -- --check` and `vp test tests/skill-docs.test.ts`. Commit generated Markdown with the route.
 
 ## Sub-doc style
 

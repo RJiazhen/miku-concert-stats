@@ -45,6 +45,7 @@
     "@types/node": "^24.7.2",
     "@vitejs/plugin-vue": "^6.0.11",
     "@vue/test-utils": "^2.5.1",
+    "ajv": "^8.21.0",
     "better-sqlite3": "^12.4.1",
     "eslint": "^9.37.0",
     "happy-dom": "^21.0.4",
@@ -64,10 +65,12 @@
   "packageManager": "pnpm@12.11.2",
   "dependencies": {
     "@miku/poster-wall": "workspace:*",
-    "bezier-easing": "^3.2.0",
     "@tanstack/charts": "^1.5.0",
+    "bezier-easing": "^3.2.0",
+    "h3": "1.15.11",
     "jose": "^6.2.17",
     "marked": "^18.3.0",
-    "sql.js": "^1.14.2"
+    "sql.js": "^1.14.2",
+    "zod": "^4.6.7"
   }
 }

@@ -29,9 +29,9 @@ Run: `vp test`, `vp run build:catalog`, `vp run derive:setlists -- --check`.
 
 ### Regenerate the skill endpoint references
 
-When: a public endpoint changed (path, parameter, default, response field) or the registry `shared/api-endpoints.ts` was edited. The endpoint reference files under `skills/query-concert-stats/endpoints/` are generated from that registry.
+When: a public route, static resource or Skill template changed. For resource changes run `vp run build:api` after the catalog exists.
 
-Run: `vp run build:skill-docs` to rewrite them, `vp run build:skill-docs -- --check` to fail when they are stale. `skills/query-concert-stats/SKILL.md` stays hand-written, but its endpoint table must list every path in the registry.
+Run: `vp run build:skill-docs` to rewrite them, `vp run build:skill-docs -- --check` to fail when they are stale. Edit prose in `scripts/skill-templates/`. Commit the generated Markdown and any changes to the private reference manifest.
 
 ### Poster-wall debug server
 

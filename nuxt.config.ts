@@ -64,7 +64,7 @@ export default defineNuxtConfig({
       ]
     : [],
   // i18n-split must run before @nuxtjs/i18n so langDir JSON already exists.
-  modules: ['./modules/i18n-split.ts', '@nuxtjs/i18n', '@nuxt/ui'],
+  modules: ['./modules/public-api.ts', './modules/i18n-split.ts', '@nuxtjs/i18n', '@nuxt/ui'],
   i18n: {
     restructureDir: 'i18n',
     langDir: 'locales',

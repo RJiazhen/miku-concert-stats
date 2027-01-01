@@ -1,107 +1,124 @@
 ---
 name: query-concert-stats-performances
-description: Read one 演出's ordered setlist per 場次, its attribution quality, album fallback, and sources from GET /api/v1/performances/{id}.json, or read the same setlist trimmed by 場次 and song count from GET /api/v1/setlist?id=&show=&limit=&format=, or find a 演出 id in the flat GET /api/v1/performances.json index. Use for "what was the setlist of X", "how many 場次 did the show have", "which night played which song", or to turn a show name into an id.
+description: "All 演出 as a flat index; use it to find an id. One 演出: one ordered setlist per 場次, plus attribution. One 演出's setlist, trimmed by show, song count, and shape"
 ---
 
-# 演出 and setlists
+# Performances
 
 Base URL: `https://mcs.rjiazhen.top`
 
-`GET /api/v1/performances.json` is a flat index of every 演出, newest first — the fastest way to turn "2024 Tokyo show" into an id.
-
-```json
-{
-  "performances": [
-    { "id": 7215, "name": "初音ミク「マジカルミライ 2024」in TOKYO", "nameJa": "初音ミク「マジカルミライ 2024」in TOKYO", "nameEn": "Magical Mirai 2024 in Tokyo", "nameZh": "魔法未来 2024 东京", "series": { "id": 81, "name": "初音ミク「マジカルミライ」", "nameEn": "Magical Mirai", "nameZh": "魔法未来" }, "seriesNumber": 2024, "startDate": "2024-08-30", "endDate": "2024-09-01", "venue": "幕張メッセ", "venueEn": "Makuhari Messe", "showCount": 6, "hasSetlist": true, "broadcast": false, "status": null, "url": "..." }
-  ]
-}
-```
-
-`GET /api/v1/performances/{id}.json` adds the setlists and the attribution:
-
-```json
-{
-  "id": 6045,
-  "name": "初音ミク「マジカルミライ 2023」in OSAKA",
-  "nameJa": "初音ミク「マジカルミライ 2023」in OSAKA",
-  "nameEn": "Magical Mirai 2023 in Osaka",
-  "nameZh": "魔法未来 2023 大阪",
-  "series": { "id": 81, "name": "初音ミク「マジカルミライ」", "nameEn": "Magical Mirai", "nameZh": "魔法未来" },
-  "venue": "インテックス大阪",
-  "venueEn": "Intex Osaka",
-  "showCount": 6,
-  "hasSetlist": true,
-  "setlist": { "sourceKind": "wiki", "status": "complete", "resolution": "external", "pendingReview": false, "conflict": false },
-  "albumFallback": null,
-  "shows": [
-    {
-      "showKey": "6045:2023-08-11:day",
-      "date": "2023-08-11",
-      "half": "day",
-      "label": "2023-08-11 日场",
-      "itemCount": 24,
-      "uncertain": false,
-      "reasons": [],
-      "items": [{ "position": 1, "songId": 445823, "name": "カルチャ", "nameJa": "カルチャ", "nameEn": "culture", "nameZh": "文化", "evidence": "wiki", "notes": "初披露" }]
-    }
-  ],
-  "sources": [{ "url": "...", "title": "...", "accessedAt": "2026-11-06", "confidence": "high" }],
-  "links": [],
-  "url": "..."
-}
-```
-
-`GET /api/v1/setlist` serves the same recorded data for one 演出, trimmed by parameters:
-
-```
-GET /api/v1/setlist?id=7215
-GET /api/v1/setlist?id=7215&show=1
-GET /api/v1/setlist?id=7215&show=all&limit=40&format=object&notes=0
-```
-
-```json
-{
-  "performanceId": 7215,
-  "performance": { "name": "初音ミク「マジカルミライ 2024」in TOKYO", "nameEn": "Magical Mirai 2024 in Tokyo", "nameZh": "魔法未来 2024 东京", "venue": "幕張メッセ", "startDate": "2024-08-30", "endDate": "2024-09-01", "url": "/tours/magical-mirai-2024#p-7215" },
-  "showsTotal": 3,
-  "itemFields": ["position", "name", "nameZh", "notes"],
-  "shows": [
-    { "key": "7215:2024-08-30:day", "label": "2024-08-30 日场", "date": "2024-08-30", "itemCount": 24, "truncated": false, "items": [[1, "ブリキノダンス", "马口铁之舞", "初披露"]] },
-    { "key": "7215:2024-08-30:night", "label": "2024-08-30 夜场", "date": "2024-08-30", "itemCount": 24 }
-  ]
-}
-```
-
-<!-- generated:requests:start -->
 ## Request
 
 ### `GET /api/v1/performances.json`
 
+```http
+GET https://mcs.rjiazhen.top/api/v1/performances.json
+```
+
 **Response fields**
 
-| Field | Meaning |
-| --- | --- |
-| `performances[]` | One row per 演出, newest first, with `id`, the four name fields, `series`, `seriesNumber`, `startDate`, `endDate`, `venue`, `venueEn`, `showCount`, `hasSetlist`, `broadcast`, `status`, and `url`. |
+| Field | Type | Presence | Meaning |
+| --- | --- | --- | --- |
+| `performances` | array of object | required | One row per 演出, newest first, with `id`, the four name fields, `series`, `seriesNumber`, `startDate`, `endDate`, `venue`, `venueEn`, `showCount`, `hasSetlist`, `broadcast`, `status`, and `url`. |
+
+**Nested fields** (`?` marks an optional field. Repeated paths show alternatives.)
+
+1. `performances[]` — `id` (number), `name` (string), `nameJa` (string or null), `nameEn` (string or null), `nameZh` (string or null), `series` (object), `seriesNumber` (number or null), `seriesSuffix` (string or null), `venue` (string or null), `venueEn` (string or null), `countryCode` (string or null), `startDate` (string or null), `endDate` (string or null), `showtimeLocal` (string or null), `timezone` (string or null), `role` (string), `broadcast` (boolean), `showCount` (number), `hasSetlist` (boolean), `status` (string or null), `sourceUrl` (string or null), `url` (string)
+2. `performances[].series` — `id` (number), `name` (string), `nameEn` (string or null), `nameZh` (string or null)
+
+**Example response** (illustrative, fields change as data updates)
+
+```json
+{
+  "performances": [
+    {
+      "id": 13210,
+      "name": "初音ミクシンフォニー 2027 featuring 39ch 東京",
+      "nameJa": "初音ミクシンフォニー 2027 featuring 39ch 東京",
+      "nameEn": "Hatsune Miku Symphony 2027 featuring 39ch Tokyo",
+      "nameZh": "初音未来交响乐 2027 featuring 39ch 东京",
+      "series": {
+        "id": 256,
+        "name": "初音ミクシンフォニー",
+        "nameEn": "Hatsune Miku Symphony",
+        "nameZh": "初音未来交响乐"
+      },
+      "seriesNumber": 2027,
+      "seriesSuffix": null,
+      "venue": "東京オペラシティ コンサートホール",
+      "venueEn": "Tokyo Opera City Concert Hall",
+      "countryCode": "JP",
+      "startDate": "2027-04-10",
+      "endDate": null,
+      "showtimeLocal": null,
+      "timezone": null,
+      "role": "show",
+      "broadcast": false,
+      "showCount": 1,
+      "hasSetlist": false,
+      "status": null,
+      "sourceUrl": "https://vocadb.net/E/13210",
+      "url": "https://mcs.rjiazhen.top/tours/hatsune-miku-symphony-2027#p-13210"
+    }
+  ]
+}
+```
 
 ### `GET /api/v1/performances/{id}.json`
 
+```http
+GET https://mcs.rjiazhen.top/api/v1/performances/7215.json
+```
+
+| Parameter | Type | Default | Meaning | Example |
+| --- | --- | --- | --- | --- |
+| `id (path)` | integer | required | Catalogue identifier from the list response. min -9007199254740991, max 9007199254740991 | `7215` |
+
 **Response fields**
 
-| Field | Meaning |
-| --- | --- |
-| `id` | The 演出 id. |
-| `name` | The 演出 name in all four name fields. |
-| `series` | The series with `id`, `name`, `nameEn`, and `nameZh`. |
-| `venue` | The venue with `venueEn`. |
-| `showCount` | How many 場次 the 演出 has. |
-| `hasSetlist` | Whether the catalogue holds a setlist for it. |
-| `setlist` | Attribution: `sourceKind`, `change`, `status`, `resolution`, `pendingReview`, `conflict`, `pageNote`. |
-| `albumFallback` | Set when the list is a Blu-ray/CD/DVD tracklist instead of the event's own. |
-| `shows[]` | One 場次 each, with `showKey`, `date`, `half`, `label`, `itemCount`, `uncertain`, `reasons`, and `items[]`. |
-| `items[].encore` | The encore segment of the row: `0` in the main programme, `1` in the first encore, `2` in the second. The site prints that boundary as an encore node. |
-| `sources[]` | Where the list came from, with `url`, `title`, `accessedAt`, `confidence`, and `note`. |
-| `links[]` | Other pages of the same 演出. |
-| `url` | The 演出 page on this site. |
+| Field | Type | Presence | Meaning |
+| --- | --- | --- | --- |
+| `id` | number | required | The 演出 id. |
+| `name` | string | required | The 演出 name in all four name fields. |
+| `nameJa` | string or null | required |  |
+| `nameEn` | string or null | required |  |
+| `nameZh` | string or null | required |  |
+| `series` | object | required | The series with `id`, `name`, `nameEn`, and `nameZh`. |
+| `seriesNumber` | number or null | required |  |
+| `seriesSuffix` | string or null | required |  |
+| `venue` | string or null | required | The venue with `venueEn`. |
+| `venueEn` | string or null | required |  |
+| `countryCode` | string or null | required |  |
+| `startDate` | string or null | required |  |
+| `endDate` | string or null | required |  |
+| `showtimeLocal` | string or null | required |  |
+| `timezone` | string or null | required |  |
+| `role` | string | required |  |
+| `broadcast` | boolean | required |  |
+| `showCount` | number | required | How many 場次 the 演出 has. |
+| `hasSetlist` | boolean | required | Whether the catalogue holds a setlist for it. |
+| `status` | string or null | required |  |
+| `sourceUrl` | string or null | required |  |
+| `url` | string | required | The 演出 page on this site. |
+| `setlist` | object or null | required | Attribution: `sourceKind`, `change`, `status`, `resolution`, `pendingReview`, `conflict`, `pageNote`. |
+| `albumFallback` | object or null | required | Set when the list is a Blu-ray/CD/DVD tracklist instead of the event's own. |
+| `shows` | array of object | required | One 場次 each, with `showKey`, `date`, `half`, `label`, `itemCount`, `uncertain`, `reasons`, and `items[]`. |
+| `sources` | array of object | required | Where the list came from, with `url`, `title`, `accessedAt`, `confidence`, and `note`. |
+| `links` | array of object | required | Other pages of the same 演出. |
+
+**Nested fields** (`?` marks an optional field. Repeated paths show alternatives.)
+
+1. `series` — `id` (number), `name` (string), `nameEn` (string or null), `nameZh` (string or null)
+2. `setlist` — `sourceKind` (string), `change` (string), `status` (string), `resolution` (string), `pendingReview` (boolean), `conflict` (boolean), `pageNote` (string or null)
+3. `albumFallback` — `albumId` (number), `albumName` (string), `albumUrl` (string), `medium` (string), `notice` (string)
+4. `shows[]` — `showKey` (string), `date` (string or null), `half` (string or null), `programmeId` (string or null), `showtimeLocal` (string or null), `label` (string), `itemCount` (number), `uncertain` (boolean), `reasons` (array of string), `items` (array of object)
+5. `shows[].items[]` — `position` (number), `evidence` (string), `notes` (string or null), `encore` (number) — 0 for the main programme, then the encore number, `liveVocals?` (array of string), `medleyPart?` (object), `songId` (number), `name` (string), `nameJa` (string or null), `nameEn` (string or null), `nameZh` (string or null), `performedTitle?` (string)
+6. `shows[].items[].medleyPart` — `id` (number), `number` (string), `position` (number)
+7. `shows[].items[]` — `position` (number), `evidence` (string), `notes` (string or null), `encore` (number) — 0 for the main programme, then the encore number, `liveVocals?` (array of string), `medleyPart?` (object), `medleyId` (number or null), `medleyName` (string or null), `songIds` (array of number), `songs` (array of object)
+8. `shows[].items[].medleyPart` — `id` (number), `number` (string), `position` (number)
+9. `shows[].items[].songs[]` — `songId` (number), `name` (string), `nameJa` (string or null), `nameEn` (string or null), `nameZh` (string or null)
+10. `sources[]` — `url` (string), `title` (string or null), `accessedAt` (string), `confidence` (string), `note` (string or null), `conflict` (boolean)
+11. `links[]` — `url` (string), `description` (string)
 
 **Errors**
 
@@ -109,37 +126,151 @@ GET /api/v1/setlist?id=7215&show=all&limit=40&format=object&notes=0
 | --- | --- | --- |
 | `404` | No 演出 has that id. | Resolve the id with `performances.json`, `series/{id}.json`, `tours/{id}.json`, or a song's `performances[]`. |
 
+**Example response** (illustrative, fields change as data updates)
+
+```json
+{
+  "id": 7215,
+  "name": "初音ミク「マジカルミライ 2024」in TOKYO",
+  "nameJa": "初音ミク「マジカルミライ 2024」in TOKYO",
+  "nameEn": "Magical Mirai 2024 in Tokyo",
+  "nameZh": "魔法未来 2024 东京",
+  "series": {
+    "id": 81,
+    "name": "初音ミク「マジカルミライ」",
+    "nameEn": "Magical Mirai",
+    "nameZh": "魔法未来"
+  },
+  "seriesNumber": 2024,
+  "seriesSuffix": null,
+  "venue": "幕張メッセ",
+  "venueEn": "Makuhari Messe",
+  "countryCode": "JP",
+  "startDate": "2024-08-30",
+  "endDate": "2024-09-01",
+  "showtimeLocal": null,
+  "timezone": null,
+  "role": "show",
+  "broadcast": false,
+  "showCount": 6,
+  "hasSetlist": true,
+  "status": null,
+  "sourceUrl": "https://vocadb.net/E/7215",
+  "url": "https://mcs.rjiazhen.top/tours/magical-mirai-2024#p-7215",
+  "setlist": {
+    "sourceKind": "wiki",
+    "change": "curated",
+    "status": "complete",
+    "resolution": "external",
+    "pendingReview": false,
+    "conflict": false,
+    "pageNote": null
+  },
+  "albumFallback": null,
+  "shows": [
+    {
+      "showKey": "7215:2024-08-30:day",
+      "date": "2024-08-30",
+      "half": "day",
+      "programmeId": null,
+      "showtimeLocal": null,
+      "label": "2024-08-30 日场",
+      "itemCount": 24,
+      "uncertain": false,
+      "reasons": [],
+      "items": []
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://magicalmirai.com/2024/tokyo_ticket.html",
+      "title": "マジカルミライ 2024 TOKYO チケット",
+      "accessedAt": "2026-11-05",
+      "confidence": "high",
+      "note": null,
+      "conflict": false
+    }
+  ],
+  "links": [
+    {
+      "url": "https://magicalmirai.com/2024/tokyo_ticket_en.html",
+      "description": "Website (EN)"
+    }
+  ]
+}
+```
+
 ### `GET /api/v1/setlist?id={performanceId}&show={index|key|all}&limit=40&format=tuple`
+
+```http
+GET https://mcs.rjiazhen.top/api/v1/setlist?id=7215&show=1&limit=40&format=tuple
+```
 
 | Parameter | Type | Default | Meaning | Example |
 | --- | --- | --- | --- | --- |
-| `id` | number | required | 演出 id. | `7215` |
-| `show` | string | omitted | `1`, `2`, … (1-based 場次 index in the order the detail file lists them), a `showKey`, or `all`. Omitted returns the show labels without songs. | `7215:2024-08-30:day` |
-| `limit` | number | `100` (maximum `200`) | Songs kept per returned show; `truncated` is `true` when songs were cut. | `40` |
-| `format` | string | `tuple` | `tuple` rows are `[position, name, nameZh, notes]`; `object` returns the same fields as an object. | `object` |
-| `notes` | boolean | included | `0` or `false` drops the wiki note from every song row. | `0` |
-| `include` | string | both sections | Names the sections to return: `performance` (the 演出 summary) and `shows` (the 場次 rows). Omitted returns both; naming a subset leaves the other section out of the response. | `shows` |
+| `id` | string | required | 演出 id from performances.json. `^\d+$` | `7215` |
+| `show` | string | omitted | 1-based 場次 index, show key or all. Omit to list shows without songs. min length 1 | `1` |
+| `limit` | string | 100 | Songs per selected show, capped at 200. `^0*[1-9]\d*$` | `40` |
+| `format` | tuple / object | tuple | Tuple rows follow itemFields. Object rows use named fields. | `object` |
+| `notes` | string | true | 0 or false drops wiki notes from each row. | `0` |
+| `include` | string | omitted | Comma-separated performance and shows sections. Omit to keep both. | `shows` |
 
 **Response fields**
 
-| Field | Meaning |
-| --- | --- |
-| `performanceId` | The 演出 id that was asked for. |
-| `performance` | The 演出 summary: `name`, `nameEn`, `nameZh`, `venue`, `startDate`, `endDate`, `url`. Absent when the `performance` section was left out. |
-| `showsTotal` | How many 場次 the 演出 has. Absent together with the `shows` section. |
-| `itemFields` | The field order of a tuple row, so a caller never has to guess it. |
-| `shows[]` | One 場次 each, with `key`, `label`, `date`, `itemCount`, `truncated`, and `items[]`. Absent when the `shows` section was left out. |
+| Field | Type | Presence | Meaning |
+| --- | --- | --- | --- |
+| `performanceId` | number | required | The requested 演出 id. |
+| `performance` | object | optional | 演出 summary, omitted when performance is excluded. |
+| `showsTotal` | number | optional | Number of 場次, omitted together with shows. |
+| `itemFields` | array of string | required | Column order for tuple items. |
+| `shows` | array of object | optional | One row per 場次 with items only for selected shows. |
+
+**Nested fields** (`?` marks an optional field. Repeated paths show alternatives.)
+
+1. `performance` — `name` (string), `nameEn` (string or null), `nameZh` (string or null), `venue` (string), `startDate` (string or null), `endDate` (string or null), `url` (string)
+2. `shows[]` — `key` (string), `label` (string), `date` (string or null), `itemCount` (number), `truncated?` (boolean), `items?` (array of object or [number, string, string or null] or [number, string, string or null, string or null])
+3. `shows[].items[]` — `position` (number), `name` (string), `nameZh` (string or null), `notes?` (string or null)
 
 **Errors**
 
 | Status | Cause | What to do |
 | --- | --- | --- |
-| `400` | `id` is not a number, `show` is out of range or not a key of that 演出, `limit` is not a positive integer, or `format` is not `tuple` / `object`. | Take the id from `performances.json` and the show key from `shows[].key`. |
-| `404` | No 演出 has that id. | Resolve the id with `performances.json`; never build one yourself. |
+| `400` | Invalid id, show, limit, format or include. | Check performances.json and shows[].key, then verify the query options. |
+| `404` | No 演出 has that id. | Resolve the id with performances.json. |
+| `503` | Setlist data unavailable. | Retry later. |
 
-<!-- generated:requests:end -->
+**Example response** (illustrative, fields change as data updates)
 
-<!-- generated:notes:start -->
+```json
+{
+  "performanceId": 1584,
+  "showsTotal": 1,
+  "itemFields": [
+    "position",
+    "name",
+    "nameZh",
+    "notes"
+  ],
+  "shows": [
+    {
+      "key": "1584:2017-12-16",
+      "label": "2017-12-16",
+      "date": "2017-12-16",
+      "itemCount": 27,
+      "truncated": true,
+      "items": [
+        [
+          1,
+          "千本桜",
+          "千本樱",
+          null
+        ]
+      ]
+    }
+  ]
+}
+```
+
 - `performances.json` is a flat index of every 演出, newest first — the fastest way to turn "2024 Tokyo show" into an id.
 - Names are already localized. The 演出 carries `name` / `nameJa` / `nameEn` / `nameZh` (the translated ones also replace the series label and checked place names), `series` carries `name` / `nameEn` / `nameZh`, `venue` carries `venueEn`, and every setlist item and medley part carries all four song titles. Read the field for the user's language instead of translating the catalog Japanese.
 - `shows[].label` is Chinese (`2023-08-11 日场`). Answering in another language, write the date plus `half` (`morning` → morning, `day` → matinee, `night` → evening) yourself instead of quoting the label.
@@ -157,9 +288,7 @@ GET /api/v1/setlist?id=7215&show=all&limit=40&format=object&notes=0
 - `itemFields` states the tuple order, so never guess it: read the field for the caller's language from the tuple positions it names.
 - Songs only — medley rows are expanded into their parts exactly as in the detail file.
 - Use the detail file when you need `sources`, `setlist` attribution, `albumFallback`, or `shows[].uncertain` / `reasons`; the compact endpoint returns the performance summary, the show labels, and the songs.
-<!-- generated:notes:end -->
 
-<!-- generated:answer:start -->
 ## How to answer with it
 
 **"Give me the setlist for show / performance X."**
@@ -191,9 +320,7 @@ Rules:
 - Titles still come from `nameZh` / `nameEn` / `nameJa` for the answer language; the parenthesis only adds the alternate song name(s), never an id or a field name.
 
 **"Which night played this song?"** — a song that appears in some but not all `shows[]` is a 场替 / replacement; say which 場次 had it and which did not instead of implying the whole run played it. When the same `position` holds a different song on the other nights, name that alternate with the parenthesis form above.
-<!-- generated:answer:end -->
 
-<!-- generated:mistakes:start -->
 ## Common mistakes
 
 - Presenting a setlist as the event's own when `albumFallback` is non-null.
@@ -201,7 +328,6 @@ Rules:
 - Dropping `uncertain` / `approximate` flags or the `reasons` behind them.
 - Listing only one 場次's song at a 场替 slot without the parenthesis alternate, or implying every night shared that song.
 - Counting `items` to produce a different "total songs performed" number than the API reports.
-<!-- generated:mistakes:end -->
 
 ## Live setlist credits
 

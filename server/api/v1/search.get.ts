@@ -1,9 +1,9 @@
-import { createError, defineEventHandler, getQuery } from 'h3'
+import { invalidQuery, wire } from '../../utils/api-params.ts'
+import { z } from 'zod'
+import type { PublicContract } from '../../../shared/public-contract.ts'
+import { defineEventHandler, getQuery } from 'h3'
 import type { ApiProducerOption, ApiSongRow, ApiSeriesOption } from '../../../shared/api-types.ts'
-import { API_BASE_URL, boundedLimit, loadApiRank, songSummary } from '../../utils/api-songs.ts'
-
-/** What the caller wants back; `all` searches every kind. */
-type SearchType = 'all' | 'songs' | 'producers' | 'series'
+import { API_BASE_URL, boundedLimit, loadApiRank, songSummary, songSummarySchema } from '../../utils/api-songs.ts'
 
 /** Page size when the caller does not pass `limit`. */
 const DEFAULT_LIMIT = 10
@@ -13,19 +13,6 @@ const MAX_LIMIT = 25
 
 /** Folds a title for case-insensitive Latin matching; Japanese and Chinese are unaffected. */
 const normalizeTitle = (value: string): string => value.trim().toLowerCase()
-
-/** Reads and validates `type`; the singular spellings are accepted as aliases. */
-const searchType = (raw: unknown): SearchType => {
-  if (raw === undefined) return 'all'
-  if (raw === 'all' || raw === 'songs' || raw === 'producers' || raw === 'series') return raw
-  if (raw === 'song') return 'songs'
-  if (raw === 'producer') return 'producers'
-  throw createError({
-    statusCode: 400,
-    statusMessage: 'Invalid type',
-    message: 'type 只能是 all / songs / producers / series',
-  })
-}
 
 /**
  * Scores a song against one query.
@@ -88,6 +75,145 @@ const seriesHit = (row: ApiSeriesOption): ApiSeriesOption & { url: string } => (
   url: `${API_BASE_URL}/series/${row.id}`,
 })
 
+const textError = invalidQuery('query', 'q 必须是 1 到 80 个字符')
+const searchKinds = z.enum(['all', 'songs', 'producers', 'series', 'song', 'producer'], {
+  error: invalidQuery('type', 'type 只能是 all / songs / producers / series'),
+})
+const querySchema = z.object({
+  q: z
+    .string({ error: textError })
+    .trim()
+    .min(1, { error: textError })
+    .max(80, { error: textError })
+    .meta({
+      description: 'Text to look for, 1 to 80 characters.',
+      examples: ['Melt'],
+    }),
+  type: searchKinds
+    .default('all')
+    .transform((raw) => (raw === 'song' ? 'songs' : raw === 'producer' ? 'producers' : raw))
+    .meta({
+      description:
+        'Which kinds to search: `all`, `songs`, `producers`, `series`. The singular `song` and `producer` are accepted as aliases.',
+      examples: ['songs'],
+    }),
+  limit: wire
+    .default(String(DEFAULT_LIMIT))
+    .transform((raw) => boundedLimit(raw, DEFAULT_LIMIT, MAX_LIMIT))
+    .meta({
+      description: `Rows kept per kind. A larger value is clamped to the maximum. Invalid limits use the default. Maximum ${MAX_LIMIT}.`,
+      examples: ['25'],
+    }),
+})
+
+const response = z.strictObject({
+  query: z.string().describe('The trimmed query as it was received.'),
+  type: searchKinds.exclude(['song', 'producer']).describe('The kind that was searched, in its canonical spelling.'),
+  counts: z
+    .strictObject({
+      songs: z.number(),
+      producers: z.number(),
+      series: z.number(),
+    })
+    .describe('How many songs, producers, and series matched, before the limit.'),
+  songs: z
+    .array(
+      songSummarySchema.extend({
+        characters: z.array(z.string()),
+        producers: z.array(z.string()),
+        showCount: z.number(),
+        eventCount: z.number(),
+        firstYear: z.number().nullable(),
+      }),
+    )
+    .describe(
+      'Song rows with the four title fields, `characters`, `producers`, `showCount`, `eventCount`, `firstYear`, and `url`.',
+    ),
+  producers: z
+    .array(
+      z.strictObject({
+        id: z.string(),
+        name: z.string(),
+        roles: z.array(z.string()),
+        songCount: z.number(),
+        url: z.string(),
+      }),
+    )
+    .describe('Producer rows with `id`, `name`, `roles`, `songCount`, and `url`.'),
+  series: z
+    .array(
+      z.strictObject({
+        id: z.number(),
+        name: z.string(),
+        nameEn: z.string().nullable(),
+        nameZh: z.string().nullable(),
+        performanceCount: z.number(),
+        showCount: z.number(),
+        url: z.string(),
+      }),
+    )
+    .describe('Series rows with `id`, `name`, `nameEn`, `nameZh`, `showCount`, and `url`.'),
+})
+
+/** Publish the same query transforms and response schema used by the handler. */
+export const publicApi = {
+  summary: 'Songs, producers, and series matching a name; `type` narrows it, `limit` bounds it',
+  reference: 'search',
+  errors: {
+    '400': {
+      cause: '`q` is empty or longer than 80 characters, or `type` is not a known kind.',
+      fix: 'Send a shorter query, or one of `all` / `songs` / `producers` / `series`.',
+    },
+  },
+  queryTemplate: 'q={title}',
+  query: querySchema,
+  response,
+  example: {
+    query: '1',
+    type: 'all',
+    counts: { songs: 9, producers: 3, series: 1 },
+    songs: [
+      {
+        id: 8246,
+        name: '1/6 -out of the gravity-',
+        nameJa: null,
+        nameEn: '1/6 -out of the gravity-',
+        nameZh: '六分之一',
+        nameZhAliases: [],
+        aliases: [],
+        producer: 'ぼーかりおどP',
+        approximate: false,
+        url: 'https://mcs.rjiazhen.top/songs/8246',
+        characters: [],
+        producers: [],
+        showCount: 47,
+        eventCount: 11,
+        firstYear: 2010,
+      },
+    ],
+    producers: [
+      {
+        id: 'a126',
+        name: "19's Sound Factory",
+        roles: [],
+        songCount: 1,
+        url: "https://mcs.rjiazhen.top/producers/19's%20Sound%20Factory",
+      },
+    ],
+    series: [
+      {
+        id: 900000007,
+        name: '初音ミク×TOUCH！WOWOW2014 スペシャルライブ',
+        nameEn: 'Hatsune Miku × TOUCH! WOWOW 2014 Special Live',
+        nameZh: '初音未来×TOUCH！WOWOW2014 特别演唱会',
+        performanceCount: 1,
+        showCount: 1,
+        url: 'https://mcs.rjiazhen.top/series/900000007',
+      },
+    ],
+  },
+} satisfies PublicContract
+
 /**
  * `GET /api/v1/search?q=&type=all|songs|producers|series` — resolve a song, producer, or series.
  * Song titles match the original, Japanese, English, and Chinese names, plus the recorded Chinese and
@@ -98,16 +224,8 @@ const seriesHit = (row: ApiSeriesOption): ApiSeriesOption & { url: string } => (
  * accepted as aliases. `limit` bounds each result list (default 10, maximum 25).
  */
 export const searchResponse = async (params: Record<string, unknown>) => {
-  const rawQuery = typeof params.q === 'string' ? params.q.trim() : ''
-  if (rawQuery.length < 1 || rawQuery.length > 80) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: 'Invalid query',
-      message: 'q 必须是 1 到 80 个字符',
-    })
-  }
-  const type = searchType(params.type)
-  const limit = boundedLimit(params.limit, DEFAULT_LIMIT, MAX_LIMIT)
+  const { q: rawQuery, type, limit } = publicApi.query.parse(params)
+
   const query = normalizeTitle(rawQuery)
   const rank = await loadApiRank()
 
@@ -129,7 +247,11 @@ export const searchResponse = async (params: Record<string, unknown>) => {
       if (score !== null) producerMatches.push({ row, score })
     }
     producerMatches.sort((left, right) => {
-      return left.score - right.score || right.row.songCount - left.row.songCount || left.row.name.localeCompare(right.row.name, 'ja')
+      return (
+        left.score - right.score ||
+        right.row.songCount - left.row.songCount ||
+        left.row.name.localeCompare(right.row.name, 'ja')
+      )
     })
   }
 
@@ -144,7 +266,7 @@ export const searchResponse = async (params: Record<string, unknown>) => {
     })
   }
 
-  return {
+  return response.parse({
     query: rawQuery,
     type,
     counts: {
@@ -162,7 +284,7 @@ export const searchResponse = async (params: Record<string, unknown>) => {
     })),
     producers: producerMatches.slice(0, limit).map(({ row }) => producerHit(row)),
     series: seriesMatches.slice(0, limit).map(({ row }) => seriesHit(row)),
-  }
+  })
 }
 
 export default defineEventHandler((event) => searchResponse(getQuery(event)))

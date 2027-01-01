@@ -53,7 +53,15 @@ Each warm Worker remembers Cloudflare quota errors for ten minutes and temporary
 
 Static files under `public/api/v1` (copied into the Worker). Built by `scripts/build-api.ts` from the catalog sqlite plus hand JSON such as `data/tours.json`. Contract docs live in `skills/query-concert-stats/` — keep `index.json` endpoint paths, skill table, endpoint sub-docs, and this section aligned when routes change.
 
-`shared/api-endpoints.ts` is the registry of every public endpoint: request path, query parameters with their defaults, response fields, errors, and the prose of each reference file. `scripts/build-skill-docs.ts` renders the endpoint reference files from it (`vp run build:skill-docs`, `--check` for a stale check) and `scripts/build-api.ts` publishes the `index.json` path list from it, so the two cannot drift apart. `skills/query-concert-stats/SKILL.md` stays hand-written; its endpoint table is asserted against the registry by `tests/skill-docs.test.ts`.
+The Nuxt module `modules/public-api.ts` regenerates documentation during setup and watches the public GET routes, resource files and Skill templates in development. Each `server/api/v1/<name>.get.ts` opts in with `export const publicApi` plus a default handler. Use lowercase letters and hyphens. Route handlers apply their Zod query and response schemas. Import Nitro storage lazily so that the generator can load the route in Node.
+
+Static resources live under `scripts/resources/`. Each `*.json.ts` module supplies its summary, index key, reference family, schema, example and build function. The filename supplies the public path. For example, `songs/[id].json.ts` emits one detail per id. The catalog build prepares the shared data, invokes each discovered builder and validates the serialized results. Changes to resources trigger an API rebuild during development.
+
+`scripts/public-api.ts` exports query inputs and response outputs through Standard JSON Schema (2020-12), checks the examples and produces OpenAPI 3.1 at `/api/v1/openapi.json`. It covers all five dynamic operations and fifteen static URL patterns, including the index. The index omits itself and retains the historical query templates. The OpenAPI document is a discovery artifact. It does not describe itself.
+
+The Markdown generator groups operations by reference family. Edit counting rules, answer guidance and workflows in `scripts/skill-templates/`. Only the rendered files under `skills/query-concert-stats/` are bundled. The private `references.json` manifest tracks obsolete references.
+
+Run `vp run build:catalog` before the first check, then `vp run build:skill-docs` and `vp run build:skill-docs -- --check`. The checker compares the generated Markdown, OpenAPI and the endpoint map of an existing index. Edits to imported schema helpers require rerunning the generator.
 
 | Artifact | Role |
 | --- | --- |
@@ -61,7 +69,7 @@ Static files under `public/api/v1` (copied into the Worker). Built by `scripts/b
 | `songs*.json`, `series*.json`, `tours*.json`, `performances*.json`, `producers*.json`, `cities.json` | Static catalogue projections |
 | `reports/*.json` | Quality / setlist-difference reports |
 | `server/assets/api/rank.json`, `timeline.json`, `setlists.json` | Inputs for dynamic `/api/v1/rank`, `/debuts`, `/timeline`, and the trimmed `/api/v1/setlist` (`shared/setlist-api.ts`) |
-| `shared/api-endpoints.ts` | Registry every public endpoint is described in |
+| `openapi.json` | Operations, parameters, examples and response schemas for static and dynamic queries |
 
 UI languages: `zh` / `zh-Hant` / `ja` / `ko` / `en` (`i18n/modules/` → split JSON for `@nuxtjs/i18n`; the dev watcher reloads edited module files fresh from disk).
 

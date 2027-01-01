@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 
 const skill = 'skills/query-concert-stats/SKILL.md'
 const patterns = ['README.md', 'docs/README.*.md', 'skills/query-concert-stats/**/*.md',
+  'scripts/skill-templates/*.md', 'scripts/skill-templates/*.md.in',
   'packages/poster-wall/src/data/tour-metadata.json']
 
 /** Read the previously published origin from each copy of the skill, even if aliases changed. */

@@ -8,7 +8,7 @@ import { loadCatalog } from '../shared/catalog.ts'
 import { characterNameFor, parseCharacterNames } from '../shared/character-names.ts'
 import { parseCharacterConfig } from '../shared/characters.ts'
 import { buildCityIndex, rankCities } from '../shared/cities.ts'
-import { apiEndpointPaths } from '../shared/api-endpoints.ts'
+import { apiEndpointPaths, openApi, resources } from './public-api.ts'
 import { parseSetlistMerges } from '../shared/edition-setlists.ts'
 import { performanceSchedules, tourStopDates } from '../shared/event-schedule.ts'
 import { allPerformanceNames, allSeriesNames, type LocalizedText, venueNameEn } from '../shared/localized-names.ts'
@@ -70,8 +70,6 @@ const API_DIRECTORY = path.join('public', 'api', 'v1')
 /** Directory bundled into the Worker for the dynamic search, rank, and debut routes. */
 const SERVER_ASSET_DIRECTORY = path.join('server', 'assets', 'api')
 
-/** How many sample rows each report detail list keeps. */
-const REPORT_SAMPLE = 50
 
 /** Repository root, whether this file is run from tsx or compiled output. */
 const repoRoot = (): string => {
@@ -104,7 +102,7 @@ const producerIdOf = (row: { name: string; artistId: number | null }): string =>
   row.artistId === null ? `n${shortTextHash(row.name)}` : `a${row.artistId}`
 
 /** Writes the complete read-only JSON API under `public/api/v1` plus the Worker's rank file. */
-export const buildApiFiles = (root = repoRoot()): void => {
+const prepareApi = (root: string) => {
   syncSiteLinks(root)
   const catalogFile = path.join(root, 'public', 'data', 'catalog.sqlite')
   if (!existsSync(catalogFile)) throw new Error(`Missing ${catalogFile}; run pnpm build:catalog first`)
@@ -416,103 +414,9 @@ export const buildApiFiles = (root = repoRoot()): void => {
     .filter((year): year is number => year !== null)
     .sort((left, right) => left - right)
 
-  writeJson(root, path.join(API_DIRECTORY, 'index.json'), {
-    site: '初音未来演唱会曲目播放统计',
-    baseUrl: BASE_URL,
-    generatedAt,
-    catalogVersion: version,
-    apiVersion: 1,
-    counts: {
-      series: catalog.series.length,
-      tours: tourRows.length,
-      performances: catalog.performances.length,
-      songs: canonicalSongs.length,
-      setlistShows: catalog.performanceShowSetlists.length,
-      producers: producerRows.length,
-      cities: cityRows.length,
-    },
-    modes: {
-      show: '按场次：一天算一场，日场与夜场各算一场；没有场次的演出不计。',
-      event: '按演出：每个演出（一个城市站）最多算一次。',
-    },
-    filters: {
-      series: 'series={id}',
-      year: 'yearFrom={yyyy}&yearTo={yyyy}',
-      character: 'character={name}',
-      producer: 'producer={name}',
-      broadcast: 'includeBroadcast=1',
-      medley: 'includeMedleyComponents=1',
-    },
-    // Every name the API returns carries the three site languages; a missing translation is null.
-    names: {
-      song: ['name', 'nameJa', 'nameEn', 'nameZh'],
-      performance: ['name', 'nameJa', 'nameEn', 'nameZh'],
-      series: ['name', 'nameEn', 'nameZh'],
-      venue: ['venue', 'venueEn'],
-      city: ['city', 'cityEn'],
-      character: 'filters.json characters[]: name (canonical), nameZh, nameEn',
-      fallback:
-        'missing translation: use the reader language, else nameEn when the Japanese title is katakana-only, ' +
-        'else the Japanese title (nameJa, then name); series, venue, city, and character names keep the catalog spelling',
-    },
-    showtimeLocal: 'Local start time (HH:MM) on performance summaries and individual shows, using the performance timezone, null when unknown.',
-    medleyPart: 'Grouped song rows include a medley id, printed programme number and one-based position within the medley.',
-    liveVocals: 'Performance setlist items: singer names for this rendition, [] for instrumental, omitted when unverified.',
-    // The endpoint paths come from the shared registry, so `index.json` cannot drift from the
-    // skill's endpoint table or from the endpoint reference files.
-    endpoints: apiEndpointPaths(),
-  })
-
-  writeJson(root, path.join(API_DIRECTORY, 'filters.json'), {
-    series: seriesRows.map((row) => ({
-      id: row.id,
-      name: row.name,
-      nameEn: row.nameEn,
-      nameZh: row.nameZh,
-      performanceCount: row.performanceCount,
-      showCount: row.showCount,
-    })),
-    characters: characterOptions,
-    producers: producerRows.map((row) => ({
-      id: row.id,
-      name: row.name,
-      roles: row.roles,
-      songCount: row.songCount,
-    })),
-    yearFrom: years[0] ?? null,
-    yearTo: years.at(-1) ?? null,
-    modes: ['show', 'event'],
-  })
-
-  writeJson(root, path.join(API_DIRECTORY, 'songs.json'), { songs: songRows })
-  writeJson(root, path.join(API_DIRECTORY, 'series.json'), { series: seriesRows })
-  writeJson(root, path.join(API_DIRECTORY, 'tours.json'), { tours: tourRows })
-  writeJson(root, path.join(API_DIRECTORY, 'performances.json'), { performances: performanceRows })
-  writeJson(root, path.join(API_DIRECTORY, 'producers.json'), { producers: producerRows })
-  writeJson(root, path.join(API_DIRECTORY, 'cities.json'), {
-    cities: cityRows,
-    unknown: {
-      concerts: cityRanking.unknown.concerts,
-      shows: cityRanking.unknown.shows,
-      performanceIds: cityRanking.unknown.performanceIds,
-    },
-  })
-
-  for (const series of seriesRows) {
-    const rows = performanceRows.filter((row) => row.series.id === series.id)
-    writeJson(root, path.join(API_DIRECTORY, 'series', `${series.id}.json`), { series: { ...series, performances: rows } })
-  }
-
-  for (const tour of tourRows) {
-    const rows = tourStopPerformances(tour.id).flatMap((performance) => {
-      const row = performanceRowById.get(performance.id)
-      return row === undefined ? [] : [row]
-    })
-    writeJson(root, path.join(API_DIRECTORY, 'tours', `${tour.id}.json`), {
-      tour: { ...tour, performances: rows },
-    })
-  }
-
+  const performanceDetails = []
+  const songDetails = []
+  const producerDetails = []
   const schedules = catalogSchedules(catalog)
   const fallbackSchedules = performanceSchedules(catalog, review)
   // Compact setlists for the parameterised `/api/v1/setlist` endpoint: the per-performance
@@ -571,7 +475,7 @@ export const buildApiFiles = (root = repoRoot()): void => {
         })),
       })
     }
-    writeJson(root, path.join(API_DIRECTORY, 'performances', `${performance.id}.json`), {
+    performanceDetails.push({ id: performance.id, body: {
       ...summary,
       setlist:
         setlist === undefined
@@ -601,7 +505,7 @@ export const buildApiFiles = (root = repoRoot()): void => {
         .filter((row) => row.performance_id === performance.id)
         .map((row) => ({ url: row.url, description: row.description })),
       url: performanceSiteUrl(performance.id),
-    })
+    } })
   }
 
   for (const song of canonicalSongs) {
@@ -612,7 +516,7 @@ export const buildApiFiles = (root = repoRoot()): void => {
     const coverage = showCoverage(catalog, review, groupIds, translator('zh'))
     const alt = broadcastSummaries.get(song.id)
     const altDiffers = alt !== undefined && !sameCounts(summary, alt)
-    writeJson(root, path.join(API_DIRECTORY, 'songs', `${song.id}.json`), {
+    songDetails.push({ id: song.id, body: {
       song: songSummary({
         song,
         summary,
@@ -687,13 +591,13 @@ export const buildApiFiles = (root = repoRoot()): void => {
       videos: videosOf(catalog, groupIds),
       sourceUrl: song.source_url,
       url: `${BASE_URL}/songs/${song.id}`,
-    })
+    } })
   }
 
   for (const producer of producerRows) {
     const row = producerIndex.byName.get(producer.name)
     if (row === undefined) continue
-    writeJson(root, path.join(API_DIRECTORY, 'producers', `${producer.id}.json`), {
+    producerDetails.push({ id: producer.id, body: {
       producer: {
         ...producer,
         songs: row.songs.map((song) => ({
@@ -727,7 +631,7 @@ export const buildApiFiles = (root = repoRoot()): void => {
         }),
       },
       url: producer.url,
-    })
+    } })
   }
 
   const videosBySong = new Set(catalog.videos.map((row) => row.song_id))
@@ -773,69 +677,6 @@ export const buildApiFiles = (root = repoRoot()): void => {
     .map(([key, songs]) => ({ key, songs }))
   const uncertainLines = review.lines.filter((line) => line.uncertain)
 
-  writeJson(root, path.join(API_DIRECTORY, 'reports', 'quality.json'), {
-    generatedAt,
-    catalogVersion: version,
-    summary: {
-      songs: catalog.songs.length,
-      performances: catalog.performances.length,
-      songLists: catalog.songLists.length,
-      videos: catalog.videos.length,
-      mergedVariants: variants.size,
-      mergedSetlistGroups: merges.size,
-      songsWithoutVideo: songsWithoutVideo.length,
-      incompletePerformances: incompletePerformances.length,
-      albumFallbackPerformances: albumFallbackPerformances.length,
-      uncertainLines: uncertainLines.length,
-      duplicateCandidates: duplicateCandidates.length,
-      pendingReview: catalog.performanceSetlists.filter((row) => row.pending_review === 1).length,
-    },
-    songsWithoutVideo,
-    incompletePerformances,
-    albumFallbackPerformances,
-    listsWithoutAnnouncement: catalog.songLists
-      .filter((row) => row.source === 'vocadb' && row.announced_at === null)
-      .map((row) => ({ id: row.id, name: row.name })),
-    uncertainLines: {
-      count: uncertainLines.length,
-      samples: uncertainLines.slice(0, REPORT_SAMPLE).map((line) => ({
-        songListId: line.songListId,
-        position: line.position,
-        notes: line.notes,
-        performanceIds: line.performanceIds,
-        reasons: line.reasons,
-      })),
-    },
-    mismatchedShows: review.shows.map((row) => {
-      const performance = performances.get(row.performanceId)
-      return {
-        ...row,
-        name: performance?.name ?? String(row.performanceId),
-        ...(performance === undefined ? {} : localizedPerformanceOf(performance)),
-      }
-    }),
-    duplicateCandidates,
-    medleyQuarantine: catalog.medleyQuarantine.map((row) => ({
-      songListId: row.song_list_id,
-      position: row.position,
-      listedSongId: row.listed_song_id,
-      reason: row.reason,
-    })),
-    pendingReview: catalog.performanceSetlists
-      .filter((row) => row.pending_review === 1)
-      .map((row) => {
-        const performance = performances.get(row.performance_id)
-        return {
-          performanceId: row.performance_id,
-          name: performance?.name ?? String(row.performance_id),
-          ...(performance === undefined ? {} : localizedPerformanceOf(performance)),
-          status: row.status,
-          resolution: row.resolution,
-        }
-      }),
-    note: '缺失数据不会补造：songsWithoutVideo 只列 VocaDB 曲目，播放量快照为空时不估算。',
-  })
-
   const diffReport = buildSetlistDiffReport(catalog, merges)
   const pairPayload = (pair: (typeof diffReport.editions)[number]): Record<string, unknown> => {
     const differences = pairDifferences(catalog, pair)
@@ -845,16 +686,6 @@ export const buildApiFiles = (root = repoRoot()): void => {
       onlyRight: differences.onlyRight.map((id) => ({ id, ...songNamesOf(id) })),
     }
   }
-  writeJson(root, path.join(API_DIRECTORY, 'reports', 'setlist-differences.json'), {
-    generatedAt,
-    catalogVersion: version,
-    summary: diffReport.summary,
-    pairCount: diffReport.pairCount,
-    mergedPairCount: diffReport.mergedPairCount,
-    editions: diffReport.editions.map(pairPayload),
-    adjacentEditions: diffReport.adjacentEditions.map(pairPayload),
-    note: '同一系列年度的歌单两两对比，分级见 summary；相邻系列年度只作参考。',
-  })
 
   const rankFile: ApiRankFile = {
     generatedAt,
@@ -898,11 +729,64 @@ export const buildApiFiles = (root = repoRoot()): void => {
       en: readJsonFile(root, path.join('data', 'place-names.en.json')),
     },
   }))
+  return {
+    catalog,
+    tourRows,
+    canonicalSongs,
+    producerRows,
+    cityRows,
+    generatedAt,
+    version,
+    seriesRows,
+    characterOptions,
+    years,
+    cityRanking,
+    variants,
+    merges,
+    songsWithoutVideo,
+    incompletePerformances,
+    albumFallbackPerformances,
+    uncertainLines,
+    duplicateCandidates,
+    review,
+    performances,
+    localizedPerformanceOf,
+    diffReport,
+    pairPayload,
+    performanceRows,
+    tourStopPerformances,
+    performanceRowById,
+    performanceDetails,
+    songDetails,
+    producerDetails,
+    songRows,
+    endpoints: apiEndpointPaths(),
+  }
+}
 
-  console.log(
-    `Wrote ${apiDirectory}: ${canonicalSongs.length} songs, ${tourRows.length} tours, ` +
-      `${catalog.performances.length} performances, ${producerRows.length} producers, ${cityRows.length} cities`,
-  )
+export type ResourceContext = ReturnType<typeof prepareApi>
+
+/** Validate the actual JSON wire payload before publishing each discovered resource. */
+export const buildApiFiles = (root = repoRoot()): void => {
+  const context = prepareApi(root)
+  writeJson(root, path.join(API_DIRECTORY, 'openapi.json'), openApi)
+  for (const [url, resource] of resources) {
+    const written = new Set<string>()
+    for (const { id, body } of resource.build(context)) {
+      if (resource.id) resource.id.parse(id)
+      const relative = url.replace('{id}', String(id))
+      if (written.has(relative) || relative.includes('..') || (id !== undefined && !/^[\w-]+$/.test(String(id)))) {
+        throw new Error('Invalid or duplicate resource path: ' + relative)
+      }
+      const wire = JSON.parse(JSON.stringify(body))
+      const result = resource.response.safeParse(wire)
+      if (!result.success) throw new Error(relative + ': ' + result.error.message.slice(0, 1000))
+      written.add(relative)
+      writeJson(root, path.join('public', relative), wire)
+    }
+    if (!written.size) throw new Error('No output for ' + url)
+  }
+  console.log('Validated and wrote ' + resources.size + ' static API resource families')
 }
 
 const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)

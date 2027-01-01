@@ -1,13 +1,16 @@
+import { z } from 'zod'
+import type { PublicContract } from '../../../shared/public-contract.ts'
 import { createError, defineEventHandler, getQuery } from 'h3'
 import type { ApiSongRow } from '../../../shared/api-types.ts'
-import { boundedLimit, loadApiSongs, nameList, songSummary } from '../../utils/api-songs.ts'
-import { includeList, offsetParameter } from '../../utils/api-params.ts'
+import { boundedLimit, loadApiSongs, nameList, songSummary, songSummarySchema } from '../../utils/api-songs.ts'
+import { includeList, offsetParameter, invalidQuery, yearValue, wire } from '../../utils/api-params.ts'
 
-/** Ranking unit: `show` counts every 場次, `event` counts every 演出 at most once. */
-type RankingMode = 'show' | 'event'
-
-/** Columns a caller may sort by. */
-type SortKey = 'count' | 'show' | 'event' | 'firstYear' | 'lastYear' | 'id' | 'name'
+const modes = z.enum(['show', 'event'], { error: invalidQuery('mode', 'mode 只能是 show 或 event') })
+const sortColumns = ['count', 'show', 'event', 'firstYear', 'lastYear', 'id', 'name'] as const
+const sortKeys = z.enum(sortColumns, { error: invalidQuery('sort', 'sort 只能是 ' + sortColumns.join(' / ')) })
+const orders = z.enum(['asc', 'desc'], { error: invalidQuery('order', 'order 只能是 asc 或 desc') })
+type RankingMode = z.output<typeof modes>
+type SortKey = z.output<typeof sortKeys>
 
 /** Page size when the caller does not pass `limit`. */
 const DEFAULT_LIMIT = 20
@@ -24,13 +27,6 @@ const MAX_NAMES = 20
 /** Row sections `include` may keep; every other row field is always returned. */
 const ROW_SECTIONS = ['characters', 'producers'] as const
 
-/** Reads and validates `mode`; the site defaults to 按场次. */
-const rankingMode = (raw: unknown): RankingMode => {
-  if (raw === undefined) return 'show'
-  if (raw === 'show' || raw === 'event') return raw
-  throw createError({ statusCode: 400, statusMessage: 'Invalid mode', message: 'mode 只能是 show 或 event' })
-}
-
 /** Reads a boolean flag: `1` / `true` turn it on, anything else off. */
 const flag = (raw: unknown): boolean => raw === '1' || raw === 'true'
 
@@ -46,34 +42,6 @@ const seriesFilter = (raw: unknown): number[] | null => {
     throw createError({ statusCode: 400, statusMessage: 'Invalid series', message: `series 最多 ${MAX_SERIES} 个` })
   }
   return [...new Set(ids)]
-}
-
-/** Reads an optional four-digit year bound. */
-const yearBound = (raw: unknown, name: string): number | null => {
-  if (raw === undefined) return null
-  if (typeof raw !== 'string' || !/^\d{4}$/.test(raw.trim())) {
-    throw createError({ statusCode: 400, statusMessage: 'Invalid year', message: `${name} 必须是四位年份` })
-  }
-  return Number(raw)
-}
-
-/** Reads the sort column. */
-const sortKey = (raw: unknown): SortKey => {
-  if (raw === undefined) return 'count'
-  const allowed: SortKey[] = ['count', 'show', 'event', 'firstYear', 'lastYear', 'id', 'name']
-  if ((allowed as string[]).includes(raw as string)) return raw as SortKey
-  throw createError({
-    statusCode: 400,
-    statusMessage: 'Invalid sort',
-    message: `sort 只能是 ${allowed.join(' / ')}`,
-  })
-}
-
-/** Reads the sort direction. */
-const sortOrder = (raw: unknown): 'asc' | 'desc' => {
-  if (raw === undefined) return 'desc'
-  if (raw === 'asc' || raw === 'desc') return raw
-  throw createError({ statusCode: 400, statusMessage: 'Invalid order', message: 'order 只能是 asc 或 desc' })
 }
 
 /** Numbers of one song under the active broadcast filter and the active series or year filter. */
@@ -155,6 +123,176 @@ const compareBy = (key: SortKey, order: 'asc' | 'desc') => {
   }
 }
 
+const querySchema = z.object({
+  mode: modes.default('show').meta({
+    description: '`show` counts every 場次, `event` counts every 演出 at most once.',
+    examples: ['event'],
+  }),
+  series: wire
+    .optional()
+    .transform((raw) => seriesFilter(raw))
+    .meta({
+      description: 'Comma-separated series ids. Cannot be combined with the year bounds.',
+      examples: ['81,82'],
+    }),
+  yearFrom: yearValue('yearFrom')
+    .optional()
+    .transform((value) => value ?? null)
+    .meta({
+      description: 'Four-digit first calendar year.',
+      examples: ['2015'],
+    }),
+  yearTo: yearValue('yearTo')
+    .optional()
+    .transform((value) => value ?? null)
+    .meta({
+      description: 'Four-digit last calendar year.',
+      examples: ['2025'],
+    }),
+  character: wire
+    .optional()
+    .transform((raw) => nameList(raw, 'character', MAX_NAMES))
+    .meta({
+      description: 'Comma-separated canonical character names, as in `filters.json`.',
+      examples: ['初音ミク,KAITO'],
+    }),
+  producer: wire
+    .optional()
+    .transform((raw) => nameList(raw, 'producer', MAX_NAMES))
+    .meta({
+      description: 'Comma-separated producer names, as in `filters.json`.',
+      examples: ['kz'],
+    }),
+  includeBroadcast: wire
+    .default('0')
+    .transform((raw) => flag(raw))
+    .meta({
+      description: '`1` counts livestream / online / VR 演出 as well.',
+      examples: ['1'],
+    }),
+  includeMedleyComponents: wire
+    .default('0')
+    .transform((raw) => flag(raw))
+    .meta({
+      description: 'Accepted for parity; it changes nothing today.',
+      examples: ['1'],
+    }),
+  sort: sortKeys.default('count').meta({
+    description: '`count` / `show` / `event` / `firstYear` / `lastYear` / `id` / `name`.',
+    examples: ['firstYear'],
+  }),
+  order: orders.default('desc').meta({
+    description: '`asc` or `desc`.',
+    examples: ['asc'],
+  }),
+  include: wire
+    .optional()
+    .transform((raw) => includeList(raw, ROW_SECTIONS))
+    .meta({
+      description:
+        'Names the row sections to keep: `characters`, `producers`. Omitted keeps both; naming one leaves the other out of every row.',
+      examples: ['characters'],
+    }),
+  offset: wire
+    .default('0')
+    .transform((raw) => offsetParameter(raw))
+    .meta({
+      description:
+        'Rows skipped before the page starts, so a caller can walk a long ranking without asking for a bigger page.',
+      examples: ['20'],
+    }),
+  limit: wire
+    .default(String(DEFAULT_LIMIT))
+    .transform((raw) => boundedLimit(raw, DEFAULT_LIMIT, MAX_LIMIT))
+    .meta({
+      description: `Rows in the page. A larger value is clamped to the maximum. Invalid limits use the default. Maximum ${MAX_LIMIT}.`,
+      examples: ['50'],
+    }),
+})
+
+const response = z.strictObject({
+  mode: modes.describe('The counting mode the numbers use.'),
+  series: z.array(z.number()).nullable().describe('The series filter as ids, or `null`.'),
+  yearFrom: z.number().nullable(),
+  yearTo: z.number().nullable(),
+  character: z.array(z.string()).describe('The character filter as canonical names.'),
+  producer: z.array(z.string()).describe('The producer filter as names.'),
+  includeBroadcast: z.boolean().describe('Whether broadcast 演出 were counted.'),
+  includeMedleyComponents: z.boolean(),
+  sort: sortKeys.describe('The sort column.'),
+  order: orders.describe('The sort direction.'),
+  limit: z.number().describe('The page size that was used.'),
+  offset: z.number().describe('How many rows were skipped before the page.'),
+  count: z.number().describe('How many songs matched the filter, before the page.'),
+  songs: z
+    .array(
+      songSummarySchema.extend({
+        characters: z.array(z.string()).optional(),
+        producers: z.array(z.string()).optional(),
+        count: z.number(),
+        showCount: z.number(),
+        eventCount: z.number(),
+        firstYear: z.number().nullable(),
+        lastYear: z.number().nullable(),
+      }),
+    )
+    .describe(
+      'One row per song with the four title fields, `count`, `showCount`, `eventCount`, `firstYear`, `lastYear`, `characters`, `producers`, and `url`.',
+    ),
+})
+
+/** Publish the same query transforms and response schema used by the handler. */
+export const publicApi = {
+  summary: 'Most performed songs; every site filter is supported',
+  reference: 'rank',
+  errors: {
+    '400': {
+      cause:
+        '`series` is combined with `yearFrom` / `yearTo`, the year bounds run backwards, or a value is not a valid mode, sort, order, series id, or year.',
+      fix: 'Send one filter at a time and check the value against the table above.',
+    },
+  },
+  queryTemplate: 'mode=show&limit=20',
+  query: querySchema,
+  response,
+  example: {
+    mode: 'show',
+    series: null,
+    yearFrom: null,
+    yearTo: null,
+    character: [],
+    producer: [],
+    includeBroadcast: false,
+    includeMedleyComponents: false,
+    sort: 'count',
+    order: 'desc',
+    limit: 100,
+    offset: 0,
+    count: 549,
+    songs: [
+      {
+        id: 8395,
+        name: 'Tell Your World',
+        nameJa: null,
+        nameEn: 'Tell Your World',
+        nameZh: null,
+        nameZhAliases: [],
+        aliases: [],
+        producer: 'kz',
+        approximate: false,
+        url: 'https://mcs.rjiazhen.top/songs/8395',
+        characters: [],
+        producers: [],
+        count: 236,
+        showCount: 236,
+        eventCount: 112,
+        firstYear: 2012,
+        lastYear: 2026,
+      },
+    ],
+  },
+} satisfies PublicContract
+
 /**
  * `GET /api/v1/rank` — most performed songs, with the same filters as the site's ranking page:
  * counting mode, series, calendar years, characters, producers, and whether to include
@@ -165,17 +303,22 @@ const compareBy = (key: SortKey, order: 'asc' | 'desc') => {
  * rows so a caller can page through a long ranking without asking for a bigger page.
  */
 export const rankResponse = async (params: Record<string, unknown>) => {
-  const mode = rankingMode(params.mode)
-  const series = seriesFilter(params.series)
-  const yearFrom = yearBound(params.yearFrom, 'yearFrom')
-  const yearTo = yearBound(params.yearTo, 'yearTo')
-  const characters = nameList(params.character, 'character', MAX_NAMES)
-  const producers = nameList(params.producer, 'producer', MAX_NAMES)
-  const alt = flag(params.includeBroadcast)
-  const sort = sortKey(params.sort)
-  const order = sortOrder(params.order)
-  const sections = includeList(params.include, ROW_SECTIONS)
-  const offset = offsetParameter(params.offset)
+  const {
+    mode,
+    series,
+    yearFrom,
+    yearTo,
+    character: characters,
+    producer: producers,
+    includeBroadcast: alt,
+    includeMedleyComponents,
+    sort,
+    order,
+    include: sections,
+    offset,
+    limit,
+  } = publicApi.query.parse(params)
+
   if (series !== null && (yearFrom !== null || yearTo !== null)) {
     throw createError({
       statusCode: 400,
@@ -186,7 +329,6 @@ export const rankResponse = async (params: Record<string, unknown>) => {
   if (yearFrom !== null && yearTo !== null && yearFrom > yearTo) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid year range', message: 'yearFrom 不能大于 yearTo' })
   }
-  const limit = boundedLimit(params.limit, DEFAULT_LIMIT, MAX_LIMIT)
   const songs = await loadApiSongs()
   const ranked = songs
     .filter((song) => characters.length === 0 || characters.some((name) => song.characters.includes(name)))
@@ -196,7 +338,7 @@ export const rankResponse = async (params: Record<string, unknown>) => {
   ranked.sort(compareBy(sort, order))
   const keepCharacters = sections === null || sections.includes('characters')
   const keepProducers = sections === null || sections.includes('producers')
-  return {
+  return response.parse({
     mode,
     series,
     yearFrom,
@@ -204,7 +346,7 @@ export const rankResponse = async (params: Record<string, unknown>) => {
     character: characters,
     producer: producers,
     includeBroadcast: alt,
-    includeMedleyComponents: flag(params.includeMedleyComponents),
+    includeMedleyComponents,
     sort,
     order,
     limit,
@@ -220,7 +362,7 @@ export const rankResponse = async (params: Record<string, unknown>) => {
       firstYear: counts.firstYear,
       lastYear: counts.lastYear,
     })),
-  }
+  })
 }
 
 export default defineEventHandler((event) => rankResponse(getQuery(event)))

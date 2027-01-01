@@ -1,26 +1,26 @@
+import { z } from 'zod'
 import { SITE_URL } from '../../shared/site.ts'
 import { createError } from 'h3'
-import { useStorage } from 'nitropack/runtime'
 import type { ApiRankFile, ApiSongRow } from '../../shared/api-types.ts'
 
 /** Public origin shown in links returned by the API. */
 export const API_BASE_URL = SITE_URL
 
 /** Fields every song result shares, so the three routes answer with one shape. */
-export type ApiSongSummary = {
-  id: number
-  name: string
-  nameJa: string | null
-  nameEn: string | null
-  nameZh: string | null
-  /** Other Chinese spellings, shown under the Chinese title and matched by search. */
-  nameZhAliases: string[]
-  /** Other registered Japanese or English spellings, shown under the original title. */
-  aliases: string[]
-  producer: string | null
-  approximate: boolean
-  url: string
-}
+export const songSummarySchema = z.strictObject({
+  id: z.number(),
+  name: z.string(),
+  nameJa: z.string().nullable(),
+  nameEn: z.string().nullable(),
+  nameZh: z.string().nullable(),
+  nameZhAliases: z.array(z.string()),
+  aliases: z.array(z.string()),
+  producer: z.string().nullable(),
+  approximate: z.boolean(),
+  url: z.string(),
+})
+
+export type ApiSongSummary = z.output<typeof songSummarySchema>
 
 /** Rejects a row the generated file should never contain. */
 const isApiSong = (value: unknown): value is ApiSongRow => {
@@ -80,6 +80,7 @@ let rankPromise: Promise<ApiRankFile> | null = null
 export const loadApiRank = async (): Promise<ApiRankFile> => {
   if (rankPromise !== null) return rankPromise
   rankPromise = (async () => {
+    const { useStorage } = await import('nitropack/runtime')
     const raw = await useStorage('assets:api').getItem<unknown>('rank.json')
     if (raw === null || raw === undefined) {
       throw createError({ statusCode: 503, statusMessage: 'API data unavailable', message: 'API 数据不可用' })

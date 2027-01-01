@@ -1,6 +1,5 @@
 ---
 name: query-concert-stats
-description: Answer Hatsune Miku concert setlist, song, producer, city, series, and annual-timeline questions from the public JSON API at https://mcs.rjiazhen.top, in the language the user asked in — the API returns song titles, performance names, series, venues, cities, and characters in Chinese, Japanese, and English. Use by default for any question about how many times a song was performed, a show's setlist, top songs, debut years, a producer's concert record, city totals, or how 场次 / 演出 / characters / new songs / cities changed year by year (the timeline); when the API cannot answer, other tools or sources may fill the gap. This file is the front door: each endpoint has its own reference file under endpoints/ (served at /skill/endpoints/<name>.md) with its parameters, response fields, and answer recipe. When loaded with no question, it answers two demo questions, links to the site pages, and prints the local install command if the skill is not installed. No local files or database downloads are needed.
 ---
 
 # Query Hatsune Miku concert statistics
@@ -42,7 +41,7 @@ GET https://mcs.rjiazhen.top/api/v1/search?q=Melt
 - `curl -G --data-urlencode 'q=メルト' https://mcs.rjiazhen.top/api/v1/search` encodes it for you, and most HTTP clients and fetch tools do the same when handed a structured query. Do not assemble a URL with raw Japanese or Chinese in it.
 - Songs carry `nameEn` and usually `nameZh`, so `?q=Melt` finds メルト and `?q=%E8%9E%8D%E5%8C%96` finds the same song by its Chinese title. When the encoder is out of reach, search the English title instead of the Japanese one.
 - Paths and ids are ASCII: `/songs/1322.json`, `/performances/7215.json`, `/series/81.json`, `/tours/magical-mirai-2024.json` never need encoding.
-- If no query can be encoded at all, use `/api/v1/performances.json` (about 100 KB) and filter locally: every name carries the ASCII year and city (`2024`, `TOKYO`), which is enough to find a setlist question's 演出.
+- If no query can be encoded at all, use `/api/v1/performances.json` and filter locally: every name carries the ASCII year and city (`2024`, `TOKYO`), which is enough to find a setlist question's 演出.
 
 ## When a request fails
 
@@ -60,16 +59,16 @@ A failed request is not evidence that the catalogue lacks the data. Retry once i
 
 Read the language of the prompt (questions and names as written) and answer in that same language, in words the user could have used themselves. Do not wait for an explicit "answer in …" instruction. The JSON is for you to read, not for the user to see. Chinese prompt → Chinese answer; Japanese → Japanese; English → English. Keep the same language for every name in the answer.
 
-- **Names come localized from the API; read them, do not translate them.** Every name the endpoints expose carries the three site languages:
+- **Use the localized fields supplied by the API.** Available names vary by object. Map canonical character names through `filters.json` when a result has no translated character field.
 
-  | What | Fields | Where |
-  | --- | --- | --- |
-  | Song | `name` (catalog), `nameJa`, `nameEn`, `nameZh` | setlist `items[]` and medley `songs[]`, variants, producer pages, song lists |
-  | 演出 | `name` (catalog), `nameJa`, `nameEn`, `nameZh` | the flat index, a series' `performances[]`, a song's `performances[]`, `firstPerformance` |
-  | Series | `name` (catalog), `nameEn`, `nameZh` | series rows, `series` objects, `filters.json` |
-  | Venue | `venue` (catalog), `venueEn` | 演出 rows |
-  | City | `city` (Chinese), `cityEn` | `cities.json` |
-  | Character | `name` (canonical), `nameZh`, `nameEn` | `filters.json` → `characters[]`; rank and timeline rows keep the canonical name, so map it through `filters.json` first |
+  | Fields on the same object | Operations containing them |
+  | --- | --- |
+  | `city`, `cityEn` | `cities` |
+  | `name`, `nameEn`, `nameJa`, `nameZh` | `cities`, `search`, `performances`, `performance`, `producers`, `producer`, `qualityReport`, `setlistDifferences`, `series`, `seriesDetail`, `songs`, `song`, `tour`, `debuts`, `rank`, `timeline` |
+  | `name`, `nameEn`, `nameZh` | `filters`, `search`, `performances`, `performance`, `setlist`, `qualityReport`, `seriesDetail`, `song`, `tours`, `tour` |
+  | `venue`, `venueEn` | `performances`, `performance`, `seriesDetail`, `tour` |
+  | `name`, `nameZh` | `setlist` |
+  | `seriesName`, `seriesNameEn`, `seriesNameZh` | `producer` |
 
   Pick the field for the user's language: Chinese → `nameZh`, English → `nameEn`, Japanese → `name` / `nameJa`. `nameEn` and `nameZh` of a 演出 already have the series label and the checked place names translated (魔法未来 2024 东京, Magical Mirai 2024 in Tokyo), so a whole 演出 name needs no further work.
 - **A `null` field means no checked translation; follow the fixed fallback order — Chinese, then English, then Japanese.** Take the first candidate that exists:
@@ -158,36 +157,40 @@ After the demo, answer follow-up questions normally using the endpoint reference
 
 ## Endpoint references
 
-`GET /api/v1/index.json` is a machine-readable table of contents: counts, counting modes, supported filters, and every endpoint path.
-
 Each endpoint has its own reference file. Read only the ones a question needs: when the skill is installed locally they sit next to this file under `endpoints/`; when this document was fetched as text, get the same file at `https://mcs.rjiazhen.top/skill/endpoints/<name>.md`. Every reference lists the request, its parameters and defaults, the response fields, how to phrase the answer, and the mistakes to avoid.
 
 | Request | Reference | What it returns |
 | --- | --- | --- |
-| `GET /api/v1/index.json` | `endpoints/index.md` | Machine-readable table of contents: counts, counting modes, filters, and every endpoint path |
+| `GET /api/v1/cities.json` | `endpoints/cities.md` | City ranking |
 | `GET /api/v1/filters.json` | `endpoints/search.md` | Valid series ids, character names, producer names, and the catalogue year range |
 | `GET /api/v1/search?q={title}` | `endpoints/search.md` | Songs, producers, and series matching a name; `type` narrows it, `limit` bounds it |
-| `GET /api/v1/rank?mode=show&limit=20` | `endpoints/rank.md` | Most performed songs; every site filter is supported |
-| `GET /api/v1/debuts?year=2024` | `endpoints/debuts.md` | Songs first performed in a year or a series year |
-| `GET /api/v1/songs.json` | `endpoints/songs.md` | Every song summary in one payload; large, so prefer search or rank |
-| `GET /api/v1/songs/{id}.json` | `endpoints/songs.md` | One song: counts, breakdowns, every 演出, coverage, variants, PVs |
-| `GET /api/v1/series.json` | `endpoints/series.md` | Series index |
-| `GET /api/v1/series/{id}.json` | `endpoints/series.md` | One series and its 演出 |
-| `GET /api/v1/tours.json` | `endpoints/tours.md` | Tour index (one run / grouping of 演出) |
-| `GET /api/v1/tours/{id}.json` | `endpoints/tours.md` | One tour and its 演出 stops |
+| `GET /api/v1/index.json` | `endpoints/index.md` | Machine-readable table of contents: counts, counting modes, filters, and every endpoint path |
 | `GET /api/v1/performances.json` | `endpoints/performances.md` | All 演出 as a flat index; use it to find an id |
 | `GET /api/v1/performances/{id}.json` | `endpoints/performances.md` | One 演出: one ordered setlist per 場次, plus attribution |
 | `GET /api/v1/setlist?id={performanceId}&show={index\|key\|all}&limit=40&format=tuple` | `endpoints/performances.md` | One 演出's setlist, trimmed by show, song count, and shape |
 | `GET /api/v1/producers.json` | `endpoints/producers.md` | Producer ranking |
 | `GET /api/v1/producers/{id}.json` | `endpoints/producers.md` | One producer: credited songs and every 演出 |
-| `GET /api/v1/cities.json` | `endpoints/cities.md` | City ranking |
-| `GET /api/v1/timeline?mode=show&yearFrom=2015&yearTo=2025` | `endpoints/timeline.md` | Year-by-year 场次 / 演出, series stacking, character appearances, new vs returning songs, series spans, city coverage |
 | `GET /api/v1/reports/quality.json` | `endpoints/reports.md` | Data-quality report (missing PVs, album fallbacks, doubts) |
 | `GET /api/v1/reports/setlist-differences.json` | `endpoints/reports.md` | Setlist difference report by series year |
+| `GET /api/v1/series.json` | `endpoints/series.md` | Series index |
+| `GET /api/v1/series/{id}.json` | `endpoints/series.md` | One series and its 演出 |
+| `GET /api/v1/songs.json` | `endpoints/songs.md` | Every song summary in one payload; large, so prefer search or rank |
+| `GET /api/v1/songs/{id}.json` | `endpoints/songs.md` | One song: counts, breakdowns, every 演出, coverage, variants, PVs |
+| `GET /api/v1/tours.json` | `endpoints/tours.md` | Tour index (one run / grouping of 演出) |
+| `GET /api/v1/tours/{id}.json` | `endpoints/tours.md` | One tour and its 演出 stops |
+| `GET /api/v1/debuts?year=2024` | `endpoints/debuts.md` | Songs first performed in a year or a series year |
+| `GET /api/v1/rank?mode=show&limit=20` | `endpoints/rank.md` | Most performed songs; every site filter is supported |
+| `GET /api/v1/timeline?mode=show&yearFrom=2015&yearTo=2025` | `endpoints/timeline.md` | Year-by-year 场次 / 演出, series stacking, character appearances, new vs returning songs, series spans, city coverage |
 
 Resolve names and ids with `filters.json` or `search` first. Never guess a series id, character name, or producer name. Ids are this catalogue's own: they follow VocaDB where a matching entry exists, but a local entry can carry a reserved id instead, so never assume an id is valid on VocaDB. Ids of `900000000` and above are local placeholders for one-off lives that have no VocaDB series (ミクFES, 夏祭初音鑑, GALAXY LIVE, …), and songs / 演出 can likewise use a local id when VocaDB has no entry — never build one yourself.
 
-`timeline`, `rank`, and `setlist` take an `include=` parameter that names the parts the answer needs, and the response leaves the rest out; `rank` also takes `offset=` to page through a long ranking. The reference file of the endpoint lists the names.
+| Operation | Response controls |
+| --- | --- |
+| `search` | `limit` (default 10) |
+| `setlist` | `limit` (default 100), `include` |
+| `debuts` | `limit` (default 100) |
+| `rank` | `include`, `offset` (default 0), `limit` (default 20) |
+| `timeline` | `include` |
 
 ## Counting: 场次 vs 演出
 
@@ -214,7 +217,7 @@ Exclusions and flags already applied by the API:
 - Variants are merged only as listed in the song's `variants` array; do not merge songs by title similarity yourself.
 - `approximate: true` means some setlist lines could not be pinned to one 場次. Quote the approximation and its `reasons`; do not present it as exact.
 - `category` other than `vocaloid` means the catalogue row is classical, traditional, or instrumental repertoire kept so a 場次 shows its full programme. It has no VOCALOID vocalist credit.
-- The API has no view estimates. Use `videos[].latestSnapshot` when it is present, and say "no snapshot" when it is `null`; if the user needs a current number, fetch it elsewhere and label it as an outside source.
+- The API has no view estimates. If the user needs a current number, fetch it elsewhere and label it as an outside source.
 
 ### Every recorded setlist counts
 

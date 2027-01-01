@@ -1,22 +1,18 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, unlinkSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { API_ENDPOINTS, type ApiEndpoint, type ApiPath } from '../shared/api-endpoints.ts'
+import { API_ENDPOINTS, apiEndpointPaths, openApi } from './public-api.ts'
+import { objects, schemaType } from './skill-schema.ts'
+import type { ApiEndpoint, ApiPath } from './public-api.ts'
 
 /** Directory, relative to the repository root, that holds the endpoint reference files. */
 const ENDPOINTS_DIRECTORY = path.join('skills', 'query-concert-stats', 'endpoints')
 
-/** Base URL every endpoint reference states. */
-const BASE_URL = 'https://mcs.rjiazhen.top'
+const TEMPLATES = 'scripts/skill-templates'
+const SLOT = '{{content}}'
 
 /** Repository root, whether this file is run from tsx or compiled output. */
 const repoRoot = (): string => path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-
-/** Names of the generated regions a reference file owns. */
-const REGIONS = ['requests', 'notes', 'answer', 'mistakes'] as const
-
-/** One generated region of a reference file. */
-type RegionName = (typeof REGIONS)[number]
 
 /** Escapes the pipe characters of a table cell so the Markdown table stays intact. */
 const cell = (value: string): string => value.replaceAll('|', '\\|').replaceAll('\n', ' ')
@@ -31,19 +27,81 @@ const table = (header: string[], rows: string[][]): string[] => {
   ]
 }
 
+/** Keep nested properties compact by grouping siblings under their JSON path. */
+const nestedFields = (route: ApiPath): string[] => {
+  const rows: string[] = []
+  for (const { path, fields, required } of objects(route.schema)) {
+    if (!path) continue
+    const entries = Object.entries(fields).map(([name, schema]) => {
+      const label = name + (required.has(name) ? '' : '?')
+      const meaning = schema.description ? ' — ' + schema.description.replace(/\.$/, '') : ''
+      return '`' + label + '` (' + schemaType(schema) + ')' + meaning
+    })
+    rows.push(rows.length + 1 + '. `' + path + '` — ' + entries.join(', '))
+  }
+  return rows
+}
+
+/** Discover translated fields only when their base and localized keys share an object. */
+const localizedFields = (routes: ApiPath[]): string => {
+  const groups = new Map<string, Set<string>>()
+  for (const route of routes) {
+    for (const { fields } of objects(route.schema)) {
+      const names = Object.keys(fields)
+      for (const base of names) {
+        const translated = names.filter(
+          (name) => /^(?:Ja|En|Zh|Ko)$/.test(name.slice(base.length)) && name.startsWith(base),
+        )
+        if (!translated.length) continue
+        const label = [base, ...translated.sort()].map((key) => '`' + cell(key) + '`').join(', ')
+        const matches = groups.get(label) ?? new Set<string>()
+        matches.add('`' + cell(route.key) + '`')
+        groups.set(label, matches)
+      }
+    }
+  }
+  return table(
+    ['Fields on the same object', 'Operations containing them'],
+    [...groups].map(([fields, names]) => [fields, [...names].join(', ')]),
+  )
+    .map((line) => '  ' + line)
+    .join('\n')
+}
+
+/** Derive response-size controls from each operation, including any new routes. */
+const controls = (routes: ApiPath[]): string => {
+  const rows = routes.flatMap((route) => {
+    const params = route.params.filter((param) => ['include', 'offset', 'limit'].includes(param.name))
+    if (!params.length) return []
+    return [
+      [
+        '`' + cell(route.key) + '`',
+        params
+          .map(
+            (param) =>
+              '`' + param.name + '`' + (param.default === 'omitted' ? '' : ' (default ' + cell(param.default) + ')'),
+          )
+          .join(', '),
+      ],
+    ]
+  })
+  return table(['Operation', 'Response controls'], rows).join('\n')
+}
+
 /** Renders the request section of one path: its parameters, its fields, and its errors. */
 const renderPath = (apiPath: ApiPath): string[] => {
   const lines: string[] = [`### \`GET ${apiPath.path}\``, '']
+  lines.push('```http', 'GET ' + openApi.servers[0].url + apiPath.request, '```', '')
   if (apiPath.params.length > 0) {
     lines.push(
       ...table(
         ['Parameter', 'Type', 'Default', 'Meaning', 'Example'],
         apiPath.params.map((param) => [
           `\`${param.name}\``,
-          param.type,
-          param.default,
+          cell(param.type),
+          cell(param.default),
           cell(param.description),
-          `\`${param.example}\``,
+          `\`${cell(param.example)}\``,
         ]),
       ),
       '',
@@ -53,12 +111,20 @@ const renderPath = (apiPath: ApiPath): string[] => {
     lines.push('**Response fields**', '')
     lines.push(
       ...table(
-        ['Field', 'Meaning'],
-        apiPath.fields.map((field) => [`\`${field.name}\``, cell(field.meaning)]),
+        ['Field', 'Type', 'Presence', 'Meaning'],
+        apiPath.fields.map((field) => [
+          `\`${field.name}\``,
+          cell(field.type),
+          field.required ? 'required' : 'optional',
+          cell(field.meaning),
+        ]),
       ),
       '',
     )
   }
+  const nested = nestedFields(apiPath)
+  if (nested.length)
+    lines.push('**Nested fields** (`?` marks an optional field. Repeated paths show alternatives.)', '', ...nested, '')
   if (apiPath.errors.length > 0) {
     lines.push('**Errors**', '')
     lines.push(
@@ -73,51 +139,36 @@ const renderPath = (apiPath: ApiPath): string[] => {
       '',
     )
   }
+  if (apiPath.example !== undefined) {
+    lines.push(
+      '**Example response** (illustrative, fields change as data updates)',
+      '',
+      '```json',
+      JSON.stringify(apiPath.example, null, 2),
+      '```',
+      '',
+    )
+  }
   return lines
 }
 
 /** Renders the generated regions of one reference file. */
-const renderRegions = (endpoint: ApiEndpoint): Record<RegionName, string> => {
+const renderSections = (endpoint: ApiEndpoint): string => {
   const requests: string[] = ['## Request', '']
   for (const apiPath of endpoint.paths) requests.push(...renderPath(apiPath))
 
-  const notes = endpoint.notes.map((note) => `- ${note}`).join('\n')
-  const answer = ['## How to answer with it', '', ...endpoint.answer].join('\n')
-  const mistakes = ['## Common mistakes', '', ...endpoint.mistakes.map((note) => `- ${note}`)].join('\n')
-  return { requests: requests.join('\n'), notes, answer, mistakes }
+  return requests.join('\n').trimEnd()
 }
 
-/** Replaces the text between one region's markers, leaving the markers themselves in place. */
-const replaceRegion = (text: string, name: RegionName, body: string): string => {
-  const pattern = new RegExp(`(<!-- generated:${name}:start -->)[\\s\\S]*?(<!-- generated:${name}:end -->)`)
-  if (!pattern.test(text)) {
-    throw new Error(`missing region "generated:${name}"`)
-  }
-  return text.replace(pattern, (_match, start: string, end: string) => `${start}\n${body}\n${end}`)
+/** Insert derived Markdown into a private template without publishing the slot. */
+const fill = (template: string, content: string): string => {
+  const parts = template.split(SLOT)
+  if (parts.length !== 2) throw new Error('Expected exactly one content slot in the Skill template')
+  return parts.join(content)
 }
 
-/** Replaces the frontmatter block with the registry's skill name and description. */
-const replaceFrontmatter = (text: string, endpoint: ApiEndpoint): string => {
-  const frontmatter = ['---', `name: ${endpoint.skillName}`, `description: ${endpoint.description}`, '---'].join('\n')
-  const pattern = /^---\n[\s\S]*?\n---\n/
-  if (!pattern.test(text)) {
-    throw new Error(`missing frontmatter in ${endpoint.reference}`)
-  }
-  return text.replace(pattern, `${frontmatter}\n`)
-}
-
-/** Replaces the first level-one heading with the registry's title. */
-const replaceTitle = (text: string, endpoint: ApiEndpoint): string => {
-  const pattern = /^# .*$/m
-  if (!pattern.test(text)) {
-    throw new Error(`missing title in ${endpoint.reference}`)
-  }
-  return text.replace(pattern, `# ${endpoint.title}`)
-}
-
-/** The skeleton of a reference file that does not exist yet. */
-const skeleton = (endpoint: ApiEndpoint): string => {
-  const regions = REGIONS.map((name) => `<!-- generated:${name}:start -->\n<!-- generated:${name}:end -->`).join('\n\n')
+/** Generate the heading and metadata even for a new route without custom prose. */
+export const renderEndpointFile = (endpoint: ApiEndpoint, template: string): string => {
   return [
     '---',
     `name: ${endpoint.skillName}`,
@@ -126,41 +177,96 @@ const skeleton = (endpoint: ApiEndpoint): string => {
     '',
     `# ${endpoint.title}`,
     '',
-    `Base URL: \`${BASE_URL}\``,
-    '',
-    regions,
-    '',
+    fill(
+      resolveLinks(
+        template,
+        API_ENDPOINTS.flatMap((group) => group.paths),
+      ),
+      renderSections(endpoint),
+    ),
   ].join('\n')
 }
 
-/** Renders one reference file from the registry and the hand-written parts of the committed file. */
-export const renderEndpointFile = (endpoint: ApiEndpoint, existing: string | null): string => {
-  let text = existing ?? skeleton(endpoint)
-  text = replaceFrontmatter(text, endpoint)
-  text = replaceTitle(text, endpoint)
-  const regions = renderRegions(endpoint)
-  for (const name of REGIONS) text = replaceRegion(text, name, regions[name])
-  return text.endsWith('\n') ? text : `${text}\n`
+/**
+ * Resolve API paths and working examples from operation ids in hand-written workflows.
+ * Only the template is expanded. Response examples pass through verbatim.
+ */
+const resolveLinks = (template: string, routes: ApiPath[]): string => {
+  const byKey = new Map(routes.map((route) => [route.key, route]))
+  const origin = openApi.servers[0].url
+  return template.replaceAll('{{origin}}', origin).replace(/\{\{(request|path):([\w-]+)\}\}/g, (_, kind, key) => {
+    const route = byKey.get(key)
+    if (!route) throw new Error('Unknown operation in Skill workflow: ' + key)
+    return kind === 'request' ? 'GET ' + origin + route.request : route.path.split('?')[0]
+  })
 }
 
-/** Writes every reference file, or reports the ones that are out of date. */
+/** Render all documented paths into the hand-written guidance. */
+export const renderSkillFile = (template: string, endpoints = API_ENDPOINTS): string => {
+  const routes = endpoints.flatMap((group) => group.paths)
+  const guide = resolveLinks(template, routes)
+    .replace('{{localized-fields}}', () => localizedFields(routes))
+    .replace('{{controls}}', () => controls(routes))
+  const rows = endpoints.flatMap(({ paths, reference }) =>
+    paths.map((route) => [`\`GET ${cell(route.path)}\``, `\`endpoints/${reference}\``, cell(route.summary)]),
+  )
+  return fill(guide, table(['Request', 'Reference', 'What it returns'], rows).join('\n'))
+}
+
+/** Update generated sections or count stale files without writing in check mode. */
 export const buildSkillDocs = (root = repoRoot(), check = false): number => {
-  const directory = path.join(root, ENDPOINTS_DIRECTORY)
   let stale = 0
-  for (const endpoint of API_ENDPOINTS) {
-    const file = path.join(directory, endpoint.reference)
-    const existing = existsSync(file) ? readFileSync(file, 'utf8') : null
-    const rendered = renderEndpointFile(endpoint, existing)
+  /** Skip unchanged files and report each mismatch when checking. */
+  const update = (relative: string, existing: string | null, rendered: string): void => {
+    if (existing === rendered) return
     if (check) {
-      if (existing !== rendered) {
-        console.error(`${path.join(ENDPOINTS_DIRECTORY, endpoint.reference)} is out of date. Run pnpm build:skill-docs.`)
-        stale += 1
-      }
-      continue
+      console.error(`${relative} is out of date. Run vp run build:skill-docs.`)
+      stale += 1
+      return
     }
-    mkdirSync(directory, { recursive: true })
+    const file = path.join(root, relative)
+    mkdirSync(path.dirname(file), { recursive: true })
     writeFileSync(file, rendered)
-    console.log(`Wrote ${path.join(ENDPOINTS_DIRECTORY, endpoint.reference)}`)
+    console.log(`Wrote ${relative}`)
+  }
+
+  const skill = path.join(path.dirname(ENDPOINTS_DIRECTORY), 'SKILL.md')
+  /** Read a previous artifact when present, including on the first run after checkout. */
+  const read = (relative: string) => {
+    const file = path.join(root, relative)
+    return existsSync(file) ? readFileSync(file, 'utf8') : null
+  }
+  const template = readFileSync(path.join(root, TEMPLATES, 'SKILL.md.in'), 'utf8')
+  update(skill, read(skill), renderSkillFile(template))
+  const fallback = readFileSync(path.join(root, TEMPLATES, 'default.md.in'), 'utf8')
+  const references = API_ENDPOINTS.map((endpoint) => endpoint.reference).sort()
+  for (const endpoint of API_ENDPOINTS) {
+    const relative = path.join(ENDPOINTS_DIRECTORY, endpoint.reference)
+    const prose = read(path.join(TEMPLATES, endpoint.reference))
+    update(relative, read(relative), renderEndpointFile(endpoint, prose ?? fallback))
+  }
+
+  // Only remove files owned by the previous generation. Never infer ownership from public prose.
+  const manifest = path.join(TEMPLATES, 'references.json')
+  const previous = read(manifest)
+  for (const file of JSON.parse(previous ?? '[]')) {
+    if (typeof file !== 'string' || !/^[a-z-]+\.md$/.test(file)) throw new Error('Invalid reference filename')
+    if (references.includes(file)) continue
+    const full = path.join(root, ENDPOINTS_DIRECTORY, file)
+    if (!existsSync(full)) continue
+    if (check) {
+      console.error('Obsolete generated reference: ' + file)
+      stale++
+    } else unlinkSync(full)
+  }
+  update(manifest, previous, JSON.stringify(references, null, 2) + '\n')
+  const spec = 'public/api/v1/openapi.json'
+  const index = 'public/api/v1/index.json'
+  const specFile = path.join(root, spec)
+  update(spec, existsSync(specFile) ? readFileSync(specFile, 'utf8') : null, JSON.stringify(openApi) + '\n')
+  if (existsSync(path.join(root, index))) {
+    const text = readFileSync(path.join(root, index), 'utf8')
+    update(index, text, JSON.stringify({ ...JSON.parse(text), endpoints: apiEndpointPaths() }) + '\n')
   }
   return stale
 }
@@ -170,5 +276,5 @@ const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURL
 if (isDirectRun) {
   const stale = buildSkillDocs(repoRoot(), process.argv.includes('--check'))
   if (stale > 0) process.exit(stale)
-  if (process.argv.includes('--check')) console.log('Skill endpoint references are up to date.')
+  if (process.argv.includes('--check')) console.log('Skill docs are up to date.')
 }
